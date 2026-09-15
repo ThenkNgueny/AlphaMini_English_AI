@@ -13,6 +13,7 @@ Usage::
     python -m src.cli.main rag <query>           # Phase 2+ stub
     python -m src.cli.main mapping <graph>       # Phase 2+ stub
     python -m src.cli.main status
+    python -m src.cli.main serve --port 8765    # Local FastAPI mini-server (UI + ingest + chat NLP)
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ for _stream in (sys.stdout, sys.stderr):
     except (AttributeError, ValueError):
         pass  # Python < 3.7 or already closed
 
-from . import chat_cmd, ingest_cmd, kb_cmd, mapping_cmd, rag_cmd, status_cmd
+from . import chat_cmd, ingest_cmd, kb_cmd, mapping_cmd, rag_cmd, serve_cmd, status_cmd
 
 
 def _add_ingest(sub: argparse._SubParsersAction) -> None:
@@ -62,6 +63,14 @@ def _add_status(sub: argparse._SubParsersAction) -> None:
     status_cmd.register(p)
 
 
+def _add_serve(sub: argparse._SubParsersAction) -> None:
+    p = sub.add_parser(
+        "serve",
+        help="Run local FastAPI mini-server (UI + ingest + chat NLP)",
+    )
+    serve_cmd.register(p)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m src.cli.main",
@@ -79,6 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_rag(sub)
     _add_mapping(sub)
     _add_status(sub)
+    _add_serve(sub)
     return parser
 
 
@@ -106,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
         return mapping_cmd.run(args)
     if args.command == "status":
         return status_cmd.run(args, **common)
+    if args.command == "serve":
+        return serve_cmd.run(args, **common)
 
     parser.error(f"Unknown command: {args.command}")
     return 2

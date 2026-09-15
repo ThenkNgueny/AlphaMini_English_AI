@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>AlphaMini English AI — Local Serve</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a1f26;
+    --border: #2a3138;
+    --text: #e6e6e6;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  .sub { color: var(--muted); margin-bottom: 24px; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .panel h2 { margin: 0 0 16px 0; font-size: 16px; color: var(--accent); }
+  label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+  input[type=text], input[type=file], textarea {
+    width: 100%; padding: 8px 10px;
+    background: #0d1117; color: var(--text);
+    border: 1px solid var(--border); border-radius: 4px;
+    font-family: ui-monospace, "Cascadia Code", monospace; font-size: 13px;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  button {
+    margin-top: 12px;
+    background: var(--accent); color: #0d1117;
+    border: none; border-radius: 4px;
+    padding: 8px 16px; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #79c0ff; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status { margin-top: 8px; font-size: 12px; min-height: 16px; }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+  .err { color: var(--err); }
+  pre {
+    background: #0d1117; padding: 12px; border-radius: 4px;
+    overflow-x: auto; font-size: 12px; line-height: 1.45;
+    max-height: 360px; overflow-y: auto;
+    border: 1px solid var(--border);
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; }
+  .meta div { background: #0d1117; padding: 4px 8px; border-radius: 3px; border: 1px solid var(--border); }
+  .meta b { color: var(--accent); }
+</style>
+</head>
+<body>
+<h1>AlphaMini English AI — Local Serve</h1>
+<div class="sub">
+  Phase 11 · CLI backend · drag-drop PDF bên trái, hỏi Fuseki bằng tiếng Việt bên phải.
+  <button id="btn-health" style="float:right; margin:0; padding:4px 10px; font-size:11px;">health</button>
+  <span id="health" style="float:right; margin-right:8px; font-size:11px;"></span>
+</div>
+
+<div class="row">
+  <!-- INGEST PANEL -->
+  <div class="panel">
+    <h2>1. Ingest PDF / TXT / Image</h2>
+    <form id="form-ingest">
+      <label>File (PDF, TXT, MD, PNG/JPG/TIFF/BMP/WEBP)</label>
+      <input type="file" id="file" name="file" required>
+      <div class="hint">File sẽ được gửi lên <code>POST /api/ingest</code> → <code>run_ingest()</code> đồng bộ.</div>
+
+      <label style="margin-top:12px;">Pages (tùy chọn, vd: <code>1,2,10</code>)</label>
+      <input type="text" id="pages" name="pages" placeholder="để trống = tất cả">
+
+      <label style="margin-top:12px;">
+        <input type="checkbox" id="force" name="force" style="width:auto; margin-right:6px;">
+        Force re-process (bypass canonical cache)
+      </label>
+
+      <button type="submit" id="btn-ingest">Run ingest</button>
+      <div class="status" id="ingest-status"></div>
+    </form>
+    <div id="ingest-result"></div>
+  </div>
+
+  <!-- CHAT NLP PANEL -->
+  <div class="panel">
+    <h2>2. Chat NLP (Fuseki KB)</h2>
+    <form id="form-chat">
+      <label>Câu hỏi (tiếng Việt hoặc Anh)</label>
+      <textarea id="question" name="question" required
+        placeholder="G1 có bao nhiêu unit?&#10;G2 unit 3 có từ vựng gì?&#10;book grade 3&#10;list grades"></textarea>
+      <div class="hint">Gửi lên <code>POST /api/chat</code> → rule-based regex → SPARQL → response NL.</div>
+
+      <button type="submit" id="btn-chat">Ask</button>
+      <div class="status" id="chat-status"></div>
+    </form>
+    <div id="chat-result"></div>
+  </div>
+</div>
+
+<script>
+  // Health check
+  async function checkHealth() {
+    const el = document.getElementById("health");
+    el.textContent = "checking...";
+    el.className = "warn";
+    try {
+      const r = await fetch("/api/health");
+      const j = await r.json();
+      el.textContent = j.fuseki.reachable
+        ? "Fuseki OK · " + j.fuseki.endpoint + "/" + j.fuseki.dataset
+        : "Fuseki DOWN · " + (j.fuseki.error || "?");
+      el.className = j.fuseki.reachable ? "ok" : "err";
+    } catch (e) {
+      el.textContent = "server error: " + e;
+      el.className = "err";
+    }
+  }
+  document.getElementById("btn-health").onclick = (e) => { e.preventDefault(); checkHealth(); };
+  checkHealth();
+
+  // INGEST
+  document.getElementById("form-ingest").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const btn = document.getElementById("btn-ingest");
+    const status = document.getElementById("ingest-status");
+    const out = document.getElementById("ingest-result");
+    btn.disabled = true; status.textContent = "running pipeline..."; status.className = "warn";
+    out.innerHTML = "";
+    try {
+      const fd = new FormData();
+      const f = document.getElementById("file").files[0];
+      if (!f) throw new Error("no file selected");
+      fd.append("file", f);
+      const pages = document.getElementById("pages").value.trim();
+      if (pages) fd.append("pages", pages);
+      fd.append("force", document.getElementById("force").checked ? "true" : "false");
+      const r = await fetch("/api/ingest", { method: "POST", body: fd });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.detail || JSON.stringify(j));
+      status.textContent = "DONE: " + j.status + " · " + j.page_count + " pages · " + j.block_count + " blocks";
+      status.className = "ok";
+      out.innerHTML =
+        '<div class="meta">' +
+          '<div><b>cache_hit</b> ' + j.cache_hit + '</div>' +
+          '<div><b>fingerprint</b> ' + (j.fingerprint || "").slice(0, 16) + '…</div>' +
+          '<div><b>image_count</b> ' + j.image_count + '</div>' +
+          '<div><b>review_items</b> ' + j.review_items.length + '</div>' +
+        '</div>' +
+        '<pre>' + escape(JSON.stringify(j, null, 2)) + '</pre>';
+    } catch (e) {
+      status.textContent = "ERROR: " + e.message;
+      status.className = "err";
+    }
+    btn.disabled = false;
+  });
+
+  // CHAT
+  document.getElementById("form-chat").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const btn = document.getElementById("btn-chat");
+    const status = document.getElementById("chat-status");
+    const out = document.getElementById("chat-result");
+    btn.disabled = true; status.textContent = "querying..."; status.className = "warn";
+    out.innerHTML = "";
+    try {
+      const q = document.getElementById("question").value.trim();
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q }),
+      });
+      const j = await r.json();
+      if (j.error) {
+        status.textContent = "ERROR: " + j.error;
+        status.className = "err";
+      } else {
+        status.textContent = "DONE: " + j.count + " rows · pattern=" + j.pattern;
+        status.className = "ok";
+      }
+      out.innerHTML =
+        '<h3 style="margin:14px 0 4px 0; font-size:13px; color:var(--muted);">Trả lời (NL)</h3>' +
+        '<pre style="white-space:pre-wrap;">' + escape(j.response_vi || "") + '</pre>' +
+        '<h3 style="margin:14px 0 4px 0; font-size:13px; color:var(--muted);">SPARQL</h3>' +
+        '<pre>' + escape(j.sparql || "") + '</pre>' +
+        '<h3 style="margin:14px 0 4px 0; font-size:13px; color:var(--muted);">Rows</h3>' +
+        '<pre>' + escape(JSON.stringify(j.rows || [], null, 2)) + '</pre>';
+    } catch (e) {
+      status.textContent = "ERROR: " + e.message;
+      status.className = "err";
+    }
+    btn.disabled = false;
+  });
+
+  function escape(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+</script>
+</body>
+</html>
