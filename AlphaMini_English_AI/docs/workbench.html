@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaMini · KB Workbench</title>
+  <link rel="stylesheet" href="/static/workbench.css">
+</head>
+<body>
+
+<!-- =================== TOP BAR =================== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">α</div>
+    <div class="brand-text">
+      <h1>AlphaMini <span class="brand-sub">KB Workbench</span></h1>
+      <p class="brand-tag">Quản lý Knowledge Base · Local · Không cần internet</p>
+    </div>
+  </div>
+  <div class="health-cluster">
+    <div class="stat-chip">
+      <span class="stat-num" id="stat-triples">—</span>
+      <span class="stat-label">triples</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-num" id="stat-graphs">—</span>
+      <span class="stat-label">graphs</span>
+    </div>
+    <div class="health-pill" id="health-pill" title="Trạng thái Backend + Fuseki">
+      <span class="dot dot-unknown" id="health-dot"></span>
+      <span id="health-text">Đang kiểm tra…</span>
+    </div>
+  </div>
+</header>
+
+<!-- =================== TABS =================== -->
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="dashboard" role="tab">
+    <span class="tab-icon">📥</span><span>Bảng điều khiển</span>
+  </button>
+  <button class="tab" data-tab="chat" role="tab">
+    <span class="tab-icon">💬</span><span>Chat NLP</span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- =====================================================
+       TAB 1: DASHBOARD - Ingest PDF + KB state
+       ===================================================== -->
+  <section class="panel active" id="panel-dashboard">
+
+    <!-- ROW 1: Health banner + actions -->
+    <div class="dash-health-row">
+      <div class="health-banner" id="health-banner">
+        <div class="hb-icon" id="hb-icon">●</div>
+        <div class="hb-body">
+          <div class="hb-title" id="hb-title">Đang kiểm tra…</div>
+          <div class="hb-sub" id="hb-sub">—</div>
+        </div>
+        <button class="btn-ghost btn-sm" id="btn-health-refresh">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- ROW 2: 2-column (Upload | KB state) -->
+    <div class="dash-grid">
+
+      <!-- LEFT: Upload + ingest -->
+      <div class="dash-col">
+
+        <div class="page-head">
+          <h2>Thêm sách PDF vào KB</h2>
+          <p class="page-sub">Upload → OCR → map → ghi Fuseki. Bấm 1 nút là xong.</p>
+        </div>
+
+        <!-- STEP 1: drop zone -->
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Chọn file PDF</h3>
+            <p class="step-hint">Kéo thả file vào khung, hoặc bấm để chọn từ máy.</p>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="pdf-file" accept=".pdf" hidden>
+              <div class="dz-empty" id="dz-empty">
+                <div class="dz-icon">📄</div>
+                <div class="dz-title">Bấm hoặc kéo file PDF vào đây</div>
+                <div class="dz-sub">Tối đa 1 file · định dạng .pdf</div>
+              </div>
+              <div class="dz-filled hidden" id="dz-filled">
+                <div class="dz-file-icon">📕</div>
+                <div class="dz-file-info">
+                  <div class="dz-file-name" id="dz-file-name">—</div>
+                  <div class="dz-file-meta" id="dz-file-meta">—</div>
+                </div>
+                <button class="dz-remove" id="dz-remove" type="button" title="Bỏ file">✕</button>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 2: book_id -->
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Đặt mã sách</h3>
+            <p class="step-hint">
+              Mã sách theo format <code>gs-g&lt;lớp&gt;-b&lt;số&gt;</code>
+              (ví dụ <code>gs-g3-b1</code>).
+            </p>
+            <div class="input-row">
+              <input type="text" id="book-id" placeholder="gs-g3-b1" autocomplete="off">
+              <div class="input-hint" id="book-id-hint">Gợi ý sẽ hiện ở đây</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: button -->
+        <div class="step-card step-cta">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Bấm để thêm vào KB</h3>
+            <p class="step-hint">Có thể mất 1–5 phút nếu PDF nhiều trang (chạy nền).</p>
+            <div class="actions">
+              <button class="btn-primary btn-lg" id="btn-ingest" disabled>
+                <span class="btn-icon">➕</span>
+                <span class="btn-text">Thêm vào KB</span>
+              </button>
+              <button class="btn-ghost" id="btn-mock" type="button">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">Test nhanh (mock)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: progress + logs + KB graphs -->
+      <div class="dash-col">
+
+        <div class="page-head">
+          <h2>Tiến trình &amp; KB</h2>
+          <p class="page-sub">Xem log real-time + các named graph hiện có.</p>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="progress-card" id="progress-card">
+          <div class="progress-head">
+            <h3>Trạng thái job</h3>
+            <span class="badge badge-blue" id="progress-status">IDLE</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-meta" id="progress-meta">Chưa có job nào.</div>
+        </div>
+
+        <!-- LOGS -->
+        <div class="log-card" id="log-card">
+          <div class="log-head">
+            <h3>Log</h3>
+            <button class="btn-ghost btn-sm" id="btn-log-clear" type="button">Xóa log</button>
+          </div>
+          <div class="log-tail" id="log-tail"><span class="muted">Log sẽ hiện ở đây khi bấm "Thêm vào KB".</span></div>
+        </div>
+
+        <!-- GRAPHS -->
+        <h3 class="section-title">Named Graphs</h3>
+        <div class="graphs-list" id="graphs-list">
+          <div class="muted">Đang tải…</div>
+        </div>
+      </div>
+
+    </div><!-- /dash-grid -->
+  </section>
+
+  <!-- =====================================================
+       TAB 2: CHAT NLP
+       ===================================================== -->
+  <section class="panel" id="panel-chat">
+    <div class="page-head">
+      <h2>Chat NLP với Knowledge Base</h2>
+      <p class="page-sub">Gõ câu hỏi tiếng Việt hoặc Anh — máy tự detect intent → query KB → trả lời tự nhiên.</p>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-stream" id="chat-stream">
+      <!-- System banner -->
+      <div class="chat-banner">
+        <strong>👋 Xin chào.</strong> Em làm việc với Knowledge Base của anh. Thử một trong các câu dưới đây, hoặc gõ câu hỏi của anh vào ô nhập.
+      </div>
+    </div>
+
+    <!-- Suggestion chips (regenerated dựa trên reply cuối) -->
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+
+    <!-- Input -->
+    <form class="chat-input-row" id="chat-form">
+      <input type="text" id="chat-input" autocomplete="off"
+             placeholder="vd: danh sách lớp / từ vựng lớp 3 / topic family">
+      <button class="btn-primary" type="submit">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">Gửi</span>
+      </button>
+    </form>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>AlphaMini KB Workbench</span> ·
+  <span>Local mode</span> ·
+  <a href="http://localhost:8000/api/health" target="_blank">health</a> ·
+  <a href="http://localhost:3030" target="_blank">fuseki</a>
+</footer>
+
+<script src="/static/workbench.js"></script>
+</body>
+</html>
