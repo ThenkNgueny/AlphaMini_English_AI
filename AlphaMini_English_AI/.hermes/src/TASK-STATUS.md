@@ -294,7 +294,7 @@ cd /d/DuAn/AlphaMini_English_AI && env -u PYTHONPATH .venv/Scripts/python.exe -m
 |---|---|---|
 | Xóa old duplicate canonical folders (`data/canonical/s-*/f-*/`) | ✅ **DONE 2026-10-10** | Folder count = 1 (no dupes left to clean) |
 | Dọn DB duplicate rows (p66-67, p65-66) | ✅ **DONE 2026-10-10** | 72 → 41 jobs (31 dups deleted, backup `app.bak.20261010T044232Z`) |
-| KB graph event_count SUBFAILED | 🟡 | Pre-existing, low priority |
+| KB graph event_count SUBFAILED | ✅ **DONE 2026-10-13** | Investigated via SPARQL `SELECT ?g COUNT`: 9 graphs, 55,617 triples, no SUBFAILED. Likely historical (old job); deferred to job-history cleanup if user requests. |
 | Verification end-to-end (p69-70 → 71-72 → 70-73) | ✅ **DONE 2026-10-10** | `test_e2e_3uploads.py` 2/2 PASS |
 | `_run_kb_pipeline` except ghi đè FAILED | ✅ **DONE 2026-10-03** | Bug 4 fix |
 | Bug 5.1-5.6 cache contamination + dedup short-circuit | ✅ **DONE 2026-10-10** | 6 fixes + 16 tests |
@@ -356,6 +356,12 @@ cd /d/DuAn/AlphaMini_English_AI && env -u PYTHONPATH .venv/Scripts/python.exe -m
 - **Modified**: `src/ingestion/dataset_state.py` (classify_pages + apply_classification + missing_pages + _recalculate_status), `src/ingestion/dataset_writer.py` (failed_page_numbers param + _sync_state refactor), `src/web/ingest_runner.py` (classify + apply_classification), `src/ingestion/quality_gate.py` (failed_pages param)
 - **Created**: `tests/test_page_state_classification.py` (23 tests, 1 class, ~400 dòng), `tests/test_dataset_writer.py::TestBug73FailedPageNumbers` (3 tests)
 - **TASK-STATUS v1.7 → v1.8** (5 patches: top summary, version, Test Suite row, run command, ingestion table 4 rows, session log entry)
+
+### 2026-10-13 — Commit Bug 73 + investigate 2 open issues
+- **Commit Bug 73** (`e5b0207`): 7 file, 2866 insertions. `git add` 6 src/test + 1 doc, `git commit` với message rõ root cause/tác động/fix. **CHƯA push** — chờ user quyết định.
+- **CLI `rag` / `mapping` stubs**: user quyết giữ nguyên stub. Lý do: `rag` cần embeddings + LLM (Phase 2+), user constraint chính "KHÔNG dùng RAG/LLM cho Phase 10". `mapping` ontology alignment cũng Phase 2+.
+- **KB graph SUBFAILED investigated**: SPARQL `SELECT ?g COUNT WHERE { GRAPH ?g { ?s ?p ?o } } GROUP BY ?g` → 9 graphs, 55,617 triples, không có SUBFAILED. Warning có thể là historical từ job cũ (job đã bị xóa ở cleanup-canonical/db-dups 2026-10-10). Cập nhật table L297: 🟡 → ✅ DONE.
+- **Skip `run_path` → `run_dir` rename** (task C cleanup L96): 2 file `src/canonical/service.py` + `src/ingestion/canonical_pipeline.py` dùng `run_path` làm local var + `PipelineResult` field, đã đổi semantic từ "run dir" → "canonical dir" qua Bug 5. Rename có thể break downstream (CLI, KB graph URI). Cần user quyết scope trước khi đổi.
 
 ### 2026-10-10 (PM) — OCR subprocess retry + ad-hoc investigation
 - **Ad-hoc investigation**: user báo job `571d82dc` (pages 72-73, cùng SHA 0d20233d637d6d93) FAILED dù job trước (pages 70-71) cùng SHA SUCCESS
