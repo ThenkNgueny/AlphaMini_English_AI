@@ -304,24 +304,48 @@ def _merge_into_existing(
     existing = _read_json(dataset_dir / "dataset.json")
     existing_meta = _read_json(dataset_dir / "metadata.json")
 
-    # Track which page numbers we already have
-    existing_page_nums = {p["page_number"] for p in existing.get("pages", [])}
+    # Track which page numbers we already have, and the block count
+    # of each, so we can decide whether a re-ingest is an upgrade
+    # (more blocks than what is on disk) or a no-op.
+    existing_page_nums: set[int] = set()
+    existing_block_count: dict[int, int] = {}
+    for p in existing.get("pages", []):
+        pn = p["page_number"]
+        existing_page_nums.add(pn)
+        existing_block_count[pn] = len(p.get("blocks", []))
 
-    # Add only new pages
+    # Add only new pages, OR upgrade an existing 0-block record.
     added_pages = []
     added_blocks = 0
+    replaced_blocks = 0
 
     for page in new_pages:
         page_num = page["page_number"]
+        new_block_objs = [
+            b for b in page.get("blocks", [])
+            if is_english_content_block(b.get("normalized_text", ""))
+        ]
         if page_num in existing_page_nums:
-            # Page already exists — skip (no duplicate)
-            continue
-
-        blocks = page.get("blocks", [])
-        added_blocks += len(blocks)
+            old_blocks = existing_block_count.get(page_num, 0)
+            new_blocks = len(new_block_objs)
+            if new_blocks == 0:
+                # No-op: re-ingest of a failed page that still
+                # produces no content. Preserve the existing record.
+                continue
+            if new_blocks <= old_blocks:
+                # No-op: existing record is at least as good.
+                continue
+            # Replace the old (typically 0-block) record with the
+            # new (higher-quality) one. The on-disk state has just
+            # been reclassified as processed in the new run.
+            existing["pages"] = [
+                p2 for p2 in existing["pages"] if p2["page_number"] != page_num
+            ]
+            replaced_blocks += new_blocks - old_blocks
+        added_blocks += len(new_block_objs)
         added_pages.append({
             "page_number": page_num,
-            "block_count": len(blocks),
+            "block_count": len(new_block_objs),
             "blocks": [
                 {
                     "block_id": b.get("block_id", ""),
@@ -329,8 +353,7 @@ def _merge_into_existing(
                     "text": b.get("normalized_text", "").strip(),
                     "source_page": page_num,
                 }
-                for b in blocks
-                if is_english_content_block(b.get("normalized_text", ""))
+                for b in new_block_objs
             ],
         })
 
@@ -456,14 +479,112 @@ def _sync_state(
     # status=FAILED) are failed. Everything else is missing.
     processed_now: set[int] = set(written_page_nums)
     failed_now: set[int] = set(failed_page_numbers or set())
-    # Defensive: a page must not be both written and failed.
-    if processed_now & failed_now:
+
+    # ------------------------------------------------------------------
+    # Historical-overlap reconciliation (Bug 73 follow-up).
+    #
+    # When a job processes a *subset* of pages (e.g. 67-69) on a
+    # dataset that already contains older FAILED entries (e.g. page 73
+    # from a previous run with 0 blocks), the caller passes the FULL
+    # set of canonical FAILED pages to ``failed_page_numbers``. The
+    # on-disk dataset.json also already contains those pages (with 0
+    # blocks). Without reconciliation this triggers
+    #   ``pages cannot be both written and failed: [73]``
+    # and aborts the job, even though the situation is consistent:
+    # the historical 0-block page is just the long-form record of a
+    # page that failed in a prior run.
+    #
+    # Contract enforced here:
+    #   * A page that already lives in ``state.failed_pages`` is a
+    #     historical failure → keep it failed, do not raise.
+    #   * A page on disk with 0 blocks (no English content was ever
+    #     produced) and NOT yet in state is treated as a freshly
+    #     observed failure in this run → move it to failed.
+    #   * A page on disk with >=1 block (real English content was
+    #     extracted) is a genuine conflict → raise with a precise
+    #     message so the operator can decide what to do. We do NOT
+    #     silently reclassify a successful extraction as failed.
+    #
+    # Pages 1-based throughout. Page numbers never cross the
+    # dataset.json / state.json boundary as 0-based.
+    # ------------------------------------------------------------------
+    state = load_state(dataset_id, dataset_dir.parent)
+    historical_failed: set[int] = set(state.failed_pages) if state else set()
+    blocks_per_page = {
+        p["page_number"]: len(p.get("blocks", []) or [])
+        for p in dataset_json.get("pages", [])
+    }
+
+    genuine_conflicts: list[int] = []
+    newly_failed: set[int] = set()
+    for page in sorted(failed_now & processed_now):
+        if page in historical_failed:
+            # Historical record: already classified as failed in a
+            # prior state. Keep it; nothing to do.
+            continue
+        if blocks_per_page.get(page, 0) == 0:
+            # 0 blocks on disk + not yet recorded as failed → record
+            # the failure now (this is the canonical FAILED case).
+            newly_failed.add(page)
+            continue
+        # Real conflict: page has real English content on disk, but
+        # the caller says it failed. Surface to the operator.
+        genuine_conflicts.append(page)
+
+    if genuine_conflicts:
         raise ValueError(
-            f"_sync_state: pages cannot be both written and failed: "
-            f"{sorted(processed_now & failed_now)}"
+            "_sync_state: pages are both physically written (>=1 block) "
+            "and reported FAILED: "
+            f"{genuine_conflicts}. This usually means a previous run "
+            "ingested these pages successfully and a later run is "
+            "trying to overwrite them with a failure record. Inspect "
+            "the dataset.json and decide whether to keep the existing "
+            "blocks (no-op) or remove them before re-ingestion."
         )
 
-    state = load_state(dataset_id, dataset_dir.parent)
+    # Reduce the failure set: drop historical (already in state) and
+    # add the ones we just classified as newly failed. Pages that
+    # we just newly-failed must also leave ``processed_now`` so the
+    # downstream invariant ``processed & failed == set()`` holds.
+    # Likewise, pages already recorded as failed in historical state
+    # must NOT be reintroduced into processed_now — they belong to
+    # the failure side of the ledger, not the processed side. But
+    # they DO need to remain in ``failed_now`` so apply_classification
+    # can keep them in state.failed_pages.
+    #
+    # Exception: a historical-failed page that has just been
+    # re-ingested with real blocks (upgrade path in
+    # ``_merge_into_existing``) is no longer a failure; the
+    # operator successfully recovered it. Drop it from the failure
+    # set so the state follows the on-disk truth.
+    recovered: set[int] = {
+        p for p in historical_failed
+        if blocks_per_page.get(p, 0) > 0
+    }
+    # 1) Pull historical-failed onto the failure side. They are
+    #    failures until proven otherwise below.
+    failed_now = (failed_now - processed_now) | historical_failed
+    # 2) Newly-failed: 0-block on disk + caller says FAILED + not
+    #    already historical. Add to failure side.
+    failed_now |= newly_failed
+    # 3) Newly-failed pages must leave processed_now to keep the
+    #    invariant.
+    processed_now -= newly_failed
+    # 4) Recovered pages: historical-failed but now have real
+    #    blocks. Drop from failure side, add to processed side.
+    failed_now -= recovered
+    processed_now |= recovered
+    # 5) Pages still purely historical (no blocks on disk): keep
+    #    them out of processed_now so the side they belong to is
+    #    unambiguous. (They are already in failed_now via step 1.)
+    processed_now -= (historical_failed - recovered)
+    # Anything the caller reported that is NOT in dataset.json
+    # (FAILED-but-never-written) is kept verbatim so apply_classification
+    # can route it to failed_pages in the cumulative state.
+    for page in failed_page_numbers or set():
+        if page not in processed_now and page not in historical_failed:
+            failed_now.add(page)
+
     now = datetime.utcnow().isoformat(timespec="seconds") + "Z"
     run = ProcessingRun(
         run_id=f"run-{now}",

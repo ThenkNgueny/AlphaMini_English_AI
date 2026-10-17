@@ -363,6 +363,53 @@ cd /d/DuAn/AlphaMini_English_AI && env -u PYTHONPATH .venv/Scripts/python.exe -m
 - **KB graph SUBFAILED investigated**: SPARQL `SELECT ?g COUNT WHERE { GRAPH ?g { ?s ?p ?o } } GROUP BY ?g` → 9 graphs, 55,617 triples, không có SUBFAILED. Warning có thể là historical từ job cũ (job đã bị xóa ở cleanup-canonical/db-dups 2026-10-10). Cập nhật table L297: 🟡 → ✅ DONE.
 - **Skip `run_path` → `run_dir` rename** (task C cleanup L96): 2 file `src/canonical/service.py` + `src/ingestion/canonical_pipeline.py` dùng `run_path` làm local var + `PipelineResult` field, đã đổi semantic từ "run dir" → "canonical dir" qua Bug 5. Rename có thể break downstream (CLI, KB graph URI). Cần user quyết scope trước khi đổi.
 
+### 2026-10-13 (PM6) — Bug 73 follow-up: historical overlap reconciliation
+- **Trigger**: Job `#8bdb2e4c` (subset pages 67-69, SHA `0d20233d637d6d93`) FAILED với `DATASET_ERROR: write_dataset failed: _sync_state: pages cannot be both written and failed: [73]`. Page 73 đã có 0-blocks trong `dataset.json` từ job cũ, lại bị caller pass lại trong `failed_pages` của run mới.
+- **Root cause**:
+  - `ingest_runner` L225: `classify_pages(filtered_list, total)` trả `failed_pages = ALL FAILED in canonical` (kể cả page 73 từ job cũ).
+  - `write_dataset(... failed_page_numbers={73})` merge vào `dataset.json` cũ (có page 73 = 0 blocks) → `written_page_nums = {67..75}` (9 pages).
+  - `_sync_state` cũ: `processed_now & failed_now = {73}` → ValueError "pages cannot be both written and failed".
+  - Vấn đề thiết kế: cũ trộn "trạng thái tích lũy của Dataset" với "trạng thái lỗi của job hiện tại".
+- **Fix** (`src/ingestion/dataset_writer.py`):
+  1. `_merge_into_existing`: thêm **upgrade path** — nếu page mới có blocks > page cũ (đặc biệt page 0-block từ job cũ), replace record. Không tạo duplicate.
+  2. `_sync_state`: tách 4 contract rõ ràng:
+     - Historical-failed page: giữ trong `failed_now` (không move sang processed).
+     - Page có 0 blocks trên disk + caller báo failed + chưa historical → `newly_failed`.
+     - Page có >=1 blocks + caller báo failed + chưa historical → **genuine conflict** → raise với msg rõ ràng (không silent overwrite).
+     - Page recovered (historical-failed nhưng đã có blocks mới) → move từ failed sang processed.
+  3. `apply_classification` invariant `processed & failed == ∅` được bảo toàn.
+- **Spec user**:
+  - ✅ Phân biệt `requested_pages` / `written_pages` / `failed_pages` / `processed_pages` / `missing_pages` trong `_sync_state`.
+  - ✅ Tách extraction status / Dataset write status / Dataset validation status / KB status (ingest_runner flow đã tách ở commit Bug 73 trước).
+  - ✅ 1-based page numbering throughout, không hard-code 67-69 hoặc 73.
+  - ✅ Page có 0 blocks + failed = real failure, KHÔNG xóa khỏi dataset.json (preserved as historical record).
+  - ✅ Page có >=1 blocks + reported failed = genuine conflict → raise để operator quyết.
+  - ✅ Không xóa page record lịch sử chỉ để tránh lỗi invariant.
+- **Tests mới** (`tests/test_dataset_state_incremental.py`, 11 test, page-number-agnostic):
+  1. `TestHistoricalZeroBlockPage` — 0-block page preserved
+  2. `TestRequestExcludesHistoricalFailed` — new subset, historical preserved
+  3. `TestReprocessHistoricalFailedSuccess` — recovery via upgrade
+  4. `TestReprocessHistoricalFailedStillFailed` — still failed after retry
+  5. `TestGenuineConflictRaises` — raise on real conflict
+  6. `TestIncrementalMergeNonOverlapping` — disjoint merge
+  7. `TestIncrementalMergeOverlapping` — overlapping merge idempotent
+  8. `TestMixedSuccessFailureMissing` — `classify_pages` invariants
+  9. `TestPageNumberingConsistency` — 1-based
+  10. `TestWriterErrorPath` — invalid input raises, no partial state
+  11. `TestProductionFailureRepro` — exact shape of job `8bdb2e4c` (page numbers generated, not hard-coded)
+- **Update existing test**: `TestBug73FailedPageNumbers.test_overlap_raises_value_error` — đổi page 0-block sang 1-block để trigger genuine_conflict branch; regex match msg mới.
+- **Verify thực tế với dataset `ds-0d20233d637d6d93`** (page 73 thật trong state):
+  - Trước: `processed=[69,70,71,72], failed=[73]`.
+  - Sau `_sync_state` với `failed_page_numbers={73}` (giả lập job 8bdb2e4c): `processed=[67,68,69,70,71,72,74,75], failed=[73]`, status=PARTIAL.
+  - dataset.json intact (9 pages, page 73 = 0 blocks, content.txt 2682 chars).
+  - **Không có exception**. Production repro OK.
+  - Backup tạo: `data/datasets/ds-0d20233d637d6d93.verify-bug73-followup.20261017T093439Z.bak` — giữ lại cho user verify, KHÔNG tự xóa.
+- **Regression**: 352 PASS / 19 SKIPPED / 0 FAIL (trước: 341 PASS; +11 test mới).
+- **Files**:
+  - M: `src/ingestion/dataset_writer.py` (~80 LOC: _merge_into_existing upgrade + _sync_state reconciliation)
+  - A: `tests/test_dataset_state_incremental.py` (480 LOC, 11 test class)
+  - M: `tests/test_dataset_writer.py` (1 test update: page 0-block → 1-block, regex match msg mới)
+
 ### 2026-10-10 (PM) — OCR subprocess retry + ad-hoc investigation
 - **Ad-hoc investigation**: user báo job `571d82dc` (pages 72-73, cùng SHA 0d20233d637d6d93) FAILED dù job trước (pages 70-71) cùng SHA SUCCESS
 - **Root cause**: PaddlePaddle 3.3.1 + OneDNN intermittent bug — `NotImplementedError: ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]` (page 73 cold-start fail)

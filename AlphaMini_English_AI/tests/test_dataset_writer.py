@@ -303,12 +303,41 @@ class TestBug73FailedPageNumbers:
         assert state.failed_pages == {2}
 
     def test_overlap_raises_value_error(self, temp_pdf, tmp_path):
-        pages = _make_pages(2)
+        # Build pages that have real English blocks so the writer
+        # will physically persist them to dataset.json. The
+        # contract we want to exercise is: a page on disk with
+        # >=1 block that the caller also reports as FAILED must
+        # raise, because we never silently reclassify a successful
+        # extraction as failed.
+        pages = [
+            {
+                "page_number": 1,
+                "content": "Hello world",
+                "blocks": [
+                    {
+                        "block_id": "b1",
+                        "block_type": "paragraph",
+                        "normalized_text": "Hello world",
+                    }
+                ],
+            },
+            {
+                "page_number": 2,
+                "content": "Page 2",
+                "blocks": [
+                    {
+                        "block_id": "b2",
+                        "block_type": "paragraph",
+                        "normalized_text": "Page 2",
+                    }
+                ],
+            },
+        ]
         datasets_root = tmp_path / "datasets"
 
-        # Page 1 is in BOTH the pages list (SUCCESS) and
-        # failed_page_numbers. This is a contract violation.
-        with pytest.raises(ValueError, match="cannot be both written and failed"):
+        with pytest.raises(
+            ValueError, match="physically written .* and reported FAILED"
+        ):
             write_dataset(
                 temp_pdf, pages, _make_book_info(page_count=2),
                 datasets_root, failed_page_numbers={1},
