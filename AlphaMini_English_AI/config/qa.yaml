@@ -1,0 +1,82 @@
+# =============================================================================
+# QA legacy intent/template definitions; current Chat source toggles live in Web API
+# -----------------------------------------------------------------------------
+# Spec §15-16: Intent → Entity Linking → Query Planner → SPARQL → Fuseki → Evidence → Answer
+# Ưu tiên intent + query template, KHÔNG cho LLM tự sinh SPARQL.
+# =============================================================================
+
+intent_registry:
+  GET_UNIT:
+    description_vi:    "Lấy danh sách unit của grade/tập"
+    example_questions:
+      - "G1 có bao nhiêu unit?"
+      - "Lớp 3 tập 1 gồm những unit nào?"
+    template:          "list_units"
+    need_grade:        true
+    need_volume:       false
+  GET_VOCABULARY:
+    description_vi:    "Lấy từ vựng của unit/lesson"
+    example_questions:
+      - "Từ vựng unit 15 lớp 3"
+      - "Vocabulary của lesson 1 unit 20"
+    template:          "list_vocabulary"
+    need_grade:        true
+    need_unit:         true
+  GET_GRAMMAR:
+    description_vi:    "Lấy điểm ngữ pháp"
+    example_questions:
+      - "Grammar unit 5 lớp 4 là gì?"
+    template:          "list_grammar"
+    need_grade:        true
+    need_unit:         true
+  GET_SENTENCE_PATTERN:
+    description_vi:    "Lấy mẫu câu"
+    example_questions:
+      - "Sentence patterns trong unit 10 lớp 3"
+    template:          "list_sentence_patterns"
+    need_grade:        true
+    need_unit:         true
+  GET_LESSON:
+    description_vi:    "Lấy danh sách lesson của unit"
+    example_questions:
+      - "Unit 1 lớp 3 có mấy lesson?"
+    template:          "list_lessons"
+    need_grade:        true
+    need_unit:         true
+  GET_EXERCISE:
+    description_vi:    "Lấy danh sách bài tập"
+    example_questions:
+      - "Bài tập unit 7 lớp 5"
+    template:          "list_exercises"
+    need_grade:        true
+    need_unit:         true
+  GET_TOPIC:
+    description_vi:    "Lấy chủ đề"
+    example_questions:
+      - "Chủ đề unit 12 lớp 4"
+    template:          "list_topics"
+    need_grade:        true
+    need_unit:         true
+
+# Spec §15: SPARQL Template Selection — mỗi intent map sang 1 template skeleton.
+sparql_templates_dir:   "config/sparql_templates/"
+
+entity_linking:
+  strategy:            "regex_first"
+  fallback:            "fuzzy"
+  threshold:           0.80
+
+answer_generator:
+  default_language:    "vi"
+  include_provenance:  true
+  max_provenance_rows: 5
+  cite_format:         "[{book_title} · {unit_title} · {lesson_title} · trang {page}]"
+
+# Historical rule-based QA weights, NOT a switch for the modern Web Chat.
+# Chat uses per-request kb_enabled/rag_enabled/ollama_enabled independently.
+# Authoritative production embedding: config/rag.yaml -> e5 (384 dimensions).
+hybrid:
+  enabled:             false              # legacy evaluator only; Web ignores this
+  kb_weight:           0.5
+  rag_weight:          0.5
+  rerank:              false

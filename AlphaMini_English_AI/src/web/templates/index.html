@@ -1,0 +1,39 @@
+<section class="workbench-hero" aria-labelledby="homeHeroTitle">
+  <div>
+    <span class="workbench-eyebrow">✦ HỌC TIẾNG ANH VỚI TRI THỨC CÓ NGUỒN</span>
+    <h1 id="homeHeroTitle">Kho sách thông minh.<br>Trợ lý học tập linh hoạt.</h1>
+    <p>Từ PDF Global Success đến tri thức có cấu trúc. Hỏi bằng tiếng Việt hoặc tiếng Anh, đối chiếu nội dung gốc và khám phá dữ liệu trong Fuseki trên một không gian làm việc.</p>
+    <a class="workbench-hero-cta" href="/chat">Bắt đầu hỏi AlphaMini <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="workbench-hero-visual" aria-hidden="true"><div class="workbench-hero-ring"><span>✦</span></div><small>KNOWLEDGE · LANGUAGE · AI</small></div>
+</section>
+<section aria-label="Tình trạng hệ thống" class="workbench-kpi-grid">
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Kết nối Fuseki <span class="workbench-kpi-icon">◉</span></span><strong id="homeFusekiStatus" aria-live="polite">Đang kiểm tra</strong><small id="homeFusekiLatency">127.0.0.1:3030</small></div>
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Kho có thể chọn <span class="workbench-kpi-icon">◈</span></span><strong id="homeDatasetCount">—</strong><small>Dataset đăng ký trong Fuseki</small></div>
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Tài liệu tải lên gần đây <span class="workbench-kpi-icon">⇧</span></span><strong id="homeUploadCount">—</strong><small>Trong tối đa 20 bản ghi mới nhất</small></div>
+</section>
+<section aria-labelledby="homeFeaturesTitle">
+  <div class="workbench-section-title"><h2 id="homeFeaturesTitle">Bắt đầu từ đâu?</h2><small>CHỌN CHỨC NĂNG</small></div>
+  <div class="workbench-grid">
+    <a class="workbench-feature-link span-4" href="/chat"><span class="workbench-feature-icon">✦</span><h3>Chat tri thức</h3><p>Tra từ vựng, ngữ pháp, bài tập; truy vấn ngược câu sang nguồn sách và xem SPARQL.</p><span class="go">Mở hội thoại ↗</span></a>
+    <a class="workbench-feature-link span-4" href="/upload"><span class="workbench-feature-icon">⇧</span><h3>Nhập PDF</h3><p>Gửi tài liệu, chọn trang và theo dõi pipeline xử lý cùng kết quả nhập dữ liệu.</p><span class="go">Quản lý tài liệu ↗</span></a>
+    <a class="workbench-feature-link span-4" href="/mapping"><span class="workbench-feature-icon">⌘</span><h3>Mapping & RDF</h3><p>Truy tìm thực thể, câu, đoạn, trang và các liên kết của đồ thị tri thức.</p><span class="go">Tra cứu mapping ↗</span></a>
+  </div>
+</section>
+<section class="workbench-grid" style="margin-top:24px">
+  <div class="card span-8">
+    <div class="workbench-section-title"><h2>Luồng dữ liệu</h2><small>PDF → KIẾN THỨC</small></div>
+    <div class="workbench-process">
+      <div class="workbench-process-step"><span>01 / NHẬP</span><strong>PDF & nguồn</strong><small>Định danh SHA-256 và trang tài liệu</small></div>
+      <div class="workbench-process-step"><span>02 / XỬ LÝ</span><strong>Text & NLP</strong><small>Trích xuất nội dung, tổ chức thành dữ liệu</small></div>
+      <div class="workbench-process-step"><span>03 / TRI THỨC</span><strong>Ontology & RDF</strong><small>Liên kết nguồn và kiểm tra dữ liệu</small></div>
+      <div class="workbench-process-step"><span>04 / TRUY VẤN</span><strong>QA & SPARQL</strong><small>Đọc chứng cứ và trả câu hỏi có nguồn</small></div>
+    </div>
+  </div>
+  <div class="card span-4">
+    <div class="workbench-section-title"><h2>Trạng thái & an toàn</h2></div>
+    <div class="workbench-side-note"><strong>Truy vấn kho tri thức · Chỉ đọc</strong>Chat NLP không tự ghi dữ liệu vào Fuseki. Đồng bộ sản xuất cần quy trình kiểm chứng và phê duyệt riêng.</div>
+    <p style="margin:16px 0 0"><a href="/status" class="btn secondary">Xem tình trạng hệ thống ↗</a></p>
+  </div>
+</section>
+<script src="/static/js/dashboard.js?v=workbench-v4-20261113" defer></script>

@@ -68,10 +68,10 @@ def register(parser: argparse.ArgumentParser) -> None:
                         help="Canonical store root (default: data/canonical)")
     parser.add_argument("--model-cache", type=Path, default=None,
                         help="PaddleX official_models dir; missing models fail instead of auto-downloading")
-    parser.add_argument("--det-model", default="PP-OCRv6_mobile_det",
-                        help="PaddleOCR detection model (default: PP-OCRv6_mobile_det)")
-    parser.add_argument("--rec-model", default="latin_PP-OCRv6_mobile_rec",
-                        help="PaddleOCR recognition model (default: latin_PP-OCRv6_mobile_rec)")
+    parser.add_argument("--det-model", default="PP-OCRv6_medium_det",
+                        help="PaddleOCR detection model (default: PP-OCRv6_medium_det)")
+    parser.add_argument("--rec-model", default="PP-OCRv6_medium_rec",
+                        help="PaddleOCR recognition model (default: PP-OCRv6_medium_rec)")
     parser.add_argument("--render-scale", type=float, default=2.0,
                         help="Render scale for PDF rasterisation (default: 2.0)")
     parser.add_argument("--log-level", default="info",
@@ -254,8 +254,8 @@ def main(
     fuseki_endpoint: str = "http://localhost:3030",
     fuseki_dataset: str = "AlphaminiEnglishAi",
     model_cache: Path | None = None,
-    det_model: str = "PP-OCRv6_mobile_det",
-    rec_model: str = "latin_PP-OCRv6_mobile_rec",
+    det_model: str = "PP-OCRv6_medium_det",
+    rec_model: str = "PP-OCRv6_medium_rec",
     render_scale: float = 2.0,
     log_level: str = "info",
 ) -> int:

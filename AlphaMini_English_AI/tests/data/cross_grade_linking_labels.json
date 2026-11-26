@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "Existing Global Success Dataset JSON; block IDs are exact source locators",
+  "pairs": [
+    {"category": "same_word_same_sense", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0065-b0011"], "right": ["ds-0d20233d637d6d93", "d0d20233d637d6d93be110392-p0072-b0006"], "surface": "football", "label": "match", "evidence": "G1 Unit 15 football match; G3 p72 I play football at break time: sport."},
+    {"category": "same_entity_across_pages", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0048-b0013"], "right": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0054-b0027"], "surface": "running", "label": "match", "evidence": "G1 pages 48 and 54: action running, distinct occurrences."},
+    {"category": "same_entity_across_grades", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0048-b0013"], "right": ["ds-0d20233d637d6d93", "d0d20233d637d6d93be110392-p0036-b0018"], "surface": "running", "label": "match", "evidence": "G1 running and G3 I like running: same action sense, distinct mentions."},
+    {"category": "same_word_different_sense", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0014-b0016"], "right": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0062-b0016"], "surface": "can", "label": "no_match", "evidence": "G1 p14 can listed with bag in a market (container); p62 I can see Tony (ability)."},
+    {"category": "same_word_different_pos", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0014-b0016"], "right": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0062-b0017"], "surface": "can", "label": "no_match", "evidence": "G1 p14 can noun (a can on p22); p62 I can see Tony modal verb."},
+    {"category": "different_entity_same_label", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0065-b0005"], "right": ["ds-1d6dbee9a76bcd48", "d1d6dbee9a76bcd48c5698f44-p0065-b0005"], "surface": "lesson 1", "label": "no_match", "evidence": "G1 Unit 15 Lesson 1 versus G5 Unit 20 Lesson 1: same heading label, different parent/book, not the same lesson."},
+    {"category": "ambiguous_entity", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0015-b0020"], "right": ["ds-0d20233d637d6d93", "d0d20233d637d6d93be110392-p0067-b0009"], "surface": "orange", "label": "unresolved", "evidence": "G1 Orange near exercise; G3 p67 orange is a colour. G1 standalone OCR cannot establish fruit versus colour."},
+    {"category": "no_match_entity", "left": ["ds-16c56ba97ee9c2a2", "d16c56ba97ee9c2a2602a50f7-p0014-b0016"], "right": ["ds-0d20233d637d6d93", "d0d20233d637d6d93be110392-p0072-b0006"], "surface": null, "label": "no_match", "evidence": "G1 market container can versus G3 sport football."}
+  ]
+}

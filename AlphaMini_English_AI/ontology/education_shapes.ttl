@@ -1,0 +1,1033 @@
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ActivityShape a sh:NodeShape ;
+    rdfs:comment "Hoạt động trong bài học (Match, Draw, Colour…)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:SkillKind ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSkillKind ],
+        [ sh:class ex:Question ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasQuestion ],
+        [ sh:class ex:SourcePage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:appearsOnPage ],
+        ex:LabelEnShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Activity .
+
+ex:BookFrontMatterShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ] ;
+    sh:targetClass ex:BookFrontMatter .
+
+ex:BookShape a sh:NodeShape ;
+    rdfs:comment "Một tập sách (volume) trong bộ."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:maxInclusive 12 ;
+            sh:path ex:gradeNumber ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:bookNumber ],
+        [ sh:class ex:Grade ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfGrade ],
+        [ sh:class ex:Unit ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasUnit ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Book .
+
+ex:BookStarterElementShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ] ;
+    sh:targetClass ex:BookStarterElement .
+
+ex:BookStarterExerciseShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ] ;
+    sh:targetClass ex:BookStarterExercise .
+
+ex:BookWordlistShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ],
+        [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ] ;
+    sh:targetClass ex:BookWordlist .
+
+ex:CommentShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:comment .
+
+ex:CompetenceShape a sh:NodeShape ;
+    rdfs:comment "Năng lực giao tiếp theo Chương trình GDPT 2018."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:description ],
+        [ sh:class ex:Lesson ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:developsCompetence ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Competence .
+
+ex:CompetenceStreamShape a sh:NodeShape ;
+    rdfs:comment "Mạch kiến thức ngôn ngữ xuyên suốt (14 mạch). Mapped từ TongHop §6.1–6.14."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 14 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:streamOrder ],
+        [ sh:class ex:CurriculumSeries ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfCurriculum ],
+        [ sh:class ex:Lesson ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfStream ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:CompetenceStream .
+
+ex:CurriculumSeriesShape a sh:NodeShape ;
+    rdfs:comment "Bộ sách giáo khoa (series). Top-level container."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi_short ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:description ],
+        [ sh:class ex:Grade ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasGrade ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:CurriculumSeries .
+
+ex:DialogueShape a sh:NodeShape ;
+    rdfs:comment "Đoạn hội thoại mẫu trong bài học."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:description ],
+        [ sh:class ex:SourceBlock ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:derivedFromBlock ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:Dialogue .
+
+ex:ExerciseShape a sh:NodeShape ;
+    rdfs:comment "Bài tập tách riêng khỏi Activity."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:Question ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasQuestion ],
+        [ sh:class ex:SkillKind ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSkillKind ],
+        [ sh:class ex:SourcePage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:appearsOnPage ],
+        ex:LabelEnShape,
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:Exercise .
+
+ex:VerifiedUnitContentShapeV4 a sh:NodeShape ;
+    rdfs:comment "Optional, source-only Chapter/Index status for upper-grade Units. Old primary Units do not require it."@en ;
+    sh:targetClass ex:Unit ;
+    sh:property [ sh:path ex:unitVerifiedTitle ;
+                  sh:datatype xsd:string ; sh:maxCount 1 ],
+                [ sh:path ex:unitContentStatus ;
+                  sh:datatype xsd:string ; sh:maxCount 1 ;
+                  sh:in ("INDEX_ONLY"^^xsd:string "VERIFIED_CHAPTER"^^xsd:string) ],
+                [ sh:path ex:unitTitleSourceBlock ;
+                  sh:class ex:SourceBlock ; sh:maxCount 1 ],
+                [ sh:path ex:unitIndexSourceBlock ;
+                  sh:class ex:SourceBlock ; sh:maxCount 1 ] .
+
+ex:UnitSectionShapeV4 a sh:NodeShape ;
+    rdfs:comment "UnitSection requires an exact printed source heading and a verified Unit. No fabricated numbered Lesson or WordSense."@en ;
+    sh:targetClass ex:UnitSection ;
+    sh:property [ sh:path ex:partOfUnit ;
+                  sh:class ex:Unit ;
+                  sh:minCount 1 ; sh:maxCount 1 ],
+                [ sh:path ex:sourcePage ;
+                  sh:class ex:SourcePage ;
+                  sh:minCount 1 ; sh:maxCount 1 ],
+                [ sh:path ex:sourceBlock ;
+                  sh:class ex:SourceBlock ;
+                  sh:minCount 1 ; sh:maxCount 1 ],
+                [ sh:path ex:sectionKind ;
+                  sh:datatype xsd:string ;
+                  sh:minCount 1 ; sh:maxCount 1 ],
+                [ sh:path ex:labelEn ;
+                  sh:datatype xsd:string ;
+                  sh:minCount 1 ; sh:maxCount 1 ] .
+
+ex:GradeDatasetCollectionShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourceDataset ;
+            sh:minCount 1 ;
+            sh:path ex:hasVolumeDataset ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:minCount 1 ;
+            sh:path ex:gradeCollectionNumber ] ;
+    sh:targetClass ex:GradeDatasetCollection .
+
+ex:GradeShape a sh:NodeShape ;
+    rdfs:comment "Khối lớp (Grade 1–12). Chỉ dữ liệu PDF đã xác minh mới được công bố là có nội dung."@vi ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi_short ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:maxInclusive 12 ;
+            sh:path ex:gradeNumber ],
+        [ sh:class ex:CurriculumSeries ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfCurriculum ],
+        [ sh:class ex:Book ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasBook ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Grade .
+
+ex:GrammarPointShape a sh:NodeShape ;
+    rdfs:comment "Một điểm ngữ pháp."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:noteVi ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pattern ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleSentence ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleTranslationVi ],
+        [ sh:class ex:SourceBlock ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:derivedFromBlock ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:grammarRule ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:GrammarPoint .
+
+ex:ImageShape a sh:NodeShape ;
+    rdfs:comment "Hình ảnh trong sách."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:imageCaption ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:imageAltText ],
+        [ sh:class ex:SourcePage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:sourcePage ],
+        ex:SlugShape ;
+    sh:targetClass ex:Image .
+
+ex:InstructionShape a sh:NodeShape ;
+    rdfs:comment "Chỉ dẫn hoạt động (Look and number, Listen and tick…)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:class ex:SkillKind ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSkillKind ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:Instruction .
+
+ex:LessonShape a sh:NodeShape ;
+    rdfs:comment "Bài học nhỏ trong Unit (A, B, C, D…)."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:lessonLetter ;
+            sh:pattern "^[A-D]$" ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:orderInUnit ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:VocabularyItem ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasVocabulary ],
+        [ sh:class ex:GrammarPoint ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasGrammarPoint ],
+        [ sh:class ex:SentencePattern ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSentencePattern ],
+        [ sh:class ex:PhonicsLetter ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasPhonics ],
+        [ sh:class ex:Activity ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasActivity ],
+        [ sh:class ex:Exercise ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasExercise ],
+        [ sh:class ex:Topic ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasTopic ],
+        [ sh:class ex:Competence ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasCompetence ],
+        [ sh:class ex:SkillKind ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSkillKind ],
+        [ sh:class ex:CompetenceStream ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:coversCompetenceStream ],
+        [ sh:class ex:SourcePage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:appearsOnPage ],
+        ex:LabelEnShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Lesson .
+
+ex:LexicalEvidenceShapeV3 a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:inSourceDataset ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:lexicalEvidenceId ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:LexicalForm ;
+            sh:minCount 1 ;
+            sh:path ex:evidenceOfLexicalForm ] ;
+    sh:property [ sh:path ex:lexicalEvidenceSourcePage ;
+                  sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+                [ sh:path ex:lexicalEvidenceInBook ;
+                  sh:nodeKind sh:IRI ; sh:maxCount 1 ],
+                [ sh:path ex:lexicalEvidenceInGrade ;
+                  sh:nodeKind sh:IRI ; sh:maxCount 1 ] ;
+    sh:targetClass ex:LexicalEvidence .
+
+ex:LexicalFormShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:LexicalEvidence ;
+            sh:minCount 1 ;
+            sh:path ex:hasLexicalEvidence ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:normalizedLexicalForm ] ;
+    sh:targetClass ex:LexicalForm .
+
+ex:PhonicsDigraphShape a sh:NodeShape ;
+    rdfs:comment "Tổ hợp âm (2+ chữ cái: sh, ch, th…)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ;
+            sh:pattern "^[a-z]{2,4}$" ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:prefLabel ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:phonetic ],
+        [ sh:class ex:Unit ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnitPhonics ],
+        ex:SlugShape ;
+    sh:targetClass ex:PhonicsDigraph .
+
+ex:PhonicsLetterShape a sh:NodeShape ;
+    rdfs:comment "Âm của một chữ cái A–Z trong phonics."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ;
+            sh:pattern "^[A-Z]$" ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:prefLabel ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 26 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:letterOrder ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:phonetic ],
+        [ sh:class ex:Unit ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnitPhonics ],
+        ex:SlugShape ;
+    sh:targetClass ex:PhonicsLetter .
+
+ex:PronunciationNoteShape a sh:NodeShape ;
+    rdfs:comment "Ghi chú phát âm: stress / rhythm / intonation / linking / weak-form."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path skos:prefLabel ],
+        [ sh:in ( "stress" "rhythm" "intonation" "linking" "weak-form" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pronunciationType ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:PronunciationNote .
+
+ex:QuestionShape a sh:NodeShape ;
+    rdfs:comment "Câu hỏi trong bài tập hoặc bài kiểm tra."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleSentence ],
+        ex:SlugShape ;
+    sh:targetClass ex:Question .
+
+ex:ReviewShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ] ;
+    sh:targetClass ex:Review .
+
+ex:ReviewTaskShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:Review ;
+            sh:minCount 1 ;
+            sh:path ex:partOfReview ] ;
+    sh:targetClass ex:ReviewTask .
+
+ex:ReviewedIdentityResolutionShapeV3 a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:identityReviewDecision ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:secondEvidenceBlock ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:identityReviewSha256 ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:firstEvidenceBlock ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:identityReviewId ] ;
+    sh:targetClass ex:ReviewedIdentityResolution .
+
+ex:SectionShape a sh:NodeShape ;
+    rdfs:comment "Mục con của Lesson (Review, Story, Wordlist, Glossary…)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:Lesson ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:belongsTo ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:sourcePage ],
+        ex:LabelEnShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Section .
+
+ex:SentencePatternShape a sh:NodeShape ;
+    rdfs:comment "Một mẫu câu (structure)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pattern ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:noteVi ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleSentence ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleTranslationVi ],
+        [ sh:class ex:SourceBlock ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:derivedFromBlock ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:SentencePattern .
+
+ex:SkillKindShape a sh:NodeShape ;
+    rdfs:comment "Loại kỹ năng: Listening, Speaking, Reading, Writing."@en ;
+    sh:property ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:SkillKind .
+
+ex:SourceBlockIdentityShapeV3 a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlockId ],
+        [ sh:class ex:SourcePage ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:partOfPage ] ;
+    sh:targetSubjectsOf ex:sourceBlockId .
+
+ex:SourceBlockShape a sh:NodeShape ;
+    rdfs:comment "Một khối text đã extract từ PDF page."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:slug ;
+            sh:pattern "^[a-f0-9]{6,12}$" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:blockHash ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:blockIndex ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfPage ] ;
+    sh:targetClass ex:SourceBlock .
+
+ex:SourceDatasetShapeV3 a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:sourceSha256 ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:minCount 1 ;
+            sh:path ex:volumeIndex ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:datasetId ],
+        [ sh:class ex:GradeDatasetCollection ;
+            sh:minCount 1 ;
+            sh:path ex:inGradeDatasetCollection ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:describesBook ] ;
+    sh:targetClass ex:SourceDataset .
+
+ex:SourcePageIdentityShapeV3 a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:inSourceDataset ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePageId ] ;
+    sh:targetSubjectsOf ex:sourcePageId .
+
+ex:SourcePageShape a sh:NodeShape ;
+    rdfs:comment "Một trang PDF gốc (provenance)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:slug ;
+            sh:pattern "^page-[0-9]{1,4}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 300 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pageNumber ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pdfFilename ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:sourcePdf ;
+            sh:pattern "^TiengAnh[0-9]+GS(-T[0-9]+)?$" ] ;
+    sh:targetClass ex:SourcePage .
+
+ex:SupplementarySectionShape a sh:NodeShape ;
+    rdfs:comment "Phần bổ trợ (Fun Time, Review, Project…)."@en ;
+    sh:property [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:SupplementarySection .
+
+ex:ThemeShape a sh:NodeShape ;
+    rdfs:comment "Chủ điểm bài học (Theme)."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi_short ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:orderInGrade ],
+        [ sh:datatype xsd:integer ;
+            sh:in ( 1 2 3 4 5 6 7 8 9 10 11 12 13 14 ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:themeCode ],
+        [ sh:nodeKind sh:Literal ;
+            sh:path skos:altLabel ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Theme .
+
+ex:TopicShape a sh:NodeShape ;
+    rdfs:comment "Chủ đề giao tiếp."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi_short ],
+        ex:LabelEnShape,
+        ex:LabelViShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Topic .
+
+ex:TrackShape a sh:NodeShape ;
+    rdfs:comment "Một track (bài hát) thuộc Lesson."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelVi ],
+        [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:Lesson ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:belongsTo ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:sourcePage ],
+        ex:LabelEnShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Track .
+
+ex:UnitDirectTrackShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:Unit ;
+            sh:minCount 1 ;
+            sh:path ex:partOfUnit ],
+        [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:headingSourceBook ] ;
+    sh:targetClass ex:UnitDirectTrack .
+
+ex:UnitShape a sh:NodeShape ;
+    rdfs:comment "Đơn vị bài học chính (Unit)."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path ex:labelVi ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:unitNumber ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:orderInBook ],
+        [ sh:class ex:Grade ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfGrade ],
+        [ sh:class ex:Book ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:partOfBook ],
+        [ sh:class ex:Lesson ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasLesson ],
+        [ sh:class ex:SupplementarySection ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasSection ],
+        [ sh:class ex:Activity ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasActivity ],
+        ex:LabelEnShape,
+        ex:SlugShape ;
+    sh:targetClass ex:Unit .
+
+ex:UnplacedEntityShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:partOfBook ],
+        [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ] ;
+    sh:targetClass ex:UnplacedEntity .
+
+ex:UnplacedHeadingShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ],
+        [ sh:class ex:Book ;
+            sh:minCount 1 ;
+            sh:path ex:headingSourceBook ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:headingScopeStatus ],
+        [ sh:class ex:SourcePage ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePage ] ;
+    sh:targetClass ex:UnplacedHeading .
+
+ex:VerifiedNonlessonPageShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:sourcePageId ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:pageRenderSha256 ;
+            sh:pattern "^[0-9a-f]{64}$" ],
+        [ sh:datatype xsd:string ;
+            sh:hasValue "VERIFIED_NONLESSON" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:pageContentStatus ] ;
+    sh:targetSubjectsOf ex:pageContentStatus .
+
+ex:VocabularyItemShape a sh:NodeShape ;
+    rdfs:comment "Một mục từ vựng: word, translation, phonetic, POS, example."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:labelEn ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:translationVi ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:phonetic ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "noun" "verb" "adjective" "adverb" "preposition" "conjunction" "pronoun" "determiner" "exclamation" "phrase" "number" ) ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:pos ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleSentence ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:exampleTranslationVi ],
+        [ sh:datatype xsd:anyURI ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path ex:audioUrl ],
+        [ sh:class ex:SourcePage ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:appearsOnPage ],
+        [ sh:class ex:SourceBlock ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:derivedFromBlock ],
+        ex:RelatedToPropertyShape,
+        ex:SlugShape,
+        ex:SourceBlockPropertyShape ;
+    sh:targetClass ex:VocabularyItem .
+
+ex:WordOccurrenceShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:WordSense ;
+            sh:minCount 1 ;
+            sh:path ex:occurrenceOfSense ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:wordOccurrenceId ],
+        [ sh:class ex:SourceBlock ;
+            sh:minCount 1 ;
+            sh:path ex:sourceBlock ] ;
+    sh:targetClass ex:WordOccurrence .
+
+ex:WordSenseShapeV3 a sh:NodeShape ;
+    sh:property [ sh:class ex:LexicalEntry ;
+            sh:minCount 1 ;
+            sh:path ex:hasLexicalEntry ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:partOfSpeech ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path ex:reviewedSenseId ] ;
+    sh:targetClass ex:WordSense .
+
+ex:RelatedToPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:or ( [ sh:class ex:Track ] [ sh:class ex:Section ] [ sh:class ex:Activity ] [ sh:class ex:Lesson ] [ sh:class ex:Unit ] ) ;
+    sh:path ex:relatedTo .
+
+ex:SourceBlockPropertyShape a sh:PropertyShape ;
+    sh:class ex:SourceBlock ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path ex:sourceBlock .
+
+ex:LabelViShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:Literal ;
+    sh:path ex:labelVi .
+
+ex:LabelEnShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:Literal ;
+    sh:path ex:labelEn .
+
+ex:SlugShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:Literal ;
+    sh:path ex:slug .
+
+
+# Unified shape coverage for lexical entries (existing sense links stay optional).
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:LexicalEntryUnifiedShape
+    a sh:NodeShape ;
+    sh:targetClass ex:LexicalEntry ;
+    sh:property [
+        sh:path ex:hasWordSense ;
+        sh:class ex:WordSense ;
+    ] .
+
+# Runtime predicate coverage after schema consolidation.
+# Optional properties are constrained by node kind, not invented minimum counts.
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:BookShape sh:property [
+    sh:path ex:hasReview ;
+    sh:nodeKind sh:IRI
+] .
+ex:ReviewShapeV3 sh:property [
+    sh:path ex:hasReviewTask ;
+    sh:nodeKind sh:IRI
+] .
+ex:UnplacedHeadingShapeV3
+    sh:property [ sh:path ex:originalHeadingScopeStatus ; sh:nodeKind sh:Literal ] ;
+    sh:property [ sh:path ex:originalHeadingType ; sh:nodeKind sh:Literal ] .
+ex:SourceBlockShape
+    sh:property [ sh:path ex:sourceContentType ; sh:nodeKind sh:Literal ] ;
+    sh:property [ sh:path ex:sourceRawText ; sh:nodeKind sh:Literal ] .
+ex:ActivityShape sh:property [
+    sh:path ex:hasAlternateLabel ;
+    sh:nodeKind sh:Literal
+] .
+ex:GrammarPointShape sh:property [
+    sh:path ex:hasAlternateLabel ;
+    sh:nodeKind sh:Literal
+] .
+ex:SentencePatternShape sh:property [
+    sh:path ex:hasAlternateLabel ;
+    sh:nodeKind sh:Literal
+] .
+
+# BEGIN ALPHAMINI CROSS_GRADE_SHACL (legacy section, source-state SHA preserved)
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:CrossGradeIndexShape a sh:NodeShape ;
+ sh:targetClass ex:CrossGradeEvidenceIndex ;
+ sh:property [ sh:path ex:indexScope ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexIncludesGrade ; sh:nodeKind sh:IRI ; sh:minCount 12 ; sh:maxCount 12 ],
+             [ sh:path ex:indexIncludesBook ; sh:nodeKind sh:IRI ; sh:minCount 16 ; sh:maxCount 16 ],
+             [ sh:path ex:indexIncludesUnit ; sh:nodeKind sh:IRI ; sh:minCount 170 ; sh:maxCount 170 ] .
+ex:PrintedUnitTitleFormShape a sh:NodeShape ;
+ sh:targetClass ex:PrintedUnitTitleForm ;
+ sh:property [ sh:path ex:normalizedPrintedTitle ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:titleFormInUnit ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+ex:PrintedTitleKeywordFormShape a sh:NodeShape ;
+ sh:targetClass ex:PrintedTitleKeywordForm ;
+ sh:property [ sh:path ex:normalizedTitleKeyword ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:titleKeywordInUnit ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+ex:CrossGradeContentSurfaceShape a sh:NodeShape ;
+ sh:targetClass ex:CrossGradeContentSurface ;
+ sh:property [ sh:path ex:normalizedEvidenceSurface ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexContentKind ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:hasVerbatimSourceEvidence ; sh:nodeKind sh:IRI ; sh:minCount 2 ] .
+ex:CrossGradeSectionKindShape a sh:NodeShape ;
+ sh:targetClass ex:CrossGradeSectionKind ;
+ sh:property [ sh:path ex:normalizedSectionKind ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:hasSourceUnitSection ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+
+
+ex:CrossGradeTypedContentOccurrenceShape a sh:NodeShape ;
+ sh:targetClass ex:CrossGradeTypedContentOccurrence ;
+ sh:property [ sh:path ex:evidenceOfTypedSourceEntity ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexSourceGraph ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:evidenceSourcePage ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexContentKind ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexContentInUnit ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] .
+ex:CrossGradeContentEvidenceShape a sh:NodeShape ;
+ sh:targetClass ex:CrossGradeContentEvidence ;
+ sh:property [ sh:path ex:evidenceOfTypedSourceEntity ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexSourceGraph ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:evidenceSourcePage ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:evidenceSourceBlock ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ],
+             [ sh:path ex:indexContentInUnit ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# END ALPHAMINI CROSS_GRADE_SHACL

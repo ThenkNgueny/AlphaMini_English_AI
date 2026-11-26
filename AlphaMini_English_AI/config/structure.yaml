@@ -1,0 +1,35 @@
+# =============================================================================
+# Structure detection config — Phase 2
+# -----------------------------------------------------------------------------
+# Rules + regex + book-map để detect Unit/Lesson/Section/Activity/Vocabulary/...
+# Ưu tiên rule-based (KHÔNG dùng LLM thay thế — rule 36.10 ngầm định từ spec §9).
+# =============================================================================
+
+heading_rules:
+  # Ưu tiên 1: explicit heading labels (Tiếng Việt / Tiếng Anh)
+  labels:
+    section:    ['Starter', 'Getting started', 'Looking back', 'Project']
+    fun_time:   ['Fun time', 'Fun Time']
+    review:     ['Review', 'Self check', 'Self-check', 'Looking back']
+    wordlist:   ['Word list', 'Wordlist', 'Glossary']
+    glossary:   ['Glossary', 'Từ điển']
+
+  # Ưu tiên 2: regex pattern (case-insensitive). Dùng single quote để escape OK.
+  patterns:
+    unit:     '^\s*(UNIT|U)\s*(\d{1,2})\b'
+    lesson:   '^\s*(LESSON|L)\s*(\d{1,2})\b'
+    activity: '^\s*(Activity|A)\s*(\d{1,2})\b'
+
+  # Ưu tiên 3: book map (well-known grade N → unit titles)
+  # Bật khi đã chốt title set cho Global Success.
+  use_book_map:        false
+  book_map_path:       'config/book_map.yaml'
+
+heading_features:
+  uppercase_ratio_threshold:  0.6
+  font_size_relative_min:     1.15   # >= 1.15× trung vị trang
+  short_line_max_chars:       80
+
+stable_id:
+  pattern: 'GS-G{grade}-U{unit:02d}-L{lesson:02d}-{type}-{slug}'
+  types:   ['VOC', 'GRAM', 'SENT', 'EX', 'Q', 'INST', 'EXS']

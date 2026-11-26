@@ -1,0 +1,45 @@
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# This extension is deliberately separate from the immutable historical
+# education_shapes.ttl. A reviewed translation is not an OCR replacement.
+ex:ReviewedVocabularyAssertionShapeV1
+    a sh:NodeShape ;
+    sh:targetClass ex:ReviewedVocabularyAssertion ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [ sh:path ex:labelEn ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:Literal ; sh:languageIn ( "en" ) ] ;
+    sh:property [ sh:path ex:translationVi ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:Literal ; sh:languageIn ( "vi" ) ;
+                  sh:minLength 2 ; sh:maxLength 180 ] ;
+    sh:property [ sh:path ex:sourcePdfSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ;
+                  sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path ex:sourceGraph ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ex:sourceBlock ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ex:reviewedSourceBlockId ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ] ;
+    sh:property [ sh:path ex:sourcePageNumber ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path ex:gradeNumber ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 12 ] ;
+    sh:property [ sh:path ex:bookNumber ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 2 ] ;
+    sh:property [ sh:path ex:unitNumber ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path ex:wordlistSourceBlock ; sh:maxCount 1 ;
+                  sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ex:wordlistPageNumber ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path ex:reviewedBy ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ; sh:minLength 3 ] ;
+    sh:property [ sh:path ex:reviewedAt ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path ex:approvalStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:hasValue "APPROVED_INDEPENDENT_PDF_CHECK" ] ;
+    sh:property [ sh:path ex:reviewSourceRowSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ] .

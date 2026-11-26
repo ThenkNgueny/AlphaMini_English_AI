@@ -188,6 +188,53 @@ def _response_raw(r: QueryResult) -> str:
 # Fallbacks
 # ---------------------------------------------------------------------------
 
+def _response_search(r: QueryResult) -> str:
+    """Answer a free-text search inside the ingested dataset.
+
+    Every row carries the page it was found on, so the answer can be
+    traced back to the PDF.
+    """
+    if r.count == 0:
+        return (
+            "Em chưa tìm thấy nội dung phù hợp trong dữ liệu vừa nạp.\n"
+            "Anh thử một từ khoá khác, ví dụ: **search break time**."
+        )
+    lines = [f"🔎 Tìm thấy **{r.count}** kết quả trong dữ liệu vừa nạp:"]
+    for row in r.rows:
+        kind = row.get("kind", "other")
+        label = row.get("label", "").strip()
+        page = row.get("pageNumber", "").strip()
+        unit = row.get("unit", "").strip()
+        line = f"  • **{label}**"
+        if kind and kind != "other":
+            line += f" _({kind})_"
+        if page:
+            line += f" — trang {page}"
+        if unit:
+            unit_name = unit.rsplit("/", 1)[-1]
+            line += f" — {unit_name}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def _response_unit_sentences(r: QueryResult) -> str:
+    """Answer "sentences of unit N" with the page each sentence is on."""
+    if r.count == 0:
+        return "Em chưa tìm thấy câu nào thuộc unit này trong dữ liệu vừa nạp."
+    lines = [f"📘 Em tìm thấy **{r.count}** mục thuộc unit này:"]
+    for row in r.rows:
+        kind = row.get("kind", "example")
+        label = row.get("label", "").strip()
+        page = row.get("pageNumber", "").strip()
+        line = f"  • **{label}**"
+        if kind and kind != "example":
+            line += f" _({kind})_"
+        if page:
+            line += f" — trang {page}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def _response_nomatch(_r: QueryResult) -> str:
     return (
         "Em chưa hiểu câu này. Anh thử một trong các mẫu sau:\n"
@@ -197,6 +244,8 @@ def _response_nomatch(_r: QueryResult) -> str:
         "  • **từ vựng lớp 3** / vocabulary grade 3\n"
         "  • **sách lớp 3** / book grade 3\n"
         "  • **chủ đề family** / topic family\n"
+        "  • **search break time** (tìm trong dữ liệu vừa nạp)\n"
+        "  • **sentences unit 10** (câu của unit)\n"
         "  • **raw sparql: SELECT ...** (escape hatch)"
     )
 
@@ -223,6 +272,8 @@ _DISPATCH = {
     "vocab_grade": _response_vocab_grade,
     "book_grade": _response_book_grade,
     "topic": _response_topic,
+    "search": _response_search,
+    "unit_sentences": _response_unit_sentences,
     "raw": _response_raw,
     "nomatch": _response_nomatch,
     "empty": _response_empty,
@@ -241,11 +292,61 @@ def build_response(result: QueryResult) -> str:
     pattern = result.pattern or "nomatch"
     if pattern.endswith(":error") or ":error:" in pattern:
         return _response_error(result)
+    if pattern.startswith("qa:"):
+        return _response_qa(result)
     handler = _DISPATCH.get(pattern, _response_nomatch)
     try:
         return handler(result)
     except Exception as exc:  # defensive — never crash the chat
         return f"⚠️ Lỗi response builder: {exc}"
+
+
+def _response_qa(r: QueryResult) -> str:
+    """Answer for a question that the PHASE 20 QA pipeline answered.
+
+    The QA layer already produced a natural-language answer; this
+    function re-runs the same builder on the rows so the CLI and the
+    web UI speak the same language.
+    """
+    template = r.pattern.split(":", 1)[1] if ":" in r.pattern else ""
+    try:
+        from src.question_answering.answer_builder import (
+            build_content_answer,
+            build_page_answer,
+            build_unit_answer,
+        )
+    except Exception:  # pragma: no cover - import guard
+        return f"(0 rows — pattern={r.pattern})"
+
+    if template == "PAGE_CONTENT":
+        page = ""
+        for row in r.rows:
+            if row.get("pageNum"):
+                page = row["pageNum"]
+                break
+        return build_page_answer(r.rows, page=page)
+    if template == "UNIT_SUMMARY":
+        unit = ""
+        for row in r.rows:
+            if row.get("unitNum"):
+                unit = row["unitNum"]
+                break
+        return build_unit_answer(r.rows, unit=unit)
+    if template.startswith("CONTENT_"):
+        # The scope is part of the template name: CONTENT_BY_PAGE reads
+        # a page, CONTENT_BY_UNIT a Unit, CONTENT_BY_LESSON a Lesson.
+        scope = "page"
+        if "UNIT" in template:
+            scope = "unit"
+        elif "LESSON" in template:
+            scope = "lesson"
+        return build_content_answer(r.rows, scope=scope)
+    if r.count == 0:
+        return f"Không tìm thấy dữ liệu cho câu hỏi này (pattern={r.pattern})."
+    head = ", ".join(
+        f"{k}={v[:40]}" for k, v in list(r.rows[0].items())[:4]
+    )
+    return f"Tìm thấy {r.count} kết quả. Dòng đầu: {head}"
 
 
 # ---------------------------------------------------------------------------

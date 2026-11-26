@@ -1,0 +1,51 @@
+# Project ingestion/OCR dependencies for Windows CPU.
+#
+# OCR stack isolation note (2026-09-15):
+# ----------------------------------------
+# paddlepaddle==3.3.1 wheels tagged "cp313" still embed a python311.dll
+# dependency, so they cannot load under a real Python 3.13 interpreter.
+# Rather than rebuild the project venv (breaks the 240 mixed wheels we
+# already install), OCR is executed inside a sibling venv ``.venv-ocr``
+# (also Python 3.13) that only carries ONNX-based stacks:
+#
+#   rapidocr_onnxruntime==1.2.3
+#   onnxruntime==1.30.0        (cp313 wheel, Microsoft)
+#   numpy==2.5.3               (cp313 wheel)
+#   opencv-python==5.0.0.93    (cp37-abi3 wheel)
+#   Pillow, PyYAML, pyclipper, shapely, six
+#
+# The ``RapidOcrBackend`` in ``src/ingestion/ocr_backend.py`` spawns
+# ``.venv-ocr/Scripts/python.exe -m src.ingestion._rapidocr_helper``
+# with ``PYTHONPATH=""`` and parses JSON output. ``build_ocr_backend``
+# defaults to ``prefer="rapidocr"`` and still falls back to PaddleOCR if
+# the helper venv is unavailable.
+#
+# Disk impact: ``.venv-ocr`` adds ~269 MB (incl. ONNX models).
+# Re-create it with::
+#
+#     C:/Program Files/Python313/python.exe -m venv .venv-ocr
+#     .venv-ocr/Scripts/python.exe -m pip install rapidocr_onnxruntime \
+#         Pillow numpy onnxruntime opencv-python PyYAML pyclipper shapely
+#
+# The legacy PaddleOCR stack below is kept for reference; it does NOT
+# work on Python 3.13 on Windows (2026-09) and is bypassed at runtime
+# when ``prefer="rapidocr"``.
+
+markitdown[pdf]==0.1.7
+pypdf==6.17.0
+pypdfium2==5.13.0
+Pillow==12.3.0
+
+# PaddleOCR stack is intentionally NOT installed on Python 3.13/Windows
+# because the upstream wheels (3.3.1 / 3.7.0 / 3.7.2) link against
+# python311.dll. Keep the pins here as documentation only; the runtime
+# adapter ``PaddleOcrBackend`` remains available for environments where
+# the stack is reachable (Python <= 3.12 or Linux).
+# paddlepaddle==3.3.1
+# paddleocr==3.7.0
+# paddlex==3.7.2
+
+# Local web UI. These are explicit dependencies; install them into the
+# project venv (``.venv``), not into ``.venv-ocr``.
+fastapi==0.133.1
+uvicorn==0.41.0

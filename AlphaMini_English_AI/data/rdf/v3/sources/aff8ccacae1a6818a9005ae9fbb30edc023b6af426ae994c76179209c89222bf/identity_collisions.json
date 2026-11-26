@@ -1,0 +1,2769 @@
+{
+  "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+  "dataset_sha256": "4ca8bdbb4e04d3d32838f1e6d433468dc15385b571dd3ac46176fe7d71ba49f5",
+  "mapping_builder_sha256": "528ff5f703df949b688e6ed21b4eff07433dae196aa26142fe1afc36af4cb71a",
+  "collision_count": 276,
+  "unknown_count": 112,
+  "collisions": [
+    {
+      "candidate_key": "GS-VOCAB-talking-about-the",
+      "scoped_key": "GS-VOCAB-talking-about-the--occ-326ec761d1f245cb",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0006-b0020",
+      "page_number": 6,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0006",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-informationabout",
+      "scoped_key": "GS-VOCAB-informationabout--occ-20130d25c2f3efc4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0006-b0021",
+      "page_number": 6,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0007",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-reading-for-general-and",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-reading-for-general-and--occ-7d244a24d3b34b5b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0006-b0038",
+      "page_number": 6,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0012",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-talking-about-the",
+      "scoped_key": "GS-VOCAB-talking-about-the--occ-540839b28909d7da",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0008-b0029",
+      "page_number": 8,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0006",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-informationabout",
+      "scoped_key": "GS-VOCAB-informationabout--occ-10ead284cdcff302",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0008-b0030",
+      "page_number": 8,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0007",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-informationabout",
+      "scoped_key": "GS-VOCAB-informationabout--occ-bd599e7db1ac92f4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0008-b0050",
+      "page_number": 8,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0007",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-writing-a-paragraph",
+      "scoped_key": "GS-VOCAB-writing-a-paragraph--occ-bb30d49c711d9964",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0005",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-information-about",
+      "scoped_key": "GS-VOCAB-information-about--occ-825cff033a84db01",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0010",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0007",
+      "first_page_number": 7,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listening-for-specific",
+      "scoped_key": "GS-DIALOGUE-listening-for-specific--occ-cf64c300fb958f42",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0020",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-writing-a-paragraph",
+      "scoped_key": "GS-DIALOGUE-writing-a-paragraph--occ-fcf024e64ffc8b8e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0021",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0057",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-vocabulary",
+      "scoped_key": "GS-DIALOGUE-vocabulary--occ-a71ab3bb990d3ba7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0022",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0018",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listening-for-specific",
+      "scoped_key": "GS-DIALOGUE-listening-for-specific--occ-56b94bda918c8794",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0033",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-vocabulary",
+      "scoped_key": "GS-DIALOGUE-vocabulary--occ-19e7627a0c16f665",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0035",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0018",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listening-for-specific",
+      "scoped_key": "GS-DIALOGUE-listening-for-specific--occ-faa4558c3c976343",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0045",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-writing-a-paragraph",
+      "scoped_key": "GS-DIALOGUE-writing-a-paragraph--occ-5f9f05b93fb045c4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0046",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0057",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-vocabulary",
+      "scoped_key": "GS-DIALOGUE-vocabulary--occ-4d1cf7478658c39e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0047",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0018",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-information-about",
+      "scoped_key": "GS-DIALOGUE-information-about--occ-48956c5172112286",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0048",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0019",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-pronunciation",
+      "scoped_key": "GS-DIALOGUE-pronunciation--occ-153c4f01f83a72b4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0053",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0038",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listening-for-general",
+      "scoped_key": "GS-DIALOGUE-listening-for-general--occ-ac3f7341a97a058b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0058",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0067",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-writing-a-paragraph",
+      "scoped_key": "GS-DIALOGUE-writing-a-paragraph--occ-0d58c630bd76ec32",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0059",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0057",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-vocabulary",
+      "scoped_key": "GS-DIALOGUE-vocabulary--occ-fc4a7d98bd88de4a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0060",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0018",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-and-specific",
+      "scoped_key": "GS-DIALOGUE-and-specific--occ-c176f2efeb7a7acd",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0061",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0070",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-information-about",
+      "scoped_key": "GS-DIALOGUE-information-about--occ-5188d412d67e09ff",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0064",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0019",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-pronunciation",
+      "scoped_key": "GS-DIALOGUE-pronunciation--occ-7700813f1dc0a314",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0066",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0038",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listening-for-specific",
+      "scoped_key": "GS-DIALOGUE-listening-for-specific--occ-a1c5854183321993",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0074",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-vocabulary",
+      "scoped_key": "GS-DIALOGUE-vocabulary--occ-e4e62d246b9d8f32",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0076",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0018",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-book-map",
+      "scoped_key": "GS-DIALOGUE-book-map--occ-8e49c58ed1cd887c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0009-b0086",
+      "page_number": 9,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0081",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-grammar-present-simple",
+      "scoped_key": "GS-GRAMMAR-POINT-grammar-present-simple--occ-f40862f6434d10d6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0010-b0014",
+      "page_number": 10,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0014",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-445ad9b4aad586df",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0023-b0021",
+      "page_number": 23,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-the-most",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-the-most--occ-f348ac1cc9b29b66",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0025-b0045",
+      "page_number": 25,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0015",
+      "first_page_number": 25,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-grammar-past-simple",
+      "scoped_key": "GS-GRAMMAR-POINT-grammar-past-simple--occ-1072dddf61afeb06",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0030-b0013",
+      "page_number": 30,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0042",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-activity",
+      "scoped_key": "GS-VOCAB-activity--occ-2dcc46de5ebf1869",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0031-b0009",
+      "page_number": 31,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0027",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-e3642728f9a1085b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0033-b0021",
+      "page_number": 33,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-2ed5c31c784f582c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0033-b0071",
+      "page_number": 33,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-99d113b3c7d8ae82",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0034-b0054",
+      "page_number": 34,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-0a3a15a2dcf379d3",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0035-b0034",
+      "page_number": 35,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-activities",
+      "scoped_key": "GS-DIALOGUE-activities--occ-1b59b29459e7efb9",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0035-b0041",
+      "page_number": 35,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0035-b0037",
+      "first_page_number": 35,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-school-activities",
+      "scoped_key": "GS-DIALOGUE-school-activities--occ-1875779845729383",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0037-b0042",
+      "page_number": 37,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0007-b0076",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-about",
+      "scoped_key": "GS-VOCAB-about--occ-7d7fdd408aa5341a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0040-b0031",
+      "page_number": 40,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0030",
+      "first_page_number": 25,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-edfe31a618ea222c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0040-b0062",
+      "page_number": 40,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-hobby",
+      "scoped_key": "GS-VOCAB-hobby--occ-b5b668308ea5ad1f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0040-b0063",
+      "page_number": 40,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0020",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-coloured-vegetables",
+      "scoped_key": "GS-VOCAB-coloured-vegetables--occ-e23d130f2dbf6280",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0040-b0065",
+      "page_number": 40,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0042",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-community",
+      "scoped_key": "GS-VOCAB-community--occ-13d0ab68627cf51d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0040-b0071",
+      "page_number": 40,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0023",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-you",
+      "scoped_key": "GS-VOCAB-you--occ-a78ab20d12fe6647",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0041-b0054",
+      "page_number": 41,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0033-b0072",
+      "first_page_number": 33,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-about",
+      "scoped_key": "GS-SENTENCE-about--occ-06f212880db03906",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0003",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0003",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-from-thebox",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-from-thebox--occ-e9c6354bd5b9faa5",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0014",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0033-b0053",
+      "first_page_number": 33,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-affe32818f974924",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0015",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-25a0d5a2b8b2875e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0016",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-db1b07a25bdd4468",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0024",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-6",
+      "scoped_key": "GS-EXERCISE-6--occ-326d77cc97700972",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0043-b0025",
+      "page_number": 43,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0026-b0035",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-remember",
+      "scoped_key": "GS-DIALOGUE-remember--occ-ebb0e6efcfa65cd3",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0045-b0014",
+      "page_number": 45,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0012-b0020",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-peaceful",
+      "scoped_key": "GS-DIALOGUE-peaceful--occ-418cbaa7e1b5343b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0045-b0054",
+      "page_number": 45,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0045-b0052",
+      "first_page_number": 45,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-cd56f0bc5dc70764",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0046-b0020",
+      "page_number": 46,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-7bc7ebffe3dd2664",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0046-b0024",
+      "page_number": 46,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-928bb862505543d0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0048-b0037",
+      "page_number": 48,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-activities",
+      "scoped_key": "GS-DIALOGUE-activities--occ-b7b3c847fb78b37f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0051-b0016",
+      "page_number": 51,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0035-b0037",
+      "first_page_number": 35,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-p",
+      "scoped_key": "GS-DIALOGUE-p--occ-be278d5b7aa4ec55",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0054-b0050",
+      "page_number": 54,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0032-b0048",
+      "first_page_number": 32,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-e4c8e6a9ab2462b1",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0054-b0051",
+      "page_number": 54,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0036",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-e768da996a44ddcf",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0056-b0015",
+      "page_number": 56,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-8fc8faeaf2e5c185",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0056-b0021",
+      "page_number": 56,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-83a15aad3bace43b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0056-b0033",
+      "page_number": 56,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-b8cb9421c7d755b8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0056-b0045",
+      "page_number": 56,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-every-day",
+      "scoped_key": "GS-DIALOGUE-every-day--occ-80b268dbffb1f2ef",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0056-b0049",
+      "page_number": 56,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0026",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-6bdfb3bccdba8dc2",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0057-b0061",
+      "page_number": 57,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-food",
+      "scoped_key": "GS-VOCAB-food--occ-47fd800e5f195550",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0059-b0010",
+      "page_number": 59,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0036",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-the",
+      "scoped_key": "GS-VOCAB-the--occ-8ea6ca1fb7e78e74",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0063-b0012",
+      "page_number": 63,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0048",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-4",
+      "scoped_key": "GS-DIALOGUE-4--occ-e76e4ea9ef809649",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0063-b0084",
+      "page_number": 63,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0032-b0049",
+      "first_page_number": 32,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-juice",
+      "scoped_key": "GS-VOCAB-juice--occ-6f98dff49f912350",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0064-b0019",
+      "page_number": 64,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0053-b0021",
+      "first_page_number": 53,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-your-school",
+      "scoped_key": "GS-DIALOGUE-your-school--occ-520360d0268ccb93",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0067-b0026",
+      "page_number": 67,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0067-b0018",
+      "first_page_number": 67,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-the",
+      "scoped_key": "GS-VOCAB-the--occ-c620cc04fe08df52",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0070-b0029",
+      "page_number": 70,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0048",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-complete-the-sentences-with-the-words-and-phrase",
+      "scoped_key": "GS-INSTRUCTION-complete-the-sentences-with-the-words-and-phrase--occ-b58bd02150ffcee1",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0070-b0032",
+      "page_number": 70,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0040-b0058",
+      "first_page_number": 40,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-the-weekend",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-the-weekend--occ-4a06616cd89a2c06",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0070-b0068",
+      "page_number": 70,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0040-b0026",
+      "first_page_number": 40,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-now-i-can",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-now-i-can--occ-8de53d6874a5529c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0071-b0013",
+      "page_number": 71,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0029-b0012",
+      "first_page_number": 29,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-many",
+      "scoped_key": "GS-VOCAB-many--occ-9b9b6b7ba9a2e011",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0072-b0040",
+      "page_number": 72,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0064-b0045",
+      "first_page_number": 64,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-9481daef5e8bf3fb",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0072-b0080",
+      "page_number": 72,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-9728b9442c723f58",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0073-b0023",
+      "page_number": 73,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-b3620342058765d6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0075-b0027",
+      "page_number": 75,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-82cec74dfe87d450",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0075-b0028",
+      "page_number": 75,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-b617bcd61bd2027f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0075-b0029",
+      "page_number": 75,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-d2340665f8a5059c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0075-b0033",
+      "page_number": 75,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-gamefind-someone-who",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-gamefind-someone-who--occ-f6a129d91a439295",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0075-b0040",
+      "page_number": 75,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0011-b0033",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-2",
+      "scoped_key": "GS-DIALOGUE-2--occ-bddfb24cbc6d071d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0076-b0018",
+      "page_number": 76,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0063-b0081",
+      "first_page_number": 63,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-7856381f0f69d5bc",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0076-b0069",
+      "page_number": 76,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0036",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-4",
+      "scoped_key": "GS-DIALOGUE-4--occ-cd3be0599f2820c7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0076-b0070",
+      "page_number": 76,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0032-b0049",
+      "first_page_number": 32,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-1",
+      "scoped_key": "GS-DIALOGUE-1--occ-9d28a5f1f685dfb6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0077-b0051",
+      "page_number": 77,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0023-b0028",
+      "first_page_number": 23,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-246866f37c381b9b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0077-b0054",
+      "page_number": 77,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-94c8b45903070b32",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0006",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-eeaa72f05db0f9b1",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0015",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-734d9413624c9010",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0017",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-e9e6e64765f4959a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0026",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-512f592acae12fe7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0027",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0020",
+      "first_page_number": 73,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-6",
+      "scoped_key": "GS-EXERCISE-6--occ-4f3fe2d2bfb1a6a2",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0082-b0028",
+      "page_number": 82,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0026-b0035",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-now-i-can",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-now-i-can--occ-cffc91861bb52e48",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0083-b0016",
+      "page_number": 83,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0029-b0012",
+      "first_page_number": 29,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-pay-attention-to-the-highlighted",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-pay-attention-to-the-highlighted--occ-3acc62438577e23c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0088-b0014",
+      "page_number": 88,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0024-b0051",
+      "first_page_number": 24,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-2dffe0559aa44feb",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0088-b0015",
+      "page_number": 88,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-cinema-tonight",
+      "scoped_key": "GS-DIALOGUE-cinema-tonight--occ-e7d425a1f243e6e5",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0088-b0023",
+      "page_number": 88,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0084-b0029",
+      "first_page_number": 84,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-4",
+      "scoped_key": "GS-DIALOGUE-4--occ-c9856bb3d7e3c30c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0088-b0033",
+      "page_number": 88,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0032-b0049",
+      "first_page_number": 32,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-ef18c29d4ddad1dd",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0088-b0060",
+      "page_number": 88,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-1",
+      "scoped_key": "GS-DIALOGUE-1--occ-003d71a3eb3afe3e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0089-b0019",
+      "page_number": 89,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0023-b0028",
+      "first_page_number": 23,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-5b68a6e24bc35352",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0089-b0070",
+      "page_number": 89,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-actress",
+      "scoped_key": "GS-VOCAB-actress--occ-3b4695c6e0468d67",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0090-b0029",
+      "page_number": 90,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0044-b0018",
+      "first_page_number": 44,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-ca83ccccc1935b12",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0090-b0056",
+      "page_number": 90,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-8e0da0bdf8dc5e21",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0092-b0023",
+      "page_number": 92,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-work-in-groups",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-work-in-groups--occ-c3b2068618ef9f2e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0093-b0003",
+      "page_number": 93,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0019-b0004",
+      "first_page_number": 19,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-now-i-can",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-now-i-can--occ-997860a9db4e7fb8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0093-b0018",
+      "page_number": 93,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0029-b0012",
+      "first_page_number": 29,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-grammar-yes-no-questions",
+      "scoped_key": "GS-GRAMMAR-POINT-grammar-yes-no-questions--occ-4839951047313b6d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0094-b0016",
+      "page_number": 94,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0009-b0043",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-festival",
+      "scoped_key": "GS-DIALOGUE-festival--occ-685fe00d31106579",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0094-b0047",
+      "page_number": 94,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0009-b0039",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-7a002ba443f3ceac",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0095-b0035",
+      "page_number": 95,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-272c56f4185fdc9c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0095-b0039",
+      "page_number": 95,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-6",
+      "scoped_key": "GS-EXERCISE-6--occ-8a917d46b54df630",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0095-b0040",
+      "page_number": 95,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0026-b0035",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-5829f612d836ddad",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0096-b0037",
+      "page_number": 96,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-f5f64dd962be2968",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0096-b0043",
+      "page_number": 96,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-6",
+      "scoped_key": "GS-EXERCISE-6--occ-a901f09583170b4e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0096-b0044",
+      "page_number": 96,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0026-b0035",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-example",
+      "scoped_key": "GS-VOCAB-example--occ-c2372721ed8e511f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0097-b0041",
+      "page_number": 97,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0087-b0050",
+      "first_page_number": 87,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-ffddd5b169597d79",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0097-b0057",
+      "page_number": 97,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-ddd1b04632597e80",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0097-b0067",
+      "page_number": 97,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0036",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-466c05a859ae8f18",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0098-b0045",
+      "page_number": 98,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-festival",
+      "scoped_key": "GS-DIALOGUE-festival--occ-eb24b08d0e683b56",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0098-b0058",
+      "page_number": 98,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0009-b0039",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-activities",
+      "scoped_key": "GS-VOCAB-activities--occ-d726e93619ae2737",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0101-b0023",
+      "page_number": 101,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0028",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-with-us",
+      "scoped_key": "GS-DIALOGUE-with-us--occ-bedad860e1fb0391",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0101-b0058",
+      "page_number": 101,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0020-b0031",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-yesterday",
+      "scoped_key": "GS-SENTENCE-yesterday--occ-a55d5f40a7974592",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0102-b0016",
+      "page_number": 102,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0102-b0012",
+      "first_page_number": 102,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-festival",
+      "scoped_key": "GS-SENTENCE-festival--occ-842b4bfac120f13c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0102-b0039",
+      "page_number": 102,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0102-b0035",
+      "first_page_number": 102,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-last-year",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-last-year--occ-bb6ae278357f2d57",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0102-b0046",
+      "page_number": 102,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0102-b0017",
+      "first_page_number": 102,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-last-year",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-last-year--occ-3a973914f8f2ae86",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0102-b0051",
+      "page_number": 102,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0102-b0017",
+      "first_page_number": 102,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-at-tet",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-at-tet--occ-cdb44da27a6c6654",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0102-b0070",
+      "page_number": 102,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0102-b0060",
+      "first_page_number": 102,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-work-in-groups",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-work-in-groups--occ-e2bc5ce4ca829bb7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0103-b0003",
+      "page_number": 103,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0019-b0004",
+      "first_page_number": 19,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-now-i-can",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-now-i-can--occ-b2eccd458d198792",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0103-b0015",
+      "page_number": 103,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0029-b0012",
+      "first_page_number": 29,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-cd149b4d1fb8eedd",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0027",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-d015c4cbf4a5af7c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0053",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-75486a1ec9498019",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0054",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-27e70ff538557db2",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0061",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0020",
+      "first_page_number": 73,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-a4e26e26bdb9b701",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0062",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-from-thebox",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-from-thebox--occ-7e40a624954c2a82",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0065",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0033-b0053",
+      "first_page_number": 33,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-feast",
+      "scoped_key": "GS-VOCAB-feast--occ-70dc3b7a97e85659",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0068",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0095-b0018",
+      "first_page_number": 95,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-fantasy",
+      "scoped_key": "GS-VOCAB-fantasy--occ-fd5a68b100a1fd4c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0071",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0092-b0075",
+      "first_page_number": 92,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-98ad416234ef0bf8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0073",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0020",
+      "first_page_number": 73,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-e64691d2dca6d53b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0104-b0080",
+      "page_number": 104,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-021abd685cf769ea",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0105-b0029",
+      "page_number": 105,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-4b1d8bd6f6e3349d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0105-b0051",
+      "page_number": 105,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-transport",
+      "scoped_key": "GS-SENTENCE-transport--occ-71db15d0e5843985",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0105-b0065",
+      "page_number": 105,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0105-b0061",
+      "first_page_number": 105,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-the-festival",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-the-festival--occ-82458e024bafdb44",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0105-b0071",
+      "page_number": 105,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0101-b0025",
+      "first_page_number": 101,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-grammar-present-continuous",
+      "scoped_key": "GS-GRAMMAR-POINT-grammar-present-continuous--occ-888dc5cd08e57b7b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0106-b0014",
+      "page_number": 106,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0009-b0056",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-energy",
+      "scoped_key": "GS-VOCAB-energy--occ-1310cd7d1deec829",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0108-b0032",
+      "page_number": 108,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0008-b0031",
+      "first_page_number": 8,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-da0509df960bcb56",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0108-b0042",
+      "page_number": 108,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-b46cbf5309a1c9b8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0108-b0049",
+      "page_number": 108,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-2c0a2f222c7ca2ba",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0111-b0031",
+      "page_number": 111,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-a3387447b819807f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0111-b0047",
+      "page_number": 111,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-e294129f9e933b35",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0112-b0001",
+      "page_number": 112,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-for",
+      "scoped_key": "GS-VOCAB-for--occ-f6311624ab63bc69",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0112-b0017",
+      "page_number": 112,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0096-b0033",
+      "first_page_number": 96,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-expensive",
+      "scoped_key": "GS-VOCAB-expensive--occ-ea74db34ed8ec887",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0112-b0058",
+      "page_number": 112,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0024",
+      "first_page_number": 73,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-and",
+      "scoped_key": "GS-DIALOGUE-and--occ-b34b5194b2d68aa4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0112-b0085",
+      "page_number": 112,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0098-b0066",
+      "first_page_number": 98,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-he",
+      "scoped_key": "GS-VOCAB-he--occ-90905f3993f0bb38",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0114-b0026",
+      "page_number": 114,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0017",
+      "first_page_number": 14,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-now-i-can",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-now-i-can--occ-9e3c16387f3e0301",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0115-b0012",
+      "page_number": 115,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0029-b0012",
+      "first_page_number": 29,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-grammar-future-simple-possessive-pronouns",
+      "scoped_key": "GS-GRAMMAR-POINT-grammar-future-simple-possessive-pronouns--occ-3df42be16c9f5f19",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0116-b0015",
+      "page_number": 116,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0009-b0071",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-about",
+      "scoped_key": "GS-SENTENCE-about--occ-3cb92123b3715094",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0117-b0003",
+      "page_number": 117,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0003",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-ad93a492d0910f23",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0027",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-ffe4e997cb2a41ff",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0034",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-896e21abb74e9d61",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0041",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0036",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-ride",
+      "scoped_key": "GS-DIALOGUE-ride--occ-5851de718144d6f3",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0046",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0076-b0013",
+      "first_page_number": 76,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-fly",
+      "scoped_key": "GS-DIALOGUE-fly--occ-ca305ee20de5bbda",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0047",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0076-b0040",
+      "first_page_number": 76,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-sail",
+      "scoped_key": "GS-DIALOGUE-sail--occ-b374c66b8494ba40",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0048",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0076-b0039",
+      "first_page_number": 76,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-fly",
+      "scoped_key": "GS-DIALOGUE-fly--occ-dcd021832f36bc58",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0056",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0076-b0040",
+      "first_page_number": 76,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-ride",
+      "scoped_key": "GS-DIALOGUE-ride--occ-fc4b3cdee25b611c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0118-b0058",
+      "page_number": 118,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0076-b0013",
+      "first_page_number": 76,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-the-box",
+      "scoped_key": "GS-DIALOGUE-the-box--occ-4ea189d588eb429e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0121-b0057",
+      "page_number": 121,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0012-b0029",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-c690ac1762666597",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0121-b0067",
+      "page_number": 121,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-2",
+      "scoped_key": "GS-VOCAB-2--occ-338e971005e1eace",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0017",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0037",
+      "first_page_number": 73,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-and",
+      "scoped_key": "GS-VOCAB-and--occ-65ebf6c0ffeef02f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0019",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0049",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-the",
+      "scoped_key": "GS-VOCAB-the--occ-5951b9be60264ca2",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0021",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0048",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-3",
+      "scoped_key": "GS-VOCAB-3--occ-ea3c55d55a0c04f9",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0022",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0040",
+      "first_page_number": 73,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-5",
+      "scoped_key": "GS-VOCAB-5--occ-50882ba48f61ff4b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0031",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0038",
+      "first_page_number": 73,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-the-class",
+      "scoped_key": "GS-DIALOGUE-the-class--occ-90f1e1bbc8a25a41",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0071",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0057-b0063",
+      "first_page_number": 57,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-example",
+      "scoped_key": "GS-DIALOGUE-example--occ-1bfee6bb0b60f4f7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0122-b0073",
+      "page_number": 122,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0015-b0039",
+      "first_page_number": 15,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-for",
+      "scoped_key": "GS-VOCAB-for--occ-479a7f79b3be7051",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0123-b0048",
+      "page_number": 123,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0096-b0033",
+      "first_page_number": 96,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-44e7af1574ebe89e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0123-b0051",
+      "page_number": 123,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0020",
+      "first_page_number": 73,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-a255af42a4c4740a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0124-b0008",
+      "page_number": 124,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-5bf8edcae93a88e9",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0124-b0018",
+      "page_number": 124,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-ce9f937bdef5d91f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0124-b0025",
+      "page_number": 124,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-workin-groups",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-workin-groups--occ-48ef1150c71aa3c6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0125-b0003",
+      "page_number": 125,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0039-b0004",
+      "first_page_number": 39,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-and",
+      "scoped_key": "GS-VOCAB-and--occ-434de7e7d9024181",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0023",
+      "page_number": 128,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0049",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-the",
+      "scoped_key": "GS-VOCAB-the--occ-3a63895188e7c00e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0031",
+      "page_number": 128,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0017-b0048",
+      "first_page_number": 17,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-4d2a4b873bb2f080",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0043",
+      "page_number": 128,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-940e664586812284",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0052",
+      "page_number": 128,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-6",
+      "scoped_key": "GS-EXERCISE-6--occ-d08ce7f901dcb468",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0060",
+      "page_number": 128,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0026-b0035",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-x",
+      "scoped_key": "GS-DIALOGUE-x--occ-481ff95e9bb9410a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0071",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0046-b0014",
+      "first_page_number": 46,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-the-usa",
+      "scoped_key": "GS-DIALOGUE-the-usa--occ-8bbc82b280b88776",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0076",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0129-b0075",
+      "first_page_number": 129,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-2",
+      "scoped_key": "GS-DIALOGUE-2--occ-6759a4fa3dee84b0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0077",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0063-b0081",
+      "first_page_number": 63,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-3",
+      "scoped_key": "GS-DIALOGUE-3--occ-c0a64fd709a360cb",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0083",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0089-b0023",
+      "first_page_number": 89,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-4",
+      "scoped_key": "GS-DIALOGUE-4--occ-ec40270eeff4cfe8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0084",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0032-b0049",
+      "first_page_number": 32,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-d33d9fb96556bbc3",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0090",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0036",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-years-old",
+      "scoped_key": "GS-DIALOGUE-years-old--occ-2059958096e79663",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0129-b0096",
+      "page_number": 129,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0067-b0032",
+      "first_page_number": 67,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-524db27190399489",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0008",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-festivals",
+      "scoped_key": "GS-DIALOGUE-festivals--occ-faeb9952688643d0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0024",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0097-b0072",
+      "first_page_number": 97,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lan",
+      "scoped_key": "GS-DIALOGUE-lan--occ-d5afcc8367069505",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0026",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0089-b0048",
+      "first_page_number": 89,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lan",
+      "scoped_key": "GS-DIALOGUE-lan--occ-d40b105ae8bf9c28",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0031",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0089-b0048",
+      "first_page_number": 89,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-tom",
+      "scoped_key": "GS-DIALOGUE-tom--occ-38315778c88ccb92",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0038",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0119-b0057",
+      "first_page_number": 119,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-scotland",
+      "scoped_key": "GS-DIALOGUE-scotland--occ-3f4497f0d37088e9",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0130-b0055",
+      "page_number": 130,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0130-b0048",
+      "first_page_number": 130,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-84f173c47a1e7efa",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0007",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-a-b-or-c",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-a-b-or-c--occ-cd859a4504f8f1ac",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0014",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0027",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-9f0c1b88024334e6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0015",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-8cb3fc91f40fd6fa",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0033",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0073-b0020",
+      "first_page_number": 73,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-b64501dc3445082d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0044",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-2",
+      "scoped_key": "GS-DIALOGUE-2--occ-4c995c9e4428b0fb",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0132-b0091",
+      "page_number": 132,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0063-b0081",
+      "first_page_number": 63,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-79322465e9c6b38e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0133-b0022",
+      "page_number": 133,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-people",
+      "scoped_key": "GS-VOCAB-people--occ-0a53212622da916a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0022",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0028-b0019",
+      "first_page_number": 28,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-complete-the-sentences-with",
+      "scoped_key": "GS-INSTRUCTION-complete-the-sentences-with--occ-1500a19e5e10112b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0032",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0033-b0048",
+      "first_page_number": 33,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-bc615f08d71076ba",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0036",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-fab470b50562ae20",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0040",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-have",
+      "scoped_key": "GS-VOCAB-have--occ-6097ff7448eb9926",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0042",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0122-b0027",
+      "first_page_number": 122,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-on",
+      "scoped_key": "GS-VOCAB-on--occ-b0a17302e9a78123",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0044",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0065-b0006",
+      "first_page_number": 65,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-5",
+      "scoped_key": "GS-EXERCISE-5--occ-0cae3693ae8f994d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0134-b0055",
+      "page_number": 134,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0014-b0011",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-work-in-groups",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-work-in-groups--occ-4a72a450120197a6",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0135-b0003",
+      "page_number": 135,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0019-b0004",
+      "first_page_number": 19,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-20e6b5b23529ae00",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0136-b0014",
+      "page_number": 136,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-8486c087ad055258",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0137-b0019",
+      "page_number": 137,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0028",
+      "first_page_number": 25,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-a4cc19c37cf9307a",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0137-b0020",
+      "page_number": 137,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-6ba0eb154110aeed",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0137-b0037",
+      "page_number": 137,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0050",
+      "first_page_number": 22,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-their",
+      "scoped_key": "GS-VOCAB-their--occ-666fbdccdeb626b0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0137-b0041",
+      "page_number": 137,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0105-b0034",
+      "first_page_number": 105,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-healthy",
+      "scoped_key": "GS-VOCAB-healthy--occ-9f34d771ca2013a3",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0009",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0028-b0046",
+      "first_page_number": 28,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-skin-condition",
+      "scoped_key": "GS-VOCAB-skin-condition--occ-401f48ac69074acf",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0037",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0038",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-sunburn",
+      "scoped_key": "GS-VOCAB-sunburn--occ-81a6720178ba4219",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0049",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0021-b0021",
+      "first_page_number": 21,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-da",
+      "scoped_key": "GS-VOCAB-da--occ-95feb776715bfcca",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0057",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0138-b0045",
+      "first_page_number": 138,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-vitamin",
+      "scoped_key": "GS-VOCAB-vitamin--occ-7673c5e596c80549",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0067",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0030",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-jogging",
+      "scoped_key": "GS-VOCAB-jogging--occ-39b7b9f321d771cc",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0083",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0012-b0010",
+      "first_page_number": 12,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-collect",
+      "scoped_key": "GS-VOCAB-collect--occ-f434f105357b1ece",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0093",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0013-b0019",
+      "first_page_number": 13,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-community",
+      "scoped_key": "GS-VOCAB-community--occ-d4eba994f96a1ca9",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0099",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0023",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-donate",
+      "scoped_key": "GS-VOCAB-donate--occ-9ad8cd3fd5b283fe",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0116",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0038-b0018",
+      "first_page_number": 38,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-yoga",
+      "scoped_key": "GS-VOCAB-yoga--occ-29160a36518a142d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0146",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0012-b0014",
+      "first_page_number": 12,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-acne",
+      "scoped_key": "GS-VOCAB-acne--occ-9cebc50f8cab5963",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0159",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0025-b0020",
+      "first_page_number": 25,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-affect",
+      "scoped_key": "GS-VOCAB-affect--occ-fa32125887468e5e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0165",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0034",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-plant",
+      "scoped_key": "GS-VOCAB-plant--occ-7d0295e801b76741",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0168",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0033-b0058",
+      "first_page_number": 33,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-avoid",
+      "scoped_key": "GS-VOCAB-avoid--occ-6dbb42dd0b7cc3a0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0172",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0033",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-fit",
+      "scoped_key": "GS-VOCAB-fit--occ-963f1e1ea5c6e7ef",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0138-b0210",
+      "page_number": 138,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0022-b0037",
+      "first_page_number": 22,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-compose",
+      "scoped_key": "GS-VOCAB-compose--occ-5a002cded05a22a5",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0019",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0044-b0048",
+      "first_page_number": 44,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-composer",
+      "scoped_key": "GS-VOCAB-composer--occ-8a1afb339c42fe72",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0025",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0044-b0013",
+      "first_page_number": 44,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-pork",
+      "scoped_key": "GS-VOCAB-pork--occ-49941da33b8c9b1d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0034",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0053-b0022",
+      "first_page_number": 53,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-exhibition",
+      "scoped_key": "GS-VOCAB-exhibition--occ-72ded29cc51ec92c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0048",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0090-b0039",
+      "first_page_number": 90,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-toast",
+      "scoped_key": "GS-VOCAB-toast--occ-ad9880cc5a711935",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0097",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0059-b0029",
+      "first_page_number": 59,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-water",
+      "scoped_key": "GS-VOCAB-water--occ-62a06e4683939c0d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0125",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0056-b0008",
+      "first_page_number": 56,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-beef",
+      "scoped_key": "GS-VOCAB-beef--occ-2316eb77a2e129a8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0141",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0054-b0020",
+      "first_page_number": 54,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-school",
+      "scoped_key": "GS-VOCAB-school--occ-ce4621c309d71b08",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0150",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0114-b0015",
+      "first_page_number": 114,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-green-tea",
+      "scoped_key": "GS-VOCAB-green-tea--occ-f96f9740b1b65871",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0176",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0059-b0027",
+      "first_page_number": 59,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-juice",
+      "scoped_key": "GS-VOCAB-juice--occ-6f0a9563aca89aa8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0190",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0053-b0021",
+      "first_page_number": 53,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-service",
+      "scoped_key": "GS-VOCAB-service--occ-6764ddda2a471bba",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0139-b0193",
+      "page_number": 139,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0006-b0026",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-shocking",
+      "scoped_key": "GS-VOCAB-shocking--occ-8d1879cdd070b5b0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0037",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0104-b0069",
+      "first_page_number": 104,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-violent",
+      "scoped_key": "GS-VOCAB-violent--occ-0ba008e778650fcf",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0061",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0104-b0072",
+      "first_page_number": 104,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-ph",
+      "scoped_key": "GS-VOCAB-ph--occ-189348744fe5aad8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0069",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0138-b0203",
+      "first_page_number": 138,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-costume",
+      "scoped_key": "GS-VOCAB-costume--occ-7609e50caf6d9252",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0101",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0096-b0045",
+      "first_page_number": 96,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-easter",
+      "scoped_key": "GS-VOCAB-easter--occ-d5b6d350e6c1aa01",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0139",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0104-b0067",
+      "first_page_number": 104,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-feast",
+      "scoped_key": "GS-VOCAB-feast--occ-fb9394983910b974",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0143",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0095-b0018",
+      "first_page_number": 95,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-comedy",
+      "scoped_key": "GS-VOCAB-comedy--occ-8f1c5271aca73c7b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0157",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0090-b0023",
+      "first_page_number": 90,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-float",
+      "scoped_key": "GS-VOCAB-float--occ-1456a66d0bf3bf34",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0160",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0095-b0021",
+      "first_page_number": 95,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-folk-dance",
+      "scoped_key": "GS-VOCAB-folk-dance--occ-1f4a89f5d65af059",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0167",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0095-b0023",
+      "first_page_number": 95,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-documentary",
+      "scoped_key": "GS-VOCAB-documentary--occ-c8e3953952e39579",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0177",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0092-b0072",
+      "first_page_number": 92,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-parade",
+      "scoped_key": "GS-VOCAB-parade--occ-ad61a16dbbfc34b1",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0191",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0095-b0019",
+      "first_page_number": 95,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-fantasy",
+      "scoped_key": "GS-VOCAB-fantasy--occ-d3492f44a3abd052",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0194",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0092-b0075",
+      "first_page_number": 92,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-symbol",
+      "scoped_key": "GS-VOCAB-symbol--occ-1fd506eca3cda5ed",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0140-b0205",
+      "page_number": 140,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0039",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-available",
+      "scoped_key": "GS-VOCAB-available--occ-6e4053f4976343ec",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0004",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0112-b0059",
+      "first_page_number": 112,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-skytran",
+      "scoped_key": "GS-VOCAB-skytran--occ-b0f24c33a659e691",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0006",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0118-b0021",
+      "first_page_number": 118,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-electricity",
+      "scoped_key": "GS-VOCAB-electricity--occ-b5a9df49c6d22f6f",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0010",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0124-b0050",
+      "first_page_number": 124,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-energy",
+      "scoped_key": "GS-VOCAB-energy--occ-b4337e97eda9011d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0016",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0008-b0031",
+      "first_page_number": 8,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-limited",
+      "scoped_key": "GS-VOCAB-limited--occ-fdbdd75e14c74d26",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0030",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0112-b0053",
+      "first_page_number": 112,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-teleporter",
+      "scoped_key": "GS-VOCAB-teleporter--occ-29a424ff143ad1f7",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0051",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0117-b0012",
+      "first_page_number": 117,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-amazing",
+      "scoped_key": "GS-VOCAB-amazing--occ-5072419e54585f6b",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0080",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0006",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-ancient",
+      "scoped_key": "GS-VOCAB-ancient--occ-c0a73eb82243797c",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0085",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0009",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-th",
+      "scoped_key": "GS-VOCAB-th--occ-10ff53ddc83b06e8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0105",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0138-b0097",
+      "first_page_number": 138,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-castle",
+      "scoped_key": "GS-VOCAB-castle--occ-5ce415789236392e",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0110",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0019",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-coastline",
+      "scoped_key": "GS-VOCAB-coastline--occ-97859c47e20f1e05",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0114",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0022",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-island-country",
+      "scoped_key": "GS-VOCAB-island-country--occ-3363a4ba81ff1bdd",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0128",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0015",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-bamboo-copter",
+      "scoped_key": "GS-VOCAB-bamboo-copter--occ-eb085e352243a800",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0135",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0136-b0043",
+      "first_page_number": 136,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-landscape",
+      "scoped_key": "GS-VOCAB-landscape--occ-f54d753d70080117",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0140",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0127-b0010",
+      "first_page_number": 127,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-local",
+      "scoped_key": "GS-VOCAB-local--occ-92b35ead9d14d8f2",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0147",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0007",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-native",
+      "scoped_key": "GS-VOCAB-native--occ-979783f4c82a60e0",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0158",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0005",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-driverless",
+      "scoped_key": "GS-VOCAB-driverless--occ-3b2e6fc012aa84c4",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0162",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0124-b0033",
+      "first_page_number": 124,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-eco-friendly",
+      "scoped_key": "GS-VOCAB-eco-friendly--occ-d9c480365f82e2b8",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0169",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0118-b0057",
+      "first_page_number": 118,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-sunset",
+      "scoped_key": "GS-VOCAB-sunset--occ-10558880272d255d",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0189",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0127-b0009",
+      "first_page_number": 127,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-hyperloop",
+      "scoped_key": "GS-VOCAB-hyperloop--occ-8e999e4ab2f21159",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0193",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0117-b0011",
+      "first_page_number": 117,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-tattoo",
+      "scoped_key": "GS-VOCAB-tattoo--occ-a9cad35371a3a583",
+      "block_id": "daff8ccacae1a6818a9005ae9-p0141-b0195",
+      "page_number": 141,
+      "first_block_id": "daff8ccacae1a6818a9005ae9-p0128-b0018",
+      "first_page_number": 128,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    }
+  ]
+}

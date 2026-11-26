@@ -1,0 +1,51 @@
+/* QA-only structured answer layout; no global Markdown or unrelated UI changes. */
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown {
+  white-space: normal;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown > :first-child { margin-top: 0; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown > :last-child { margin-bottom: 0; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown p { margin: 0 0 .55em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h1,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h2,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h3,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h4,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h5 {
+  font-size: 1em;
+  font-weight: 700;
+  margin: .75em 0 .35em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown ul,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown ol {
+  padding-left: 1.4em;
+  margin: .35em 0 .65em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown li { margin-bottom: .18em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown .qa-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: .4em 0 .75em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown .qa-md-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 280px;
+  font-size: .93em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown th,
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown td {
+  border: 1px solid var(--border, #d4dfef);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown pre {
+  overflow-x: auto;
+  white-space: pre;
+  padding: .7em;
+  border: 1px solid var(--border, #d4dfef);
+  border-radius: 8px;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown code { font-family: Consolas, monospace; }

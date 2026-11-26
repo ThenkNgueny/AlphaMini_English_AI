@@ -1,0 +1,753 @@
+{
+  "schema_version": "3.0",
+  "status": "LEXICAL_FORMS_LINKED_WORD_SENSE_PENDING",
+  "input_signature": "a351cb83725a3b8424b3b26d05d4da82a8109f08688f5395b7c5412a1edfa6f9",
+  "rdf_sha256": "785a6d498bb32bfb27c15962b9179b4bf723f4bf0a92af3a424816f5558aca04",
+  "rdf_triples": 99558,
+  "graph_uri": "urn:alphamini:kb-v3:lexical-form-links",
+  "shacl_conforms": true,
+  "published_to_production": false,
+  "source_datasets": 16,
+  "cross_graph_lexical_page_links_verified": true,
+  "lexical_grade_book_links_verified": true,
+  "source_sha_inventory": [
+    "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+    "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+    "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+    "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+    "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+    "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+    "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+    "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+    "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+    "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+    "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+    "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+    "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+    "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+    "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+    "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3"
+  ],
+  "excluded_unregistered_preview_sha_inventory": [
+    "8bebda2d8ecde47016cab2eab0cf54eeb5f8419cd4a1493ef2d422fec324b7c1"
+  ],
+  "vocabulary_source_blocks": 10699,
+  "distinct_lexical_forms": 5361,
+  "lexical_evidence_occurrences": 8076,
+  "cross_dataset_shared_forms": 710,
+  "ambiguous_block_evidence_count": 3244,
+  "suppressed_unverified_surface_forms": 3244,
+  "full_word_sense_verified": false,
+  "semantic_sense_unresolved": 2747,
+  "shared_form_preview": [
+    {
+      "form": "74 wordlist",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "78 wordlist",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-9d116addc2d7f578"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-840270e070c001c4",
+        "ds-84d8a62e667c3358",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "a conversation",
+      "datasets": [
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "a farmer",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a horse",
+      "datasets": [
+        "ds-8181c9225c20091d",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a monkey",
+      "datasets": [
+        "ds-16c56ba97ee9c2a2",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a school",
+      "datasets": [
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a talk about",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "a wildlife",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "abbreviations",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-840270e070c001c4",
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 8
+    },
+    {
+      "form": "about",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "about an",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "about the",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "about ways to",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "active",
+      "datasets": [
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "activities",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 7
+    },
+    {
+      "form": "activities for",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "activity",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-481abaf85a3e039a",
+        "ds-84d8a62e667c3358",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 7
+    },
+    {
+      "form": "actor",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-9d116addc2d7f578"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "adj adjective",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-481abaf85a3e039a",
+        "ds-84d8a62e667c3358",
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 8
+    },
+    {
+      "form": "adjective",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "adjectives",
+      "datasets": [
+        "ds-bea36a09084dff46",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "adv adverb",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-481abaf85a3e039a",
+        "ds-84d8a62e667c3358",
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 8
+    },
+    {
+      "form": "advantages",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "advantages and",
+      "datasets": [
+        "ds-84d8a62e667c3358",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "afternoon",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-9d116addc2d7f578",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "agreement",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "although",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "always",
+      "datasets": [
+        "ds-84d8a62e667c3358",
+        "ds-9d116addc2d7f578"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "amazing",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 5
+    },
+    {
+      "form": "an interview",
+      "datasets": [
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "ancient",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "and",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-363b9c046091818d",
+        "ds-481abaf85a3e039a",
+        "ds-4c25ec1073b6ef91",
+        "ds-8181c9225c20091d",
+        "ds-840270e070c001c4",
+        "ds-84d8a62e667c3358",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 28
+    },
+    {
+      "form": "and giving",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "and specific",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 30
+    },
+    {
+      "form": "anh",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-9d116addc2d7f578"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "animal",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "apple",
+      "datasets": [
+        "ds-16c56ba97ee9c2a2",
+        "ds-1d6dbee9a76bcd48",
+        "ds-840270e070c001c4"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "application",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-84d8a62e667c3358",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "are",
+      "datasets": [
+        "ds-2d8172cdcebfc559",
+        "ds-8181c9225c20091d",
+        "ds-9d116addc2d7f578",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "arms",
+      "datasets": [
+        "ds-84d8a62e667c3358",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "around",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-840270e070c001c4",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 5
+    },
+    {
+      "form": "around the",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "art",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-363b9c046091818d"
+      ],
+      "occurrences": 7
+    },
+    {
+      "form": "art room",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-9d116addc2d7f578"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "as",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "asking and answering",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-8181c9225c20091d",
+        "ds-84d8a62e667c3358"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "asking for",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "at",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "at a school",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "at home",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "at noon",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "at school",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "at work",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "australia",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "avoid",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "away",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "b",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-840270e070c001c4"
+      ],
+      "occurrences": 7
+    },
+    {
+      "form": "bamboo",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "bao ve",
+      "datasets": [
+        "ds-840270e070c001c4",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "beach",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-bea36a09084dff46",
+        "ds-eaaaf74bc013a0c4"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "beautiful",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-363b9c046091818d",
+        "ds-bb317b4d66d05bb1",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "because",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-481abaf85a3e039a",
+        "ds-840270e070c001c4",
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 6
+    },
+    {
+      "form": "bed",
+      "datasets": [
+        "ds-363b9c046091818d",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "bedroom",
+      "datasets": [
+        "ds-8181c9225c20091d",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "behind",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 5
+    },
+    {
+      "form": "below",
+      "datasets": [
+        "ds-aff8ccacae1a6818",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "benefits of",
+      "datasets": [
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "between",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 5
+    },
+    {
+      "form": "bien",
+      "datasets": [
+        "ds-84d8a62e667c3358",
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "big",
+      "datasets": [
+        "ds-4c25ec1073b6ef91",
+        "ds-8181c9225c20091d",
+        "ds-bb317b4d66d05bb1"
+      ],
+      "occurrences": 12
+    },
+    {
+      "form": "bike",
+      "datasets": [
+        "ds-16c56ba97ee9c2a2",
+        "ds-2d8172cdcebfc559"
+      ],
+      "occurrences": 7
+    },
+    {
+      "form": "biodiversity",
+      "datasets": [
+        "ds-bea36a09084dff46",
+        "ds-c5d6f203b865e84b"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "book",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-16c56ba97ee9c2a2",
+        "ds-481abaf85a3e039a",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 9
+    },
+    {
+      "form": "book map",
+      "datasets": [
+        "ds-0d20233d637d6d93",
+        "ds-16c56ba97ee9c2a2",
+        "ds-363b9c046091818d",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 4
+    },
+    {
+      "form": "books",
+      "datasets": [
+        "ds-481abaf85a3e039a",
+        "ds-aff8ccacae1a6818"
+      ],
+      "occurrences": 2
+    },
+    {
+      "form": "bread",
+      "datasets": [
+        "ds-1d6dbee9a76bcd48",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 5
+    },
+    {
+      "form": "breakfast",
+      "datasets": [
+        "ds-84d8a62e667c3358",
+        "ds-aff8ccacae1a6818",
+        "ds-bea36a09084dff46"
+      ],
+      "occurrences": 3
+    },
+    {
+      "form": "brother",
+      "datasets": [
+        "ds-2d8172cdcebfc559",
+        "ds-8181c9225c20091d"
+      ],
+      "occurrences": 8
+    }
+  ],
+  "linking_level": "LEXICAL_FORM_ONLY_POS_SENSE_NOT_ASSERTED",
+  "note": "LexicalForm shared does NOT imply owl:sameAs or a shared WordSense."
+}

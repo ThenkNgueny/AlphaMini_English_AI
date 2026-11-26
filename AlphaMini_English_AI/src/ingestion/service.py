@@ -20,7 +20,6 @@ from pathlib import Path
 
 from .canonical_pipeline import InputCanonicalPipeline
 from .models import PipelineResult
-from .ocr_backend import PaddleOcrBackend
 
 ProgressCallback = Callable[[dict], None]
 
@@ -36,11 +35,16 @@ class IngestOptions:
     canonical_root: Path
     pages: list[int] | None = None
     force: bool = False
-    det_model: str = "PP-OCRv5_mobile_det"
-    rec_model: str = "latin_PP-OCRv5_mobile_rec"
+    det_model: str = "PP-OCRv6_medium_det"
+    rec_model: str = "PP-OCRv6_medium_rec"
     model_cache: Path | None = None
     render_scale: float = 2.0
     watermarks: tuple[str, ...] = ()
+
+    # Backend preference: "paddle" (default, PaddleOCR in .venv-ocr) or
+    # "rapidocr". Passed through to build_ocr_backend(); drives which OCR
+    # engine the web upload form actually selects.
+    ocr_backend: str = "paddle"
 
 
 @dataclass(frozen=True)
@@ -85,7 +89,10 @@ class IngestResult:
 
 
 def _build_pipeline(opts: IngestOptions) -> InputCanonicalPipeline:
-    backend = PaddleOcrBackend(
+    from .ocr_backend import build_ocr_backend
+
+    backend = build_ocr_backend(
+        prefer=opts.ocr_backend,
         text_detection_model=opts.det_model,
         text_recognition_model=opts.rec_model,
         model_cache_dir=opts.model_cache,
@@ -98,6 +105,8 @@ def _build_pipeline(opts: IngestOptions) -> InputCanonicalPipeline:
 
 
 def _wrap(raw: PipelineResult, events: list[dict]) -> IngestResult:
+    # ``PipelineResult`` carries no image list — count image blocks in the payload.
+    image_count = sum("Image" in str(b.get("block_type", "")) for b in raw.blocks)
     return IngestResult(
         status=str(raw.book.get("status", "UNKNOWN")),
         cache_hit=bool(raw.cache_hit),
@@ -106,7 +115,7 @@ def _wrap(raw: PipelineResult, events: list[dict]) -> IngestResult:
         selected_pages=list(raw.book.get("selected_pages", [])),
         page_count=len(raw.pages),
         block_count=len(raw.blocks),
-        image_count=len(raw.images),
+        image_count=image_count,
         review_items=list(raw.review_queue),
         canonical_path=raw.run_path,
         progress_events=list(events),

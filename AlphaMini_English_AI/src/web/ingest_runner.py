@@ -15,6 +15,8 @@ Flow:
 """
 from __future__ import annotations
 
+__version__ = "1.2.0"
+
 import json
 import logging
 import sys
@@ -54,10 +56,20 @@ def schedule(
     page_selection_fingerprint: str | None = None,
     pipeline_fingerprint: str | None = None,
     source_sha256: str | None = None,
+    dataset_id: str | None = None,
     working_root: Path | None = None,
     canonical_root: Path | None = None,
 ) -> bool:
     """Spawn a background thread to run ingest. Returns False nếu job đã chạy."""
+    # A job left RUNNING by a process that died would otherwise look
+    # "still in progress" forever.  Reap it before starting a new one so
+    # a retry of the same upload is not blocked by a dead predecessor.
+    try:
+        from . import db as _webdb
+
+        _webdb.reap_orphaned_jobs()
+    except Exception:  # pragma: no cover - reaping must never block a job
+        log.exception("could not reap orphaned jobs before scheduling %s", job_id)
     with _LOCK:
         if job_id in _RUNNING and _RUNNING[job_id].is_alive():
             return False
@@ -65,7 +77,7 @@ def schedule(
             target=_run_job,
             args=(job_id, source_pdf, pages_from, pages_to, ocr_backend,
                   page_selection, page_selection_fingerprint,
-                  pipeline_fingerprint, source_sha256,
+                  pipeline_fingerprint, source_sha256, dataset_id,
                   working_root, canonical_root),
             name=f"ingest-{job_id[:8]}",
             daemon=True,
@@ -83,6 +95,58 @@ def is_running(job_id: str) -> bool:
 
 # --- internal ---
 
+def _progress_event(ev: dict[str, Any]) -> dict[str, Any]:
+    """Normalise a pipeline progress event for the job timeline.
+
+    The ingestion pipeline emits *structured* events::
+
+        {"event": "page_processed", "page_number": 73,
+         "status": "SUCCESS", "classification": "SCAN", "blocks": 36}
+
+    The timeline UI renders ``stage`` + ``message``.  Without a
+    ``message`` the row showed the timestamp and the level but an
+    **empty** text — the operator could see that something happened
+    but not what.  The same applied to the ``resume`` event.
+
+    This function derives the missing parts from the structured payload,
+    so the event stays machine-readable *and* human-readable.  No
+    value is invented: a message is only built from fields the event
+    actually carries.
+    """
+    out = dict(ev)
+    if out.get("message"):
+        return out
+
+    kind = str(out.get("event") or "")
+    if kind == "page_processed":
+        page = out.get("page_number")
+        status = out.get("status")
+        blocks = out.get("blocks")
+        out["stage"] = "PAGE" if status == "SUCCESS" else "PAGE_ERROR"
+        parts = [f"page {page}"]
+        if out.get("classification"):
+            parts.append(str(out["classification"]))
+        if status:
+            parts.append(str(status))
+        if blocks is not None:
+            parts.append(f"blocks={blocks}")
+        out["message"] = " — ".join(parts)
+        return out
+    if kind == "resume":
+        out["stage"] = "RESUME"
+        completed = out.get("completed_pages")
+        out["message"] = (
+            f"tiếp tục từ checkpoint ({completed} trang đã xử lý)"
+            if completed is not None
+            else "tiếp tục từ checkpoint"
+        )
+        return out
+    if kind:
+        out.setdefault("stage", "INFO")
+        out["message"] = kind.replace("_", " ")
+    return out
+
+
 def _run_job(
     job_id: str,
     source_pdf: Path,
@@ -93,8 +157,9 @@ def _run_job(
     page_selection_fingerprint: str | None,
     pipeline_fingerprint: str | None,
     source_sha256: str | None,
-    working_root: Path | None,
-    canonical_root: Path | None,
+    dataset_id: str | None = None,
+    working_root: Path | None = None,
+    canonical_root: Path | None = None,
 ) -> None:
     """Chạy trong thread riêng. Ghi mọi event vào DB + log."""
     from . import db as webdb
@@ -129,7 +194,7 @@ def _run_job(
         )
 
         def _progress(ev: dict[str, Any]) -> None:
-            webdb.append_job_event(job_id, ev)
+            webdb.append_job_event(job_id, _progress_event(ev))
 
         result = run_ingest(
             source=source_pdf,
@@ -207,6 +272,13 @@ def _run_job(
                 filtered_list = all_pages
 
                 book_info = canonical_data.get("book", {})
+                # The canonical payload only carries the stored path (which
+                # contains the SHA).  The KB layer needs the ORIGINAL upload
+                # name to derive the ``ex:sourcePdf`` label, so look it up
+                # from the upload table via the job.
+                source_filename = _original_filename_for_job(job_id)
+                if source_filename:
+                    book_info = {**book_info, "source_filename": source_filename}
                 # Bug 5.4 fix: prefer the *source* page count from the PDF
                 # (book_info["source_page_count"] / "total_pages") so
                 # metadata.json reflects the full PDF, not the partial run.
@@ -232,8 +304,21 @@ def _run_job(
                     book_info={**book_info, "total_pages": total_pages, "source_page_count": total_pages},
                     datasets_root=datasets_root,
                     failed_page_numbers=failed_pages,
+                    # The run record must describe *this* request, not the
+                    # pages the Dataset has accumulated over every earlier
+                    # run.  ``filtered_list`` holds all materialised pages
+                    # (35-40 plus the earlier 67-75), so passing it on
+                    # would make this run claim fifteen pages.
+                    requested_pages=sorted(requested_set),
                 )
                 dataset_written = True
+                # The resolved Dataset identity is recorded on the job, so
+                # a job that fails later (e.g. at the SHACL gate) still
+                # points at the Dataset it was working on.  It is derived
+                # from the source SHA-256 only — the page range never
+                # changes it.
+                if dataset_id_str:
+                    webdb.update_job(job_id, dataset_id=dataset_id_str)
 
                 # Verify dataset is readable
                 ds = read_dataset(dataset_path)
@@ -277,7 +362,10 @@ def _run_job(
 
                 webdb.append_job_event(job_id, {
                     "stage": "DATASET_WRITTEN",
-                    "message": f"dataset={dataset_id_str} pages={sorted(processed)}",
+                    "message": (
+                        f"dataset={dataset_id_str} "
+                        f"pages={sorted(processed_pages)}"
+                    ),
                 })
             except Exception as exc:
                 webdb.append_job_event(job_id, {
@@ -291,7 +379,6 @@ def _run_job(
         webdb.update_job(
             job_id,
             status=web_status,
-            finished=True,
             duration_ms=duration_ms,
             error=err,
         )
@@ -301,8 +388,48 @@ def _run_job(
         # KB failure is re-raised to mark job as FAILED (KB spec item 19).
         if web_status == "SUCCESS" and dataset_written and dataset_path:
             sha = result.source_sha256 or ""
-            _run_kb_pipeline(job_id, dataset_path, sha[:8])
-            # If we get here KB was SUCCESS
+            # All explicitly named Global Success Grades 1-6 use the
+            # one SHA-addressed v3 source graph in the existing main KB.
+            from .new_grade_ingest_v3 import (
+                is_global_success_source, ingest_global_success_into_primary,
+            )
+            original = _original_filename_for_job(job_id) or ""
+            if is_global_success_source(original):
+                webdb.update_job(job_id, status="KB_PROCESSING")
+
+                def _grade6_event(stage: str, message: str) -> None:
+                    webdb.append_job_event(job_id, {
+                        "stage": stage, "message": message,
+                    })
+
+                verified = ingest_global_success_into_primary(
+                    original_filename=original,
+                    stored_pdf=source_pdf,
+                    dataset_dir=dataset_path,
+                    on_progress=_grade6_event,
+                )
+                built = verified["rdf"]
+                webdb.update_job(
+                    job_id,
+                    status="SUCCESS",
+                    fuseki_graph_uri=verified["graph_uri"],
+                    kb_dataset_id=dataset_path.name,
+                    kb_dataset_fingerprint=built["dataset_sha256"],
+                    kb_version="kb-v3-primary",
+                    kb_triple_count=built["rdf_triples"],
+                    kb_last_sync_at=_now_iso(),
+                    kb_shacl_conforms=True,
+                )
+            else:
+                _run_kb_pipeline(job_id, dataset_path, sha[:8])
+
+        # The job is only finished once EVERY stage has completed — the KB
+        # publish is a stage of this job, not a separate one.  Setting
+        # ``finished_at`` before the KB stage would make a worker that
+        # dies mid-publish look "finished", and the orphan reaper (which
+        # only reaps rows with ``finished_at IS NULL``) would never clean
+        # the row up: the job would stay ``KB_PROCESSING`` forever.
+        webdb.update_job(job_id, finished=True)
 
         webdb.update_upload_status(
             _upload_id_for_job(job_id),
@@ -340,120 +467,121 @@ def _run_job(
             pass
 
 
+def _now_iso() -> str:
+    """UTC ISO-8601 timestamp (second precision)."""
+    from datetime import datetime, timezone
+
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _upload_id_for_job(job_id: str) -> int:
     from . import db as webdb
     j = webdb.get_job(job_id)
     return j.upload_id if j else 0
 
 
-def _run_kb_pipeline(job_id: str, dataset_path: Path, sha8: str) -> None:
-    """Phase 11.7: KB pipeline uses dataset.json as input contract (KB spec item 15).
+def _original_filename_for_job(job_id: str) -> str | None:
+    """Original upload file name of the job (e.g. ``book.pdf``).
 
-    Input: dataset.json (not blocks.jsonl)
-    Dataset JSON is the single source — not canonical, not PDF, not raw extraction.
-
-    Status flow: KB_PROCESSING → SUCCESS/FAILED
-    Fuseki is verified after upload (KB spec item 18).
+    The stored path contains only the SHA, so the original name — which
+    carries the series / grade / tap information the KB layer needs to
+    derive the ``ex:sourcePdf`` label — is read from the upload table.
     """
     from . import db as webdb
-    from src.kb.fuseki_client import FusekiClient
-    from src.kb.pipeline import run_pipeline
-
-    if not sha8:
-        log.warning("job %s: empty sha, skip KB pipeline", job_id[:8])
-        return
-
-    dataset_json = dataset_path / "dataset.json"
-    if not dataset_json.is_file():
-        log.warning("job %s: dataset.json missing at %s", job_id[:8], dataset_json)
-        return
-
-    # Read dataset.json and extract blocks
     try:
-        with open(dataset_json, encoding="utf-8") as f:
-            dataset_data = json.load(f)
-    except Exception as exc:
-        log.warning("job %s: cannot read dataset.json: %s", job_id[:8], exc)
-        return
+        job = webdb.get_job(job_id)
+        if not job:
+            return None
+        upload = webdb.get_upload(job.upload_id)
+        if not upload:
+            return None
+        return upload.filename
+    except Exception:  # pragma: no cover - metadata lookup must not break ingest
+        return None
 
-    pages = dataset_data.get("pages", [])
-    if not pages:
-        log.warning("job %s: dataset.json has no pages", job_id[:8])
-        return
 
-    # Extract blocks from all dataset pages
-    blocks = []
-    for page in pages:
-        page_num = page.get("page_number")
-        for block in page.get("blocks", []):
-            block["source_page"] = page_num
-            blocks.append(block)
+def _run_kb_pipeline(job_id: str, dataset_path: Path, sha8: str) -> None:
+    """Phase 11.7: publish the Dataset into its Fuseki named graph.
 
-    if not blocks:
-        log.warning("job %s: no blocks in dataset", job_id[:8])
-        return
+    Input: ``dataset.json`` (not ``blocks.jsonl``) — the Dataset is the
+    single source of truth.
 
-    graph_uri = f"urn:alphamini:web:{sha8}"
+    The whole stage logic lives in :mod:`src.kb.sync_service` so it can
+    be tested without the web layer.  This function only translates the
+    outcome into job status + progress events.
 
-    # Update job status: KB_PROCESSING
+    Contract:
+    * A KB failure marks the job ``FAILED`` — it is never swallowed.
+    * ``fuseki_graph_uri`` is written **only** after the read-back
+      verification passed, so the field never points at an empty graph.
+    * The named graph is derived from the Dataset content fingerprint, so
+      a re-ingest of unchanged content is a no-op and a content change
+      produces a fresh graph instead of duplicate triples.
+    """
+    from . import db as webdb
+    from src.kb.sync_service import sync_dataset_to_kb
+    from src.kb.sync_state import Stage
+
     webdb.update_job(job_id, status="KB_PROCESSING")
     webdb.append_job_event(job_id, {
         "stage": "KB_PROCESSING",
-        "message": f"KB pipeline started, graph={graph_uri}, blocks={len(blocks)}",
+        "message": f"KB pipeline started, dataset={dataset_path.name}",
     })
 
-    try:
-        fc = FusekiClient()
-        if not fc.ping():
-            log.warning("job %s: Fuseki offline, skip KB upload", job_id[:8])
-            webdb.append_job_event(job_id, {
-                "stage": "KB_PROCESSING",
-                "message": "fuseki offline",
-            })
-            return
+    def _on_stage(stage, status, detail):
+        webdb.append_job_event(job_id, {
+            "stage": status.upper(),
+            "message": f"{stage.value} {detail}" if detail else stage.value,
+        })
 
-        # Idempotent: drop graph cũ trước khi upload mới (cùng SHA → cùng graph).
-        try:
-            fc.drop_named_graph(graph_uri)
-        except Exception:
-            pass  # graph chưa tồn tại cũng OK
+    result = sync_dataset_to_kb(
+        dataset_path,
+        # SHACL is a gate, not a warning: a graph that violates a shape
+        # must not be published.
+        run_shacl=True,
+        on_stage=_on_stage,
+    )
 
-        res = run_pipeline(
-            blocks,  # list[dict] from dataset.json — not blocks.jsonl path
-            fuseki=fc,
-            graph_uri=graph_uri,
-            dry_run=False,
-            run_shacl=False,
-            pdf_label=dataset_data.get("source_filename"),
+    if not result.ok:
+        webdb.append_job_event(job_id, {
+            "stage": "KB_PROCESSING",
+            "message": f"error at {result.stage.value}: {result.error}",
+        })
+        # Surface the failing stage in the job error so the operator can
+        # see *where* the pipeline stopped.
+        webdb.update_job(job_id, error=f"kb_{result.stage.value.lower()}: {result.error}")
+        raise RuntimeError(
+            f"kb pipeline failed at {result.stage.value}: {result.error}"
         )
-        triples = len(res.get("graph") or [])
-        entities = len(res.get("entities") or [])
-        nodes = len(res.get("nodes") or [])
 
-        # Verify Fuseki data after upload (KB spec item 18)
-        fuseki_verified = False
-        try:
-            query = "ASK WHERE { ?s ?p ?o }"
-            result = fc.query(query)
-            fuseki_verified = isinstance(result, dict) and result.get("boolean", False)
-        except Exception as e:
-            log.warning("job %s: Fuseki verification failed: %s", job_id[:8], e)
+    # The final event is written **before** the job is marked SUCCESS.
+    # A consumer that polls the job (the web UI, the E2E harness) stops
+    # waiting as soon as it sees SUCCESS, so an event appended after
+    # that point would never be observed — the job would look
+    # successful but its last stage would be missing.
+    webdb.append_job_event(job_id, {
+        "stage": "KB_READY",
+        "message": (
+            f"graph={result.graph_uri} triples={result.triple_count} "
+            f"nodes={result.node_count} entities={result.entity_count} "
+            f"verified={result.verified} skipped={result.skipped}"
+        ),
+    })
 
-        webdb.update_job(job_id, fuseki_graph_uri=graph_uri, status="SUCCESS")
-        webdb.append_job_event(job_id, {
-            "stage": "KB_PROCESSING",
-            "message": (
-                f"KB done graph={graph_uri} triples={triples} "
-                f"nodes={nodes} entities={entities} fuseki_verified={fuseki_verified}"
-            ),
-        })
-    except Exception as exc:  # noqa: BLE001
-        log.warning("job %s: KB pipeline failed: %s", job_id[:8], exc)
-        webdb.append_job_event(job_id, {
-            "stage": "KB_PROCESSING",
-            "message": f"error: {type(exc).__name__}: {exc}",
-        })
-        raise  # Re-raise so _run_job catches it as FAILED
+    # Verified: the graph exists in Fuseki with the expected triple count.
+    webdb.update_job(
+        job_id,
+        fuseki_graph_uri=result.graph_uri,
+        status="SUCCESS",
+        kb_dataset_id=dataset_path.name,
+        kb_dataset_fingerprint=result.dataset_fingerprint,
+        kb_version=result.kb_version,
+        kb_triple_count=result.triple_count,
+        kb_last_sync_at=_now_iso(),
+    )
+    if result.shacl_conforms is not None:
+        # Only record the validation outcome when SHACL actually ran.
+        webdb.update_job(job_id, kb_shacl_conforms=bool(result.shacl_conforms))
 
 
 def _map_ocr_backend(name: str) -> str:

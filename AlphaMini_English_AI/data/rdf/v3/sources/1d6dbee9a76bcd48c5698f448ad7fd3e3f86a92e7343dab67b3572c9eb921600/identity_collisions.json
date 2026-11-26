@@ -1,0 +1,2379 @@
+{
+  "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+  "dataset_sha256": "e4906332c299929b278a785de71a91ac978f2adb0448554859ea820ed1e3e79d",
+  "mapping_builder_sha256": "528ff5f703df949b688e6ed21b4eff07433dae196aa26142fe1afc36af4cb71a",
+  "collision_count": 237,
+  "unknown_count": 45,
+  "collisions": [
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-you-have-at-the-party",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-you-have-at-the-party--occ-eee98d0ae56b579f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0076",
+      "page_number": 5,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0067",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-questions-about-the",
+      "scoped_key": "GS-VOCAB-questions-about-the--occ-4bed5cd3b82d91c1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0013",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0102",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-questions-about-the",
+      "scoped_key": "GS-VOCAB-questions-about-the--occ-8981f7af33849444",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0036",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0102",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-he-she",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-he-she--occ-e17cdcb98c475e69",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0049",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0095",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-questions-about",
+      "scoped_key": "GS-VOCAB-questions-about--occ-1886b88d45d10d59",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0082",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0037",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-questions-about",
+      "scoped_key": "GS-VOCAB-questions-about--occ-1a5dd1bb94e08080",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0104",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0037",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-asking-and-answering",
+      "scoped_key": "GS-VOCAB-asking-and-answering--occ-76a22e0841d556aa",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0116",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0075",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-questions-about-what",
+      "scoped_key": "GS-VOCAB-questions-about-what--occ-ea93f358f1057001",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0119",
+      "page_number": 6,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0064",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-did-you",
+      "scoped_key": "GS-GRAMMAR-POINT-did-you--occ-94dcdbc9038c5305",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0029",
+      "page_number": 7,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0019",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-9218007e0408fb68",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0003",
+      "page_number": 9,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-e2376ccb114da04c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0017",
+      "page_number": 9,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-do-in",
+      "scoped_key": "GS-INSTRUCTION-do-in--occ-cdbcab65ae8efb3a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0021",
+      "page_number": 9,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0022",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-when-did-you-go-to-london",
+      "scoped_key": "GS-GRAMMAR-POINT-when-did-you-go-to-london--occ-80869d26e6469167",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0015",
+      "page_number": 11,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0003",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-we-went-there-last-summer",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-we-went-there-last-summer--occ-848a0a6cb66d9af8",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0016",
+      "page_number": 11,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0010",
+      "first_page_number": 9,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-ca8fffa15517d060",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0005",
+      "page_number": 13,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-01ecb3a2fafe46fb",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0018",
+      "page_number": 13,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-yes-i-will",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-yes-i-will--occ-d2d7a65e7f7b5937",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0022",
+      "page_number": 13,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0038",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-for-tet",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-for-tet--occ-7719858089da7291",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0033",
+      "page_number": 13,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0021",
+      "first_page_number": 13,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-57fdb8f3be969be1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0003",
+      "page_number": 14,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-85a76bad5e407a60",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0006",
+      "page_number": 14,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0005",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-for-tet",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-for-tet--occ-b110e1ad79bbee2a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0015",
+      "page_number": 14,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0021",
+      "first_page_number": 13,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-for-tet",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-for-tet--occ-d707fda2038769ad",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0016",
+      "page_number": 14,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0021",
+      "first_page_number": 13,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-b704ef174aa4b24b",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0003",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet--occ-eac8a9de6339c287",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0006",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0047",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-aaff04962403b2de",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0013",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet--occ-3d9aba36eab656b0",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0015",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0047",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-for-tet",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-for-tet--occ-be20c3d565952398",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0025",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0021",
+      "first_page_number": 13,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet--occ-0bc89c437cf36a77",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0026",
+      "page_number": 15,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0047",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-077e516bd65dd069",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0005",
+      "page_number": 16,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-0efc81e3f6ac4c66",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0021",
+      "page_number": 16,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word",
+      "scoped_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word--occ-c40746b37c7687ad",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0017-b0007",
+      "page_number": 17,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0006",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-CHANT-lets-chant",
+      "scoped_key": "GS-CHANT-lets-chant--occ-adfbf73a12f1600d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0017-b0013",
+      "page_number": 17,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0013",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-353356a72ca00b8b",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0019-b0005",
+      "page_number": 19,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-what-will-you-do",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-what-will-you-do--occ-2d00169870fc5a8f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0019-b0035",
+      "page_number": 19,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0019-b0020",
+      "first_page_number": 19,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-d99328f175329045",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0007",
+      "page_number": 20,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-teachers-day",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-teachers-day--occ-b4b2f270ed2f91ea",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0011",
+      "page_number": 20,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0019-b0041",
+      "first_page_number": 19,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-yes-we-will-yes-we-will",
+      "scoped_key": "GS-DIALOGUE-yes-we-will-yes-we-will--occ-bf2688b4a22346bd",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0036",
+      "page_number": 20,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0033",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-ccfcc4e0645c2470",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0003",
+      "page_number": 21,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-48f6be7f30156d9a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0018",
+      "page_number": 21,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-food-drinks-will-you-have-at-the-party",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-food-drinks-will-you-have-at-the-party--occ-0f8cb84009e74901",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0032",
+      "page_number": 21,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0022",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-tick",
+      "scoped_key": "GS-INSTRUCTION-listen-and-tick--occ-f00fbf3b385c96e7",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0022-b0002",
+      "page_number": 22,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0001",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-3da45b216cbdf0af",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0022-b0003",
+      "page_number": 22,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-16d32efcede9fe05",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0022-b0005",
+      "page_number": 22,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0005",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-a10112bee943f784",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0022-b0008",
+      "page_number": 22,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-de5a74d9576f007a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0022-b0024",
+      "page_number": 22,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-drinks-will-you-have-at-the-party",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-drinks-will-you-have-at-the-party--occ-cfd8b77e09305707",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0023-b0004",
+      "page_number": 23,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0005",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word",
+      "scoped_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word--occ-00646c98cfbf0999",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0023-b0006",
+      "page_number": 23,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0006",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-CHANT-lets-chant",
+      "scoped_key": "GS-CHANT-lets-chant--occ-fb251e34b6f008ac",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0023-b0013",
+      "page_number": 23,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0013",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-answer",
+      "scoped_key": "GS-INSTRUCTION-read-and-answer--occ-a5d1cc9b049d21d1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0024-b0002",
+      "page_number": 24,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0002",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-c58648ec5770de24",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0024-b0016",
+      "page_number": 24,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-f6ea21566278e8f1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0025-b0018",
+      "page_number": 25,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-stay-healthy",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-stay-healthy--occ-d2295e2144cae166",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0025-b0031",
+      "page_number": 25,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0091",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-match",
+      "scoped_key": "GS-INSTRUCTION-listen-and-match--occ-f9bba1636df4d3b3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0026-b0001",
+      "page_number": 26,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0002",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-c4a7f65ac97c5552",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0026-b0006",
+      "page_number": 26,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-5459dbf3db5e34fe",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0027-b0003",
+      "page_number": 27,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-31417f38caa0a2ae",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0027-b0013",
+      "page_number": 27,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-stay-healthy",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-stay-healthy--occ-c96c3edeac604c36",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0027-b0056",
+      "page_number": 27,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0091",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-301e4c8b69117a59",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0028-b0016",
+      "page_number": 28,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-regularly",
+      "scoped_key": "GS-DIALOGUE-regularly--occ-dbdc2b1d31b556d4",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0028-b0043",
+      "page_number": 28,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0026-b0012",
+      "first_page_number": 26,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-a355ddb9c2dd221d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0028-b0044",
+      "page_number": 28,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word",
+      "scoped_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word--occ-489fa15663da528c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0029-b0007",
+      "page_number": 29,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0006",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-CHANT-lets-chant",
+      "scoped_key": "GS-CHANT-lets-chant--occ-ebec19ab1e9c1fc8",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0029-b0014",
+      "page_number": 29,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0013",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-circle",
+      "scoped_key": "GS-INSTRUCTION-read-and-circle--occ-6ed93ecbb0c3f1b9",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0030-b0002",
+      "page_number": 30,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0011",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-d11bb3eb354c2d65",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0030-b0029",
+      "page_number": 30,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-eb087faa30347b43",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0005",
+      "page_number": 31,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-fe2de53333eca39c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0013",
+      "page_number": 31,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-05d5d44fc281c057",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0016",
+      "page_number": 31,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-0010ac616ed303b6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0027",
+      "page_number": 31,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-number",
+      "scoped_key": "GS-INSTRUCTION-listen-and-number--occ-a5504157df7fef78",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0032-b0002",
+      "page_number": 32,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0002",
+      "first_page_number": 16,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-4538660d415fb03c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0032-b0009",
+      "page_number": 32,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-bc1771a919a5162f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0033-b0003",
+      "page_number": 33,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-18667d8040bc5628",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0033-b0014",
+      "page_number": 33,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-caf0533a0ca98975",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0033-b0027",
+      "page_number": 33,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-tick",
+      "scoped_key": "GS-INSTRUCTION-listen-and-tick--occ-15e5581a1b54dd94",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0034-b0001",
+      "page_number": 34,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0001",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-ea75cf6f27d29a6f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0034-b0002",
+      "page_number": 34,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-302e2c617cf1431f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0034-b0005",
+      "page_number": 34,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0005",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-ebfbbaf181081dd0",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0034-b0009",
+      "page_number": 34,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-be4fbe26d2df3ac2",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0034-b0025",
+      "page_number": 34,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-ac73615f777c92b7",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0003",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-should-i-do",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-should-i-do--occ-5f68148629bcec2e",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0004",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0122",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word",
+      "scoped_key": "GS-INSTRUCTION-listen-and-underline-one-more-stressed-word--occ-4c1d5f1b7caa4353",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0006",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0006",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-then-repeat",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-then-repeat--occ-e76cbde6d218567f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0007",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0007",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-b39cce24e164e7e6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0013",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-have-toothache",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-have-toothache--occ-b7caf2c2c825bdb2",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0014",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0033-b0011",
+      "first_page_number": 33,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-should-i-do",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-should-i-do--occ-1f399c674146660c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0015",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0122",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-whats-the-matter",
+      "scoped_key": "GS-SENTENCE-PATTERN-whats-the-matter--occ-bc5129b54ba6904d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0018",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0007",
+      "first_page_number": 31,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-should-i-do",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-should-i-do--occ-0051a70e38259df8",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0035-b0020",
+      "page_number": 35,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0122",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-toothache",
+      "scoped_key": "GS-VOCAB-toothache--occ-57eb5a7fe5b323cd",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0036-b0007",
+      "page_number": 36,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0018",
+      "first_page_number": 31,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-08d57fa4af5bca4e",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0036-b0038",
+      "page_number": 36,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-e9cddf653fa0a66f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0037-b0020",
+      "page_number": 37,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-48757b9e51b58d74",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0037-b0024",
+      "page_number": 37,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0006",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-f1e417f8c2cb7989",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0037-b0026",
+      "page_number": 37,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0007",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-will-you-go-at-tet--occ-382b05b8a05e11a6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0037-b0027",
+      "page_number": 37,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0047",
+      "first_page_number": 5,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-match",
+      "scoped_key": "GS-INSTRUCTION-read-and-match--occ-5cf43f6e1bc498e3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0038-b0002",
+      "page_number": 38,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0036-b0002",
+      "first_page_number": 36,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-f1d7ceaabe50fa6c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0038-b0032",
+      "page_number": 38,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-GRAMMAR-POINT-what-did-you-do-there",
+      "scoped_key": "GS-GRAMMAR-POINT-what-did-you-do-there--occ-9a0aa832bc1bc8a5",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0038-b0037",
+      "page_number": 38,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0017",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-and-write",
+      "scoped_key": "GS-INSTRUCTION-look-and-write--occ-dbd81fca0b89b9f3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0039-b0011",
+      "page_number": 39,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0018-b0031",
+      "first_page_number": 18,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-seasons-and-the-weather",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-seasons-and-the-weather--occ-07ba6b0a35654c84",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0003",
+      "page_number": 41,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0007",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-ba7112ad77dfc711",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0006",
+      "page_number": 41,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-3685a2ccb248d59d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0014",
+      "page_number": 41,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-hows-the-weather-in-ha-noi-in",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-hows-the-weather-in-ha-noi-in--occ-a683bbb72f200eae",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0029",
+      "page_number": 41,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0018",
+      "first_page_number": 41,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-number",
+      "scoped_key": "GS-INSTRUCTION-listen-and-number--occ-3fff26a1685163d2",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0042-b0002",
+      "page_number": 42,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0002",
+      "first_page_number": 16,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-b7f9660f05900942",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0042-b0004",
+      "page_number": 42,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-x",
+      "scoped_key": "GS-DIALOGUE-x--occ-5c3f4b612cc5efbc",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0042-b0018",
+      "page_number": 42,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0023",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-186de12bf70653cf",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0043-b0003",
+      "page_number": 43,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-b8d42bb0eab0e9f2",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0043-b0011",
+      "page_number": 43,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-hows-the-weather-in-ha-noi-in",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-hows-the-weather-in-ha-noi-in--occ-10472a880d474450",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0043-b0026",
+      "page_number": 43,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0041-b0018",
+      "first_page_number": 41,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-9633e82de42f0a25",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0044-b0016",
+      "page_number": 44,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-and-snowy",
+      "scoped_key": "GS-DIALOGUE-and-snowy--occ-25e6663036bc921f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0044-b0026",
+      "page_number": 44,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0042-b0016",
+      "first_page_number": 42,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-8b2b6c261185de8f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0044-b0035",
+      "page_number": 44,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-its-cloudy-in-autumn",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-its-cloudy-in-autumn--occ-131dfa9bfdfac737",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0045-b0003",
+      "page_number": 45,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0012",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-wear-jeans-in-winter",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-wear-jeans-in-winter--occ-38bbb37e2c25f164",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0045-b0004",
+      "page_number": 45,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0017",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-wear-a-jumper",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-wear-a-jumper--occ-79c5856981b6ac93",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0045-b0018",
+      "page_number": 45,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0043-b0008",
+      "first_page_number": 43,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-e5a9ddc731c4aae6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0046-b0002",
+      "page_number": 46,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-88a8eddeb38b8c5d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0046-b0029",
+      "page_number": 46,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-e4b953978c568c0f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0047-b0005",
+      "page_number": 47,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-1c7b3711009ddceb",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0047-b0016",
+      "page_number": 47,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-circle",
+      "scoped_key": "GS-INSTRUCTION-listen-and-circle--occ-e018f5f03e1495d5",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0048-b0002",
+      "page_number": 48,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0028-b0002",
+      "first_page_number": 28,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-ea048c8367420baf",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0048-b0016",
+      "page_number": 48,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-x",
+      "scoped_key": "GS-DIALOGUE-x--occ-5069a1616394d58d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0048-b0034",
+      "page_number": 48,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0023",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-9b29b5f0cd5070a5",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0048-b0039",
+      "page_number": 48,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-b2ca30a486ffb839",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0049-b0002",
+      "page_number": 49,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-4529a033b34d8644",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0049-b0010",
+      "page_number": 49,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-who-are-the-main-characters-in-the-story",
+      "scoped_key": "GS-SENTENCE-PATTERN-who-are-the-main-characters-in-the-story--occ-1c7f1579a2ca6b99",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0049-b0022",
+      "page_number": 49,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0047-b0028",
+      "first_page_number": 47,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-5d49cb6440a0e179",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0050-b0021",
+      "page_number": 50,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-listen-complete-and-sing",
+      "scoped_key": "GS-DIALOGUE-listen-complete-and-sing--occ-35e3e5f875c0f9bd",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0050-b0035",
+      "page_number": 50,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0030",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-is-this-your-storybook",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-is-this-your-storybook--occ-794e11b26b7ea497",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0003",
+      "page_number": 51,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0035",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-do-you-like-snow-white",
+      "scoped_key": "GS-INSTRUCTION-do-you-like-snow-white--occ-adcb7c53e2897290",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0014",
+      "page_number": 51,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0049-b0003",
+      "first_page_number": 49,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-tick-true-or-false",
+      "scoped_key": "GS-INSTRUCTION-read-and-tick-true-or-false--occ-93fd92c8d83b0107",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0052-b0002",
+      "page_number": 52,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0038-b0016",
+      "first_page_number": 38,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-bb4d064844ebc916",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0052-b0019",
+      "page_number": 52,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-a08ac5091492f04e",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0005",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-is-it-time-for-a-trip",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-is-it-time-for-a-trip--occ-d377264c3e50377d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0006",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0060",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-want-to-visit",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-want-to-visit--occ-f0feeb1ef056e6b1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0010",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0067",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-29b715f5be8bf77c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0016",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit--occ-3c5cc3040b04f838",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0019",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0007",
+      "first_page_number": 53,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-want-to-visit",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-want-to-visit--occ-c93c8c92b818f0ca",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0020",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0067",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit--occ-992478db36679a21",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0028",
+      "page_number": 53,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0007",
+      "first_page_number": 53,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-number",
+      "scoped_key": "GS-INSTRUCTION-listen-and-number--occ-c8e79fa5b91cc552",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0054-b0002",
+      "page_number": 54,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0002",
+      "first_page_number": 16,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-ha-noi-opera-house",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-ha-noi-opera-house--occ-51c12f4f78f20e83",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0054-b0006",
+      "page_number": 54,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0021",
+      "first_page_number": 53,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-ngo-mon-square",
+      "scoped_key": "GS-VOCAB-ngo-mon-square--occ-25fff364f180747d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0054-b0007",
+      "page_number": 54,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0070",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-sing",
+      "scoped_key": "GS-DIALOGUE-lets-sing--occ-bbd972b70c58323b",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0054-b0032",
+      "page_number": 54,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0027",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-8cc8d1ede557962c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0055-b0003",
+      "page_number": 55,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-hoan-kiem-lake",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-hoan-kiem-lake--occ-ee11b927657a57a6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0055-b0014",
+      "page_number": 55,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0013",
+      "first_page_number": 53,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-044c6ebdd699c8ec",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0055-b0018",
+      "page_number": 55,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-you-can-get-there",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-you-can-get-there--occ-8e04c8184094fe64",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0055-b0025",
+      "page_number": 55,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0072",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-do-you-want-to-visit--occ-dc7eba20f1666d04",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0055-b0033",
+      "page_number": 55,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0053-b0007",
+      "first_page_number": 53,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-tick-or-cross",
+      "scoped_key": "GS-INSTRUCTION-listen-and-tick-or-cross--occ-13a162824d17142f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0001",
+      "page_number": 56,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0002",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-31e35ef95e1cd329",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0003",
+      "page_number": 56,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-2870e25a46644070",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0004",
+      "page_number": 56,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0005",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-31a97af5795b2961",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0006",
+      "page_number": 56,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-16291e8cefd757eb",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0022",
+      "page_number": 56,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-is-it-far-from-here",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-is-it-far-from-here--occ-f4f05e68eec68c87",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0057-b0005",
+      "page_number": 57,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0065",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio",
+      "scoped_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio--occ-d20baa8652440297",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0057-b0007",
+      "page_number": 57,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0006",
+      "first_page_number": 51,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-yes-i-do-yes-i-do",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-yes-i-do-yes-i-do--occ-5e1181e36fc6bc47",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0057-b0021",
+      "page_number": 57,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0015",
+      "first_page_number": 51,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-answer",
+      "scoped_key": "GS-INSTRUCTION-read-and-answer--occ-a0509c9989006e10",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0058-b0001",
+      "page_number": 58,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0002",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-d80f645fab8fb9a0",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0058-b0017",
+      "page_number": 58,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-e4b391c9357d995f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0005",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-cdf12333b374798a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0018",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of--occ-4a9db7f8e3b96402",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0020",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0009",
+      "first_page_number": 59,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-i-think-its-theyre",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-i-think-its-theyre--occ-3ef2d4cb6798af44",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0025",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0083",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-VOCAB-beautiful",
+      "scoped_key": "GS-VOCAB-beautiful--occ-c8ac6959e2bad5ca",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0030",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0080",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-fantastic",
+      "scoped_key": "GS-VOCAB-fantastic--occ-dda2e141be9cd260",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0031",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0084",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of--occ-e47a64231a580796",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0032",
+      "page_number": 59,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0009",
+      "first_page_number": 59,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-circle",
+      "scoped_key": "GS-INSTRUCTION-listen-and-circle--occ-0d7ca7860f06bcd3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0060-b0002",
+      "page_number": 60,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0028-b0002",
+      "first_page_number": 28,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-d613202c764744e7",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0060-b0016",
+      "page_number": 60,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-sing",
+      "scoped_key": "GS-DIALOGUE-lets-sing--occ-2ba1642d7fd754f4",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0060-b0036",
+      "page_number": 60,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0027",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-871d32c95160e907",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0003",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-yes-please",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-yes-please--occ-378fc4e88167483e",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0012",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0016",
+      "first_page_number": 21,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-44bfb9127d9692bd",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0015",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-its-about-kilometres",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-its-about-kilometres--occ-c72091c130ba4b15",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0029",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0095",
+      "first_page_number": 6,
+      "decision": "NO_MATCH",
+      "reason": "different_unit"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-what-do-you-think-of--occ-dea460d7e62b45ce",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0041",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0009",
+      "first_page_number": 59,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-how-far-is-it-from",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-how-far-is-it-from--occ-cfbd927c08bb0875",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0043",
+      "page_number": 61,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0061-b0020",
+      "first_page_number": 61,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-3467b8b0b7358b2c",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0062-b0019",
+      "page_number": 62,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-6",
+      "scoped_key": "GS-DIALOGUE-6--occ-c5ee52a77b1d5312",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0062-b0039",
+      "page_number": 62,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0056-b0021",
+      "first_page_number": 56,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-74081739f0ef998f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0062-b0040",
+      "page_number": 62,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio",
+      "scoped_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio--occ-4773d6ddcd572fa3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0063-b0005",
+      "page_number": 63,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0006",
+      "first_page_number": 51,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-4feda33214ebeafb",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0064-b0002",
+      "page_number": 64,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-5",
+      "scoped_key": "GS-DIALOGUE-5--occ-9806b764434e9758",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0064-b0016",
+      "page_number": 64,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0011",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-0b67db7d0d67c889",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0007",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-rack",
+      "scoped_key": "GS-VOCAB-rack--occ-1b9e17bd46e26dc5",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0008",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0015-b0004",
+      "first_page_number": 15,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-95d9a37fdca3b4e6",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0021",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer--occ-8725c736cab17891",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0023",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0010",
+      "first_page_number": 65,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-dam-sen-aquarium",
+      "scoped_key": "GS-VOCAB-dam-sen-aquarium--occ-b7ce25c37fb5b2fa",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0031",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0102",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer--occ-dd15b93471e7a53d",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0032",
+      "page_number": 65,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0010",
+      "first_page_number": 65,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-and-number",
+      "scoped_key": "GS-INSTRUCTION-listen-and-number--occ-784c61374041c9cc",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0066-b0001",
+      "page_number": 66,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0016-b0002",
+      "first_page_number": 16,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-acd0d7f362bed649",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0066-b0004",
+      "page_number": 66,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-look-listen-and-repeat",
+      "scoped_key": "GS-INSTRUCTION-look-listen-and-repeat--occ-2f9fc7edab81e675",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0003",
+      "page_number": 67,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0005",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-listen-point-and-say",
+      "scoped_key": "GS-INSTRUCTION-listen-point-and-say--occ-30745fe74dc67095",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0015",
+      "page_number": 67,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0016",
+      "first_page_number": 7,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-where-are-you-going-to-visit-this-summer--occ-e364d92a4aeae444",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0028",
+      "page_number": 67,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0010",
+      "first_page_number": 65,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer--occ-c0893af9a10d470a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0029",
+      "page_number": 67,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0018",
+      "first_page_number": 67,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-complete",
+      "scoped_key": "GS-INSTRUCTION-read-and-complete--occ-3338ac339be9f738",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0068-b0015",
+      "page_number": 68,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0014-b0010",
+      "first_page_number": 14,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-x",
+      "scoped_key": "GS-DIALOGUE-x--occ-243972ca1a1d9f9a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0068-b0027",
+      "page_number": 68,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0020-b0023",
+      "first_page_number": 20,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-DIALOGUE-lets-play",
+      "scoped_key": "GS-DIALOGUE-lets-play--occ-af49463201acc21f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0068-b0029",
+      "page_number": 68,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0010-b0031",
+      "first_page_number": 10,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer--occ-b2e32716aeee5918",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0069-b0004",
+      "page_number": 69,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0018",
+      "first_page_number": 67,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio",
+      "scoped_key": "GS-PRONUNCIATION-NOTE-listen-and-repeat-pay-attention-to-the-intonatio--occ-5721d727b18dc271",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0069-b0006",
+      "page_number": 69,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0051-b0006",
+      "first_page_number": 51,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-CHANT-lets-chant",
+      "scoped_key": "GS-CHANT-lets-chant--occ-44a623f3b0b2261b",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0069-b0013",
+      "page_number": 69,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0011-b0013",
+      "first_page_number": 11,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer--occ-56b6b459c13dbb84",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0069-b0018",
+      "page_number": 69,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0018",
+      "first_page_number": 67,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer",
+      "scoped_key": "GS-SENTENCE-PATTERN-what-are-you-going-to-do-this-summer--occ-5de8423ddfad6d38",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0069-b0020",
+      "page_number": 69,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0067-b0018",
+      "first_page_number": 67,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-tick-true-or-false",
+      "scoped_key": "GS-INSTRUCTION-read-and-tick-true-or-false--occ-ea8b7c56b42ec444",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0070-b0002",
+      "page_number": 70,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0038-b0016",
+      "first_page_number": 38,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-57cc0e616f524d71",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0070-b0018",
+      "page_number": 70,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-ask-and-answer",
+      "scoped_key": "GS-INSTRUCTION-ask-and-answer--occ-c5f85cac0a6e9f64",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0071-b0021",
+      "page_number": 71,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0037-b0019",
+      "first_page_number": 37,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-read-and-match",
+      "scoped_key": "GS-INSTRUCTION-read-and-match--occ-0951af22878bf486",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0072-b0002",
+      "page_number": 72,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0036-b0002",
+      "first_page_number": 36,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXAMPLE-SENTENCE-in-the-story",
+      "scoped_key": "GS-EXAMPLE-SENTENCE-in-the-story--occ-f7eb0d63eb896e96",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0072-b0007",
+      "page_number": 72,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0047-b0020",
+      "first_page_number": 47,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-lets-write",
+      "scoped_key": "GS-INSTRUCTION-lets-write--occ-a554a84650e4b9ae",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0072-b0047",
+      "page_number": 72,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0012-b0015",
+      "first_page_number": 12,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-1",
+      "scoped_key": "GS-EXERCISE-1--occ-af9632006c80de79",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0073-b0005",
+      "page_number": 73,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0004",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-2",
+      "scoped_key": "GS-EXERCISE-2--occ-a6a6bef84ac63251",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0073-b0006",
+      "page_number": 73,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0005",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-3",
+      "scoped_key": "GS-EXERCISE-3--occ-f618efacd72eab29",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0073-b0019",
+      "page_number": 73,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0006",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-EXERCISE-4",
+      "scoped_key": "GS-EXERCISE-4--occ-8ce2568c2f6b0df7",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0073-b0020",
+      "page_number": 73,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0007",
+      "first_page_number": 8,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-INSTRUCTION-write-and-say",
+      "scoped_key": "GS-INSTRUCTION-write-and-say--occ-7c20feda1aaddaf1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0074-b0034",
+      "page_number": 74,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0040-b0014",
+      "first_page_number": 40,
+      "decision": "NO_MATCH",
+      "reason": "different_structural_container"
+    },
+    {
+      "candidate_key": "GS-VOCAB-ant",
+      "scoped_key": "GS-VOCAB-ant--occ-279b62872f303fd0",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0043",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0034",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-apple-juice",
+      "scoped_key": "GS-VOCAB-apple-juice--occ-ae785f069339eed8",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0049",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0029",
+      "first_page_number": 21,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-exciting",
+      "scoped_key": "GS-VOCAB-exciting--occ-f2a635d91990f07a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0068",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0059-b0024",
+      "first_page_number": 59,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-autumn",
+      "scoped_key": "GS-VOCAB-autumn--occ-713972e7fca7e894",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0071",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0011",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-fantastic",
+      "scoped_key": "GS-VOCAB-fantastic--occ-e6ce11aeb3e6e04b",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0080",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0084",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-beautiful",
+      "scoped_key": "GS-VOCAB-beautiful--occ-608f258114888d66",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0083",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0080",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-blouse",
+      "scoped_key": "GS-VOCAB-blouse--occ-81af19bf9b44afde",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0099",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0022",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-butter",
+      "scoped_key": "GS-VOCAB-butter--occ-b6b3013cb21751c3",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0139",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0039-b0012",
+      "first_page_number": 39,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-buy-souvenirs",
+      "scoped_key": "GS-VOCAB-buy-souvenirs--occ-0282103859de4365",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0144",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0033",
+      "first_page_number": 9,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-carrot",
+      "scoped_key": "GS-VOCAB-carrot--occ-22c6685d214cc234",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0153",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0040-b0004",
+      "first_page_number": 40,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-character",
+      "scoped_key": "GS-VOCAB-character--occ-b33bd87fb2e50454",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0165",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0052-b0023",
+      "first_page_number": 52,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-grasshopper",
+      "scoped_key": "GS-VOCAB-grasshopper--occ-1678611e73246654",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0168",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0038",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-cheese",
+      "scoped_key": "GS-VOCAB-cheese--occ-9a31598f2e261422",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0171",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0040-b0003",
+      "first_page_number": 40,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-have-a-rest",
+      "scoped_key": "GS-VOCAB-have-a-rest--occ-20def2e62848f8e5",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0190",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0033-b0019",
+      "first_page_number": 33,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-headache",
+      "scoped_key": "GS-VOCAB-headache--occ-39d91e03e5a03259",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0196",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0113",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-cold",
+      "scoped_key": "GS-VOCAB-cold--occ-eb0e2acc2087c71f",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0203",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0019",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-seashells",
+      "scoped_key": "GS-VOCAB-seashells--occ-c2f781ad3f3ae213",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0212",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0015",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-corn",
+      "scoped_key": "GS-VOCAB-corn--occ-a5a2ee9a51cbd805",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0223",
+      "page_number": 75,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0040-b0006",
+      "first_page_number": 40,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-da",
+      "scoped_key": "GS-VOCAB-da--occ-63cd6743a51e3031",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0057",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0198",
+      "first_page_number": 75,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-spring",
+      "scoped_key": "GS-VOCAB-spring--occ-ec0ceee8a160930a",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0071",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0046-b0014",
+      "first_page_number": 46,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-da",
+      "scoped_key": "GS-VOCAB-da--occ-75548d4b8aec94b4",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0100",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0075-b0198",
+      "first_page_number": 75,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-summer",
+      "scoped_key": "GS-VOCAB-summer--occ-d4becd4ee8255623",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0117",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0006-b0015",
+      "first_page_number": 6,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-festival",
+      "scoped_key": "GS-VOCAB-festival--occ-e6477a4df75fade1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0126",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0005-b0057",
+      "first_page_number": 5,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-milk-tea",
+      "scoped_key": "GS-VOCAB-milk-tea--occ-af3298e32ab42235",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0131",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0028",
+      "first_page_number": 21,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-toothache",
+      "scoped_key": "GS-VOCAB-toothache--occ-752678b1f2c8d352",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0168",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0031-b0018",
+      "first_page_number": 31,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-pizza",
+      "scoped_key": "GS-VOCAB-pizza--occ-a58795f41d5a64b9",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0207",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0021-b0024",
+      "first_page_number": 21,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-yogurt",
+      "scoped_key": "GS-VOCAB-yogurt--occ-1ffa707cc7779624",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0245",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0039-b0019",
+      "first_page_number": 39,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    },
+    {
+      "candidate_key": "GS-VOCAB-regularly",
+      "scoped_key": "GS-VOCAB-regularly--occ-0ec2dba666f014d1",
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0076-b0248",
+      "page_number": 76,
+      "first_block_id": "d1d6dbee9a76bcd48c5698f44-p0036-b0019",
+      "first_page_number": 36,
+      "decision": "UNKNOWN",
+      "reason": "insufficient_semantic_evidence"
+    }
+  ]
+}

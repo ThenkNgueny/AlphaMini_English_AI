@@ -1,0 +1,52 @@
+<header class="workbench-page-heading">
+  <div>
+    <span class="eyebrow">01 / INGESTION WORKSPACE</span>
+    <h1>Nhập tài liệu vào kho tri thức</h1>
+    <p>Tải PDF, chọn phạm vi trang và theo dõi quá trình xử lý. Dữ liệu được định danh theo SHA-256 để tránh tạo bản trùng lặp.</p>
+  </div>
+  <span class="workbench-heading-badge">PDF · Trích xuất văn bản</span>
+</header>
+<div class="workbench-grid">
+  <section class="card span-8" aria-labelledby="uploadSectionTitle">
+    <div class="workbench-section-title"><h2 id="uploadSectionTitle">Tài liệu & cấu hình xử lý</h2><small>BƯỚC 1 / 2</small></div>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label class="workbench-upload-drop" id="uploadDropZone" for="pdfFile">
+        <span class="workbench-upload-drop-icon" aria-hidden="true">⇧</span>
+        <strong>Chọn một tệp PDF từ máy tính</strong>
+        <small id="uploadFileHint">Có thể kéo thả vào đây · PDF tối đa 200 MB</small>
+        <input type="file" id="pdfFile" name="file" accept=".pdf,application/pdf" aria-describedby="uploadFileHint" required>
+      </label>
+      <div class="workbench-section-title" style="margin-top:24px;margin-bottom:8px">
+        <h2 style="font-size:14px">Phạm vi & cách đọc</h2><small>THIẾT LẬP</small>
+      </div>
+      <div class="workbench-upload-grid">
+        <div><label for="pagesFrom">Trang bắt đầu</label><input type="number" id="pagesFrom" name="pages_from" min="1" value="1" required></div>
+        <div><label for="pagesTo">Trang kết thúc</label><input type="number" id="pagesTo" name="pages_to" min="0" value="0" required><small>Đặt 0 để xử lý đến trang cuối</small></div>
+        <div><label for="ocrBackend">Chế độ trích xuất</label><select id="ocrBackend" name="ocr_backend"><option value="auto" selected>Tự động</option><option value="text">Text có sẵn</option><option value="paddle">OCR Paddle</option><option value="none">Không chạy OCR</option></select><small>Khuyến nghị: Tự động</small></div>
+      </div>
+      <div class="workbench-upload-submit"><span class="muted small">Kiểm tra dữ liệu trước khi đồng bộ RDF production.</span><button type="submit" id="uploadBtn">Bắt đầu nhập dữ liệu ↗</button></div>
+      <p class="workbench-form-feedback" id="uploadFeedback" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+  <aside class="card span-4" aria-label="Quy trình nhập tài liệu">
+    <div class="workbench-section-title"><h2>Quy trình xử lý</h2><small>AUTO · REVIEW</small></div>
+    <ol class="workbench-flow-list">
+      <li><span class="num">01</span><div><strong>Nhận và kiểm tra PDF</strong>Định danh tài liệu, kiểm tra định dạng và các trang cần xử lý.</div></li>
+      <li><span class="num">02</span><div><strong>Trích xuất văn bản</strong>Đọc text, làm sạch và nhận dạng trang ảnh bằng OCR nếu cần.</div></li>
+      <li><span class="num">03</span><div><strong>Chuẩn hóa dữ liệu</strong>Gắn nguồn, phân loại đoạn, câu và các thực thể học tập.</div></li>
+      <li><span class="num">04</span><div><strong>Kiểm chứng tri thức</strong>Kiểm tra RDF/SHACL. Đồng bộ kho chính chỉ khi được cho phép.</div></li>
+    </ol>
+    <div class="workbench-side-note" style="margin-top:23px"><strong>Giữ an toàn kho production</strong>Upload thành công không có nghĩa dữ liệu đã được phê duyệt để ghi vào Fuseki. Theo dõi trạng thái thực tế ở timeline.</div>
+  </aside>
+</div>
+<section class="card" id="jobCard" style="display:none" aria-labelledby="jobTitle">
+  <div class="workbench-section-title"><h2 id="jobTitle">Tiến trình xử lý <span id="jobId" class="muted mono"></span></h2><span id="jobStatus" class="badge muted">Đang chờ…</span></div>
+  <div class="workbench-status-row"><span class="muted small">Sự kiện được cập nhật theo tiến trình thực tế</span><span id="jobDuration" class="muted small"></span></div>
+  <ul class="timeline" id="timeline" aria-live="polite" aria-label="Nhật ký tiến trình"></ul>
+</section>
+<section class="card" aria-labelledby="recentUploadsTitle">
+  <div class="workbench-section-title"><h2 id="recentUploadsTitle">Tài liệu gần đây</h2><small>20 BẢN GHI MỚI NHẤT</small></div>
+  <div class="table-wrap"><table class="data" id="recentUploads"><thead><tr><th>ID</th><th>Tên file</th><th>Trạng thái</th><th>Số trang</th><th>Dung lượng</th><th>Thời điểm</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted small" id="uploadsEmpty" style="display:none">Chưa có tài liệu nào được tải lên.</p>
+</section>
+<script src="/static/js/upload.js?v=workbench-v4-20261113" defer></script>

@@ -1,0 +1,52 @@
+# AlphaMini English AI: ONLY production RAG embedding configuration.
+# embedding.default_backend is read at runtime by src/rag/embedding_config.py.
+# Chat, HTTP API and CLI share that single setting, overridable per-process
+# with ALPHAMINI_RAG_EMBEDDER for controlled testing/rollback.
+# RAG never re-ingests PDF; the physical SHA KB Dataset owns all source evidence.
+
+source:
+  authority: physical_kb_dataset
+  dataset_root: data/datasets
+  unit_profile_root: data/working/unit_profiles_v1
+  pdf_ingestion_in_rag: false
+  provenance_required: true
+
+chunking:
+  strategy: kb_source_block_windows
+  default_max_tokens: 120
+  keep_source_block_ids: true
+  keep_pdf_page: true
+
+embedding:
+  default_backend: e5
+  default_dim: 384
+  model_id: intfloat/multilingual-e5-small
+  model_path: data/models/semantic-e5
+  offline_only: true
+  runtime_environment_variable: ALPHAMINI_RAG_EMBEDDER
+  model_path_environment_variable: ALPHAMINI_E5_MODEL_PATH
+  e5_runtime_verified: true
+  e5_verified_on: '2026-11-20'
+  e5_corpus_report: data/reports/rag/e5-corpus-sync.json
+  legacy_test_only_backend: hash # requires explicit re-index; old indices archived
+  legacy_test_only_dim: 256
+
+retrieval:
+  backend: sqlite_fts5_bm25_plus_dense_cosine_rrf
+  rrf_k: 50
+  top_k_default: 5
+  index_root: data/rag/kb
+  canonical_layout: one_e5_all_units_index_per_book
+  validate_kb_source_sha: true
+  refuse_outdated_index: true
+
+generation:
+  default_mode: deterministic
+  optional_mode: local_ollama
+  local_ollama_url: http://127.0.0.1:11434/api/chat
+  preserve_source_citations: true
+  provenance_disclaimer_required: true
+
+compatibility:
+  legacy_rag_service_kept_for_existing_hybrid_qa: true
+  production_chat_default_changed: true

@@ -166,6 +166,44 @@ def test_raw_passthrough():
     assert "lớp 3" in out.lower()
 
 
+# --- PHASE 20: the QA pipeline answers (pattern "qa:<template>") ---
+
+def test_qa_page_content_is_answered():
+    """A QA answer must not crash the builder."""
+    r = _qr("qa:PAGE_CONTENT", [
+        {"kind": "Lesson", "label": "Lesson 1", "pageNum": "68"},
+        {"kind": "SourceBlock", "label": "It's break time.", "pageNum": "68"},
+    ])
+    out = build_response(r)
+    assert "68" in out
+    assert "Lesson 1" in out
+
+
+def test_qa_content_by_page_is_answered():
+    """``CONTENT_BY_PAGE`` used to raise TypeError (missing ``scope``)."""
+    r = _qr("qa:CONTENT_BY_PAGE", [
+        {"kind": "Activity", "label": "Play chess", "pageNum": "68"},
+    ])
+    out = build_response(r)
+    assert "Play chess" in out
+
+
+def test_qa_content_by_unit_is_answered():
+    r = _qr("qa:CONTENT_BY_UNIT", [
+        {"kind": "VocabularyItem", "label": "play chess", "unitNum": "10"},
+    ])
+    out = build_response(r)
+    assert "play chess" in out
+
+
+def test_qa_unit_summary_is_answered():
+    r = _qr("qa:UNIT_SUMMARY", [
+        {"kind": "Unit", "label": "Unit 10", "unitNum": "10"},
+    ])
+    out = build_response(r)
+    assert "Unit 10" in out
+
+
 # --- Examples & suggestions ---
 
 def test_examples_returns_list():

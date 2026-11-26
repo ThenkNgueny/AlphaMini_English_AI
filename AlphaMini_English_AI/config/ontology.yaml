@@ -1,0 +1,26 @@
+# =============================================================================
+# Ontology settings — namespaces, canonical files and identity
+# -----------------------------------------------------------------------------
+# Spec §11: namespace = https://alphamini.edu.vn/ontology#
+#           resource  = https://alphamini.edu.vn/resource/
+# Namespace thống nhất với src/ontology/loader.py và TTL nguồn duy nhất.
+# =============================================================================
+
+namespace:
+  ontology:   "https://alphamini.edu.vn/ontology#"
+  resource:   "https://alphamini.edu.vn/resource/"
+  graph:      "https://alphamini.edu.vn/graph/"
+
+files:
+  tbox:        "ontology/education.ttl"
+  shapes:      "ontology/education_shapes.ttl"
+  # Namespace prefixes are declared in the above two files, not a third file.
+
+# One semantic class/property hierarchy only: ontology/education.ttl.
+# Previous classes.hierarchy YAML duplicated and contradicted actual OWL
+# declarations; it is retired. Edit the OWL TBox + its SHACL pair instead.
+
+# Identity chính phải là stable IRI (rule §11).
+identity:
+  strategy:           "stable_iri"   # stable_iri | owl_hasKey | both
+  require_owl_hasKey: false

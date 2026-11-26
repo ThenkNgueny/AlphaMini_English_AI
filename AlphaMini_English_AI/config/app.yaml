@@ -1,0 +1,48 @@
+# =============================================================================
+# AlphaMini English AI — Application config
+# -----------------------------------------------------------------------------
+# Đường dẫn tuyệt đối BỊ CẤM (rule 36.6). Mọi path tương đối so với repo root.
+# =============================================================================
+
+project:
+  name: "AlphaMini English AI"
+  version: "0.11.0"           # Single app/API release version; not pipeline phase
+  description: "PDF Global Success → Canonical → KB/RAG → Hybrid QA"
+
+paths:
+  repo_root:        "."        # thư mục gốc repo
+  tailieu:          "TaiLieu"  # PDF gốc (READ-ONLY)
+  data:
+    input:          "data/input"
+    uploads:        "data/web/uploads"   # PDF upload từ UI/CLI (2026-10-31: đường dẫn thật)
+    working:        "data/working"     # working-run resumable (legacy: data/working-runs)
+    canonical:      "data/canonical"   # canonical store (IMMUTABLE)
+    datasets:       "data/datasets"    # Dataset JSON: ds-<sha16>/dataset.json
+    logs:           "data/logs"
+    # --- Đường dẫn của các phase đã bị gỡ (2026-10-31) -------------------
+    # Các phase dưới đây không còn tạo output nào:
+    #   structured  → facade StructureService đã xoá (không còn entry point)
+    #   rdf         → RDF v3 được kiểm tra và lưu staging tại data/rdf/v3/sources/
+    #   kb          → KB publish thẳng vào Fuseki named graph
+    #   rag         → KB-backed RAG index được sinh tại data/rag/kb/; không nhập PDF riêng
+    #   mappings    → mapping CLI ghi ra graph, không ghi file
+    #   review      → review queue nằm trong canonical.json / dataset.json
+  ontology:
+    dir:            "ontology"
+    main:           "education.ttl"
+    shapes:         "education_shapes.ttl"
+    # Prefix namespace bindings come from education.ttl + education_shapes.ttl
+  config:           "config"
+
+logging:
+  level:            "INFO"      # DEBUG | INFO | WARNING | ERROR
+  json:             true
+  redact_secrets:   true
+
+web:
+  host: "127.0.0.1"
+  port: 8000                  # Only project Web UI
+
+fuseki:
+  endpoint_default: "http://127.0.0.1:3030"
+  dataset_default: "AlphaminiEnglishAi"

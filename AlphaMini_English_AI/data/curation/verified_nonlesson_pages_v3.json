@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Visual verification of non-teaching PDF pages; no OCR failure may be treated as blank without one source-hash-and-render-hash backed record",
+  "entries": [
+    {
+      "source_filename": "Tieng-anh-3-Global-Success-Tap-1.pdf",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "pdf_page": 3,
+      "pdf_total_pages": 80,
+      "render_sha256": "9f9655c5f31240dcf396fc0f4eaae207d49fae54364ac2cf463de4c44096889c",
+      "kind": "VERIFIED_NONLESSON",
+      "inspection_method": "visual_inspection",
+      "reviewer": "GPT-6_assistant_visual_inspection",
+      "observed_content": "Full-page pale GD logo and printed numeral 3 at bottom; no English lesson, vocabulary, instruction, exercise, or dialogue content",
+      "reviewed_date": "2026-11-10"
+    }
+  ]
+}

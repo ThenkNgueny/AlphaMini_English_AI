@@ -1,0 +1,604 @@
+{
+ "schema_version": 1,
+ "description": "M09.5 golden set — nhan doc tu canonical Dataset JSON, khong phai tu KB graph.",
+ "cases": [
+  {
+   "id": "vocab_p6",
+   "question": "Tu vung trang 6 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p9",
+   "question": "Tu vung trang 9 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "cup",
+    "cake",
+    "car",
+    "cat"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p12",
+   "question": "Tu vung trang 12 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "cup",
+    "bike",
+    "book",
+    "ball",
+    "cat"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p14",
+   "question": "Tu vung trang 14 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "hat",
+    "apple",
+    "bag",
+    "can"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p17",
+   "question": "Tu vung trang 17 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "door",
+    "duck",
+    "dog",
+    "desk"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p22",
+   "question": "Tu vung trang 22 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "apple",
+    "ball",
+    "cat",
+    "dog"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p23",
+   "question": "Tu vung trang 23 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "fish",
+    "chicken"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p26",
+   "question": "Tu vung trang 26 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "red",
+    "pencil",
+    "bell",
+    "pen"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p31",
+   "question": "Tu vung trang 31 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "girl",
+    "garden",
+    "goat",
+    "gate"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p34",
+   "question": "Tu vung trang 34 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "hand",
+    "head",
+    "horse",
+    "hair"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p36",
+   "question": "Tu vung trang 36 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "running",
+    "painting",
+    "walking",
+    "cooking"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p37",
+   "question": "Tu vung trang 37 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "cat",
+    "gate girl goat",
+    "hand head bag",
+    "ball"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p38",
+   "question": "Tu vung trang 38 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "painting",
+    "running"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p39",
+   "question": "Tu vung trang 39 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "chicken",
+    "a red pen",
+    "milk",
+    "fish",
+    "head",
+    "gate",
+    "goat",
+    "pencil",
+    "hand",
+    "red"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p40",
+   "question": "Tu vung trang 40 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "locks",
+    "clocks",
+    "mops",
+    "pots"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p41",
+   "question": "Tu vung trang 41 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "four clocks",
+    "three mops",
+    "two pots",
+    "five locks"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p43",
+   "question": "Tu vung trang 43 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "mango",
+    "mother"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p48",
+   "question": "Tu vung trang 48 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "truck",
+    "bus",
+    "running"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p51",
+   "question": "Tu vung trang 51 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "ww",
+    "lake",
+    "leaf",
+    "lemons"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p54",
+   "question": "Tu vung trang 54 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "bus",
+    "lake",
+    "locks",
+    "lemons",
+    "monkey",
+    "mouse",
+    "running",
+    "sun"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p56",
+   "question": "Tu vung trang 56 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "a monkey",
+    "running",
+    "three pots",
+    "bus",
+    "locks",
+    "lake",
+    "mouse",
+    "leaf",
+    "pots",
+    "lemons",
+    "sun"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p57",
+   "question": "Tu vung trang 57 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "noodles",
+    "bananas",
+    "nuts"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p60",
+   "question": "Tu vung trang 60 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "top",
+    "tiger",
+    "turtle",
+    "glue stick",
+    "crayon",
+    "set square",
+    "pencil sharpener"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p64",
+   "question": "Tu vung trang 64 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "ts",
+    "ger",
+    "anas"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p65",
+   "question": "Tu vung trang 65 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "football",
+    "foot",
+    "father",
+    "rack"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p66",
+   "question": "Tu vung trang 66 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "blue",
+    "brown"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p67",
+   "question": "Tu vung trang 67 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "black",
+    "blue",
+    "brown",
+    "orange"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p68",
+   "question": "Tu vung trang 68 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "play chess",
+    "play volleyball",
+    "play basketball",
+    "play badminton",
+    "window",
+    "washing",
+    "water"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p69",
+   "question": "Tu vung trang 69 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "six windows",
+    "ten lemons",
+    "seven tops",
+    "eight pens"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p70",
+   "question": "Tu vung trang 70 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "play word puzzles",
+    "play football",
+    "play table tennis"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p71",
+   "question": "Tu vung trang 71 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "face",
+    "hands",
+    "foot",
+    "teddy bear",
+    "bus",
+    "tiger",
+    "turtle",
+    "windows"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p72",
+   "question": "Tu vung trang 72 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "football",
+    "volleyball"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p73",
+   "question": "Tu vung trang 73 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "father",
+    "six footballs",
+    "a window",
+    "face",
+    "tiger",
+    "turtle",
+    "foot",
+    "water",
+    "nuts",
+    "window"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p74",
+   "question": "Tu vung trang 74 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "apple",
+    "bag",
+    "ball",
+    "banana",
+    "bell",
+    "bike",
+    "book",
+    "bus",
+    "cake",
+    "can",
+    "car",
+    "cat",
+    "chicken",
+    "chips",
+    "clock",
+    "cup",
+    "desk",
+    "dog",
+    "door",
+    "duck",
+    "eight",
+    "face",
+    "father",
+    "fish",
+    "fish and chips",
+    "five",
+    "foot",
+    "football",
+    "four",
+    "garden",
+    "gate",
+    "girl",
+    "goat",
+    "hair",
+    "hand"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "vocab_p75",
+   "question": "Tu vung trang 75 la gi?",
+   "kind": "direct",
+   "expected_contains": [
+    "hat",
+    "head",
+    "horse",
+    "lake",
+    "leaf",
+    "lemon",
+    "lock",
+    "milk",
+    "monkey",
+    "mango",
+    "mop",
+    "mother",
+    "mouse",
+    "nine",
+    "noodles",
+    "nut",
+    "one",
+    "pen",
+    "pencil",
+    "pot",
+    "red",
+    "run",
+    "seven",
+    "six",
+    "sun",
+    "teddy bear",
+    "ten",
+    "three",
+    "tiger",
+    "top",
+    "truck",
+    "turtle",
+    "two",
+    "wash",
+    "water",
+    "window"
+   ],
+   "note": "headwords doc tu canonical"
+  },
+  {
+   "id": "multi_p6",
+   "question": "Tu vung trang 6 co nhung tu nao?",
+   "kind": "multi_entity",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "nhieu entity trong mot cau hoi"
+  },
+  {
+   "id": "compare_p6_p9",
+   "question": "So sanh tu vung trang 6 va trang 9",
+   "kind": "comparison",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "so sanh hai trang; nhieu dieu kien"
+  },
+  {
+   "id": "multi_cond_p6_p9",
+   "question": "Tu vung trang 6 va trang 9 la gi?",
+   "kind": "multi_condition",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "hai dieu kien trong mot cau hoi"
+  },
+  {
+   "id": "verbatim_p23",
+   "question": "Noi dung trang 23 la gi?",
+   "kind": "verbatim",
+   "expected_contains": [
+    "fish",
+    "chicken"
+   ],
+   "note": "giu nguyen noi dung nguon"
+  },
+  {
+   "id": "synthesis_p6",
+   "question": "Tong hop noi dung trang 6",
+   "kind": "synthesis",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "tong hop nhieu ban ghi"
+  },
+  {
+   "id": "contextual_p6",
+   "question": "Trang 6 co gi?",
+   "kind": "contextual",
+   "expected_contains": [
+    "school playground",
+    "ball",
+    "book",
+    "bike"
+   ],
+   "note": "cau hoi ngữ canh"
+  },
+  {
+   "id": "pronoun_p19",
+   "question": "Noi dung trang 19 la gi?",
+   "kind": "pronoun",
+   "expected_contains": [],
+   "forbidden": [],
+   "note": "trang co dai tu; cau hoi phai tra loi duoc, khong duoc bo qua",
+   "expected_rows_min": 1
+  },
+  {
+   "id": "ambiguous_scope",
+   "question": "Tu vung la gi?",
+   "kind": "ambiguous",
+   "expected_contains": [],
+   "note": "khong chi ro pham vi",
+   "expected_rows_min": 0
+  },
+  {
+   "id": "no_data_page",
+   "question": "Tu vung trang 999 la gi?",
+   "kind": "no_data",
+   "expected_contains": [],
+   "note": "trang khong ton tai; phai noi ro khong co du lieu",
+   "expected_rows_max": 0
+  }
+ ]
+}

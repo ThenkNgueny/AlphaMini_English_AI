@@ -1,0 +1,1779 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ont: <https://alphamini.edu.vn/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <https://alphamini.edu.vn/resource/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://alphamini.edu.vn/ontology> a owl:Ontology ;
+    rdfs:label "AlphaMini English AI Ontology"@en,
+        "Ontology Tiếng Anh AlphaMini"@vi ;
+    dct:created "2026-09-11"^^xsd:date ;
+    dct:creator "AlphaMini AI Team" ;
+    dct:description "TBox cho bộ sách Global Success 1-5: curriculum, grade, book, unit, lesson, vocabulary, grammar, phonics, competence, skill, topic."@en ;
+    dct:modified "2026-09-30"^^xsd:date ;
+    dct:title "AlphaMini English AI — RDF Ontology"@en ;
+    rdfs:comment "Dùng cho pipeline: NLP entity extraction → ontology mapping → RDF generation → Fuseki triplestore."@en ;
+    owl:versionInfo "3.0.0" .
+
+ont:BookFrontMatter a owl:Class ;
+    rdfs:label "Source-backed book foreword"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:BookStarterElement a owl:Class ;
+    rdfs:label "Source-backed starter activity or track belonging directly to a Book"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:BookStarterExercise a owl:Class ;
+    rdfs:label "Physical starter exercise outside any Unit"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:BookWordlist a owl:Class ;
+    rdfs:label "Book-level wordlist outside Unit and Lesson scope"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:UnitDirectTrack a owl:Class ;
+    rdfs:label "Track in a verified Unit with no explicit Lesson"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:UnplacedEntity a owl:Class ;
+    rdfs:label "Source-linked entity pending parent resolution"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:appearsOnPage a owl:ObjectProperty ;
+    rdfs:label "appears on Page"@en ;
+    rdfs:domain ont:Activity,
+        ont:Exercise,
+        ont:GrammarPoint,
+        ont:Lesson,
+        ont:VocabularyItem ;
+    rdfs:range ont:SourcePage ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:audioUrl a owl:DatatypeProperty ;
+    rdfs:label "Audio URL"@en ;
+    rdfs:comment "URL file audio phát âm."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:anyURI ;
+    skos:prefLabel "Audio URL"@en .
+
+ont:belongsTo a owl:ObjectProperty ;
+    rdfs:label "belongs to"@en ;
+    rdfs:comment "Liên kết tới parent trực tiếp trong hierarchy heading."@en ;
+    rdfs:domain ont:Activity,
+        ont:Lesson,
+        ont:Section,
+        ont:Track ;
+    rdfs:range ont:Lesson,
+        ont:Unit ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:blockHash a owl:DatatypeProperty ;
+    rdfs:label "Block Hash"@en ;
+    rdfs:comment "Hash SHA1 của nội dung block text, dùng để detect duplicate."@en ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Block Hash"@en .
+
+ont:blockIndex a owl:DatatypeProperty ;
+    rdfs:label "Block Index"@en ;
+    rdfs:comment "Thứ tự block trên trang (0-based)."@en ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Block Index"@en .
+
+ont:bookNumber a owl:DatatypeProperty ;
+    rdfs:label "Book Number"@en ;
+    rdfs:comment "Số tập (1 hoặc 2 cho half-yearly split)."@en ;
+    rdfs:domain ont:Book ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Book Number"@en .
+
+ont:datasetId a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:string .
+
+ont:datasetStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:string .
+
+ont:derivedFromBlock a owl:ObjectProperty ;
+    rdfs:label "derived from Block"@en ;
+    rdfs:domain ont:GrammarPoint,
+        ont:SourcePage,
+        ont:VocabularyItem ;
+    rdfs:range ont:SourceBlock ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:derivedFromDocument a owl:ObjectProperty ;
+    rdfs:label "derived from Document"@en ;
+    rdfs:domain ont:SourceBlock,
+        ont:SourcePage ;
+    rdfs:range ont:Book ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:describesBook a owl:ObjectProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range ont:Book .
+
+ont:description a owl:DatatypeProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:comment "Mô tả dài (paragraph)."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Description"@en .
+
+ont:developsCompetence a owl:ObjectProperty ;
+    rdfs:label "develops Competence"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:Competence ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+ont:lexicalEvidenceSourcePage a owl:ObjectProperty ;
+    rdfs:label "Lexical evidence on exact verified PDF SourcePage"@en ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range ont:SourcePage .
+
+ont:lexicalEvidenceInBook a owl:ObjectProperty ;
+    rdfs:label "Lexical evidence within verified Global Success Book"@en ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range ont:Book .
+
+ont:lexicalEvidenceInGrade a owl:ObjectProperty ;
+    rdfs:label "Lexical evidence within verified Global Success Grade"@en ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range ont:Grade .
+
+ont:evidenceOfLexicalForm a owl:ObjectProperty ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range ont:LexicalForm .
+
+ont:exampleSentence a owl:DatatypeProperty ;
+    rdfs:label "Example Sentence"@en ;
+    rdfs:comment "Câu ví dụ tiếng Anh."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Example"@en .
+
+ont:exampleTranslationVi a owl:DatatypeProperty ;
+    rdfs:label "Example Translation (Vietnamese)"@en ;
+    rdfs:comment "Dịch nghĩa câu ví dụ."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Example Translation (VI)"@en .
+
+ont:firstEvidenceBlock a owl:ObjectProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range ont:SourceBlock .
+
+ont:gradeNumber a owl:DatatypeProperty ;
+    rdfs:label "Grade Number"@en ;
+    rdfs:comment "Số thứ tự lớp (1–5)."@en ;
+    rdfs:domain ont:Book,
+        ont:Grade ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Grade Number"@en .
+
+ont:grammarRule a owl:DatatypeProperty ;
+    rdfs:label "Grammar Rule"@en ;
+    rdfs:comment "Quy tắc ngữ pháp (dạng text). Dùng cho GrammarPoint."@en ;
+    rdfs:domain ont:GrammarPoint ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Grammar Rule"@en .
+
+ont:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has Activity"@en ;
+    rdfs:domain ont:Lesson,
+        ont:Unit ;
+    rdfs:range ont:Activity ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasAlternateLabel a owl:DatatypeProperty ;
+    rdfs:label "Alternate Label"@en ;
+    rdfs:comment "Nhãn thay thế (không phải bản dịch) của một entity."@en ;
+    rdfs:domain ont:Activity,
+        ont:GrammarPoint,
+        ont:SentencePattern ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Alternate Label"@en .
+
+ont:hasBook a owl:ObjectProperty ;
+    rdfs:label "has Book"@en ;
+    rdfs:domain ont:Grade ;
+    rdfs:range ont:Book ;
+    owl:inverseOf ont:partOfBook .
+
+ont:hasCompetence a owl:ObjectProperty ;
+    rdfs:label "has Competence"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:Competence ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasDialogue a owl:ObjectProperty ;
+    rdfs:label "has Dialogue"@en ;
+    rdfs:comment "Đoạn hội thoại mà hoạt động dựa vào."@en ;
+    rdfs:domain ont:Activity,
+        ont:Lesson ;
+    rdfs:range ont:Dialogue ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasExample a owl:ObjectProperty ;
+    rdfs:label "has Example"@en ;
+    rdfs:domain ont:GrammarPoint,
+        ont:SentencePattern,
+        ont:VocabularyItem ;
+    rdfs:range ont:VocabularyItem ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasExercise a owl:ObjectProperty ;
+    rdfs:label "has Exercise"@en ;
+    rdfs:domain ont:Activity,
+        ont:Lesson ;
+    rdfs:range ont:Exercise ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasGrade a owl:ObjectProperty ;
+    rdfs:label "has Grade"@en ;
+    rdfs:domain ont:Book ;
+    rdfs:range ont:Grade ;
+    owl:inverseOf ont:partOfGrade .
+
+ont:hasGrammarPoint a owl:ObjectProperty ;
+    rdfs:label "has Grammar Point"@en ;
+    rdfs:domain ont:Lesson,
+        ont:Track ;
+    rdfs:range ont:GrammarPoint ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasInstruction a owl:ObjectProperty ;
+    rdfs:label "has Instruction"@en ;
+    rdfs:comment "Chỉ dẫn mà học sinh làm theo trong hoạt động."@en ;
+    rdfs:domain ont:Activity,
+        ont:Exercise,
+        ont:Lesson ;
+    rdfs:range ont:Instruction ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasLesson a owl:ObjectProperty ;
+    rdfs:label "has Lesson"@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:Lesson ;
+    owl:inverseOf ont:partOfUnit .
+
+ont:hasLexicalEvidence a owl:ObjectProperty ;
+    rdfs:domain ont:LexicalForm ;
+    rdfs:range ont:LexicalEvidence .
+
+ont:hasOccurrence a owl:ObjectProperty ;
+    rdfs:domain ont:WordSense ;
+    rdfs:range ont:WordOccurrence .
+
+ont:hasPhonics a owl:ObjectProperty ;
+    rdfs:label "has Phonics"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:PhonicsLetter ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasQuestion a owl:ObjectProperty ;
+    rdfs:label "has Question"@en ;
+    rdfs:domain ont:Exercise ;
+    rdfs:range ont:Question ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasReview a owl:ObjectProperty ;
+    rdfs:domain ont:Book ;
+    rdfs:range ont:Review .
+
+ont:hasReviewTask a owl:ObjectProperty ;
+    rdfs:domain ont:Review ;
+    rdfs:range ont:ReviewTask .
+
+ont:hasSection a owl:ObjectProperty ;
+    rdfs:label "has Supplementary Section"@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:SupplementarySection ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasSentencePattern a owl:ObjectProperty ;
+    rdfs:label "has Sentence Pattern"@en ;
+    rdfs:domain ont:Activity,
+        ont:Lesson,
+        ont:Section,
+        ont:Track,
+        ont:Unit ;
+    rdfs:range ont:SentencePattern ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasSkillKind a owl:ObjectProperty ;
+    rdfs:label "has Skill Kind"@en ;
+    rdfs:domain ont:Activity,
+        ont:Exercise,
+        ont:Lesson ;
+    rdfs:range ont:SkillKind ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasTopic a owl:ObjectProperty ;
+    rdfs:label "has Topic"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:Topic ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has Unit"@en ;
+    rdfs:domain ont:Book ;
+    rdfs:range ont:Unit ;
+    owl:inverseOf ont:partOfUnit .
+
+ont:hasVocabulary a owl:ObjectProperty ;
+    rdfs:label "has Vocabulary"@en ;
+    rdfs:domain ont:Activity,
+        ont:Lesson,
+        ont:Section,
+        ont:Track,
+        ont:Unit ;
+    rdfs:range ont:VocabularyItem ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:hasVolumeDataset a owl:ObjectProperty ;
+    rdfs:domain ont:GradeDatasetCollection ;
+    rdfs:range ont:SourceDataset .
+
+ont:hasWordSense a owl:ObjectProperty ;
+    rdfs:domain ont:LexicalEntry ;
+    rdfs:range ont:WordSense .
+
+ont:headingScopeStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:UnplacedHeading ;
+    rdfs:range xsd:string .
+
+ont:headingSourceBook a owl:ObjectProperty ;
+    rdfs:domain ont:UnplacedHeading ;
+    rdfs:range ont:Book .
+
+ont:identityReviewDecision a owl:DatatypeProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range xsd:string .
+
+ont:identityReviewSha256 a owl:DatatypeProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range xsd:string .
+
+ont:identityReviewer a owl:DatatypeProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range xsd:string .
+
+ont:imageAltText a owl:DatatypeProperty ;
+    rdfs:label "Alt Text"@en ;
+    rdfs:comment "Alt text cho hình ảnh (accessibility)."@en ;
+    rdfs:domain ont:Image ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Alt Text"@en .
+
+ont:imageCaption a owl:DatatypeProperty ;
+    rdfs:label "Image Caption"@en ;
+    rdfs:comment "Mô tả / chú thích hình ảnh."@en ;
+    rdfs:domain ont:Image ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Image Caption"@en .
+
+ont:inGradeDatasetCollection a owl:ObjectProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range ont:GradeDatasetCollection .
+
+ont:inSourceDataset a owl:ObjectProperty ;
+    rdfs:range ont:SourceDataset .
+
+ont:labelEn a owl:DatatypeProperty ;
+    rdfs:label "Label (English)"@en ;
+    rdfs:comment "Tên tiếng Anh."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Label (EN)"@en .
+
+ont:labelVi a owl:DatatypeProperty ;
+    rdfs:label "Label (Vietnamese)"@en ;
+    rdfs:comment "Tên tiếng Việt đầy đủ."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Label (VI)"@en .
+
+ont:labelVi_short a owl:DatatypeProperty ;
+    rdfs:label "Short Label (Vietnamese)"@en ;
+    rdfs:comment "Tên Việt ngắn gọn (1-2 từ), dùng cho display."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Short Label (VI)"@en .
+
+ont:lessonLetter a owl:DatatypeProperty ;
+    rdfs:label "Lesson Letter"@en ;
+    rdfs:comment "Ký tự bài học trong Unit (A, B, C, D…)."@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Lesson Letter"@en .
+
+ont:letterOrder a owl:DatatypeProperty ;
+    rdfs:label "Letter Order (1-26)"@en ;
+    rdfs:comment "Thứ tự chữ cái trong bảng alphabet (1–26)."@en ;
+    rdfs:domain ont:PhonicsLetter ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Letter Order"@en .
+
+ont:lexicalReviewStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range xsd:string .
+
+ont:noteVi a owl:DatatypeProperty ;
+    rdfs:label "Vietnamese Note"@en ;
+    rdfs:comment "Ghi chú tiếng Việt cho GrammarPoint/SentencePattern."@en ;
+    rdfs:domain ont:GrammarPoint,
+        ont:SentencePattern ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Note (VI)"@en .
+
+ont:occurrenceOfSense a owl:ObjectProperty ;
+    rdfs:domain ont:WordOccurrence ;
+    rdfs:range ont:WordSense .
+
+ont:orderInBook a owl:DatatypeProperty ;
+    rdfs:label "Order in Book"@en ;
+    rdfs:comment "Thứ tự Unit trong Book (1-based)."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Order in Book"@en .
+
+ont:orderInGrade a owl:DatatypeProperty ;
+    rdfs:label "Order in Grade"@en ;
+    rdfs:comment "Thứ tự Theme trong Grade."@en ;
+    rdfs:domain ont:Theme ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Order in Grade"@en .
+
+ont:originalHeadingScopeStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:UnplacedHeading ;
+    rdfs:range xsd:string .
+
+ont:originalHeadingType a owl:DatatypeProperty ;
+    rdfs:domain ont:UnplacedHeading ;
+    rdfs:range xsd:string .
+
+ont:pageContentStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:SourcePage ;
+    rdfs:range xsd:string .
+
+ont:pageNumber a owl:DatatypeProperty ;
+    rdfs:label "Page Number"@en ;
+    rdfs:comment "Số trang logic (1-based) trong PDF gốc."@en ;
+    rdfs:domain ont:SourceBlock,
+        ont:SourcePage ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Page Number"@en .
+
+ont:pageRenderSha256 a owl:DatatypeProperty ;
+    rdfs:domain ont:SourcePage ;
+    rdfs:range xsd:string .
+
+ont:partOfCurriculum a owl:ObjectProperty ;
+    rdfs:label "part of Curriculum"@en ;
+    rdfs:domain ont:Book,
+        ont:Grade ;
+    rdfs:range ont:CurriculumSeries ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:partOfPage a owl:ObjectProperty ;
+    rdfs:label "part of Page"@en ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range ont:SourcePage ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:partOfReview a owl:ObjectProperty ;
+    rdfs:domain ont:ReviewTask ;
+    rdfs:range ont:Review .
+
+ont:partOfStream a owl:ObjectProperty ;
+    rdfs:label "part of Competence Stream"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:CompetenceStream ;
+    owl:inverseOf ont:coversCompetenceStream .
+
+ont:partOfTheme a owl:ObjectProperty ;
+    rdfs:label "part of Theme"@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:Theme ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:partOfUnitPhonics a owl:ObjectProperty ;
+    rdfs:label "part of Unit (Phonics)"@en ;
+    rdfs:domain ont:PhonicsDigraph,
+        ont:PhonicsLetter ;
+    rdfs:range ont:Unit ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:pattern a owl:DatatypeProperty ;
+    rdfs:label "Pattern String"@en ;
+    rdfs:comment "Mẫu câu gốc (ví dụ: I like + N). Dùng cho SentencePattern và GrammarPoint."@en ;
+    rdfs:domain ont:GrammarPoint,
+        ont:SentencePattern ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Pattern"@en .
+
+ont:pdfFilename a owl:DatatypeProperty ;
+    rdfs:label "PDF Filename"@en ;
+    rdfs:comment "Tên file PDF nguồn (không có path)."@en ;
+    rdfs:domain ont:SourceBlock,
+        ont:SourcePage ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "PDF Filename"@en .
+
+ont:pdfTotalPages a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:positiveInteger .
+
+ont:phonetic a owl:DatatypeProperty ;
+    rdfs:label "Phonetic Transcription"@en ;
+    rdfs:comment "Ký hiệu phiên âm IPA."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Phonetic"@en .
+
+ont:pos a owl:DatatypeProperty ;
+    rdfs:label "Part of Speech"@en ;
+    rdfs:comment "Từ loại: noun, verb, adjective, adverb, preposition, conjunction, pronoun, determiner, exclamation."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "POS"@en .
+
+ont:processedPageCount a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:nonNegativeInteger .
+
+ont:pronunciationType a owl:DatatypeProperty ;
+    rdfs:label "Pronunciation Type"@en ;
+    rdfs:comment "Loại ghi chú phát âm: stress | rhythm | intonation | linking | weak-form."@en ;
+    rdfs:domain ont:PronunciationNote ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Pronunciation Type"@en .
+
+ont:relatedTo a owl:ObjectProperty ;
+    rdfs:label "related to"@en ;
+    rdfs:comment "Liên kết entity với node cấu trúc mà nó thuộc về."@en ;
+    rdfs:domain ont:Dialogue,
+        ont:Exercise,
+        ont:GrammarPoint,
+        ont:Instruction,
+        ont:PhonicsLetter,
+        ont:PronunciationNote,
+        ont:SentencePattern,
+        ont:VocabularyItem ;
+    rdfs:range ont:Activity,
+        ont:Lesson,
+        ont:Section,
+        ont:Track,
+        ont:Unit ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:secondEvidenceBlock a owl:ObjectProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range ont:SourceBlock .
+
+ont:semanticReviewStatus a owl:DatatypeProperty ;
+    rdfs:domain ont:WordOccurrence ;
+    rdfs:range xsd:string .
+
+ont:slug a owl:DatatypeProperty ;
+    rdfs:label "Slug"@en ;
+    rdfs:comment "URL-safe identifier, duy nhất trong toàn bộ KB."@en ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Slug"@en .
+
+ont:sourceBlock a owl:ObjectProperty ;
+    rdfs:label "source Block"@en ;
+    rdfs:domain ont:Dialogue,
+        ont:Exercise,
+        ont:GrammarPoint,
+        ont:Instruction,
+        ont:PronunciationNote,
+        ont:SentencePattern,
+        ont:VocabularyItem ;
+    rdfs:range ont:SourceBlock ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:sourceContentType a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range xsd:string .
+
+ont:sourcePage a owl:ObjectProperty ;
+    rdfs:label "source Page"@en ;
+    rdfs:domain ont:Activity,
+        ont:Dialogue,
+        ont:Exercise,
+        ont:GrammarPoint,
+        ont:Image,
+        ont:Instruction,
+        ont:Lesson,
+        ont:PronunciationNote,
+        ont:Section,
+        ont:SentencePattern,
+        ont:Track,
+        ont:Unit,
+        ont:VocabularyItem ;
+    rdfs:range ont:SourcePage ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:sourcePdf a owl:DatatypeProperty ;
+    rdfs:label "Source PDF ID"@en ;
+    rdfs:comment "ID sách gốc: TiengAnh1GS, TiengAnh3GS-T1, TiengAnh3GS-T2… 7 giá trị enum."@en ;
+    rdfs:domain ont:SourceBlock,
+        ont:SourcePage ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Source PDF"@en .
+
+ont:sourceRawText a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range xsd:string .
+
+ont:streamOrder a owl:DatatypeProperty ;
+    rdfs:label "Stream Order (1-14)"@en ;
+    rdfs:comment "Thứ tự mạch Competence Stream (1–14 theo TongHop §6). G1–G5."@en ;
+    rdfs:domain ont:CompetenceStream ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Stream Order"@en .
+
+ont:teachesGrammar a owl:ObjectProperty ;
+    rdfs:label "teaches Grammar Point"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:GrammarPoint ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+ont:teachesPattern a owl:ObjectProperty ;
+    rdfs:label "teaches Sentence Pattern"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:SentencePattern ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+ont:teachesPhonics a owl:ObjectProperty ;
+    rdfs:label "teaches Phonics"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:PhonicsLetter ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+ont:teachesVocabulary a owl:ObjectProperty ;
+    rdfs:label "teaches Vocabulary"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:VocabularyItem ;
+    rdfs:subPropertyOf prov:wasGeneratedBy .
+
+ont:themeCode a owl:DatatypeProperty ;
+    rdfs:label "Theme Code"@en ;
+    rdfs:comment "Mã số Theme (1–14 theo TongHop G1-G5). Dùng trong G1-U01–U04."@en ;
+    rdfs:domain ont:Theme ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Theme Code"@en .
+
+ont:translationVi a owl:DatatypeProperty ;
+    rdfs:label "Vietnamese Translation"@en ;
+    rdfs:comment "Nghĩa tiếng Việt."@en ;
+    rdfs:domain ont:VocabularyItem ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "Translation (VI)"@en .
+
+ont:volumeIndex a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:positiveInteger .
+
+res:SkillListening a ont:SkillKind ;
+    rdfs:label "Listening"@en ;
+    skos:prefLabel "Listening"@en ;
+    ont:labelEn "Listening" ;
+    ont:labelVi "Nghe" ;
+    ont:slug "skill-listening" .
+
+res:SkillReading a ont:SkillKind ;
+    rdfs:label "Reading"@en ;
+    skos:prefLabel "Reading"@en ;
+    ont:labelEn "Reading" ;
+    ont:labelVi "Đọc" ;
+    ont:slug "skill-reading" .
+
+res:SkillSpeaking a ont:SkillKind ;
+    rdfs:label "Speaking"@en ;
+    skos:prefLabel "Speaking"@en ;
+    ont:labelEn "Speaking" ;
+    ont:labelVi "Nói" ;
+    ont:slug "skill-speaking" .
+
+res:SkillWriting a ont:SkillKind ;
+    rdfs:label "Writing"@en ;
+    skos:prefLabel "Writing"@en ;
+    ont:labelEn "Writing" ;
+    ont:labelVi "Viết" ;
+    ont:slug "skill-writing" .
+
+res:StreamAnimals a ont:CompetenceStream ;
+    rdfs:label "Animals"@en ;
+    skos:prefLabel "Animals"@en,
+        "Động vật"@vi ;
+    ont:labelEn "Animals" ;
+    ont:labelVi "Động vật" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-animals" ;
+    ont:streamOrder 8 .
+
+res:StreamCity a ont:CompetenceStream ;
+    rdfs:label "City"@en ;
+    skos:prefLabel "City"@en,
+        "Thành phố"@vi ;
+    ont:labelEn "City" ;
+    ont:labelVi "Thành phố" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-city" ;
+    ont:streamOrder 10 .
+
+res:StreamFamily a ont:CompetenceStream ;
+    rdfs:label "Family"@en ;
+    skos:prefLabel "Family"@en,
+        "Gia đình"@vi ;
+    ont:labelEn "Family" ;
+    ont:labelVi "Gia đình" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-family" ;
+    ont:streamOrder 2 .
+
+res:StreamFood a ont:CompetenceStream ;
+    rdfs:label "Food"@en ;
+    skos:prefLabel "Food"@en,
+        "Đồ ăn"@vi ;
+    ont:labelEn "Food" ;
+    ont:labelVi "Đồ ăn" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-food" ;
+    ont:streamOrder 7 .
+
+res:StreamGreetings a ont:CompetenceStream ;
+    rdfs:label "Greetings"@en ;
+    skos:prefLabel "Greetings"@en,
+        "Lời chào hỏi"@vi ;
+    ont:labelEn "Greetings" ;
+    ont:labelVi "Lời chào hỏi" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-greetings" ;
+    ont:streamOrder 1 .
+
+res:StreamHobbies a ont:CompetenceStream ;
+    rdfs:label "Hobbies"@en ;
+    skos:prefLabel "Hobbies"@en,
+        "Sở thích"@vi ;
+    ont:labelEn "Hobbies" ;
+    ont:labelVi "Sở thích" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-hobbies" ;
+    ont:streamOrder 6 .
+
+res:StreamHome a ont:CompetenceStream ;
+    rdfs:label "Home"@en ;
+    skos:prefLabel "Home"@en,
+        "Nhà cửa"@vi ;
+    ont:labelEn "Home" ;
+    ont:labelVi "Nhà cửa" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-home" ;
+    ont:streamOrder 4 .
+
+res:StreamNature a ont:CompetenceStream ;
+    rdfs:label "Nature"@en ;
+    skos:prefLabel "Nature"@en,
+        "Thiên nhiên"@vi ;
+    ont:labelEn "Nature" ;
+    ont:labelVi "Thiên nhiên" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-nature" ;
+    ont:streamOrder 13 .
+
+res:StreamPossession a ont:CompetenceStream ;
+    rdfs:label "Possession"@en ;
+    skos:prefLabel "Possession"@en,
+        "Sở hữu"@vi ;
+    ont:labelEn "Possession" ;
+    ont:labelVi "Sở hữu" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-possession" ;
+    ont:streamOrder 12 .
+
+res:StreamSchool a ont:CompetenceStream ;
+    rdfs:label "School"@en ;
+    skos:prefLabel "School"@en,
+        "Trường học"@vi ;
+    ont:labelEn "School" ;
+    ont:labelVi "Trường học" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-school" ;
+    ont:streamOrder 3 .
+
+res:StreamTense a ont:CompetenceStream ;
+    rdfs:label "Tense"@en ;
+    skos:prefLabel "Tense"@en,
+        "Thì"@vi ;
+    ont:labelEn "Tense" ;
+    ont:labelVi "Thì" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-tense" ;
+    ont:streamOrder 11 .
+
+res:StreamTime a ont:CompetenceStream ;
+    rdfs:label "Time"@en ;
+    skos:prefLabel "Time"@en,
+        "Thời gian"@vi ;
+    ont:labelEn "Time" ;
+    ont:labelVi "Thời gian" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-time" ;
+    ont:streamOrder 5 .
+
+res:StreamWeather a ont:CompetenceStream ;
+    rdfs:label "Weather"@en ;
+    skos:prefLabel "Weather"@en,
+        "Thời tiết"@vi ;
+    ont:labelEn "Weather" ;
+    ont:labelVi "Thời tiết" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-weather" ;
+    ont:streamOrder 9 .
+
+res:StreamWorld a ont:CompetenceStream ;
+    rdfs:label "The World"@en ;
+    skos:prefLabel "The World"@en,
+        "Thế giới"@vi ;
+    ont:labelEn "The World" ;
+    ont:labelVi "Thế giới" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "stream-world" ;
+    ont:streamOrder 14 .
+
+res:ThemeAnimals a ont:Theme ;
+    rdfs:label "Animals"@en ;
+    rdfs:comment "Chủ điểm 'Animals' (Động vật)."@en ;
+    skos:prefLabel "Animals"@en,
+        "Động vật"@vi ;
+    ont:labelEn "Animals" ;
+    ont:labelVi "Động vật" ;
+    ont:labelVi_short "Động vật" ;
+    ont:orderInGrade 14 ;
+    ont:slug "theme-animals" ;
+    ont:themeCode 14 .
+
+res:ThemeCity a ont:Theme ;
+    rdfs:label "City and Places"@en ;
+    rdfs:comment "Chủ điểm 'City and Places' (Thành phố và nơi chốn)."@en ;
+    skos:prefLabel "City and Places"@en,
+        "Thành phố và nơi chốn"@vi ;
+    ont:labelEn "City and Places" ;
+    ont:labelVi "Thành phố và nơi chốn" ;
+    ont:labelVi_short "Thành phố" ;
+    ont:orderInGrade 13 ;
+    ont:slug "theme-city" ;
+    ont:themeCode 13 .
+
+res:ThemeFamily a ont:Theme ;
+    rdfs:label "My Family"@en ;
+    rdfs:comment "Chủ điểm 'Family' (Gia đình)."@en ;
+    skos:prefLabel "My Family"@en,
+        "Gia đình"@vi ;
+    ont:labelEn "My Family" ;
+    ont:labelVi "Gia đình tôi" ;
+    ont:labelVi_short "Gia đình" ;
+    ont:orderInGrade 2 ;
+    ont:slug "theme-family" ;
+    ont:themeCode 2 .
+
+res:ThemeFood a ont:Theme ;
+    rdfs:label "Food and Drink"@en ;
+    rdfs:comment "Chủ điểm 'Food and Drink' (Đồ ăn và thức uống)."@en ;
+    skos:prefLabel "Food and Drink"@en,
+        "Đồ ăn và thức uống"@vi ;
+    ont:labelEn "Food and Drink" ;
+    ont:labelVi "Đồ ăn và thức uống" ;
+    ont:labelVi_short "Đồ ăn" ;
+    ont:orderInGrade 11 ;
+    ont:slug "theme-food" ;
+    ont:themeCode 11 .
+
+res:ThemeFuture a ont:Theme ;
+    rdfs:label "Future Tense"@en ;
+    rdfs:comment "Chủ điểm ngữ pháp: Future Tense."@en ;
+    skos:prefLabel "Future Tense"@en,
+        "Thì tương lai"@vi ;
+    ont:labelEn "Future Tense" ;
+    ont:labelVi "Thì tương lai" ;
+    ont:labelVi_short "Tương lai" ;
+    ont:orderInGrade 9 ;
+    ont:slug "theme-future" ;
+    ont:themeCode 9 .
+
+res:ThemeHobbies a ont:Theme ;
+    rdfs:label "Hobbies"@en ;
+    rdfs:comment "Chủ điểm 'Hobbies' (Sở thích)."@en ;
+    skos:prefLabel "Hobbies"@en,
+        "Sở thích"@vi ;
+    ont:labelEn "Hobbies" ;
+    ont:labelVi "Sở thích" ;
+    ont:labelVi_short "Sở thích" ;
+    ont:orderInGrade 6 ;
+    ont:slug "theme-hobbies" ;
+    ont:themeCode 6 .
+
+res:ThemeHome a ont:Theme ;
+    rdfs:label "My Home"@en ;
+    rdfs:comment "Chủ điểm 'Home' (Nhà cửa)."@en ;
+    skos:prefLabel "My Home"@en,
+        "Nhà cửa"@vi ;
+    ont:labelEn "My Home" ;
+    ont:labelVi "Nhà của tôi" ;
+    ont:labelVi_short "Nhà" ;
+    ont:orderInGrade 4 ;
+    ont:slug "theme-home" ;
+    ont:themeCode 4 .
+
+res:ThemeMyself a ont:Theme ;
+    rdfs:label "Me and My Friends"@en ;
+    rdfs:comment "Chủ điểm 'Me and My Friends' (Bạn bè). Theme fallback cho L1 không có theme rõ ràng."@en ;
+    skos:altLabel "Friends"@en,
+        "Myself"@en ;
+    skos:prefLabel "Me and My Friends"@en,
+        "Bạn bè"@vi ;
+    ont:labelEn "Me and My Friends" ;
+    ont:labelVi "Tôi và bạn bè" ;
+    ont:labelVi_short "Bạn bè" ;
+    ont:orderInGrade 1 ;
+    ont:slug "theme-myself" ;
+    ont:themeCode 1 .
+
+res:ThemePast a ont:Theme ;
+    rdfs:label "Past Tense"@en ;
+    rdfs:comment "Chủ điểm ngữ pháp: Past Tense."@en ;
+    skos:prefLabel "Past Tense"@en,
+        "Thì quá khứ"@vi ;
+    ont:labelEn "Past Tense" ;
+    ont:labelVi "Thì quá khứ" ;
+    ont:labelVi_short "Quá khứ" ;
+    ont:orderInGrade 8 ;
+    ont:slug "theme-past" ;
+    ont:themeCode 8 .
+
+res:ThemePossessive a ont:Theme ;
+    rdfs:label "Possessive"@en ;
+    rdfs:comment "Chủ điểm ngữ pháp: Possessive adjectives/pronouns."@en ;
+    skos:prefLabel "Possessive"@en,
+        "Tính từ sở hữu"@vi ;
+    ont:labelEn "Possessive" ;
+    ont:labelVi "Tính từ sở hữu" ;
+    ont:labelVi_short "Sở hữu" ;
+    ont:orderInGrade 10 ;
+    ont:slug "theme-possessive" ;
+    ont:themeCode 10 .
+
+res:ThemePresent a ont:Theme ;
+    rdfs:label "Present Simple Tense"@en ;
+    rdfs:comment "Chủ điểm ngữ pháp: Present Simple."@en ;
+    skos:prefLabel "Present Simple"@en,
+        "Thì hiện tại đơn"@vi ;
+    ont:labelEn "Present Simple Tense" ;
+    ont:labelVi "Thì hiện tại đơn" ;
+    ont:labelVi_short "Hiện tại đơn" ;
+    ont:orderInGrade 7 ;
+    ont:slug "theme-present" ;
+    ont:themeCode 7 .
+
+res:ThemeSchool a ont:Theme ;
+    rdfs:label "School"@en ;
+    rdfs:comment "Chủ điểm 'School' (Trường học)."@en ;
+    skos:prefLabel "School"@en,
+        "Trường học"@vi ;
+    ont:labelEn "School" ;
+    ont:labelVi "Trường học" ;
+    ont:labelVi_short "Trường" ;
+    ont:orderInGrade 3 ;
+    ont:slug "theme-school" ;
+    ont:themeCode 3 .
+
+res:ThemeTime a ont:Theme ;
+    rdfs:label "Time and Dates"@en ;
+    rdfs:comment "Chủ điểm 'Time and Dates' (Thời gian)."@en ;
+    skos:prefLabel "Time and Dates"@en,
+        "Thời gian"@vi ;
+    ont:labelEn "Time and Dates" ;
+    ont:labelVi "Thời gian và ngày tháng" ;
+    ont:labelVi_short "Thời gian" ;
+    ont:orderInGrade 5 ;
+    ont:slug "theme-time" ;
+    ont:themeCode 5 .
+
+res:ThemeWeather a ont:Theme ;
+    rdfs:label "Weather"@en ;
+    rdfs:comment "Chủ điểm 'Weather' (Thời tiết)."@en ;
+    skos:prefLabel "Weather"@en,
+        "Thời tiết"@vi ;
+    ont:labelEn "Weather" ;
+    ont:labelVi "Thời tiết" ;
+    ont:labelVi_short "Thời tiết" ;
+    ont:orderInGrade 12 ;
+    ont:slug "theme-weather" ;
+    ont:themeCode 12 .
+
+ont:PhonicsDigraph a owl:Class ;
+    rdfs:label "Phonics Digraph"@en,
+        "Tổ hợp âm phonics"@vi ;
+    rdfs:comment "Tổ hợp âm (2+ chữ cái): sh, ch, th, ph, wh… ID dạng PD{NNN}."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Phonics Digraph"@en .
+
+ont:Question a owl:Class ;
+    rdfs:label "Question"@en,
+        "Câu hỏi"@vi ;
+    rdfs:comment "Một câu hỏi trong bài tập hoặc bài kiểm tra."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Question"@en .
+
+ont:Topic a owl:Class ;
+    rdfs:label "Topic"@en,
+        "Chủ đề"@vi ;
+    rdfs:comment "Chủ đề giao tiếp (topic): nơi chốn, hoạt động, người, thời gian, đồ vật, sự việc."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Topic"@en .
+
+ont:coversCompetenceStream a owl:ObjectProperty ;
+    rdfs:label "covers Competence Stream"@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range ont:CompetenceStream ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:gradeCollectionNumber a owl:DatatypeProperty ;
+    rdfs:domain ont:GradeDatasetCollection ;
+    rdfs:range xsd:positiveInteger .
+
+ont:hasLexicalEntry a owl:ObjectProperty ;
+    rdfs:domain ont:WordSense ;
+    rdfs:range ont:LexicalEntry .
+
+ont:identityReviewId a owl:DatatypeProperty ;
+    rdfs:domain ont:ReviewedIdentityResolution ;
+    rdfs:range xsd:string .
+
+ont:lexicalEvidenceId a owl:DatatypeProperty ;
+    rdfs:domain ont:LexicalEvidence ;
+    rdfs:range xsd:string .
+
+ont:normalizedLexicalForm a owl:DatatypeProperty ;
+    rdfs:domain ont:LexicalForm ;
+    rdfs:range xsd:string .
+
+ont:orderInUnit a owl:DatatypeProperty ;
+    rdfs:label "Order in Unit"@en ;
+    rdfs:comment "Thứ tự Lesson trong Unit (1-based)."@en ;
+    rdfs:domain ont:Lesson ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Order in Unit"@en .
+
+ont:partOfGrade a owl:ObjectProperty ;
+    rdfs:label "part of Grade"@en ;
+    rdfs:domain ont:Book,
+        ont:Lesson,
+        ont:Unit ;
+    rdfs:range ont:Grade ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+ont:partOfSpeech a owl:DatatypeProperty ;
+    rdfs:domain ont:WordSense ;
+    rdfs:range xsd:string .
+
+ont:reviewedSenseId a owl:DatatypeProperty ;
+    rdfs:domain ont:WordSense ;
+    rdfs:range xsd:string .
+
+ont:sourceBlockId a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceBlock ;
+    rdfs:range xsd:string .
+
+ont:sourcePageId a owl:DatatypeProperty ;
+    rdfs:domain ont:SourcePage ;
+    rdfs:range xsd:string .
+
+ont:sourceSha256 a owl:DatatypeProperty ;
+    rdfs:domain ont:SourceDataset ;
+    rdfs:range xsd:string .
+
+ont:unitNumber a owl:DatatypeProperty ;
+    rdfs:label "Unit Number"@en ;
+    rdfs:comment "Số thứ tự Unit (1–20, tùy grade)."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "Unit Number"@en .
+
+ont:wordOccurrenceId a owl:DatatypeProperty ;
+    rdfs:domain ont:WordOccurrence ;
+    rdfs:range xsd:string .
+
+res:GS-G1-B1 a ont:Book ;
+    rdfs:label "Grade 1 — Book 1"@en ;
+    skos:prefLabel "Grade 1 Book 1"@en ;
+    ont:bookNumber 1 ;
+    ont:gradeNumber 1 ;
+    ont:labelEn "Grade 1 Book 1" ;
+    ont:labelVi "Lớp 1 — Tập 1" ;
+    ont:partOfGrade res:GS-G1 ;
+    ont:slug "gs-g1-b1" .
+
+res:GS-G2-B1 a ont:Book ;
+    rdfs:label "Grade 2 — Book 1 (Units 1-10)"@en ;
+    skos:prefLabel "Grade 2 Book 1"@en ;
+    ont:bookNumber 1 ;
+    ont:gradeNumber 2 ;
+    ont:labelEn "Grade 2 Book 1" ;
+    ont:labelVi "Lớp 2 — Tập 1 (Bài 1-10)" ;
+    ont:partOfGrade res:GS-G2 ;
+    ont:slug "gs-g2-b1" .
+
+res:GS-G2-B2 a ont:Book ;
+    rdfs:label "Grade 2 — Book 2 (Units 11-20)"@en ;
+    skos:prefLabel "Grade 2 Book 2"@en ;
+    ont:bookNumber 2 ;
+    ont:gradeNumber 2 ;
+    ont:labelEn "Grade 2 Book 2" ;
+    ont:labelVi "Lớp 2 — Tập 2 (Bài 11-20)" ;
+    ont:partOfGrade res:GS-G2 ;
+    ont:slug "gs-g2-b2" .
+
+res:GS-G3-B1 a ont:Book ;
+    rdfs:label "Grade 3 — Book 1 (Units 1-10)"@en ;
+    skos:prefLabel "Grade 3 Book 1"@en ;
+    ont:bookNumber 1 ;
+    ont:gradeNumber 3 ;
+    ont:labelEn "Grade 3 Book 1" ;
+    ont:labelVi "Lớp 3 — Tập 1 (Bài 1-10)" ;
+    ont:partOfGrade res:GS-G3 ;
+    ont:slug "gs-g3-b1" .
+
+res:GS-G3-B2 a ont:Book ;
+    rdfs:label "Grade 3 — Book 2 (Units 11-20)"@en ;
+    skos:prefLabel "Grade 3 Book 2"@en ;
+    ont:bookNumber 2 ;
+    ont:gradeNumber 3 ;
+    ont:labelEn "Grade 3 Book 2" ;
+    ont:labelVi "Lớp 3 — Tập 2 (Bài 11-20)" ;
+    ont:partOfGrade res:GS-G3 ;
+    ont:slug "gs-g3-b2" .
+
+res:GS-G4-B1 a ont:Book ;
+    rdfs:label "Grade 4 — Book 1"@en ;
+    skos:prefLabel "Grade 4 Book 1"@en ;
+    ont:bookNumber 1 ;
+    ont:gradeNumber 4 ;
+    ont:labelEn "Grade 4 Book 1" ;
+    ont:labelVi "Lớp 4 — Tập 1" ;
+    ont:partOfGrade res:GS-G4 ;
+    ont:slug "gs-g4-b1" .
+
+res:GS-G4-B2 a ont:Book ;
+    rdfs:label "Grade 4 — Book 2"@en ;
+    skos:prefLabel "Grade 4 Book 2"@en ;
+    ont:bookNumber 2 ;
+    ont:gradeNumber 4 ;
+    ont:labelEn "Grade 4 Book 2" ;
+    ont:labelVi "Lớp 4 — Tập 2" ;
+    ont:partOfGrade res:GS-G4 ;
+    ont:slug "gs-g4-b2" .
+
+res:GS-G5-B1 a ont:Book ;
+    rdfs:label "Grade 5 — Book 1"@en ;
+    skos:prefLabel "Grade 5 Book 1"@en ;
+    ont:bookNumber 1 ;
+    ont:gradeNumber 5 ;
+    ont:labelEn "Grade 5 Book 1" ;
+    ont:labelVi "Lớp 5 — Tập 1" ;
+    ont:partOfGrade res:GS-G5 ;
+    ont:slug "gs-g5-b1" .
+
+res:GS-G5-B2 a ont:Book ;
+    rdfs:label "Grade 5 — Book 2"@en ;
+    skos:prefLabel "Grade 5 Book 2"@en ;
+    ont:bookNumber 2 ;
+    ont:gradeNumber 5 ;
+    ont:labelEn "Grade 5 Book 2" ;
+    ont:labelVi "Lớp 5 — Tập 2" ;
+    ont:partOfGrade res:GS-G5 ;
+    ont:slug "gs-g5-b2" .
+
+ont:Competence a owl:Class ;
+    rdfs:label "Competence / Learning Outcome"@en,
+        "Năng lực"@vi ;
+    rdfs:comment "Năng lực giao tiếp (theo Chương trình GDPT 2018): phẩm chất, năng lực chung, năng lực ngôn ngữ."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Competence"@en .
+
+ont:CurriculumSeries a owl:Class ;
+    rdfs:label "Curriculum Series"@en,
+        "Bộ sách giáo khoa"@vi ;
+    rdfs:comment "Bộ sách giáo khoa (series), vd Global Success (lớp 1–5). Top-level container."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Curriculum Series"@en .
+
+ont:LexicalEntry a owl:Class ;
+    rdfs:label "Lexical entry"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:ReviewTask a owl:Class ;
+    rdfs:label "Exercise or activity within a Review"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:disjointWith ont:Unit .
+
+ont:SupplementarySection a owl:Class ;
+    rdfs:label "Supplementary Section"@en,
+        "Phần bổ trợ"@vi ;
+    rdfs:comment "Phần bổ trợ (Fun Time, Review, Project, Self-Evaluation…). Tách riêng khỏi Lesson chính."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Supplementary Section"@en .
+
+ont:partOfBook a owl:ObjectProperty ;
+    rdfs:label "part of Book"@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:Book ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+res:GS-G1 a ont:Grade ;
+    rdfs:label "Grade 1"@en ;
+    rdfs:comment "Lớp 1 — Global Success. 16 Unit, 1 Book, có 4 Fun time + 4 Review + Glossary."@en ;
+    skos:prefLabel "Grade 1"@en ;
+    ont:gradeNumber 1 ;
+    ont:hasBook res:GS-G1-B1 ;
+    ont:labelEn "Grade 1" ;
+    ont:labelVi "Lớp 1" ;
+    ont:labelVi_short "L1" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g1" .
+
+ont:Image a owl:Class ;
+    rdfs:label "Image"@en,
+        "Hình ảnh"@vi ;
+    rdfs:comment "Hình ảnh trong sách (illustration, photo, diagram)."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Image"@en .
+
+ont:LexicalForm a owl:Class ;
+    rdfs:label "Normalized surface spelling (not a Word Sense)"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:normalizedLexicalForm ) .
+
+ont:Review a owl:Class ;
+    rdfs:label "Standalone curriculum review"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:disjointWith ont:Unit .
+
+ont:partOfUnit a owl:ObjectProperty ;
+    rdfs:label "part of Unit"@en ;
+    rdfs:comment "Nội dung (Lesson, Activity, Section, Track, Exercise, SupplementarySection…) thuộc một Unit."@en ;
+    rdfs:domain ont:Activity,
+        ont:Exercise,
+        ont:Lesson,
+        ont:PronunciationNote,
+        ont:Section,
+        ont:SupplementarySection,
+        ont:Track ;
+    rdfs:range ont:Unit ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+res:GS-G2 a ont:Grade ;
+    rdfs:label "Grade 2"@en ;
+    rdfs:comment "Lớp 2 — Global Success. 20 Unit chia 2 Book: Tập 1 (U01-10) + Tập 2 (U11-20)."@en ;
+    skos:prefLabel "Grade 2"@en ;
+    ont:gradeNumber 2 ;
+    ont:hasBook res:GS-G2-B1,
+        res:GS-G2-B2 ;
+    ont:labelEn "Grade 2" ;
+    ont:labelVi "Lớp 2" ;
+    ont:labelVi_short "L2" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g2" .
+
+res:GS-G3 a ont:Grade ;
+    rdfs:label "Grade 3"@en ;
+    rdfs:comment "Lớp 3 — Global Success. 20 Unit chia 2 Book: Tập 1 (U01-10) + Tập 2 (U11-20)."@en ;
+    skos:prefLabel "Grade 3"@en ;
+    ont:gradeNumber 3 ;
+    ont:hasBook res:GS-G3-B1,
+        res:GS-G3-B2 ;
+    ont:labelEn "Grade 3" ;
+    ont:labelVi "Lớp 3" ;
+    ont:labelVi_short "L3" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g3" .
+
+res:GS-G4 a ont:Grade ;
+    rdfs:label "Grade 4"@en ;
+    rdfs:comment "Lớp 4 — Global Success. 20 Unit chia 2 Book."@en ;
+    skos:prefLabel "Grade 4"@en ;
+    ont:gradeNumber 4 ;
+    ont:hasBook res:GS-G4-B1,
+        res:GS-G4-B2 ;
+    ont:labelEn "Grade 4" ;
+    ont:labelVi "Lớp 4" ;
+    ont:labelVi_short "L4" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g4" .
+
+res:GS-G5 a ont:Grade ;
+    rdfs:label "Grade 5"@en ;
+    rdfs:comment "Lớp 5 — Global Success. 20 Unit chia 2 Book."@en ;
+    skos:prefLabel "Grade 5"@en ;
+    ont:gradeNumber 5 ;
+    ont:hasBook res:GS-G5-B1,
+        res:GS-G5-B2 ;
+    ont:labelEn "Grade 5" ;
+    ont:labelVi "Lớp 5" ;
+    ont:labelVi_short "L5" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g5" .
+
+res:GS-G6 a ont:Grade ;
+    rdfs:label "Grade 6"@en ;
+    rdfs:comment "Global Success lớp 6. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 6"@en ;
+    ont:gradeNumber 6 ;
+    ont:labelEn "Grade 6" ;
+    ont:labelVi "Lớp 6" ;
+    ont:labelVi_short "L6" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g6" .
+
+res:GS-G7 a ont:Grade ;
+    rdfs:label "Grade 7"@en ;
+    rdfs:comment "Global Success lớp 7. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 7"@en ;
+    ont:gradeNumber 7 ;
+    ont:labelEn "Grade 7" ;
+    ont:labelVi "Lớp 7" ;
+    ont:labelVi_short "L7" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g7" .
+
+res:GS-G8 a ont:Grade ;
+    rdfs:label "Grade 8"@en ;
+    rdfs:comment "Global Success lớp 8. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 8"@en ;
+    ont:gradeNumber 8 ;
+    ont:labelEn "Grade 8" ;
+    ont:labelVi "Lớp 8" ;
+    ont:labelVi_short "L8" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g8" .
+
+res:GS-G9 a ont:Grade ;
+    rdfs:label "Grade 9"@en ;
+    rdfs:comment "Global Success lớp 9. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 9"@en ;
+    ont:gradeNumber 9 ;
+    ont:labelEn "Grade 9" ;
+    ont:labelVi "Lớp 9" ;
+    ont:labelVi_short "L9" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g9" .
+
+res:GS-G10 a ont:Grade ;
+    rdfs:label "Grade 10"@en ;
+    rdfs:comment "Global Success lớp 10. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 10"@en ;
+    ont:gradeNumber 10 ;
+    ont:labelEn "Grade 10" ;
+    ont:labelVi "Lớp 10" ;
+    ont:labelVi_short "L10" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g10" .
+
+res:GS-G11 a ont:Grade ;
+    rdfs:label "Grade 11"@en ;
+    rdfs:comment "Global Success lớp 11. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 11"@en ;
+    ont:gradeNumber 11 ;
+    ont:labelEn "Grade 11" ;
+    ont:labelVi "Lớp 11" ;
+    ont:labelVi_short "L11" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g11" .
+
+res:GS-G12 a ont:Grade ;
+    rdfs:label "Grade 12"@en ;
+    rdfs:comment "Global Success lớp 12. Nút cấp chương trình; việc có dữ liệu bài học phải kiểm chứng riêng bằng SourceDataset và SHA PDF."@vi ;
+    skos:prefLabel "Grade 12"@en ;
+    ont:gradeNumber 12 ;
+    ont:labelEn "Grade 12" ;
+    ont:labelVi "Lớp 12" ;
+    ont:labelVi_short "L12" ;
+    ont:partOfCurriculum res:GlobalSuccess ;
+    ont:slug "gs-g12" .
+
+ont:Dialogue a owl:Class ;
+    rdfs:label "Dialogue"@en,
+        "Đoạn hội thoại"@vi ;
+    rdfs:comment "Một đoạn hội thoại mẫu (dialogue script) trong bài học."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Dialogue"@en .
+
+ont:GradeDatasetCollection a owl:Class ;
+    rdfs:label "Grade dataset collection"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:gradeCollectionNumber ) .
+
+ont:Instruction a owl:Class ;
+    rdfs:label "Instruction"@en,
+        "Chỉ dẫn"@vi ;
+    rdfs:comment "Chỉ dẫn hoạt động (Look and number, Listen and tick…)."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Instruction"@en .
+
+ont:LexicalEvidence a owl:Class ;
+    rdfs:label "Source-backed lexical form occurrence"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:lexicalEvidenceId ) .
+
+ont:UnplacedHeading a owl:Class ;
+    rdfs:label "Source-backed heading pending contextual resolution"@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:WordOccurrence a owl:Class ;
+    rdfs:label "Evidence-backed word occurrence"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:wordOccurrenceId ) .
+
+ont:PhonicsLetter a owl:Class ;
+    rdfs:label "Phonics Letter"@en,
+        "Âm phonics (chữ cái)"@vi ;
+    rdfs:comment "Âm của một chữ cái trong phương pháp phonics (A–Z). ID dạng PL{01}…PL{26}."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Phonics Letter"@en .
+
+ont:PronunciationNote a owl:Class ;
+    rdfs:label "Pronunciation Note"@en,
+        "Ghi chú phát âm"@vi ;
+    rdfs:comment "Ghi chú phát âm: stress, rhythm, intonation, linking, weak-form."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Pronunciation Note"@en .
+
+ont:SkillKind a owl:Class ;
+    rdfs:label "Skill Kind"@en,
+        "Loại kỹ năng"@vi ;
+    rdfs:comment "Loại kỹ năng ngôn ngữ: Listening, Speaking, Reading, Writing, Vocabulary, Grammar, Pronunciation, Culture."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Skill Kind"@en .
+
+ont:ReviewedIdentityResolution a owl:Class ;
+    rdfs:label "Reviewed decision to retain distinct source occurrences"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:identityReviewId ) .
+
+ont:Section a owl:Class ;
+    rdfs:label "Section"@en,
+        "Mục (section)"@vi ;
+    rdfs:comment "Một mục con của Lesson (Review, Story, Wordlist, Glossary…). Sinh từ heading 'section'."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Section"@en .
+
+ont:WordSense a owl:Class ;
+    rdfs:label "Reviewed word sense"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:reviewedSenseId ont:partOfSpeech ont:hasLexicalEntry ) .
+
+ont:Track a owl:Class ;
+    rdfs:label "Track"@en,
+        "Track (bài hát)"@vi ;
+    rdfs:comment "Một track (bài hát) thuộc Lesson. Sinh từ heading 'track'."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Track"@en .
+
+ont:Exercise a owl:Class ;
+    rdfs:label "Exercise"@en,
+        "Bài tập"@vi ;
+    rdfs:comment "Một bài tập (exercise) tách riêng khỏi Activity. ID dạng G{G}-B{B}-U{NN}-E{NN}."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Exercise"@en .
+
+ont:SentencePattern a owl:Class ;
+    rdfs:label "Sentence Pattern"@en,
+        "Mẫu câu"@vi ;
+    rdfs:comment "Một mẫu câu (structure): ví dụ, dịch nghĩa, luyện tập. Tách riêng khỏi GrammarPoint."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Sentence Pattern"@en .
+
+ont:Grade a owl:Class ;
+    rdfs:label "Grade"@en,
+        "Lớp học"@vi ;
+    rdfs:comment "Khối lớp (Grade 1–5). Container trung gian giữa Curriculum và Book."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Grade"@en .
+
+ont:SourceDataset a owl:Class ;
+    rdfs:label "SHA-256 source dataset"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:disjointWith ont:GradeDatasetCollection ;
+    owl:hasKey ( ont:sourceSha256 ) .
+
+ont:SourcePage a owl:Class ;
+    rdfs:label "Source Page"@en,
+        "Trang nguồn"@vi ;
+    rdfs:comment "Một trang PDF gốc (provenance). URI = urn:alphamini:source:<pdf>:page:<N>."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:sourcePageId ) ;
+    skos:prefLabel "Source Page"@en .
+
+ont:GrammarPoint a owl:Class ;
+    rdfs:label "Grammar Point"@en,
+        "Ngữ pháp"@vi ;
+    rdfs:comment "Một điểm ngữ pháp: quy tắc, ví dụ, so sánh, lưu ý."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Grammar Point"@en .
+
+ont:Activity a owl:Class ;
+    rdfs:label "Activity"@en,
+        "Hoạt động"@vi ;
+    rdfs:comment "Một hoạt động trong bài học (Match, Draw, Colour, Listen & Number…). ID dạng G{G}-B{B}-U{NN}-A{NN}."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Activity"@en .
+
+ont:SourceBlock a owl:Class ;
+    rdfs:label "Source Block"@en,
+        "Khối text nguồn"@vi ;
+    rdfs:comment "Một khối text đã extract từ PDF page (block-level). Dùng cho provenance."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:sourceBlockId ) ;
+    skos:prefLabel "Source Block"@en .
+
+ont:VocabularyItem a owl:Class ;
+    rdfs:label "Vocabulary Item"@en,
+        "Từ vựng"@vi ;
+    rdfs:comment "Một mục từ vựng: word, translation, phonetic, POS, example sentence, audio."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Vocabulary Item"@en .
+
+ont:CompetenceStream a owl:Class ;
+    rdfs:label "Competence Stream"@en,
+        "Mạch năng lực xuyên suốt"@vi ;
+    rdfs:comment "Mạch kiến thức ngôn ngữ xuyên suốt (TongHop §6.1–6.14): greetings, family, school, time… 14 mạch."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Competence Stream"@en .
+
+ont:Theme a owl:Class ;
+    rdfs:label "Theme / Topic Area"@en,
+        "Chủ điểm"@vi ;
+    rdfs:comment "Chủ điểm bài học (Theme): Me and My Friends, School, Family… Map với TongHop G1-G5 outline."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Theme"@en .
+
+ont:unitVerifiedTitle a owl:DatatypeProperty ;
+    rdfs:label "Printed Unit title verified from PDF contents and chapter"@en ;
+    rdfs:comment "Exact OCR evidence from the printed table of contents, revalidated against the same chapter heading on a separate physical PDF page. Not a generated topic summary."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range xsd:string .
+
+ont:unitTitleSourceBlock a owl:ObjectProperty ;
+    rdfs:label "verified chapter-title SourceBlock"@en ;
+    rdfs:comment "The actual source PDF chapter title paired with an indexed Unit number. Printed content evidence, not a guessed title."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:SourceBlock .
+
+ont:unitIndexSourceBlock a owl:ObjectProperty ;
+    rdfs:label "indexed Unit title SourceBlock"@en ;
+    rdfs:comment "Number-title pair from the real PDF table of contents; paired with unitTitleSourceBlock to anchor a chapter."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:SourceBlock .
+
+ont:unitContentStatus a owl:DatatypeProperty ;
+    rdfs:label "verified Unit content coverage"@en ;
+    rdfs:comment "VERIFIED_CHAPTER has an actual chapter banner confirmed by two sources; INDEX_ONLY has only a printed index entry and must not be treated as covered chapter text."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range xsd:string .
+
+ont:UnitSection a owl:Class ;
+    rdfs:label "Source-backed Unit section"@en,
+               "Mục bài học có chứng cứ PDF"@vi ;
+    rdfs:comment "Named sections such as Getting Started, A Closer Look, Skills or Looking Back. A UnitSection is not an invented numbered Lesson; it requires exact source-page/block provenance and a verified Unit."@en ;
+    rdfs:subClassOf owl:Thing .
+
+ont:hasUnitSection a owl:ObjectProperty ;
+    rdfs:label "has Unit section"@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range ont:UnitSection .
+
+ont:sectionKind a owl:DatatypeProperty ;
+    rdfs:label "normalized printed section kind"@en ;
+    rdfs:domain ont:UnitSection ;
+    rdfs:range xsd:string .
+
+ont:Unit a owl:Class ;
+    rdfs:label "Unit"@en,
+        "Đơn vị bài học"@vi ;
+    rdfs:comment "Đơn vị bài học chính (Unit). G1: 16 Unit; G3-5: 20 Unit chia 2 tập. Mỗi Unit chứa nhiều Lesson."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:partOfBook ont:unitNumber ) ;
+    skos:prefLabel "Unit"@en .
+
+res:GlobalSuccess a ont:CurriculumSeries ;
+    rdfs:label "Global Success"@en ;
+    rdfs:comment "Bộ sách Tiếng Anh Global Success. Ontology hỗ trợ lớp 1-12; nguồn PDF của từng lớp chỉ được công nhận khi được xác minh."@vi ;
+    skos:prefLabel "Global Success"@en,
+        "Bộ Global Success"@vi ;
+    ont:description "Mô hình chương trình Global Success từ lớp 1 đến lớp 12. Số lượng dữ liệu hiện có được xác minh theo từng Dataset PDF, không suy ra từ danh mục lớp."@vi ;
+    ont:hasGrade res:GS-G1,
+        res:GS-G2,
+        res:GS-G3,
+        res:GS-G4,
+        res:GS-G5,
+        res:GS-G6,
+        res:GS-G7,
+        res:GS-G8,
+        res:GS-G9,
+        res:GS-G10,
+        res:GS-G11,
+        res:GS-G12 ;
+    ont:labelEn "Global Success" ;
+    ont:labelVi "Bộ sách Global Success" ;
+    ont:labelVi_short "Global Success" ;
+    ont:slug "global-success" .
+
+ont:Book a owl:Class ;
+    rdfs:label "Book / Volume"@en,
+        "Tập sách (quyển)"@vi ;
+    rdfs:comment "Một tập sách (volume) trong bộ. Có thể là Book 1 hoặc Book 2 (half-yearly). Mỗi Book chứa nhiều Unit."@en ;
+    rdfs:subClassOf owl:Thing ;
+    skos:prefLabel "Book"@en .
+
+ont:Lesson a owl:Class ;
+    rdfs:label "Lesson"@en,
+        "Bài học"@vi ;
+    rdfs:comment "Bài học nhỏ trong Unit (A, B, C, D…). Chứa vocabulary, grammar, skills."@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:hasKey ( ont:partOfUnit ont:orderInUnit ) ;
+    skos:prefLabel "Lesson"@en .
+
+
+# Contract alignment after migration: one authoritative OWL3 schema.
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+ex:BookFrontMatter skos:prefLabel "Source-backed book foreword"@en .
+ex:BookStarterElement skos:prefLabel "Source-backed starter activity or track belonging directly to a Book"@en .
+ex:BookStarterExercise skos:prefLabel "Physical starter exercise outside any Unit"@en .
+ex:BookWordlist skos:prefLabel "Book-level wordlist outside Unit and Lesson scope"@en .
+ex:GradeDatasetCollection skos:prefLabel "Grade dataset collection"@en .
+ex:LexicalEntry skos:prefLabel "Lexical entry"@en .
+ex:LexicalEvidence skos:prefLabel "Source-backed lexical form occurrence"@en .
+ex:LexicalForm skos:prefLabel "Normalized surface spelling (not a Word Sense)"@en .
+ex:Review skos:prefLabel "Standalone curriculum review"@en .
+ex:ReviewTask skos:prefLabel "Exercise or activity within a Review"@en .
+ex:ReviewedIdentityResolution skos:prefLabel "Reviewed decision to retain distinct source occurrences"@en .
+ex:SourceDataset skos:prefLabel "SHA-256 source dataset"@en .
+ex:UnitDirectTrack skos:prefLabel "Track in a verified Unit with no explicit Lesson"@en .
+ex:UnplacedEntity skos:prefLabel "Source-linked entity pending parent resolution"@en .
+ex:UnplacedHeading skos:prefLabel "Source-backed heading pending contextual resolution"@en .
+ex:WordOccurrence skos:prefLabel "Evidence-backed word occurrence"@en .
+ex:WordSense skos:prefLabel "Reviewed word sense"@en .
+ex:inSourceDataset rdfs:domain owl:Thing .
+
+# BEGIN ALPHAMINI CROSS_GRADE_TBOX (legacy section, source-state SHA preserved)
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Separate cross-grade evidence graph: no modifications to 16 immutable
+# source graphs; these predicates do NOT encode semantic equivalence.
+ex:CrossGradeEvidenceIndex a owl:Class ;
+    rdfs:comment "Evidence-bound index of twelve grades, sixteen books and verified instructional Units."@en .
+ex:PrintedUnitTitleForm a owl:Class ;
+    rdfs:comment "Only identical printed title SURFACE after OCR spacing normalization. No claim of identical subject matter."@en .
+ex:PrintedTitleKeywordForm a owl:Class ;
+    rdfs:comment "Literal title-word cue backed by the Unit heading. Shared words imply only lexical thematic candidates, not proven same-topic or WordSense."@en .
+ex:CrossGradeTypedContentOccurrence a owl:Class ;
+    rdfs:comment "Source-SHA, page and content-kind scoped reference to an existing typed RDF entity. Distinct PDF source occurrences do not become the same instructional fact when a legacy URI is reused."@en .
+ex:CrossGradeContentEvidence a owl:Class ;
+    rdfs:comment "Source-SHA-scoped typed content occurrence with direct SourceBlock proof; unlike historical shared vocab entity URI, this never merges two PDF facts."@en .
+ex:CrossGradeContentSurface a owl:Class ;
+    rdfs:comment "Only identical literal evidence labels for source-typed curriculum entities (not a merged WordSense)."@en .
+ex:CrossGradeSectionKind a owl:Class ;
+    rdfs:comment "Shared printed structural section kind (Skills 1, Grammar, ...), not a shared learning outcome."@en .
+
+ex:indexScope a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:indexIncludesGrade a owl:ObjectProperty ; rdfs:domain ex:CrossGradeEvidenceIndex ; rdfs:range ex:Grade .
+ex:indexIncludesBook a owl:ObjectProperty ; rdfs:domain ex:CrossGradeEvidenceIndex ; rdfs:range ex:Book .
+ex:indexIncludesUnit a owl:ObjectProperty ; rdfs:domain ex:CrossGradeEvidenceIndex ; rdfs:range ex:Unit .
+ex:indexInGrade a owl:ObjectProperty ; rdfs:range ex:Grade .
+ex:indexInBook a owl:ObjectProperty ; rdfs:range ex:Book .
+ex:indexSourceGraph a owl:ObjectProperty ; rdfs:comment "Named source graph identified by the entire verified physical SHA."@en .
+ex:indexUnitStartPage a owl:ObjectProperty ; rdfs:range ex:SourcePage .
+ex:indexObservedUnitTitle a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:indexHasSourceBlock a owl:ObjectProperty ; rdfs:domain ex:SourcePage ; rdfs:range ex:SourceBlock .
+ex:indexInUnit a owl:ObjectProperty ; rdfs:domain ex:SourcePage ; rdfs:range ex:Unit .
+ex:nextCurriculumGrade a owl:ObjectProperty ; rdfs:domain ex:Grade ; rdfs:range ex:Grade ;
+    rdfs:comment "Printed educational grade order, NOT mastery prerequisite."@en .
+ex:nextPublishedBook a owl:ObjectProperty ; rdfs:domain ex:Book ; rdfs:range ex:Book .
+ex:nextPrintedUnit a owl:ObjectProperty ; rdfs:domain ex:Unit ; rdfs:range ex:Unit ;
+    rdfs:comment "Printed Unit sequence, NOT learning dependency."@en .
+ex:normalizedPrintedTitle a owl:DatatypeProperty ; rdfs:domain ex:PrintedUnitTitleForm ; rdfs:range xsd:string .
+ex:hasPrintedTitleForm a owl:ObjectProperty ; rdfs:domain ex:Unit ; rdfs:range ex:PrintedUnitTitleForm .
+ex:titleFormInUnit a owl:ObjectProperty ; rdfs:domain ex:PrintedUnitTitleForm ; rdfs:range ex:Unit .
+ex:normalizedTitleKeyword a owl:DatatypeProperty ; rdfs:domain ex:PrintedTitleKeywordForm ; rdfs:range xsd:string .
+ex:titleKeywordInUnit a owl:ObjectProperty ; rdfs:domain ex:PrintedTitleKeywordForm ; rdfs:range ex:Unit .
+ex:hasPrintedTitleKeyword a owl:ObjectProperty ; rdfs:domain ex:Unit ; rdfs:range ex:PrintedTitleKeywordForm .
+ex:normalizedSectionKind a owl:DatatypeProperty ; rdfs:domain ex:CrossGradeSectionKind ; rdfs:range xsd:string .
+ex:hasIndexedSectionKind a owl:ObjectProperty ; rdfs:range ex:CrossGradeSectionKind .
+ex:hasSourceUnitSection a owl:ObjectProperty ; rdfs:range ex:UnitSection .
+ex:indexContentInUnit a owl:ObjectProperty ; rdfs:range ex:Unit .
+ex:indexContentKind a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:normalizedEvidenceSurface a owl:DatatypeProperty ; rdfs:domain ex:CrossGradeContentSurface ; rdfs:range xsd:string .
+ex:hasVerbatimSourceEvidence a owl:ObjectProperty ; rdfs:domain ex:CrossGradeContentSurface ; rdfs:range ex:CrossGradeContentEvidence .
+ex:evidenceOfTypedSourceEntity a owl:ObjectProperty ; rdfs:domain ex:CrossGradeContentEvidence .
+ex:evidenceSourceBlock a owl:ObjectProperty ; rdfs:domain ex:CrossGradeContentEvidence ; rdfs:range ex:SourceBlock .
+ex:evidenceSourcePage a owl:ObjectProperty ; rdfs:domain ex:CrossGradeContentEvidence ; rdfs:range ex:SourcePage .
+ex:hasSharedPrintedContentForm a owl:ObjectProperty ; rdfs:domain ex:Unit ; rdfs:range ex:CrossGradeContentSurface .
+ex:indexLexicalEvidenceInUnit a owl:ObjectProperty ; rdfs:domain ex:LexicalEvidence ; rdfs:range ex:Unit .
+ex:indexHasLexicalForm a owl:ObjectProperty ; rdfs:domain ex:Unit ; rdfs:range ex:LexicalForm .
+
+# END ALPHAMINI CROSS_GRADE_TBOX
+
+
+# CANONICAL CROSSGRADE COMPLETENESS: OWL/RDFS labels and typed RDF properties
+# This block is intentionally OUTSIDE the preserved cross-grade legacy section.
+# indexInGrade/indexInBook/indexContentInUnit/indexSourceGraph and related
+# predicates cross several independently source-backed entity classes.
+# owl:Thing domains avoid asserting a false single entity class.
+@prefix ex: <https://alphamini.edu.vn/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:CrossGradeEvidenceIndex rdfs:label "Cross-grade evidence index"@en ;
+    skos:prefLabel "Cross-grade evidence index"@en .
+ex:PrintedUnitTitleForm rdfs:label "Verbatim printed Unit title form"@en ;
+    skos:prefLabel "Printed Unit title form"@en .
+ex:PrintedTitleKeywordForm rdfs:label "Source-backed printed title keyword"@en ;
+    skos:prefLabel "Printed title keyword"@en .
+ex:CrossGradeTypedContentOccurrence rdfs:label "Source-scoped typed occurrence"@en ;
+    skos:prefLabel "Typed content occurrence"@en .
+ex:CrossGradeContentEvidence rdfs:label "Typed content SourceBlock evidence"@en ;
+    skos:prefLabel "Cross-grade content evidence"@en .
+ex:CrossGradeContentSurface rdfs:label "Exact shared printed content surface"@en ;
+    skos:prefLabel "Printed content surface"@en .
+ex:CrossGradeSectionKind rdfs:label "Printed section kind"@en ;
+    skos:prefLabel "Section kind"@en .
+ex:UnitSection skos:prefLabel "Unit section"@en .
+
+ex:indexInGrade rdfs:domain owl:Thing .
+ex:indexInBook rdfs:domain owl:Thing .
+ex:indexSourceGraph rdfs:domain owl:Thing ; rdfs:range owl:Thing .
+ex:indexUnitStartPage rdfs:domain ex:Unit .
+ex:indexObservedUnitTitle rdfs:domain ex:Unit .
+ex:indexScope rdfs:domain ex:CrossGradeEvidenceIndex .
+ex:hasIndexedSectionKind rdfs:domain owl:Thing .
+ex:hasSourceUnitSection rdfs:domain ex:CrossGradeSectionKind .
+ex:indexContentInUnit rdfs:domain owl:Thing .
+ex:indexContentKind rdfs:domain owl:Thing .
+ex:evidenceOfTypedSourceEntity rdfs:range owl:Thing .

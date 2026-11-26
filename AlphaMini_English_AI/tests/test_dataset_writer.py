@@ -302,13 +302,16 @@ class TestBug73FailedPageNumbers:
         # And the state must reflect it as failed.
         assert state.failed_pages == {2}
 
-    def test_overlap_raises_value_error(self, temp_pdf, tmp_path):
-        # Build pages that have real English blocks so the writer
-        # will physically persist them to dataset.json. The
-        # contract we want to exercise is: a page on disk with
-        # >=1 block that the caller also reports as FAILED must
-        # raise, because we never silently reclassify a successful
-        # extraction as failed.
+    def test_overlap_recovers_page_with_blocks(self, temp_pdf, tmp_path):
+        # A page on disk with >=1 block that the caller also reports
+        # as FAILED is NOT an error: the blocks are the physical proof
+        # that the extraction succeeded.  The page is recovered to the
+        # processed side instead of aborting the whole job.
+        #
+        # This used to raise, which made *every* later ingest of the
+        # same source fail — even when the user asked for a completely
+        # different page range — because the caller passes the FAILED
+        # set of the entire canonical.
         pages = [
             {
                 "page_number": 1,
@@ -335,10 +338,122 @@ class TestBug73FailedPageNumbers:
         ]
         datasets_root = tmp_path / "datasets"
 
-        with pytest.raises(
-            ValueError, match="physically written .* and reported FAILED"
-        ):
-            write_dataset(
-                temp_pdf, pages, _make_book_info(page_count=2),
-                datasets_root, failed_page_numbers={1},
-            )
+        dataset_id, ds_dir, _ = write_dataset(
+            temp_pdf, pages, _make_book_info(page_count=2),
+            datasets_root, failed_page_numbers={1},
+        )
+
+        # The page keeps its blocks and is accounted as processed.
+        written = {p["page_number"] for p in read_dataset(ds_dir)["pages"]}
+        assert written == {1, 2}
+
+        state = load_state(dataset_id, datasets_root)
+        assert state is not None
+        assert 1 in state.processed_pages
+        assert 1 not in state.failed_pages
+
+
+# ---------------------------------------------------------------------------
+# Regression: ``total_blocks`` must always equal the number of records that
+# are actually on disk.
+#
+# The merge path used to accumulate the counter
+# (``existing.total_blocks + added_blocks``), which double-counted a page
+# that was *replaced* and left the counter of a dropped page in place.
+# The live Dataset of this project ended up declaring 886 blocks while
+# holding 266 records.  The counter is a pure function of the page list,
+# so it is recomputed on every write.
+# ---------------------------------------------------------------------------
+
+
+def _page_with_blocks(page_number: int, texts: list[str]) -> dict:
+    return {
+        "page_number": page_number,
+        "content": " ".join(texts),
+        "blocks": [
+            {
+                "block_id": f"b{page_number}-{i}",
+                "block_type": "paragraph",
+                "normalized_text": text,
+                "raw_text": text,
+            }
+            for i, text in enumerate(texts)
+        ],
+    }
+
+
+class TestTotalBlocksIsDerivedFromDisk:
+    def test_first_write_declares_the_real_count(self, temp_pdf, tmp_path):
+        datasets_root = tmp_path / "datasets"
+        pages = [
+            _page_with_blocks(1, ["Alpha one", "Beta two"]),
+            _page_with_blocks(2, ["Gamma three"]),
+        ]
+        ds_id, ds_dir, _meta = write_dataset(
+            temp_pdf, pages, _make_book_info(page_count=2), datasets_root
+        )
+        ds = read_dataset(ds_dir)
+        on_disk = sum(len(p.get("blocks", []) or []) for p in ds["pages"])
+        assert ds["total_blocks"] == on_disk == 3
+        meta = json.loads((ds_dir / "metadata.json").read_text(encoding="utf-8"))
+        assert meta["total_blocks"] == on_disk
+
+    def test_merging_a_new_page_adds_exactly_its_blocks(
+        self, temp_pdf, tmp_path
+    ):
+        datasets_root = tmp_path / "datasets"
+        _ds_id, ds_dir, _meta = write_dataset(
+            temp_pdf,
+            [_page_with_blocks(1, ["Alpha one", "Beta two"])],
+            _make_book_info(page_count=2),
+            datasets_root,
+        )
+        # A second run adds page 2 with 1 block.
+        write_dataset(
+            temp_pdf,
+            [_page_with_blocks(2, ["Gamma three"])],
+            _make_book_info(page_count=2),
+            datasets_root,
+        )
+        ds = read_dataset(ds_dir)
+        on_disk = sum(len(p.get("blocks", []) or []) for p in ds["pages"])
+        assert ds["total_blocks"] == on_disk == 3
+        meta = json.loads((ds_dir / "metadata.json").read_text(encoding="utf-8"))
+        assert meta["total_blocks"] == on_disk
+
+    def test_replacing_a_page_does_not_double_count(self, temp_pdf, tmp_path):
+        """A re-ingest that *replaces* a page must not count it twice."""
+        datasets_root = tmp_path / "datasets"
+        _ds_id, ds_dir, _meta = write_dataset(
+            temp_pdf,
+            [_page_with_blocks(1, ["Alpha one", "Beta two"])],
+            _make_book_info(page_count=1),
+            datasets_root,
+        )
+        # The same page number, different content → the old record is
+        # replaced, not merged.
+        write_dataset(
+            temp_pdf,
+            [_page_with_blocks(1, ["Alpha one corrected", "Beta two", "Gamma three"])],
+            _make_book_info(page_count=1),
+            datasets_root,
+        )
+        ds = read_dataset(ds_dir)
+        on_disk = sum(len(p.get("blocks", []) or []) for p in ds["pages"])
+        assert ds["total_blocks"] == on_disk == 3
+        meta = json.loads((ds_dir / "metadata.json").read_text(encoding="utf-8"))
+        assert meta["total_blocks"] == on_disk
+
+    def test_reingest_of_identical_content_keeps_the_count(self, temp_pdf, tmp_path):
+        datasets_root = tmp_path / "datasets"
+        pages = [_page_with_blocks(1, ["Alpha one", "Beta two"])]
+        _ds_id, ds_dir, _meta = write_dataset(
+            temp_pdf, pages, _make_book_info(page_count=1), datasets_root
+        )
+        write_dataset(
+            temp_pdf, pages, _make_book_info(page_count=1), datasets_root
+        )
+        ds = read_dataset(ds_dir)
+        on_disk = sum(len(p.get("blocks", []) or []) for p in ds["pages"])
+        assert ds["total_blocks"] == on_disk == 2
+

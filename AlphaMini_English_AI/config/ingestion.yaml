@@ -1,0 +1,86 @@
+# =============================================================================
+# Ingestion config — Phase 1 (PDF → Canonical)
+# -----------------------------------------------------------------------------
+# Mọi setting ingestion phải đọc từ đây. KHÔNG hard-code trong source (rule 36).
+# =============================================================================
+
+supported_input_extensions:
+  - ".pdf"
+  - ".md"
+  - ".txt"
+  - ".png"
+  - ".jpg"
+  - ".jpeg"
+
+source_validation:
+  max_size_bytes:      104857600   # 100 MB
+  sha256_required:     true
+  require_pdf_magic:   true
+
+cache:
+  enabled:             true
+  gate_before_reader:  true     # SHA-256 + fingerprint check TRƯỚC khi mở SourceReader
+  gate_before_ocr:     true
+  gate_before_clean:   true
+
+pipeline_fingerprint:
+  inputs:
+    - "pipeline_version"
+    - "schema_version"
+    - "text_cleaning_version"
+    - "image_cleaning_version"
+    - "render_scale"
+    - "confidence_threshold"
+    - "watermarks"
+    - "ocr.fingerprint"
+    - "package_versions"
+    - "input_suffix"
+    - "page_selection"
+    - "mixed_policy"
+
+reader:
+  # Scale *requested* khi render PDF page → PNG cho OCR.  Với
+  # `adaptive_scale: true` (mặc định) scale thực tế của từng trang
+  # được suy ra từ độ phân giải gốc của trang đó — một trang scan
+  # 1152px trên giấy 842pt (native 1.368) sẽ được render ở ~1.5 thay
+  # vì 2.0, không thêm chi tiết nào nhưng nhanh hơn ~27%.
+  render_scale:        2.0       # scale tối đa khi render PDF page → PNG cho OCR
+  adaptive_scale:      true      # suy ra scale thực tế từ native resolution
+  min_render_scale:    0.25
+  max_render_scale:    4.0
+
+cleaning:
+  text_version:        "1.0.0"
+  image_version:       "1.0.0"
+  approved_watermarks: []         # mảng literal exact match, lowercase
+
+ocr:
+  default_backend:     "paddle"  # tên class trong ocr.yaml.backends
+  fallback_on_empty:   true      # OCR rỗng → fallback sang text nhúng native
+  persistent_worker:   true      # giữ process OCR sống giữa các trang (tiết kiệm ~3.6s/trang)
+
+page_cache:
+  enabled:             true      # cache OCR cấp trang: đổi page range không OCR lại trang đã có
+  # Cache key = pdf_sha256 + page + render_scale + OCR fingerprint.
+  # Nằm cạnh canonical root (data/page_cache/), KHÔNG nằm trong
+  # data/canonical/ — canonical root được quét để tìm thư mục
+  # `s-<sha>` và cache không được lẫn vào đó.
+
+page_classification:
+  # 4 lớp, quyết định bằng ĐO ĐẠC (native chars + page coverage),
+  # không dựa vào boolean "text rỗng":
+  #   TEXT_PAGE      — text layer thật, phủ đủ trang, không có artwork
+  #   MIXED_PAGE     — có text layer nhưng trang còn artwork / chưa phủ hết → OCR + giữ native
+  #   IMAGE_PAGE     — không có text layer, OCR ra nội dung
+  #   LOW_QUALITY_PAGE — không có nguồn nào cho ra nội dung (gắn cờ, không báo thành công)
+  categories:
+    - TEXT_PAGE
+    - MIXED_PAGE
+    - IMAGE_PAGE
+    - LOW_QUALITY_PAGE
+  unknown_status:      "FAILED"
+
+canonical:
+  run_id_format:       "%Y%m%dT%H%M%S%fZ-<uuid4_hex>"
+  source_archive_name: "sources/original"
+  readback_validation: true     # save → load round-trip test

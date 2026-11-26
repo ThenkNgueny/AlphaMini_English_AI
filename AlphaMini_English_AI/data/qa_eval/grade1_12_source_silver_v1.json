@@ -1,0 +1,1775 @@
+{
+  "schema_version": 1,
+  "status": "SILVER_SOURCE_ANCHORED_UNREVIEWED",
+  "limitations": "Questions and source anchors derived from physical Dataset/Unit profiles; not independently teacher-reviewed meanings or IPA. No guarantee any model answer is correct without evaluation.",
+  "sources": 16,
+  "grades": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "cases": [
+    {
+      "id": "g01-unit",
+      "grade": 1,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 1 tập 1 nói về gì?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "title": "In the school playground"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-unit_count",
+      "grade": 1,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 1 có bao nhiêu Unit?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "count": 16
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-vocabulary",
+      "grade": 1,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 1 tập 1 gồm những gì?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "word": "school playground",
+        "block": "d16c56ba97ee9c2a2602a50f7-p0006-b0004"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-page",
+      "grade": 1,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 8 sách lớp 1 tập 1?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "page": 8,
+        "block": "d16c56ba97ee9c2a2602a50f7-p0008-b0006"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-example",
+      "grade": 1,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 1 tập 1.",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "example": "Hi, I'm Bill.",
+        "block": "d16c56ba97ee9c2a2602a50f7-p0008-b0006"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-grammar",
+      "grade": 1,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 1 tập 1 là gì?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-meaning",
+      "grade": 1,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'school playground' trong Unit 1 lớp 1 tập 1 nghĩa là gì?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "word": "school playground",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-ipa",
+      "grade": 1,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'school playground' trong Unit 1 lớp 1 tập 1?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "word": "school playground",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g01-no_evidence",
+      "grade": 1,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 1 tập 1 có gì?",
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-unit",
+      "grade": 2,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 2 Volume 1 about?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "title": "At my birthday party"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-unit_count",
+      "grade": 2,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 2?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "count": 16
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-vocabulary",
+      "grade": 2,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 2 Volume 1.",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "word": "birthday party",
+        "block": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-page",
+      "grade": 2,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 8 of Grade 2 Volume 1?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "page": 8,
+        "block": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-example",
+      "grade": 2,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 2 Volume 1.",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "example": "I like pasta.",
+        "block": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-grammar",
+      "grade": 2,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 2 Volume 1?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-meaning",
+      "grade": 2,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'birthday party' mean in Unit 1 Grade 2 Volume 1?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "word": "birthday party",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-ipa",
+      "grade": 2,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'birthday party' in Unit 1 Grade 2 Volume 1?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "word": "birthday party",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g02-no_evidence",
+      "grade": 2,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 2 Volume 1?",
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-unit",
+      "grade": 3,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 3 tập 1 nói về gì?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "title": "Hello"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-unit_count",
+      "grade": 3,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 3 có bao nhiêu Unit?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "count": 20
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-vocabulary",
+      "grade": 3,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 3 tập 1 gồm những gì?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "word": "Hello and goodbye",
+        "block": "d0d20233d637d6d93be110392-p0013-b0017"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-page",
+      "grade": 3,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 13 sách lớp 3 tập 1?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "page": 13,
+        "block": "d0d20233d637d6d93be110392-p0013-b0013"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-example",
+      "grade": 3,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 3 tập 1.",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "example": "How are you, Mai?",
+        "block": "d0d20233d637d6d93be110392-p0013-b0013"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-grammar",
+      "grade": 3,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 3 tập 1 là gì?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-meaning",
+      "grade": 3,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'Hello and goodbye' trong Unit 1 lớp 3 tập 1 nghĩa là gì?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "word": "Hello and goodbye",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-ipa",
+      "grade": 3,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'Hello and goodbye' trong Unit 1 lớp 3 tập 1?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "word": "Hello and goodbye",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g03-no_evidence",
+      "grade": 3,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 3 tập 1 có gì?",
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-unit",
+      "grade": 4,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 4 Volume 1 about?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "title": "My friends"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-unit_count",
+      "grade": 4,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 4?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "count": 20
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-vocabulary",
+      "grade": 4,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 4 Volume 1.",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "word": "unknownheadwordxyz",
+        "block": null
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-page",
+      "grade": 4,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 12 of Grade 4 Volume 1?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "page": 12,
+        "block": "d363b9c046091818d1b37cb20-p0012-b0010"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-example",
+      "grade": 4,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 4 Volume 1.",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "example": "Where are you from?",
+        "block": "d363b9c046091818d1b37cb20-p0012-b0010"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-grammar",
+      "grade": 4,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 4 Volume 1?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-meaning",
+      "grade": 4,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'unknownheadwordxyz' mean in Unit 1 Grade 4 Volume 1?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "word": "unknownheadwordxyz",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-ipa",
+      "grade": 4,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'unknownheadwordxyz' in Unit 1 Grade 4 Volume 1?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "word": "unknownheadwordxyz",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g04-no_evidence",
+      "grade": 4,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 4 Volume 1?",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-unit",
+      "grade": 5,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 5 tập 1 nói về gì?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "title": "All about me!"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-unit_count",
+      "grade": 5,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 5 có bao nhiêu Unit?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "count": 20
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-vocabulary",
+      "grade": 5,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 5 tập 1 gồm những gì?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "word": "city",
+        "block": "d9d116addc2d7f578142c1b83-p0012-b0031"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-page",
+      "grade": 5,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 12 sách lớp 5 tập 1?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "page": 12,
+        "block": "d9d116addc2d7f578142c1b83-p0012-b0011"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-example",
+      "grade": 5,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 5 tập 1.",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "example": "Can you tell me about yourself, Lan?",
+        "block": "d9d116addc2d7f578142c1b83-p0012-b0011"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-grammar",
+      "grade": 5,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 5 tập 1 là gì?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-meaning",
+      "grade": 5,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'city' trong Unit 1 lớp 5 tập 1 nghĩa là gì?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "word": "city",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-ipa",
+      "grade": 5,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'city' trong Unit 1 lớp 5 tập 1?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "word": "city",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g05-no_evidence",
+      "grade": 5,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 5 tập 1 có gì?",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-unit",
+      "grade": 6,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 6 Volume 1 about?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "title": "MYNEWSCHOOL"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-unit_count",
+      "grade": 6,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 6?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "count": 12
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-vocabulary",
+      "grade": 6,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 6 Volume 1.",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "word": "subjects",
+        "block": "dbb317b4d66d05bb1a25fd291-p0008-b0005"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-page",
+      "grade": 6,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 8 of Grade 6 Volume 1?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "page": 8,
+        "block": "dbb317b4d66d05bb1a25fd291-p0008-b0031"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-example",
+      "grade": 6,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 6 Volume 1.",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "example": "I like to study English and history.",
+        "block": "dbb317b4d66d05bb1a25fd291-p0008-b0031"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-grammar",
+      "grade": 6,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 6 Volume 1?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-meaning",
+      "grade": 6,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'subjects' mean in Unit 1 Grade 6 Volume 1?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "word": "subjects",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-ipa",
+      "grade": 6,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'subjects' in Unit 1 Grade 6 Volume 1?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+        "word": "subjects",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g06-no_evidence",
+      "grade": 6,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 6 Volume 1?",
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-unit",
+      "grade": 7,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 7 tập 1 nói về gì?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "title": "HOBBIES"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-unit_count",
+      "grade": 7,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 7 có bao nhiêu Unit?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "count": 12
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-vocabulary",
+      "grade": 7,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 7 tập 1 gồm những gì?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "word": "doing",
+        "block": "daff8ccacae1a6818a9005ae9-p0011-b0018"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-page",
+      "grade": 7,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 15 sách lớp 7 tập 1?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "page": 15,
+        "block": "daff8ccacae1a6818a9005ae9-p0015-b0041"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-example",
+      "grade": 7,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 7 tập 1.",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "example": "I like listening to music every day, and Lan likes it too.",
+        "block": "daff8ccacae1a6818a9005ae9-p0015-b0041"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-grammar",
+      "grade": 7,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 7 tập 1 là gì?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-meaning",
+      "grade": 7,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'doing' trong Unit 1 lớp 7 tập 1 nghĩa là gì?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "word": "doing",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-ipa",
+      "grade": 7,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'doing' trong Unit 1 lớp 7 tập 1?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "word": "doing",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g07-no_evidence",
+      "grade": 7,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 7 tập 1 có gì?",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-unit",
+      "grade": 8,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 8 Volume 1 about?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "title": "LEISURE TIME"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-unit_count",
+      "grade": 8,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 8?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "count": 12
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-vocabulary",
+      "grade": 8,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 8 Volume 1.",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "word": "doing puzzles",
+        "block": "d84d8a62e667c3358c1da24ff-p0010-b0011"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-page",
+      "grade": 8,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 9 of Grade 8 Volume 1?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "page": 9,
+        "block": "d84d8a62e667c3358c1da24ff-p0009-b0040"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-example",
+      "grade": 8,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 8 Volume 1.",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "example": "Can I ask Mai to join us?",
+        "block": "d84d8a62e667c3358c1da24ff-p0009-b0040"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-grammar",
+      "grade": 8,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 8 Volume 1?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-meaning",
+      "grade": 8,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'doing puzzles' mean in Unit 1 Grade 8 Volume 1?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "word": "doing puzzles",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-ipa",
+      "grade": 8,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'doing puzzles' in Unit 1 Grade 8 Volume 1?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+        "word": "doing puzzles",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g08-no_evidence",
+      "grade": 8,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 8 Volume 1?",
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-unit",
+      "grade": 9,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 9 tập 1 nói về gì?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "title": "LOCAL COMMUNITY"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-unit_count",
+      "grade": 9,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 9 có bao nhiêu Unit?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "count": 12
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-vocabulary",
+      "grade": 9,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 9 tập 1 gồm những gì?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "word": "widerstreets and",
+        "block": "d481abaf85a3e039affa2a234-p0009-b0014"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-page",
+      "grade": 9,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 17 sách lớp 9 tập 1?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "page": 17,
+        "block": "d481abaf85a3e039affa2a234-p0017-b0008"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-example",
+      "grade": 9,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 9 tập 1.",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "example": "What is not good about your community?",
+        "block": "d481abaf85a3e039affa2a234-p0017-b0008"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-grammar",
+      "grade": 9,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 9 tập 1 là gì?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-meaning",
+      "grade": 9,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'widerstreets and' trong Unit 1 lớp 9 tập 1 nghĩa là gì?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "word": "widerstreets and",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-ipa",
+      "grade": 9,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'widerstreets and' trong Unit 1 lớp 9 tập 1?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "word": "widerstreets and",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g09-no_evidence",
+      "grade": 9,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 9 tập 1 có gì?",
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-unit",
+      "grade": 10,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 10 Volume 1 about?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "title": "Family life"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-unit_count",
+      "grade": 10,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 10?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "count": 10
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-vocabulary",
+      "grade": 10,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 10 Volume 1.",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "word": "breadwinner",
+        "block": "dbea36a09084dff4624334769-p0009-b0044"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-page",
+      "grade": 10,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 11 of Grade 10 Volume 1?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "page": 11,
+        "block": "dbea36a09084dff4624334769-p0011-b0005"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-example",
+      "grade": 10,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 10 Volume 1.",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "example": "What is each person in the picture doing?",
+        "block": "dbea36a09084dff4624334769-p0011-b0005"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-grammar",
+      "grade": 10,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 10 Volume 1?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-meaning",
+      "grade": 10,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'breadwinner' mean in Unit 1 Grade 10 Volume 1?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "word": "breadwinner",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-ipa",
+      "grade": 10,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'breadwinner' in Unit 1 Grade 10 Volume 1?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "word": "breadwinner",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g10-no_evidence",
+      "grade": 10,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 10 Volume 1?",
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-unit",
+      "grade": 11,
+      "kind": "unit",
+      "language": "vi",
+      "question": "Unit 1 lớp 11 tập 1 nói về gì?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "title": "A long and healthy life"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-unit_count",
+      "grade": 11,
+      "kind": "unit_count",
+      "language": "vi",
+      "question": "Lớp 11 có bao nhiêu Unit?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "count": 10
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-vocabulary",
+      "grade": 11,
+      "kind": "vocabulary",
+      "language": "vi",
+      "question": "Từ vựng Unit 1 lớp 11 tập 1 gồm những gì?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "word": "forms",
+        "block": "dc5d6f203b865e84b180657af-p0010-b0034"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-page",
+      "grade": 11,
+      "kind": "page",
+      "language": "vi",
+      "question": "Nội dung ở trang PDF 16 sách lớp 11 tập 1?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "page": 16,
+        "block": "dc5d6f203b865e84b180657af-p0016-b0040"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-example",
+      "grade": 11,
+      "kind": "example",
+      "language": "vi",
+      "question": "Cho một câu ví dụ ở Unit 1 lớp 11 tập 1.",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "example": "Can I give you a hand?",
+        "block": "dc5d6f203b865e84b180657af-p0016-b0040"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-grammar",
+      "grade": 11,
+      "kind": "grammar",
+      "language": "vi",
+      "question": "Điểm ngữ pháp trong Unit 1 lớp 11 tập 1 là gì?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-meaning",
+      "grade": 11,
+      "kind": "meaning",
+      "language": "vi",
+      "question": "Từ 'forms' trong Unit 1 lớp 11 tập 1 nghĩa là gì?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "word": "forms",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-ipa",
+      "grade": 11,
+      "kind": "ipa",
+      "language": "vi",
+      "question": "Phiên âm IPA của 'forms' trong Unit 1 lớp 11 tập 1?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "word": "forms",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g11-no_evidence",
+      "grade": 11,
+      "kind": "no_evidence",
+      "language": "vi",
+      "question": "Trang PDF 99999 của sách lớp 11 tập 1 có gì?",
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-unit",
+      "grade": 12,
+      "kind": "unit",
+      "language": "en",
+      "question": "What is Unit 1 in Grade 12 Volume 1 about?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "title": "Life stories we admire"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-unit_count",
+      "grade": 12,
+      "kind": "unit_count",
+      "language": "en",
+      "question": "How many Units are there in Grade 12?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "count": 10
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-vocabulary",
+      "grade": 12,
+      "kind": "vocabulary",
+      "language": "en",
+      "question": "List the vocabulary in Unit 1 Grade 12 Volume 1.",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "word": "toberespectedbecauseofsomething",
+        "block": "d840270e070c001c4b456b88b-p0010-b0010"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-page",
+      "grade": 12,
+      "kind": "page",
+      "language": "en",
+      "question": "What is on PDF page 19 of Grade 12 Volume 1?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "page": 19,
+        "block": "d840270e070c001c4b456b88b-p0019-b0033"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-example",
+      "grade": 12,
+      "kind": "example",
+      "language": "en",
+      "question": "Give one English example sentence from Unit 1 Grade 12 Volume 1.",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "example": "What are his/her achievements?",
+        "block": "d840270e070c001c4b456b88b-p0019-b0033"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-grammar",
+      "grade": 12,
+      "kind": "grammar",
+      "language": "en",
+      "question": "What grammar is taught in Unit 1 Grade 12 Volume 1?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-meaning",
+      "grade": 12,
+      "kind": "meaning",
+      "language": "en",
+      "question": "What does 'toberespectedbecauseofsomething' mean in Unit 1 Grade 12 Volume 1?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "word": "toberespectedbecauseofsomething",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-ipa",
+      "grade": 12,
+      "kind": "ipa",
+      "language": "en",
+      "question": "What is the IPA pronunciation of 'toberespectedbecauseofsomething' in Unit 1 Grade 12 Volume 1?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "unit": 1,
+        "source_graph": "urn:alphamini:kb-v3:source:840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "word": "toberespectedbecauseofsomething",
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "g12-no_evidence",
+      "grade": 12,
+      "kind": "no_evidence",
+      "language": "en",
+      "question": "What is on PDF page 99999 of Grade 12 Volume 1?",
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "volume": 1,
+      "expected": {
+        "page": 99999,
+        "expected_empty": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "cross-grade-red-unit",
+      "grade": null,
+      "volume": null,
+      "kind": "cross_grade",
+      "language": "vi",
+      "question": "Từ \"red\" xuất hiện ở các unit nào trong 12 lớp?",
+      "expected": {
+        "count": 17,
+        "intent": "FIND_UNITS_BY_WORD"
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    },
+    {
+      "id": "cross-grade-meanings",
+      "grade": null,
+      "volume": null,
+      "kind": "cross_grade",
+      "language": "vi",
+      "question": "So sánh cách sử dụng từ football giữa lớp 1 và lớp 3?",
+      "expected": {
+        "open_annotation": true
+      },
+      "review_status": "SOURCE_ANCHORED_MACHINE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "series": "GlobalSuccess",
+  "catalogue_authority": "verified_committed_dataset_sha",
+  "note": "No original PDF path: Chat/KB/RAG runtime must work after TaiLieu is archived",
+  "sources": [
+    {
+      "grade": 1,
+      "volume": 1,
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "dataset_id": "ds-16c56ba97ee9c2a2",
+      "source_filename": "Tieng-Anh-1-Global-Success-fix.pdf"
+    },
+    {
+      "grade": 10,
+      "volume": 1,
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "dataset_id": "ds-bea36a09084dff46",
+      "source_filename": "Tieng-anh-10-Global-Success.pdf"
+    },
+    {
+      "grade": 11,
+      "volume": 1,
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "dataset_id": "ds-c5d6f203b865e84b",
+      "source_filename": "Tieng-anh-11-Global-Success.pdf"
+    },
+    {
+      "grade": 12,
+      "volume": 1,
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "dataset_id": "ds-840270e070c001c4",
+      "source_filename": "Tieng-anh-12-Global-Success.pdf"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "dataset_id": "ds-0d20233d637d6d93",
+      "source_filename": "Tieng-anh-3-Global-Success-Tap-1.pdf"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "dataset_id": "ds-8181c9225c20091d",
+      "source_filename": "Tieng-anh-3-Global-Success-Tap-2.pdf"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "dataset_id": "ds-363b9c046091818d",
+      "source_filename": "Tieng-anh-4-Global-Success-Tap-1.pdf"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "dataset_id": "ds-4c25ec1073b6ef91",
+      "source_filename": "Tieng-anh-4-Global-Success-Tap-2.pdf"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "dataset_id": "ds-9d116addc2d7f578",
+      "source_filename": "Tieng-anh-5-Global-Success-Tap-1.pdf"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "dataset_id": "ds-1d6dbee9a76bcd48",
+      "source_filename": "Tieng-anh-5-Global-Success-Tap-2.pdf"
+    },
+    {
+      "grade": 6,
+      "volume": 1,
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "dataset_id": "ds-bb317b4d66d05bb1",
+      "source_filename": "Tieng-anh-6-Global-Success-Tap-1.pdf"
+    },
+    {
+      "grade": 6,
+      "volume": 2,
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "dataset_id": "ds-eaaaf74bc013a0c4",
+      "source_filename": "Tieng-anh-6-Global-Success-Tap-2.pdf"
+    },
+    {
+      "grade": 7,
+      "volume": 1,
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "dataset_id": "ds-aff8ccacae1a6818",
+      "source_filename": "Tieng-anh-7-Global-Success.pdf"
+    },
+    {
+      "grade": 8,
+      "volume": 1,
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "dataset_id": "ds-84d8a62e667c3358",
+      "source_filename": "Tieng-anh-8-Global-Success.pdf"
+    },
+    {
+      "grade": 9,
+      "volume": 1,
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "dataset_id": "ds-481abaf85a3e039a",
+      "source_filename": "Tieng-anh-9-Global-Success.pdf"
+    },
+    {
+      "grade": 2,
+      "volume": 1,
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "dataset_id": "ds-2d8172cdcebfc559",
+      "source_filename": "Tiếng anh 2 Global Success Sách học sinh.pdf"
+    }
+  ]
+}

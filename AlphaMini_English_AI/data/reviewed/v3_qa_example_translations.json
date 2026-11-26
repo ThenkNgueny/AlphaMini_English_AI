@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "ASSISTANT_TRANSLATIONS_NOT_TEXTBOOK_FACTS",
+  "description_vi": "Bản dịch được tạo để hỗ trợ người học. Nội dung tiếng Anh đối chiếu nguyên văn với SourceBlock RDF; bản dịch tiếng Việt không phải nội dung đã lưu trong sách hoặc Word Sense được duyệt.",
+  "items": [
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0052-b0009",
+      "raw_english": "May I open the book?",
+      "translation_vi": "Em có thể mở sách được không?"
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0053-b0034",
+      "raw_english": "Open your book and read aloud:",
+      "translation_vi": "Mở sách của em và đọc thành tiếng:"
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0044-b0009",
+      "raw_english": "Is this our school?",
+      "translation_vi": "Đây có phải là trường của chúng ta không?"
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0045-b0028",
+      "raw_english": "Is this your school?",
+      "translation_vi": "Đây có phải là trường của bạn không?"
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0045-b0030",
+      "raw_english": "This is my school.",
+      "translation_vi": "Đây là trường của tôi."
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0045-b0031",
+      "raw_english": "I like my school.",
+      "translation_vi": "Tôi thích trường của mình."
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "block_id": "d0d20233d637d6d93be110392-p0045-b0034",
+      "raw_english": "This is our school.",
+      "translation_vi": "Đây là trường của chúng ta."
+    }
+  ]
+}

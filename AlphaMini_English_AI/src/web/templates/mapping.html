@@ -1,0 +1,95 @@
+<header class="workbench-page-heading">
+  <div><span class="eyebrow">TRA CỨU SÁCH GLOBAL SUCCESS</span>
+    <h1>Tìm nội dung trong sách</h1>
+    <p>Nhập một từ tiếng Anh, một câu hoặc một cụm từ. AlphaMini sẽ tìm đúng phần văn bản đang có trong kho tri thức và cho biết nguồn sách, lớp, tập và trang PDF.</p>
+  </div>
+</header>
+<section class="card map-simple-card" aria-labelledby="simpleMapTitle">
+  <div class="workbench-section-title"><h2 id="simpleMapTitle">Bạn muốn tìm gì?</h2><small>TÌM THEO NỘI DUNG</small></div>
+  <form id="contentSearchForm" autocomplete="off">
+    <div class="map-simple-form">
+      <div class="map-search-field">
+        <label for="contentSearchInput">Từ vựng, câu tiếng Anh hoặc nội dung bài tập</label>
+        <input id="contentSearchInput" name="q" type="search"
+            placeholder="Ví dụ: firefighter, My future job, Read and tick…"
+            minlength="2" maxlength="180" required>
+      </div>
+      <button type="submit" class="map-search-button" id="contentSearchButton">⌕ Tìm trong sách</button>
+    </div>
+    <div class="map-search-filters" aria-label="Bộ lọc tìm kiếm">
+      <label for="contentGrade">Lớp
+        <select id="contentGrade" name="grade">
+          <option value="">Tất cả lớp</option>
+          <option value="1">Lớp 1</option><option value="2">Lớp 2</option>
+          <option value="3">Lớp 3</option><option value="4">Lớp 4</option>
+          <option value="5">Lớp 5</option>
+          <option value="6">Lớp 6</option><option value="7">Lớp 7</option>
+          <option value="8">Lớp 8</option><option value="9">Lớp 9</option>
+          <option value="10">Lớp 10</option><option value="11">Lớp 11</option>
+          <option value="12">Lớp 12</option>
+        </select>
+      </label>
+      <label for="contentVolume">Tập
+        <select id="contentVolume" name="volume">
+          <option value="">Tất cả tập</option><option value="1">Tập 1</option><option value="2">Tập 2</option>
+        </select>
+      </label>
+      <label for="contentKind">Nội dung
+        <select id="contentKind" name="kind">
+          <option value="all">Tất cả nội dung</option>
+          <option value="vocabulary">Từ vựng</option>
+          <option value="grammar">Ngữ pháp</option>
+          <option value="sentence_pattern">Mẫu câu</option>
+          <option value="example_sentence">Câu ví dụ</option>
+          <option value="exercise">Bài tập</option>
+          <option value="instruction">Hướng dẫn</option>
+          <option value="dialogue">Hội thoại</option>
+        </select>
+      </label>
+    </div>
+    <p class="map-search-status" id="contentSearchStatus" role="status" aria-live="polite">Nhập nội dung rồi nhấn “Tìm trong sách”.</p>
+  </form>
+  <div class="map-search-examples" aria-label="Gợi ý tìm kiếm">
+    <span>Thử tìm:</span>
+    <button type="button" data-search-term="garden">garden</button>
+    <button type="button" data-search-term="My future job">My future job</button>
+    <button type="button" data-search-term="Read and tick">Read and tick</button>
+  </div>
+</section>
+<section class="card map-search-results" id="contentResultsSection" hidden aria-labelledby="contentResultsTitle">
+  <div class="workbench-section-title">
+    <h2 id="contentResultsTitle">Nội dung tìm thấy</h2>
+    <small id="contentResultsCount">0 kết quả</small>
+  </div>
+  <div class="map-results-grid" id="contentResults" aria-live="polite"></div>
+</section>
+<details class="map-advanced" id="mappingAdvanced">
+  <summary>Tra cứu kỹ thuật: mã RDF, Entity ID, URI (nâng cao)</summary>
+  <div class="map-advanced-body">
+    <p class="muted small">Chỉ cần dùng khi muốn kiểm tra từng quan hệ RDF. Việc tìm theo từ/câu ở trên không yêu cầu biết mã.</p>
+    <form id="mapForm" autocomplete="off">
+      <div class="map-advanced-grid">
+        <div><label for="kind">Loại ID</label>
+          <select id="kind" name="kind">
+            <option value="entity" selected>Thực thể</option><option value="chunk">Đoạn</option>
+            <option value="block">Khối nguồn</option><option value="page">Trang</option>
+            <option value="book">Sách</option>
+          </select>
+        </div>
+        <div><label for="ident">URI hoặc ID</label>
+          <input type="text" id="ident" name="identifier" placeholder="Nhập mã nguồn hoặc URI" maxlength="512" required>
+        </div>
+        <button type="submit" id="mapSearchBtn">Tra cứu mã</button>
+      </div>
+    </form>
+    <section id="resultCard" style="display:none" aria-labelledby="mapResultTitle">
+      <div class="workbench-section-title" style="margin-top:20px">
+        <h2 id="mapResultTitle">Quan hệ RDF</h2><span id="resultCount" class="badge muted">0</span>
+      </div>
+      <div class="table-wrap"><table class="data" id="resultTable">
+        <thead><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead><tbody></tbody>
+      </table></div>
+    </section>
+  </div>
+</details>
+<script src="/static/js/mapping.js?v=mapping-simple-polish-20261113" defer></script>

@@ -1,0 +1,718 @@
+/* Refined three-mode theme switch. No browser-native select/dropdown. */
+.workbench-theme-control {
+  --theme-track:#dce5f2;
+  display:inline-flex;align-items:center;gap:9px;flex-shrink:0;
+  min-height:42px;padding:4px 10px 4px 5px;
+  border:1px solid #dfe6f2;border-radius:14px;
+  background:#ffffff;color:#54657e;
+  box-shadow:0 2px 10px rgba(30,55,95,.04);
+}
+.workbench-theme-control button {
+  font:600 12px Inter,"Segoe UI",system-ui,sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  border:0;box-shadow:none;white-space:nowrap;
+}
+.workbench-theme-control button:focus-visible {outline:3px solid #7fa2ff;outline-offset:2px}
+.theme-auto-button {
+  gap:7px;min-height:31px;padding:6px 10px;border-radius:9px;
+  background:transparent;color:#677892;transition:background .17s,color .17s;
+}
+.theme-auto-button:hover {background:#f1f5fc;color:#2e4d81}
+.theme-auto-button[aria-pressed="true"] {
+  background:#eaf1ff;color:#315fca;
+}
+.theme-control-divider {width:1px;height:20px;background:#e0e7f3;flex-shrink:0}
+.theme-sun-icon,.theme-moon-icon {flex:0 0 auto;color:#8d9bb1;transition:color .2s}
+html[data-theme="light"] .theme-sun-icon,html[data-theme="dark"] .theme-moon-icon {color:#4773d8}
+.theme-switch {
+  position:relative;width:44px;height:26px;padding:0;flex:0 0 44px;
+  border-radius:999px;background:var(--theme-track);
+  box-shadow:inset 0 1px 3px rgba(38,62,100,.14);
+  transition:background .22s ease;
+}
+.theme-switch[aria-checked="true"] {background:#547ded}
+.theme-switch-thumb {
+  position:absolute;left:3px;top:3px;width:20px;height:20px;
+  border-radius:50%;background:#fff;
+  box-shadow:0 1.5px 4px rgba(20,38,64,.22);
+  transform:translateX(0);transition:transform .22s cubic-bezier(.2,.75,.2,1);
+}
+.theme-switch[aria-checked="true"] .theme-switch-thumb {transform:translateX(18px)}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch,.theme-switch-thumb,.theme-auto-button {transition:none}
+}
+@media(max-width:940px){
+  .workbench-topbar-actions{gap:12px}
+  .workbench-topbar-mode{display:none}
+}
+@media(max-width:690px){
+  .workbench-topbar{padding-inline:15px;gap:10px}
+  .workbench-theme-control{gap:6px;padding-right:7px;min-height:38px}
+  .theme-auto-button{padding:6px}
+  .theme-auto-button span{display:none}
+  .workbench-topbar-shortcut{display:none}
+}
+@media(max-width:390px){
+  .workbench-theme-control{gap:5px}
+  .theme-sun-icon,.theme-moon-icon{width:13px;height:13px}
+}
+/* Only the dark effective mode applies dark colors. The "system" preference
+   is resolved by JS and responds to changes in prefers-color-scheme. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0d1422;--fg:#eaf0fd;--muted:#a5b2c8;--accent:#82a9ff;
+  --accent-bg:#202d46;--border:#2e3d56;--border-strong:#455673;
+  --wb-card:#172236;--wb-primary:#648bff;--wb-primary-hover:#84a3ff;
+  --shadow:0 8px 35px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] :is(html,body){background:var(--bg);color:var(--fg)}
+html[data-theme="dark"] .workbench-sidebar {background:linear-gradient(164deg,#111d33,#0b1425);border-right-color:#283750}
+html[data-theme="dark"] .workbench-main,
+html[data-theme="dark"] .workbench-content {background:var(--bg);color:var(--fg)}
+html[data-theme="dark"] .workbench-topbar {background:rgba(18,27,43,.98);border-bottom-color:var(--border)}
+html[data-theme="dark"] .workbench-breadcrumb strong {color:var(--fg)}
+html[data-theme="dark"] .workbench-breadcrumb small,
+html[data-theme="dark"] .workbench-topbar-mode {color:var(--muted)}
+html[data-theme="dark"] .workbench-topbar-shortcut {background:#263858;border-color:#425a81;color:#d0e0ff}
+html[data-theme="dark"] .workbench-content .card,
+html[data-theme="dark"] .workbench-theme-control {background:var(--wb-card);color:var(--fg);border-color:var(--border)}
+html[data-theme="dark"] .workbench-content label,
+html[data-theme="dark"] .workbench-content table.data td {color:#d1ddf0}
+html[data-theme="dark"] .workbench-content table.data th {background:#22304a;color:#c0cde0}
+html[data-theme="dark"] .workbench-content table.data td,
+html[data-theme="dark"] .workbench-content table.data th {border-bottom-color:#2d3c55}
+html[data-theme="dark"] .workbench-content table.data tr:hover td {background:#253550}
+html[data-theme="dark"] .workbench-content :is(input[type="text"],input[type="number"],select,textarea) {
+  background:#17243a;border-color:#364967;color:#e9f0fc;
+}
+html[data-theme="dark"] .workbench-content :is(input[type="text"],input[type="number"],select,textarea):focus {
+  background:#192841;border-color:#729cff;
+}
+html[data-theme="dark"] .workbench-content :is(input,textarea)::placeholder {color:#9aacc6}
+html[data-theme="dark"] .workbench-content .btn.secondary {background:#26364e;color:#d8e6ff;border-color:#455974}
+html[data-theme="dark"] a {color:#9abcff}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3 {color:var(--fg)}
+/* Conversation including the workspace-specific overrides. */
+html[data-theme="dark"] .workbench-content .ai-chat-shell,
+html[data-theme="dark"] .workbench-content .ai-chat-header,
+html[data-theme="dark"] .workbench-content .ai-chat-thread,
+html[data-theme="dark"] .workbench-content .ai-chat-bottom {
+  background:#111a2b;border-color:#2c3c54;color:#e6edfa;
+}
+html[data-theme="dark"] .workbench-content .ai-chat-bottom {background:linear-gradient(180deg,#121c2e,#10192a)}
+html[data-theme="dark"] .workbench-content .ai-chat-identity h1,
+html[data-theme="dark"] .workbench-content .ai-chat-welcome h2 {color:#edf3ff}
+html[data-theme="dark"] .workbench-content .ai-chat-identity h1 span,
+html[data-theme="dark"] .workbench-content .ai-chat-identity p,
+html[data-theme="dark"] .workbench-content .ai-chat-welcome p {color:#abbad1}
+html[data-theme="dark"] .workbench-content .ai-chat-mark,
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-avatar {background:#25395b;color:#b4caff;border-color:#3c5275}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-head strong {color:#dce8fc}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-head time {color:#a4b5d0}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-body {color:#e1eafd}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-user .msg-body {
+  background:#263b5a;border-color:#3c547a;color:#e8f2ff;
+}
+html[data-theme="dark"] .workbench-content .ai-chat-new,
+html[data-theme="dark"] .workbench-content .ai-chat-source {
+  background:#202e47;color:#d9e7ff;border-color:#3a4d6c;
+}
+html[data-theme="dark"] .workbench-content .ai-chat-new:hover,
+html[data-theme="dark"] .workbench-content .ai-chat-source:hover {background:#2b3f61}
+html[data-theme="dark"] .workbench-content .ai-chat-composer {
+  background:#19273d;border-color:#415474;box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+html[data-theme="dark"] .workbench-content #chatInput {background:transparent;color:#e9f1ff}
+html[data-theme="dark"] .workbench-content .ai-chat-disclaimer {color:#a2b2ca}
+html[data-theme="dark"] .workbench-content .ai-suggestion-list button {
+  background:#1e2b43;color:#dce8fa;border-color:#364966;
+}
+html[data-theme="dark"] .workbench-content .ai-suggestion-list button:hover {background:#293d5b;border-color:#5d80ba}
+html[data-theme="dark"] .workbench-content .ai-chat-thread :is(.ai-copy,.ai-trace-copy) {color:#b9cae4}
+html[data-theme="dark"] .workbench-content .ai-chat-thread :is(.ai-copy,.ai-trace-copy):hover {background:#263a58}
+html[data-theme="dark"] .workbench-content .ai-trace {background:#172238;border-color:#34445e}
+html[data-theme="dark"] .workbench-content .ai-trace summary {color:#c8dcff}
+html[data-theme="dark"] .workbench-content .ai-trace summary:hover {background:#223650}
+html[data-theme="dark"] .workbench-content .ai-trace-body {border-color:#34445e;color:#dae6f9}
+html[data-theme="dark"] .workbench-content .ai-trace-body h4,
+html[data-theme="dark"] .workbench-content .ai-trace-graph {color:#b3c6e5}
+html[data-theme="dark"] .workbench-content .ai-trace pre,
+html[data-theme="dark"] .workbench-content .ai-trace code {background:#0d1829;color:#d9e8ff}
+/* Fuseki detail popover and Ollama status: stay legible, keep colored status. */
+html[data-theme="dark"] .workbench-content .ai-source-panel {
+  background:#1a283e;border-color:#3b4d6b;color:#e1ebfa;box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+html[data-theme="dark"] .workbench-content .ai-source-panel label,
+html[data-theme="dark"] .workbench-content .ai-source-panel h3 {color:#dce8fa}
+html[data-theme="dark"] .workbench-content .ai-source-panel select {
+  background:#172237;color:#eaf2ff;border-color:#425677;
+}
+html[data-theme="dark"] .workbench-content .ai-source-panel .ai-source-host,
+html[data-theme="dark"] .workbench-content .ai-source-help {color:#b1c1d9}
+html[data-theme="dark"] .workbench-content .ai-source-detail {background:#22334d;border-color:#3f5271;color:#d3e1f7}
+html[data-theme="dark"] .workbench-content .ai-source-detail[data-state="error"] {background:#45282d;border-color:#86404a;color:#ffb9b9}
+html[data-theme="dark"] .workbench-content .ai-source-refresh {background:#283b59;color:#d6e5ff;border-color:#405879}
+html[data-theme="dark"] .workbench-content .ai-ollama-status {background:#203149;border-color:#445875;color:#d3def0}
+html[data-theme="dark"] .workbench-content .ai-ollama-status[data-state="online"] {background:#18392e;border-color:#2b7055;color:#a4efcb}
+html[data-theme="dark"] .workbench-content .ai-ollama-status[data-state="no-model"] {background:#47351a;border-color:#83612d;color:#ffdda2}
+html[data-theme="dark"] .workbench-content .ai-ollama-status[data-state="offline"] {background:#45252d;border-color:#7b3c50;color:#ffc0c9}
+/* Confirmation modal / table / badges / generic browser controls. */
+html[data-theme="dark"] .ai-chat-confirm {background:#1a273c;color:#e7efff;border-color:#3e506c}
+html[data-theme="dark"] .ai-chat-confirm p {color:#b9c8e0}
+html[data-theme="dark"] .ai-chat-confirm-cancel {background:#253750;color:#e0ebff;border-color:#485d7e}
+html[data-theme="dark"] .ai-chat-confirm-cancel:hover {background:#314763}
+html[data-theme="dark"] .workbench-content .badge {background:#263c5a;color:#cdddff;border-color:#385071}
+html[data-theme="dark"] .workbench-content :is(.table-wrap,.data) {border-color:#37485f}
+html[data-theme="dark"] .workbench-content :is(summary,details) {color:inherit}
+html[data-theme="dark"] select option {background:#1b293e;color:#eaf1ff}
+
+/* Harmonized neutral surfaces and indigo-blue accent across light / dark. */
+html[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f7f9fc;--fg:#23334c;--muted:#68788f;
+  --accent:#426ee3;--accent-bg:#edf2ff;
+  --border:#e2e9f2;--border-strong:#cfd9e9;
+  --wb-card:#fff;--wb-primary:#4772e2;--wb-primary-hover:#315dce;
+  --shadow:0 7px 24px rgba(32,55,90,.055);
+}
+html[data-theme="light"] body {background:#f7f9fc;color:#23334c}
+html[data-theme="light"] .workbench-topbar {background:rgba(255,255,255,.97);border-bottom-color:#e6ebf3}
+html[data-theme="light"] .workbench-main,
+html[data-theme="light"] .workbench-content {background:#f7f9fc;color:#23334c}
+html[data-theme="light"] .workbench-content .card,
+html[data-theme="light"] .workbench-content .workbench-kpi {
+  background:#fff;border-color:#e4eaf3;box-shadow:var(--shadow);
+}
+html[data-theme="light"] .workbench-content .ai-chat-shell {
+  background:#fff;border-color:#e0e7f1;box-shadow:0 12px 38px rgba(36,58,94,.055);
+}
+html[data-theme="light"] .workbench-content .ai-chat-thread .msg-body {color:#263951}
+html[data-theme="light"] .workbench-content .ai-chat-composer {background:#fff;border-color:#dbe4f1}
+html[data-theme="light"] .workbench-content .ai-chat-source,
+html[data-theme="light"] .workbench-content .ai-chat-new {
+  background:#f5f8fe;border-color:#e2e9f5;color:#385578;
+}
+html[data-theme="light"] .workbench-content .ai-source-panel {
+  background:#fff;border-color:#e3e9f4;box-shadow:0 20px 55px rgba(28,49,80,.14);
+}
+html[data-theme="light"] .workbench-content .ai-chat-thread .msg-user .msg-body {
+  background:#eef3ff;color:#274260;border-color:#dce7ff;
+}
+/* Dark mode: reduce saturated blue fills and keep comfortable long-reading contrast. */
+html[data-theme="dark"] {
+  --bg:#101722;--fg:#e3eaf4;--muted:#a0aec3;
+  --accent:#95b4ff;--accent-bg:#25344e;
+  --border:#303e52;--border-strong:#4a5e79;
+  --wb-card:#1a2637;--wb-primary:#7198f3;--wb-primary-hover:#85aaff;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .workbench-main,
+html[data-theme="dark"] .workbench-content {background:#101722;color:#e3eaf4}
+html[data-theme="dark"] .workbench-topbar {background:rgba(22,31,45,.96);border-bottom-color:#2d3b50}
+html[data-theme="dark"] .workbench-content .card,
+html[data-theme="dark"] .workbench-content .workbench-kpi {background:#1b283b;border-color:#314157;box-shadow:0 6px 25px rgba(0,0,0,.12)}
+html[data-theme="dark"] .workbench-content .workbench-kpi strong {color:#e7edfa}
+html[data-theme="dark"] .workbench-content .workbench-kpi small,
+html[data-theme="dark"] .workbench-content .workbench-kpi-top {color:#b0bed1}
+html[data-theme="dark"] .workbench-content .ai-chat-shell,
+html[data-theme="dark"] .workbench-content .ai-chat-header,
+html[data-theme="dark"] .workbench-content .ai-chat-thread {background:#182232;border-color:#334357;color:#e3eaf5}
+html[data-theme="dark"] .workbench-content .ai-chat-bottom {background:#161f2e;border-color:#334357}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-body {color:#dce5f3}
+html[data-theme="dark"] .workbench-content .ai-chat-thread .msg-user .msg-body {background:#2c3f5d;border-color:#3f5676;color:#e8f1ff}
+html[data-theme="dark"] .workbench-content .ai-chat-composer {background:#212e42;border-color:#455873}
+html[data-theme="dark"] .workbench-content .ai-source-panel {background:#1e2b3e;border-color:#3b4d66}
+html[data-theme="dark"] .workbench-content .ai-source-detail {background:#283a54;border-color:#3e536e;color:#dae7f6}
+html[data-theme="dark"] .workbench-content .ai-chat-new,
+html[data-theme="dark"] .workbench-content .ai-chat-source {background:#26354b;border-color:#3b4f69;color:#e2ecff}
+html[data-theme="dark"] .workbench-content .ai-chat-new:hover,
+html[data-theme="dark"] .workbench-content .ai-chat-source:hover {background:#314763}
+html[data-theme="dark"] .workbench-theme-control {
+  --theme-track:#3a4b64;
+  background:#222f43;color:#b9c9df;border-color:#40516b;
+  box-shadow:0 2px 11px rgba(0,0,0,.1);
+}
+html[data-theme="dark"] .theme-auto-button {color:#b3c2d7}
+html[data-theme="dark"] .theme-auto-button:hover {background:#2e405b;color:#dceaff}
+html[data-theme="dark"] .theme-auto-button[aria-pressed="true"] {background:#314a74;color:#d4e6ff}
+html[data-theme="dark"] .theme-control-divider {background:#40536d}
+html[data-theme="dark"] .theme-switch[aria-checked="true"] {background:#7196f3}
+html[data-theme="dark"] .theme-sun-icon {color:#869bb6}
+html[data-theme="dark"] .theme-moon-icon {color:#b9ccff}
+html[data-theme="dark"] .workbench-content .btn.secondary {background:#26384f;color:#e2ebf8;border-color:#445b78}
+/* Make all controls readable when keyboard navigation is used. */
+.workbench-theme-control :is(button):focus-visible {outline-color:#678ef2;outline-width:3px;outline-offset:3px}
+html[data-theme="dark"] :is(input,textarea,select,button):focus-visible {outline-color:#91adff}
+html[data-theme="dark"] ::selection {background:#527abe;color:white}
+
+
+/* === Dark surface completion: dashboard, upload and mapping panels ===
+   Root cause: the workbench feature/process/notice selectors hard-code white
+   and pale backgrounds. The previous theme only styled .card and KPI, which
+   leaves foregrounds from the dark palette unreadable on light surfaces. */
+html[data-theme="dark"] {
+  --ui-surface:#1b293d;
+  --ui-surface-raised:#23334a;
+  --ui-text:#ebf1fc;
+  --ui-muted:#bac9dc;
+  --ui-border:#394b65;
+  --ui-link:#aac4ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-link {
+  background:var(--ui-surface);
+  border:1px solid var(--ui-border);
+  color:var(--ui-text);
+  box-shadow:0 8px 22px rgba(0,0,0,.14);
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-link:hover,
+html[data-theme="dark"] .workbench-content .workbench-feature-link:focus-visible {
+  background:#253751;
+  border-color:#6886b8;
+  box-shadow:0 12px 28px rgba(0,0,0,.23);
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-link h3 {
+  color:var(--ui-text);
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-link p {
+  color:var(--ui-muted);
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-link .go {
+  color:var(--ui-link);
+}
+html[data-theme="dark"] .workbench-content .workbench-feature-icon {
+  background:#2b4163;
+  color:#b2cbff;
+}
+html[data-theme="dark"] .workbench-content .workbench-process-step {
+  background:var(--ui-surface-raised);
+  border:1px solid var(--ui-border);
+  color:var(--ui-text);
+}
+html[data-theme="dark"] .workbench-content .workbench-process-step span {
+  color:#a9c1ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-process-step strong {
+  color:#f0f5ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-process-step small {
+  color:#c0ccdf;
+}
+html[data-theme="dark"] .workbench-content .workbench-side-note {
+  background:#26384f;
+  border:1px solid #425c7a;
+  color:#d4e1f4;
+}
+html[data-theme="dark"] .workbench-content .workbench-side-note strong {
+  color:#edf4ff;
+}
+/* Linked panels in Upload, Mapping and Status use light-only selectors too. */
+html[data-theme="dark"] .workbench-content .workbench-upload-drop {
+  background:#202f45;
+  border-color:#536e96;
+  color:#e2edfe;
+}
+html[data-theme="dark"] .workbench-content .workbench-upload-drop.is-dragover {
+  background:#2a4160;
+  border-color:#95b5ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-upload-drop-icon {
+  background:#314564;
+  border-color:#516d93;
+  color:#bcd2ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-upload-drop strong {
+  color:#edf4ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-upload-drop small {
+  color:var(--ui-muted);
+}
+html[data-theme="dark"] .workbench-content .workbench-flow-list li {
+  color:var(--ui-muted);
+}
+html[data-theme="dark"] .workbench-content .workbench-flow-list strong {
+  color:var(--ui-text);
+}
+html[data-theme="dark"] .workbench-content .workbench-flow-list .num {
+  color:#bbd0ff;
+  background:#304768;
+}
+html[data-theme="dark"] .workbench-content .workbench-heading-badge {
+  color:#dbe8ff;
+  background:#293b53;
+  border-color:var(--ui-border);
+}
+html[data-theme="dark"] .workbench-content .workbench-page-heading p,
+html[data-theme="dark"] .workbench-content .workbench-section-title small,
+html[data-theme="dark"] .workbench-content .workbench-kpi small {
+  color:var(--ui-muted);
+}
+html[data-theme="dark"] .workbench-content .workbench-section-title h2,
+html[data-theme="dark"] .workbench-content .workbench-page-heading h1 {
+  color:var(--ui-text);
+}
+html[data-theme="dark"] .workbench-content .workbench-kpi-icon {
+  background:#2d4261;
+  color:#b8d0ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-kpi-top {
+  color:#c0cde0;
+}
+html[data-theme="dark"] .workbench-content .workbench-kpi strong:not([data-state="ok"]) {
+  color:#f1f5ff;
+}
+html[data-theme="dark"] .workbench-content .workbench-status-row,
+html[data-theme="dark"] .workbench-content .workbench-status-row code {
+  color:#d7e4f5;
+}
+/* Detail tables and source panels retain distinct edges without high glare. */
+html[data-theme="dark"] .workbench-content .table-wrap,
+html[data-theme="dark"] .workbench-content table.data {
+  background:#1b293d;
+  border-color:#394d69;
+}
+html[data-theme="dark"] .workbench-content table.data tr,
+html[data-theme="dark"] .workbench-content table.data td {
+  background:transparent;
+}
+html[data-theme="dark"] .workbench-content table.data th {
+  background:#2b3d57;
+  color:#e2edff;
+}
+html[data-theme="dark"] .workbench-content table.data td {
+  color:#d9e4f4;
+}
+html[data-theme="dark"] .workbench-content table.data tr:hover td {
+  background:#293e59;
+}
+html[data-theme="dark"] .workbench-content :is(pre,code):not(.ai-trace pre):not(.ai-trace code) {
+  color:#d6e4fa;
+}
+/* Sidebar and header: keep quieter blue and stronger muted labels. */
+html[data-theme="dark"] .workbench-sidebar {
+  background:linear-gradient(170deg,#132037 0%,#111a2a 100%);
+  border-right-color:#2c3e57;
+}
+html[data-theme="dark"] .workbench-topbar {
+  background:rgba(22,31,45,.98);
+  border-bottom-color:#36465d;
+}
+html[data-theme="dark"] .workbench-breadcrumb strong {color:#edf3ff}
+html[data-theme="dark"] .workbench-breadcrumb small {color:#acbad0}
+html[data-theme="dark"] .workbench-topbar-mode {color:#b6c5d9}
+html[data-theme="dark"] .workbench-theme-control {border-color:#485a76}
+html[data-theme="dark"] .workbench-topbar-shortcut {
+  color:#ecf4ff;
+  background:#2a3f60;
+  border-color:#48628c;
+}
+html[data-theme="dark"] .workbench-topbar-shortcut:hover {background:#354e75}
+html[data-theme="dark"] .workbench-mobile-toggle.hamburger {
+  background:#273c59;
+  border-color:#445c7b;
+  color:#e9f1ff;
+}
+/* Light mode: retain cohesive, low-glare controls and darker body copy. */
+html[data-theme="light"] .workbench-content .workbench-feature-link {
+  background:#fff;
+  color:#263950;
+  border-color:#e1e8f2;
+}
+html[data-theme="light"] .workbench-content .workbench-feature-link h3,
+html[data-theme="light"] .workbench-content .workbench-process-step strong {
+  color:#233750;
+}
+html[data-theme="light"] .workbench-content .workbench-feature-link p,
+html[data-theme="light"] .workbench-content .workbench-process-step small {
+  color:#5d6e85;
+}
+html[data-theme="light"] .workbench-content .workbench-process-step {
+  background:#f7f9fd;
+  border-color:#e0e7f1;
+}
+html[data-theme="light"] .workbench-content .workbench-side-note {
+  background:#eef4ff;
+  border-color:#dce7fa;
+  color:#344965;
+}
+html[data-theme="light"] .workbench-content .workbench-side-note strong {
+  color:#243b64;
+}
+
+
+/* === Focus page navigation (2026-11-20) ===
+   Overview retains two persistent navigation bars on desktop. Other pages
+   are full-width workspaces; only a small hamburger stays visible while a
+   full navigation drawer is available on demand. */
+.workbench-drawer-close{display:none}
+.workbench-sidebar-theme{display:none}
+body.page-focus .workbench-layout{
+  display:block;
+  min-height:100dvh;
+  width:100%;
+}
+body.page-focus .workbench-main{
+  width:100%;
+  min-height:100dvh;
+}
+body.page-focus .workbench-sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:min(288px,88vw);
+  height:100dvh;
+  min-height:0;
+  max-height:100dvh;
+  padding:24px 14px 18px;
+  border-right:1px solid #304563;
+  overflow-x:hidden;
+  overflow-y:auto;
+  transform:translateX(-105%);
+  transition:transform .22s cubic-bezier(.2,.8,.25,1);
+  opacity:1;
+  visibility:visible;
+  pointer-events:none;
+  z-index:320;
+  box-shadow:18px 0 48px rgba(5,15,30,.22);
+}
+body.page-focus.nav-open .workbench-sidebar{
+  transform:translateX(0);
+  pointer-events:auto;
+}
+body.page-focus .workbench-nav-backdrop:not([hidden]){
+  position:fixed;
+  inset:0;
+  display:block;
+  background:rgba(6,14,28,.54);
+  z-index:310;
+}
+body.page-focus.nav-open{overflow:hidden}
+body.page-focus .workbench-topbar{
+  position:fixed;
+  top:16px;
+  left:16px;
+  right:auto;
+  z-index:210;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:0 0 auto;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  gap:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+body.page-focus .workbench-topbar-heading{display:block}
+body.page-focus .workbench-breadcrumb,
+body.page-focus .workbench-topbar-actions{display:none}
+body.page-focus .workbench-topbar .workbench-mobile-toggle.hamburger{
+  display:grid;
+  place-items:center;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  margin:0;
+  padding:0;
+  background:#f9fbff;
+  color:#29446b;
+  border:1px solid #d9e3f1;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(19,38,72,.13);
+  font-size:19px;
+  cursor:pointer;
+}
+html[data-theme="dark"] body.page-focus .workbench-topbar .workbench-mobile-toggle.hamburger{
+  background:#27374f;
+  color:#e5efff;
+  border-color:#4b6385;
+  box-shadow:0 6px 20px rgba(0,0,0,.26);
+}
+body.page-focus .workbench-content.container:not(:has(.ai-chat-shell)){
+  padding-top:82px;
+}
+body.page-focus .workbench-main:has(.ai-chat-shell){height:100dvh;min-height:0}
+body.page-focus .workbench-main:has(.ai-chat-shell) > .workbench-topbar{
+  flex:0 0 auto;
+}
+body.page-focus .workbench-content.container:has(.ai-chat-shell){
+  padding:0;
+  height:100dvh;
+  min-height:0;
+}
+body.page-focus .workbench-content .ai-chat-header{
+  padding-left:clamp(82px,8vw,112px);
+  min-height:76px;
+}
+body.page-focus .workbench-drawer-close,
+body.page-overview.nav-open .workbench-drawer-close{
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:28px;
+  right:13px;
+  width:31px;
+  height:31px;
+  z-index:2;
+  border:1px solid #405a7b;
+  border-radius:9px;
+  background:#293d5d;
+  color:#e7f0ff;
+  font-size:23px;
+  line-height:1;
+  cursor:pointer;
+}
+body.page-overview:not(.nav-open) .workbench-drawer-close{display:none}
+body.page-focus .workbench-brand{padding-right:42px}
+body.page-focus .workbench-sidebar-theme{
+  display:grid;
+  gap:8px;
+  margin:4px 5px 13px;
+}
+body.page-focus .workbench-sidebar-theme .workbench-side-caption{
+  margin:0 8px 0;
+}
+body.page-focus .sidebar-theme-options{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  border:1px solid #344962;
+  padding:5px;
+  border-radius:11px;
+  background:#1c2d45;
+}
+body.page-focus .sidebar-theme-options button{
+  min-width:0;
+  padding:9px 3px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#b9cbe2;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:650;
+  cursor:pointer;
+}
+body.page-focus .sidebar-theme-options button[aria-pressed="true"]{
+  background:#355587;
+  color:#f5f9ff;
+}
+body.page-focus .sidebar-theme-options button:hover{
+  background:#2b4367;
+  color:#fff;
+}
+@media(max-width:800px){
+  /* Retain the usual mobile drawer on Overview. On focus pages the same
+     fixed drawer layout applies on both mobile and desktop. */
+  body.page-overview .workbench-drawer-close{display:grid}
+  body.page-focus .workbench-topbar{left:12px;top:12px;width:42px;height:42px;min-height:42px}
+  body.page-focus .workbench-topbar .workbench-mobile-toggle.hamburger{width:42px;min-width:42px;height:42px}
+  body.page-focus .workbench-content .ai-chat-header{padding-left:72px;min-height:66px}
+  body.page-focus .workbench-content.container:not(:has(.ai-chat-shell)){padding-top:70px}
+}
+@media(max-width:540px){
+  body.page-focus .workbench-content .ai-chat-header{padding-left:67px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.page-focus .workbench-sidebar{transition:none}
+}
+
+
+/* Focus-page desktop sidebar: PUSH the workspace rather than overlay it.
+   Keep the sidebar in the first grid column; Chat/Upload/Mapping resize in
+   the second column. <=800px retains mobile overlay for narrow viewports. */
+@media (min-width:801px){
+  body.page-focus .workbench-layout{
+    display:grid;
+    grid-template-columns:0 minmax(0,1fr);
+    width:100%;
+    transition:grid-template-columns .22s ease;
+  }
+  body.page-focus.nav-open .workbench-layout{
+    grid-template-columns:246px minmax(0,1fr);
+  }
+  body.page-focus .workbench-main{
+    min-width:0;
+    width:100%;
+  }
+  body.page-focus .workbench-sidebar{
+    position:sticky;
+    top:0;
+    left:auto;
+    inset:auto;
+    grid-column:1;
+    width:0;
+    min-width:0;
+    height:100dvh;
+    max-height:100dvh;
+    padding:0;
+    border:0;
+    overflow:hidden;
+    transform:none;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    box-shadow:none;
+    z-index:80;
+    transition:opacity .17s ease,visibility .17s ease;
+  }
+  body.page-focus.nav-open .workbench-sidebar{
+    width:246px;
+    padding:24px 14px 18px;
+    border-right:1px solid #304563;
+    overflow-y:auto;
+    overflow-x:hidden;
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+  body.page-focus .workbench-nav-backdrop:not([hidden]){
+    display:none;
+  }
+  body.page-focus.nav-open{
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+  body.page-focus.nav-open .workbench-topbar{
+    left:262px;
+  }
+  body.page-focus .workbench-topbar{
+    transition:left .22s ease;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  body.page-focus .workbench-layout,
+  body.page-focus .workbench-topbar,
+  body.page-focus .workbench-sidebar{transition:none}
+}
+
+
+/* Close control: center a vector X instead of relying on glyph baseline. */
+body.page-focus .workbench-drawer-close,
+body.page-overview.nav-open .workbench-drawer-close,
+body.page-overview .workbench-drawer-close {
+  align-items:center;
+  justify-content:center;
+  place-items:center;
+  padding:0;
+  margin:0;
+  line-height:0;
+  font-size:0;
+  box-sizing:border-box;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.workbench-drawer-close svg {
+  display:block;
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  pointer-events:none;
+}
+.workbench-drawer-close:focus-visible {
+  outline:2px solid #a9c8ff;
+  outline-offset:3px;
+}

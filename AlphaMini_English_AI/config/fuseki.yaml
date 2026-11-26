@@ -1,0 +1,42 @@
+# =============================================================================
+# Fuseki RDF/SHACL config — compatible with single primary Dataset
+# -----------------------------------------------------------------------------
+# Physical Grade 1–12 source graphs are SHA-addressed: urn:alphamini:kb-v3:source:<64-hex>.
+# The five grade aliases below are historical compatibility labels, NOT an
+# exhaustive list of physical source graphs or separate Grade Datasets.
+# =============================================================================
+
+endpoint:
+  base:    "http://127.0.0.1:3030"
+  query:   "/query"
+  update:  "/update"
+  data:    "/data"
+  upload:  "/upload"
+
+dataset:
+  name:    "AlphaminiEnglishAi"
+
+named_graphs:
+  ontology:                "urn:alphamini:graph:ontology"
+  global_success_grade_1:  "urn:alphamini:graph:global-success-grade-1"
+  global_success_grade_2:  "urn:alphamini:graph:global-success-grade-2"
+  global_success_grade_3:  "urn:alphamini:graph:global-success-grade-3"
+  global_success_grade_4:  "urn:alphamini:graph:global-success-grade-4"
+  global_success_grade_5:  "urn:alphamini:graph:global-success-grade-5"
+  provenance:              "urn:alphamini:graph:provenance"
+  staging:                 "urn:alphamini:graph:staging"
+
+# SHACL validation rule (spec §13):
+#   RDF Candidate → SHACL Validate → VALID → staging → Fuseki named graph
+#                                 → INVALID → review queue
+shacl:
+  shape_file:        "ontology/education_shapes.ttl"
+  default_severity:  "sh:Violation"
+  on_invalid_action: "route_to_review"   # route_to_review | drop | fail_pipeline
+
+import_policy:
+  drop_invalid:      true                 # KHÔNG import fact lỗi vào KB production
+  require_iri:       true
+  require_label:     false
+  batch_size:        500                  # triples / POST
+  dry_run_default:   false

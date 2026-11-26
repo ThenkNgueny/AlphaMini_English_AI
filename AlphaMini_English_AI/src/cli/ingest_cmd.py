@@ -23,8 +23,8 @@ def register(parser: argparse.ArgumentParser) -> None:
         "--watermark", action="append", default=[],
         help="Exact watermark line approved for removal (repeatable)",
     )
-    parser.add_argument("--det-model", default="PP-OCRv5_mobile_det")
-    parser.add_argument("--rec-model", default="latin_PP-OCRv5_mobile_rec")
+    parser.add_argument("--det-model", default="PP-OCRv6_medium_det")
+    parser.add_argument("--rec-model", default="PP-OCRv6_medium_rec")
     parser.add_argument(
         "--model-cache", type=Path, default=None,
         help="PaddleX official_models directory; missing models fail instead of auto-downloading",

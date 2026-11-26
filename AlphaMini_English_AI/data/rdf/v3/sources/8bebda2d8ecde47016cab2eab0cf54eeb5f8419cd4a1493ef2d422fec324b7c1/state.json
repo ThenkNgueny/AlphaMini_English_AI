@@ -1,0 +1,59 @@
+{
+  "schema_version": "3.0",
+  "status": "VALIDATED_RDF_NOT_PUBLISHED",
+  "dataset_id": "ds-8bebda2d8ecde470",
+  "source_sha256": "8bebda2d8ecde47016cab2eab0cf54eeb5f8419cd4a1493ef2d422fec324b7c1",
+  "dataset_sha256": "7ae03e751c169c1023b99452f243ae6b9250099e714adb151c827a20129ed141",
+  "shapes_sha256": "89c307287a24c36d7c55e3949fb19906ea380626cfea40d32aa08e603ea3b057",
+  "mapping_builder_sha256": "7676ee4aa96d732f9a7584ee169a0e1ef8ba44fec09a45dd008fb471006f0097",
+  "identity_collision_report_sha256": "03570751cae900c1df631a299aea31fb2e11e46df4970efe124273eecc5de528",
+  "rdf_sha256": "c9ea4ec23c5d1a674ee973e930ecee2fea52d1f4b32f6d1c08b8f1065e78304b",
+  "graph_uri": "urn:alphamini:kb-v3:source:8bebda2d8ecde47016cab2eab0cf54eeb5f8419cd4a1493ef2d422fec324b7c1",
+  "rdf_triples": 31694,
+  "processed_pages": 38,
+  "pdf_total_pages": 38,
+  "complete_source": true,
+  "block_count": 1965,
+  "grade": 6,
+  "volume": 1,
+  "shacl_conforms": true,
+  "upper_grade_unit_sections": {
+    "grade": 6,
+    "mapped_sections": 52,
+    "unresolved_sections": 19,
+    "unit_heading_conflicts": 0,
+    "confirmed_unit_starts": 3,
+    "index_only_unit_numbers": [
+      4,
+      5,
+      6
+    ],
+    "kinds": {
+      "pronunciation": 6,
+      "grammar": 9,
+      "getting_started": 3,
+      "closer_look_1": 3,
+      "closer_look_2": 3,
+      "communication": 4,
+      "skills_1": 3,
+      "reading": 3,
+      "speaking": 3,
+      "writing": 3,
+      "skills_2": 3,
+      "listening": 3,
+      "looking_back": 3,
+      "project": 3
+    },
+    "skipped": 0
+  },
+  "mapping_loss": {
+    "dropped_orphans": 0,
+    "preserved_unplaced_headings": 10,
+    "hierarchy_issues_for_review": 9,
+    "unplaced_entity_count": 32,
+    "preserved_source_entities": 32,
+    "book_starter_exercises": 0,
+    "identity_unknown_count": 13
+  },
+  "published_to_production": false
+}

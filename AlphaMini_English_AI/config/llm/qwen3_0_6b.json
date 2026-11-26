@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "knowledge_base_only",
+  "provider": "ollama",
+  "model": "qwen3:0.6b",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model_storage": "D:\\AIModels\\Ollama",
+  "context_tokens": 4096,
+  "max_output_tokens": 480,
+  "timeout_seconds": 95,
+  "temperature": 0,
+  "thinking": false,
+  "answer_source": "ontology_verified_fuseki_only",
+  "rag_enabled": false
+}

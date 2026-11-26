@@ -28,7 +28,7 @@ for _stream in (sys.stdout, sys.stderr):
     except (AttributeError, ValueError):
         pass  # Python < 3.7 or already closed
 
-from . import chat_cmd, ingest_cmd, kb_cmd, mapping_cmd, rag_cmd, serve_cmd, status_cmd
+from . import chat_cmd, ingest_cmd, kb_cmd, mapping_cmd, rag_cmd, rag_link_cmd, serve_cmd, status_cmd
 
 
 def _add_ingest(sub: argparse._SubParsersAction) -> None:
@@ -51,6 +51,14 @@ def _add_chat(sub: argparse._SubParsersAction) -> None:
 def _add_rag(sub: argparse._SubParsersAction) -> None:
     p = sub.add_parser("rag", help="[stub] Retrieval-augmented generation — Phase 2+")
     rag_cmd.register(p)
+
+
+def _add_rag_link(sub: argparse._SubParsersAction) -> None:
+    p = sub.add_parser(
+        "rag-link",
+        help="Build RAG chunk <-> KB entity links (writes data/rag/<book>/rag_kb_links.jsonl)",
+    )
+    rag_link_cmd.register(p)
 
 
 def _add_mapping(sub: argparse._SubParsersAction) -> None:
@@ -86,6 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_kb(sub)
     _add_chat(sub)
     _add_rag(sub)
+    _add_rag_link(sub)
     _add_mapping(sub)
     _add_status(sub)
     _add_serve(sub)
@@ -112,6 +121,8 @@ def main(argv: list[str] | None = None) -> int:
         return chat_cmd.run(args)
     if args.command == "rag":
         return rag_cmd.run(args)
+    if args.command == "rag-link":
+        return rag_link_cmd.run(args)
     if args.command == "mapping":
         return mapping_cmd.run(args)
     if args.command == "status":

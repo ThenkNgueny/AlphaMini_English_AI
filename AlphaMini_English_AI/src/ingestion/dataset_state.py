@@ -13,6 +13,8 @@ Page range is a ProcessingRequest parameter; dataset identity is SHA-256.
 """
 from __future__ import annotations
 
+__version__ = "1.2.0"
+
 import json
 import logging
 from dataclasses import dataclass, field
@@ -222,9 +224,14 @@ class ProcessingRun:
     """A single processing run (one CLI invocation or one batch)."""
 
     run_id: str  # unique per run (timestamp-based)
-    requested_pages: list[int] | None  # None = all pages
+    requested_pages: list[int] | None = None  # None = all pages
     processed_pages: list[int] = field(default_factory=list)
     failed_pages: list[int] = field(default_factory=list)
+    # Pages that the caller reported as FAILED although the Dataset
+    # already held real blocks for them.  The physical truth wins, so
+    # they are counted as processed — and listed here so the recovery
+    # stays auditable instead of being invisible.
+    recovered_pages: list[int] = field(default_factory=list)
     started_at: str = field(default_factory=lambda: _now())
     completed_at: str | None = None
     status: str = "RUNNING"  # RUNNING | SUCCESS | FAILED
@@ -235,18 +242,20 @@ class ProcessingRun:
             "requested_pages": self.requested_pages,
             "processed_pages": self.processed_pages,
             "failed_pages": self.failed_pages,
+            "recovered_pages": self.recovered_pages,
             "started_at": self.started_at,
             "completed_at": self.completed_at,
             "status": self.status,
         }
 
     @classmethod
-    def from_dict(cls, d: dict) -> ProcessingRun:
+    def from_dict(cls, d: dict) -> "ProcessingRun":
         return cls(
             run_id=d["run_id"],
             requested_pages=d.get("requested_pages"),
             processed_pages=d.get("processed_pages", []),
             failed_pages=d.get("failed_pages", []),
+            recovered_pages=d.get("recovered_pages", []),
             started_at=d.get("started_at", _now()),
             completed_at=d.get("completed_at"),
             status=d.get("status", "SUCCESS"),
@@ -523,26 +532,28 @@ def update_state(
 def load_state_sha(datasets_root: Path, source_sha256: str) -> DatasetState | None:
     """Load existing state, by source_sha256.
 
-    Searches datasets_root subdirectories for a .dataset_state.json
-    whose state's source_sha256 matches.
+    The lookup goes through the authoritative Dataset resolver, so it
+    only ever returns the state of the *canonical* Dataset directory.
+    The previous implementation scanned every subdirectory and
+    returned whichever one the filesystem listed first — the order of
+    ``Path.iterdir()`` is undefined, and a manual backup that records
+    the same SHA-256 was therefore picked up at random.
 
     Returns None if not found.
     """
-    if not datasets_root.exists():
+    from .dataset_identity import resolve_dataset
+
+    resolved = resolve_dataset(source_sha256, datasets_root)
+    if not resolved.exists:
         return None
-    for ds_dir in datasets_root.iterdir():
-        if not ds_dir.is_dir():
-            continue
-        state_path = ds_dir / ".dataset_state.json"
-        if not state_path.exists():
-            continue
-        try:
-            d = json.loads(state_path.read_text(encoding="utf-8"))
-            if d.get("source_sha256") == source_sha256:
-                return DatasetState.from_dict(d)
-        except (json.JSONDecodeError, KeyError, ValueError):
-            continue
-    return None
+    state_path = resolved.directory / ".dataset_state.json"
+    if not state_path.is_file():
+        return None
+    try:
+        d = json.loads(state_path.read_text(encoding="utf-8"))
+        return DatasetState.from_dict(d)
+    except (json.JSONDecodeError, KeyError, ValueError):
+        return None
 
 
 def save_state_sha(

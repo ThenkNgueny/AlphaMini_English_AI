@@ -1,0 +1,31 @@
+# OCR model policy for AlphaMini_English_AI
+# Keep this file explicit: do not use PaddleOCR defaults or `paddleocr[all]`.
+#
+# This file records the *policy*.  The values that the code actually uses
+# live in `src/ingestion/ocr_backend.py` (backend defaults) and in
+# `src/ingestion/service.py` (`IngestOptions` defaults).  Nothing reads
+# this YAML at runtime — it is the human-readable statement of intent.
+provider: paddleocr
+language_scope:
+  - en
+  - vi
+text_detection_model_name: PP-OCRv6_medium_det
+text_recognition_model_name: PP-OCRv6_medium_rec
+use_doc_orientation_classify: false
+use_doc_unwarping: false
+use_textline_orientation: false
+model_cache_dir: ${USERPROFILE}/.paddlex/official_models
+
+# PP-OCRv6_medium_rec is the selected recognition model.
+# It is a single unified EN+VI model — it is not a separate
+# Vietnamese-only model, and it is not the Latin-only v5 mobile model.
+# Do not use `lang=ch`, `lang=es`, or another language-specific model here.
+#
+# 2026-10-31: the mobile/Latin-only pair (PP-OCRv5_mobile_det +
+# latin_PP-OCRv5_mobile_rec) was still the default in `src/cli/ingest_cmd.py`,
+# `src/ingestion/cli.py` and `src/canonical/service.py` even though the
+# backend and the web server already used the v6 medium pair.  The CLI
+# therefore produced a *different* fingerprint from the web path for the
+# same PDF, and the Latin-only recogniser dropped Vietnamese diacritics.
+# All three call sites now default to the v6 medium pair, so the canonical
+# fingerprint of a given PDF no longer depends on the entry point.

@@ -1,0 +1,70 @@
+# =============================================================================
+# OCR config — Phase 1 (PDF scan cần OCR)
+# -----------------------------------------------------------------------------
+# Hiện tại chỉ có 1 backend (PaddleOCR) theo memory gốc. Sau sẽ thêm EasyOCR /
+# Surya như các backend khác nếu cần (rule 36.7: KHÔNG hard-code 1 backend).
+# =============================================================================
+
+default_backend: "paddle"
+
+backends:
+  paddle:
+    enabled:    true
+    module:     "src.ingestion.ocr_backend"
+    class:      "PaddleOcrBackend"
+
+    # OCR models — v6 medium tier (user chốt 2026-09-10): PP-OCRv6_medium_det +
+    # PP-OCRv6_medium_rec, một model hợp nhất EN+VI.  KHÔNG hard-code trong code.
+    # 2026-10-31: đồng bộ với `src/ingestion/ocr_backend.py` (vốn đã dùng v6 medium)
+    # và với `src/ingestion/service.py` — trước đó CLI vẫn dùng cặp v5 mobile /
+    # Latin-only nên cùng một PDF cho fingerprint khác nhau tuỳ entry point.
+    det_model:        "PP-OCRv6_medium_det"
+    rec_model:        "PP-OCRv6_medium_rec"
+    use_doc_orientation_classify:   false
+    use_doc_unwarping:              false
+    use_textline_orientation:       false
+
+    inference:
+      lang:                "en"           # latin
+      device:              "cpu"          # cpu | gpu
+      # OneDNN (mkldnn) KHÔNG dùng được với PP-OCRv6 medium: lỗi
+      # `ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]`.
+      # Đã thử 3 cách tắt PIR (env var FLAGS_enable_pir_api=0,
+      # FLAGS_enable_pir_in_executor=0, cả hai) — vẫn lỗi. Giữ false.
+      enable_mkldnn:       false
+      cpu_threads:         4
+      max_batch_size:      8
+      confidence_threshold: 0.85          # trùng với ingestion.yaml
+      # Giữ process OCR sống giữa các trang (persistent worker).
+      # Đo được: 4 trang 292s (one-shot) → 243s (worker), output OCR
+      # giống hệt (words/chars khớp từng trang).
+      persistent_worker:   true
+      # Từ chối tăng `text_det_limit_side_len`: đo trên trang thật,
+      # 960→1280 không thêm từ nào, 1920 thêm 2 từ nhưng +15s. Nút thắt
+      # là recognition, không phải detection.
+      text_det_limit_side_len: null
+
+    cache:
+      # PaddleX/Official Models cache. Nếu rỗng → first run download về đây.
+      # Nếu có sẵn inference.json → không download nữa.
+      model_dir:           ".paddlex/official_models"
+      skip_if_inference_exists: true
+
+    # Backend fingerprint dùng cho pipeline_fingerprint.
+    # Mỗi lần model_dir đổi / version đổi → fingerprint đổi → cache MISS.
+    fingerprint_fields:
+      - "det_model"
+      - "rec_model"
+      - "device"
+      - "enable_mkldnn"
+      - "cpu_threads"
+
+# Future backends (giữ skeleton, KHÔNG auto-install):
+#  easyocr:
+#    enabled: false
+#    module:  "src.ingestion.easyocr_backend"
+#    class:   "EasyOcrBackend"
+#  surya:
+#    enabled: false
+#    module:  "src.ingestion.surya_backend"
+#    class:   "SuryaOcrBackend"

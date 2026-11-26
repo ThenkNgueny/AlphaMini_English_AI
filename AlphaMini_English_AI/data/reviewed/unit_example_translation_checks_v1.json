@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_BOUND_ASSISTANT_TRANSLATION_NOT_ORIGINAL_PUBLISHER_TRANSLATION",
+  "items": [
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "block_id": "deaaaf74bc013a0c46be4b170-p0053-b0028",
+      "page": 53,
+      "raw_english": "Is it better to use paper bags?",
+      "translation_vi": "Sử dụng túi giấy có tốt hơn không?"
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "block_id": "deaaaf74bc013a0c46be4b170-p0051-b0053",
+      "page": 51,
+      "raw_english": "Do you pick up rubbish?",
+      "translation_vi": "Bạn có nhặt rác không?"
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "block_id": "deaaaf74bc013a0c46be4b170-p0050-b0038",
+      "page": 50,
+      "raw_english": "If we all use this kind of bag, we will help the environment.",
+      "translation_vi": "Nếu tất cả chúng ta sử dụng loại túi này, chúng ta sẽ góp phần bảo vệ môi trường."
+    }
+  ]
+}

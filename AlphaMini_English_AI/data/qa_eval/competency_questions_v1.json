@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "COMPETENCY_CATALOGUE_WITH_PENDING_GOLD",
+  "definitions": [
+    {
+      "id": "CQ01",
+      "name": "Book/Unit identity",
+      "description": "Find the printed Unit number and title in a registered grade and volume.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ02",
+      "name": "Reverse title identity",
+      "description": "Find a Unit from its printed title, preserving grade and volume.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ03",
+      "name": "Grade unit count",
+      "description": "Count distinct source-backed Units in a configured grade.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ04",
+      "name": "Printed lexical occurrence",
+      "description": "Locate vocabulary text using exact source block identity.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ05",
+      "name": "Book page evidence",
+      "description": "Retrieve a source excerpt with PDF page and SourceBlock.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ06",
+      "name": "Complete example sentence",
+      "description": "Return a source-attested sentence without generation.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ07",
+      "name": "Lexical meaning and IPA",
+      "description": "Separate reviewed lexical facts from unreviewed OCR.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ08",
+      "name": "Outside-PDF negative",
+      "description": "Reject an explicitly out-of-range PDF page.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ09",
+      "name": "Catalogue scope guard",
+      "description": "Distinguish unsupported book variants from missing registered source PDFs.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ10",
+      "name": "Multiple fact requirements",
+      "description": "Answer several facets independently, reporting missing facts.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ11",
+      "name": "Homonymous Unit titles",
+      "description": "Identify each different source Unit sharing a title.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ12",
+      "name": "Cross-grade identity",
+      "description": "Compare source-grounded lexical/unit evidence without owl:sameAs guesses.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ13",
+      "name": "Ambiguous candidate",
+      "description": "Request clarification rather than silently selecting a matching Unit.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ14",
+      "name": "Idempotent source updates",
+      "description": "Repeat identical Dataset ingestion without duplicate identities.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ15",
+      "name": "Provenance validation",
+      "description": "Reject stale source SHA, modified source page and invented SourceBlocks.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    },
+    {
+      "id": "CQ16",
+      "name": "Answer provenance contract",
+      "description": "Every asserted answer must cite a matching registered source scope.",
+      "assessed_by_machine": false,
+      "human_gold_required": true
+    }
+  ],
+  "source_inventory": [
+    "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+    "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+    "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+    "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+    "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+    "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+    "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+    "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+    "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+    "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+    "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+    "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+    "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+    "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+    "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+    "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3"
+  ],
+  "coverage_inventory_sha256": "b581e31f89cb2f83c1a12bfcec0cb2240ffbac0c0526b52d594451d5d3fe0490",
+  "candidate_counts": {
+    "CQ01": 32,
+    "CQ02": 32,
+    "CQ04": 30,
+    "CQ06": 32,
+    "CQ05": 32,
+    "CQ07": 30,
+    "CQ10": 32,
+    "CQ16": 32,
+    "CQ08": 32,
+    "CQ03": 24,
+    "CQ11": 16,
+    "CQ13": 16,
+    "CQ12": 32,
+    "CQ09": 12
+  },
+  "uncovered_cq_ids": [
+    "CQ14",
+    "CQ15"
+  ],
+  "note": "A competency definition is not automatically tested or Gold. Uncovered CQs need future human QA cases and regression tests."
+}

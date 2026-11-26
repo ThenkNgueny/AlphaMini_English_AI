@@ -1,0 +1,1 @@
+{"cache_version": 1, "key": "3b9c9fdecb66cbe7aae3e63366020b44e19fefb091873e6e1ddd5630a2ac6db2", "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33", "model": "paddleocr::PP-OCRv6_medium_det/PP-OCRv6_medium_rec", "words": [{"text": "1", "bbox": [0.0, 0.0, 1268.0, 0.0, 1268.0, 1791.0, 0.0, 1791.0], "score": 0.7088108658790588, "reading_order": 1}]}

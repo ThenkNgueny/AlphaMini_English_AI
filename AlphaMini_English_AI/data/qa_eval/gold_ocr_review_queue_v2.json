@@ -1,0 +1,2313 @@
+{
+  "schema_version": 2,
+  "status": "PENDING_HUMAN_OCR_AND_SOURCE_REVIEW",
+  "registered_source_inventory_sha256": "b581e31f89cb2f83c1a12bfcec0cb2240ffbac0c0526b52d594451d5d3fe0490",
+  "candidate_count": 384,
+  "total_evidence_blocks": 95,
+  "top_priority": [
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 12,
+      "block_id": "d363b9c046091818d1b37cb20-p0012-b0003",
+      "source_block_text_excerpt": "My friends",
+      "needs_review": true,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10",
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ01-g04v1-en",
+        "CQ01-g04v1-vi",
+        "CQ02-g04v1-en",
+        "CQ02-g04v1-vi",
+        "CQ10-g04v1-en",
+        "CQ10-g04v1-vi",
+        "CQ11-title-13458c0a97-en",
+        "CQ11-title-13458c0a97-vi",
+        "CQ13-title-13458c0a97-en",
+        "CQ13-title-13458c0a97-vi"
+      ],
+      "review_priority": 160,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 8,
+      "block_id": "dbea36a09084dff4624334769-p0008-b0002",
+      "source_block_text_excerpt": "Family life",
+      "needs_review": true,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g10v1-en",
+        "CQ01-g10v1-vi",
+        "CQ02-g10v1-en",
+        "CQ02-g10v1-vi",
+        "CQ10-g10v1-en",
+        "CQ10-g10v1-vi"
+      ],
+      "review_priority": 156,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 26,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003",
+      "source_block_text_excerpt": "In the classroom",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-e5398c8f19-en",
+        "CQ11-title-e5398c8f19-vi",
+        "CQ13-title-e5398c8f19-en",
+        "CQ13-title-e5398c8f19-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 43,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003",
+      "source_block_text_excerpt": "At the zoo",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-1ee8fc03c5-en",
+        "CQ11-title-1ee8fc03c5-vi",
+        "CQ13-title-1ee8fc03c5-en",
+        "CQ13-title-1ee8fc03c5-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 68,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003",
+      "source_block_text_excerpt": "At home",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-cc61fe0567-en",
+        "CQ11-title-cc61fe0567-vi",
+        "CQ13-title-cc61fe0567-en",
+        "CQ13-title-cc61fe0567-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 13,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0003",
+      "source_block_text_excerpt": "Our Tet holiday",
+      "needs_review": true,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-b848035ffb-en",
+        "CQ11-title-b848035ffb-vi",
+        "CQ13-title-b848035ffb-en",
+        "CQ13-title-b848035ffb-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 65,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0002",
+      "source_block_text_excerpt": "our summer",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-dcc27b3213-en",
+        "CQ11-title-dcc27b3213-vi",
+        "CQ13-title-dcc27b3213-en",
+        "CQ13-title-dcc27b3213-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 24,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003",
+      "source_block_text_excerpt": "In the classroom",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-e5398c8f19-en",
+        "CQ11-title-e5398c8f19-vi",
+        "CQ13-title-e5398c8f19-en",
+        "CQ13-title-e5398c8f19-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 44,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003",
+      "source_block_text_excerpt": "At the zoo",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-1ee8fc03c5-en",
+        "CQ11-title-1ee8fc03c5-vi",
+        "CQ13-title-1ee8fc03c5-en",
+        "CQ13-title-1ee8fc03c5-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 61,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003",
+      "source_block_text_excerpt": "At home",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-cc61fe0567-en",
+        "CQ11-title-cc61fe0567-vi",
+        "CQ13-title-cc61fe0567-en",
+        "CQ13-title-cc61fe0567-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 70,
+      "block_id": "d363b9c046091818d1b37cb20-p0070-b0002",
+      "source_block_text_excerpt": "our summer",
+      "needs_review": true,
+      "source_page_flagged_block_count": 9,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-dcc27b3213-en",
+        "CQ11-title-dcc27b3213-vi",
+        "CQ13-title-dcc27b3213-en",
+        "CQ13-title-dcc27b3213-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 6,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+      "source_block_text_excerpt": "school playground",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ04",
+        "CQ07",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g01v1-en",
+        "CQ01-g01v1-vi",
+        "CQ02-g01v1-en",
+        "CQ02-g01v1-vi",
+        "CQ04-g01v1-en",
+        "CQ04-g01v1-vi",
+        "CQ07-g01v1-en",
+        "CQ07-g01v1-vi",
+        "CQ10-g01v1-en",
+        "CQ10-g01v1-vi"
+      ],
+      "review_priority": 60,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 7,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+      "source_block_text_excerpt": "birthday party",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ04",
+        "CQ07",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g02v1-en",
+        "CQ01-g02v1-vi",
+        "CQ02-g02v1-en",
+        "CQ02-g02v1-vi",
+        "CQ04-g02v1-en",
+        "CQ04-g02v1-vi",
+        "CQ07-g02v1-en",
+        "CQ07-g02v1-vi",
+        "CQ10-g02v1-en",
+        "CQ10-g02v1-vi"
+      ],
+      "review_priority": 60,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "page": 13,
+      "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+      "source_block_text_excerpt": "3. How are you, Mai?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g03v1-en",
+        "CQ05-g03v1-vi",
+        "CQ06-g03v1-en",
+        "CQ06-g03v1-vi",
+        "CQ10-g03v1-en",
+        "CQ10-g03v1-vi",
+        "CQ16-g03v1-en",
+        "CQ16-g03v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 12,
+      "block_id": "d363b9c046091818d1b37cb20-p0012-b0010",
+      "source_block_text_excerpt": "Where are you from?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g04v1-en",
+        "CQ05-g04v1-vi",
+        "CQ06-g04v1-en",
+        "CQ06-g04v1-vi",
+        "CQ10-g04v1-en",
+        "CQ10-g04v1-vi",
+        "CQ16-g04v1-en",
+        "CQ16-g04v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "page": 17,
+      "block_id": "d481abaf85a3e039affa2a234-p0017-b0008",
+      "source_block_text_excerpt": "3. What is not good about your community?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g09v1-en",
+        "CQ05-g09v1-vi",
+        "CQ06-g09v1-en",
+        "CQ06-g09v1-vi",
+        "CQ10-g09v1-en",
+        "CQ10-g09v1-vi",
+        "CQ16-g09v1-en",
+        "CQ16-g09v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 8,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0008-b0009",
+      "source_block_text_excerpt": "Where do you live?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g04v2-en",
+        "CQ05-g04v2-vi",
+        "CQ06-g04v2-en",
+        "CQ06-g04v2-vi",
+        "CQ10-g04v2-en",
+        "CQ10-g04v2-vi",
+        "CQ16-g04v2-en",
+        "CQ16-g04v2-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 8,
+      "block_id": "d8181c9225c20091dd681725f-p0008-b0008",
+      "source_block_text_excerpt": "How old is your brother?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g03v2-en",
+        "CQ05-g03v2-vi",
+        "CQ06-g03v2-en",
+        "CQ06-g03v2-vi",
+        "CQ10-g03v2-en",
+        "CQ10-g03v2-vi",
+        "CQ16-g03v2-en",
+        "CQ16-g03v2-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "page": 19,
+      "block_id": "d840270e070c001c4b456b88b-p0019-b0033",
+      "source_block_text_excerpt": "What are his/her achievements?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 13,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g12v1-en",
+        "CQ05-g12v1-vi",
+        "CQ06-g12v1-en",
+        "CQ06-g12v1-vi",
+        "CQ10-g12v1-en",
+        "CQ10-g12v1-vi",
+        "CQ16-g12v1-en",
+        "CQ16-g12v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 9,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0009-b0040",
+      "source_block_text_excerpt": "Trang: Yes, I'd love to. Can I ask Mai to join us?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g08v1-en",
+        "CQ05-g08v1-vi",
+        "CQ06-g08v1-en",
+        "CQ06-g08v1-vi",
+        "CQ10-g08v1-en",
+        "CQ10-g08v1-vi",
+        "CQ16-g08v1-en",
+        "CQ16-g08v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 12,
+      "block_id": "d9d116addc2d7f578142c1b83-p0012-b0011",
+      "source_block_text_excerpt": "Can you tell me about yourself, Lan?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g05v1-en",
+        "CQ05-g05v1-vi",
+        "CQ06-g05v1-en",
+        "CQ06-g05v1-vi",
+        "CQ10-g05v1-en",
+        "CQ10-g05v1-vi",
+        "CQ16-g05v1-en",
+        "CQ16-g05v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 8,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0008-b0031",
+      "source_block_text_excerpt": "I like to study English and history.",
+      "needs_review": false,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g06v1-en",
+        "CQ05-g06v1-vi",
+        "CQ06-g06v1-en",
+        "CQ06-g06v1-vi",
+        "CQ10-g06v1-en",
+        "CQ10-g06v1-vi",
+        "CQ16-g06v1-en",
+        "CQ16-g06v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 11,
+      "block_id": "dbea36a09084dff4624334769-p0011-b0005",
+      "source_block_text_excerpt": "1. What is each person in the picture doing?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g10v1-en",
+        "CQ05-g10v1-vi",
+        "CQ06-g10v1-en",
+        "CQ06-g10v1-vi",
+        "CQ10-g10v1-en",
+        "CQ10-g10v1-vi",
+        "CQ16-g10v1-en",
+        "CQ16-g10v1-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "page": 12,
+      "block_id": "deaaaf74bc013a0c46be4b170-p0012-b0007",
+      "source_block_text_excerpt": "I like watching cartoons, but my brother likes watching sports.",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g06v2-en",
+        "CQ05-g06v2-vi",
+        "CQ06-g06v2-en",
+        "CQ06-g06v2-vi",
+        "CQ10-g06v2-en",
+        "CQ10-g06v2-vi",
+        "CQ16-g06v2-en",
+        "CQ16-g06v2-vi"
+      ],
+      "review_priority": 58,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "page": 10,
+      "block_id": "d0d20233d637d6d93be110392-p0010-b0003",
+      "source_block_text_excerpt": "Hello",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g03v1-en",
+        "CQ01-g03v1-vi",
+        "CQ02-g03v1-en",
+        "CQ02-g03v1-vi",
+        "CQ10-g03v1-en",
+        "CQ10-g03v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 7,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0007-b0003",
+      "source_block_text_excerpt": "Family time",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g05v2-en",
+        "CQ01-g05v2-vi",
+        "CQ02-g05v2-en",
+        "CQ02-g05v2-vi",
+        "CQ10-g05v2-en",
+        "CQ10-g05v2-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 8,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0008-b0003",
+      "source_block_text_excerpt": "My home",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g04v2-en",
+        "CQ01-g04v2-vi",
+        "CQ02-g04v2-en",
+        "CQ02-g04v2-vi",
+        "CQ10-g04v2-en",
+        "CQ10-g04v2-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 6,
+      "block_id": "d8181c9225c20091dd681725f-p0006-b0003",
+      "source_block_text_excerpt": "My family",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g03v2-en",
+        "CQ01-g03v2-vi",
+        "CQ02-g03v2-en",
+        "CQ02-g03v2-vi",
+        "CQ10-g03v2-en",
+        "CQ10-g03v2-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "page": 8,
+      "block_id": "d840270e070c001c4b456b88b-p0008-b0002",
+      "source_block_text_excerpt": "Life stories we admire",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g12v1-en",
+        "CQ01-g12v1-vi",
+        "CQ02-g12v1-en",
+        "CQ02-g12v1-vi",
+        "CQ10-g12v1-en",
+        "CQ10-g12v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 9,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0009-b0002",
+      "source_block_text_excerpt": "LEISURETIME",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g08v1-en",
+        "CQ01-g08v1-vi",
+        "CQ02-g08v1-en",
+        "CQ02-g08v1-vi",
+        "CQ10-g08v1-en",
+        "CQ10-g08v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 12,
+      "block_id": "d9d116addc2d7f578142c1b83-p0012-b0003",
+      "source_block_text_excerpt": "All about me!",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g05v1-en",
+        "CQ01-g05v1-vi",
+        "CQ02-g05v1-en",
+        "CQ02-g05v1-vi",
+        "CQ10-g05v1-en",
+        "CQ10-g05v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 10,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0010-b0002",
+      "source_block_text_excerpt": "HOBBIES",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g07v1-en",
+        "CQ01-g07v1-vi",
+        "CQ02-g07v1-en",
+        "CQ02-g07v1-vi",
+        "CQ10-g07v1-en",
+        "CQ10-g07v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 7,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0007-b0002",
+      "source_block_text_excerpt": "MYNEWSCHOOL",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g06v1-en",
+        "CQ01-g06v1-vi",
+        "CQ02-g06v1-en",
+        "CQ02-g06v1-vi",
+        "CQ10-g06v1-en",
+        "CQ10-g06v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "page": 9,
+      "block_id": "dc5d6f203b865e84b180657af-p0009-b0002",
+      "source_block_text_excerpt": "A long and healthy life",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g11v1-en",
+        "CQ01-g11v1-vi",
+        "CQ02-g11v1-en",
+        "CQ02-g11v1-vi",
+        "CQ10-g11v1-en",
+        "CQ10-g11v1-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "page": 9,
+      "block_id": "deaaaf74bc013a0c46be4b170-p0009-b0009",
+      "source_block_text_excerpt": "about",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07",
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ04-g06v2-en",
+        "CQ04-g06v2-vi",
+        "CQ07-g06v2-en",
+        "CQ07-g06v2-vi",
+        "CQ12-word-a4262e1c9b-en",
+        "CQ12-word-a4262e1c9b-vi"
+      ],
+      "review_priority": 56,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 14,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0003",
+      "source_block_text_excerpt": "Jobs",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-5d9a17cb70-en",
+        "CQ11-title-5d9a17cb70-vi",
+        "CQ13-title-5d9a17cb70-en",
+        "CQ13-title-5d9a17cb70-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 12,
+      "block_id": "d8181c9225c20091dd681725f-p0012-b0003",
+      "source_block_text_excerpt": "Jobs",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-5d9a17cb70-en",
+        "CQ11-title-5d9a17cb70-vi",
+        "CQ13-title-5d9a17cb70-en",
+        "CQ13-title-5d9a17cb70-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 18,
+      "block_id": "d8181c9225c20091dd681725f-p0018-b0003",
+      "source_block_text_excerpt": "My house",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-d6d25d54dc-en",
+        "CQ11-title-d6d25d54dc-vi",
+        "CQ13-title-d6d25d54dc-en",
+        "CQ13-title-d6d25d54dc-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 64,
+      "block_id": "d8181c9225c20091dd681725f-p0064-b0003",
+      "source_block_text_excerpt": "At the zoo",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-1ee8fc03c5-en",
+        "CQ11-title-1ee8fc03c5-vi",
+        "CQ13-title-1ee8fc03c5-en",
+        "CQ13-title-1ee8fc03c5-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 17,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0017-b0002",
+      "source_block_text_excerpt": "MYHOUSE",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-d6d25d54dc-en",
+        "CQ11-title-d6d25d54dc-vi",
+        "CQ13-title-d6d25d54dc-en",
+        "CQ13-title-d6d25d54dc-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 27,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0027-b0002",
+      "source_block_text_excerpt": "MYFRIENDS",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-13458c0a97-en",
+        "CQ11-title-13458c0a97-vi",
+        "CQ13-title-13458c0a97-en",
+        "CQ13-title-13458c0a97-vi"
+      ],
+      "review_priority": 54,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "page": 49,
+      "block_id": "d0d20233d637d6d93be110392-p0049-b0002",
+      "source_block_text_excerpt": "art",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-d3cec99112-en",
+        "CQ12-word-d3cec99112-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "page": 61,
+      "block_id": "d0d20233d637d6d93be110392-p0061-b0010",
+      "source_block_text_excerpt": "and",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-6201111b83-en",
+        "CQ12-word-6201111b83-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 14,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0014-b0012",
+      "source_block_text_excerpt": "apple",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-3a7bd3e236-en",
+        "CQ12-word-3a7bd3e236-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 54,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0054-b0016",
+      "source_block_text_excerpt": "are",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-ba78973ddc-en",
+        "CQ12-word-ba78973ddc-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 54,
+      "block_id": "d363b9c046091818d1b37cb20-p0054-b0026",
+      "source_block_text_excerpt": "art",
+      "needs_review": false,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-d3cec99112-en",
+        "CQ12-word-d3cec99112-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "page": 52,
+      "block_id": "d481abaf85a3e039affa2a234-p0052-b0045",
+      "source_block_text_excerpt": "amazing",
+      "needs_review": false,
+      "source_page_flagged_block_count": 8,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-01431b46f1-en",
+        "CQ12-word-01431b46f1-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "page": 63,
+      "block_id": "d481abaf85a3e039affa2a234-p0063-b0036",
+      "source_block_text_excerpt": "akite",
+      "needs_review": false,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-5eeb5deecd-en",
+        "CQ12-word-5eeb5deecd-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 14,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0023",
+      "source_block_text_excerpt": "a farmer",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-9fc84e2b91-en",
+        "CQ12-word-9fc84e2b91-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 31,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0031-b0016",
+      "source_block_text_excerpt": "and",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-6201111b83-en",
+        "CQ12-word-6201111b83-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 14,
+      "block_id": "d8181c9225c20091dd681725f-p0014-b0019",
+      "source_block_text_excerpt": "a farmer",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-9fc84e2b91-en",
+        "CQ12-word-9fc84e2b91-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 26,
+      "block_id": "d8181c9225c20091dd681725f-p0026-b0021",
+      "source_block_text_excerpt": "are",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-ba78973ddc-en",
+        "CQ12-word-ba78973ddc-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 46,
+      "block_id": "d8181c9225c20091dd681725f-p0046-b0022",
+      "source_block_text_excerpt": "a kite",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-5eeb5deecd-en",
+        "CQ12-word-5eeb5deecd-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 64,
+      "block_id": "d8181c9225c20091dd681725f-p0064-b0021",
+      "source_block_text_excerpt": "a horse",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-81033187ec-en",
+        "CQ12-word-81033187ec-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "page": 12,
+      "block_id": "d840270e070c001c4b456b88b-p0012-b0030",
+      "source_block_text_excerpt": "Apple",
+      "needs_review": false,
+      "source_page_flagged_block_count": 11,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-3a7bd3e236-en",
+        "CQ12-word-3a7bd3e236-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "page": 86,
+      "block_id": "d840270e070c001c4b456b88b-p0086-b0012",
+      "source_block_text_excerpt": "application",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-1fe2892059-en",
+        "CQ12-word-1fe2892059-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 14,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0014-b0033",
+      "source_block_text_excerpt": "activity",
+      "needs_review": false,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-0651863bf5-en",
+        "CQ12-word-0651863bf5-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 123,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0123-b0048",
+      "source_block_text_excerpt": "application",
+      "needs_review": false,
+      "source_page_flagged_block_count": 10,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-1fe2892059-en",
+        "CQ12-word-1fe2892059-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 132,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0132-b0022",
+      "source_block_text_excerpt": "arms",
+      "needs_review": false,
+      "source_page_flagged_block_count": 10,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-d86982d232-en",
+        "CQ12-word-d86982d232-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 26,
+      "block_id": "d9d116addc2d7f578142c1b83-p0026-b0021",
+      "source_block_text_excerpt": "active",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-9687961165-en",
+        "CQ12-word-9687961165-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 48,
+      "block_id": "d9d116addc2d7f578142c1b83-p0048-b0048",
+      "source_block_text_excerpt": "are",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-ba78973ddc-en",
+        "CQ12-word-ba78973ddc-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 75,
+      "block_id": "d9d116addc2d7f578142c1b83-p0075-b0050",
+      "source_block_text_excerpt": "afternoon",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-c8e07c1ac2-en",
+        "CQ12-word-c8e07c1ac2-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 16,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0016-b0055",
+      "source_block_text_excerpt": "a horse",
+      "needs_review": false,
+      "source_page_flagged_block_count": 12,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-81033187ec-en",
+        "CQ12-word-81033187ec-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 22,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0022-b0027",
+      "source_block_text_excerpt": "activity",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-0651863bf5-en",
+        "CQ12-word-0651863bf5-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 22,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0022-b0028",
+      "source_block_text_excerpt": "active",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-9687961165-en",
+        "CQ12-word-9687961165-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 25,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0025-b0030",
+      "source_block_text_excerpt": "about",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-a4262e1c9b-en",
+        "CQ12-word-a4262e1c9b-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 128,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0006",
+      "source_block_text_excerpt": "amazing",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-01431b46f1-en",
+        "CQ12-word-01431b46f1-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 128,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0128-b0009",
+      "source_block_text_excerpt": "ancient",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-41dda3b211-en",
+        "CQ12-word-41dda3b211-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 28,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0028-b0021",
+      "source_block_text_excerpt": "and",
+      "needs_review": false,
+      "source_page_flagged_block_count": 7,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-6201111b83-en",
+        "CQ12-word-6201111b83-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 28,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0028-b0036",
+      "source_block_text_excerpt": "arms",
+      "needs_review": false,
+      "source_page_flagged_block_count": 7,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-d86982d232-en",
+        "CQ12-word-d86982d232-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 50,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0050-b0007",
+      "source_block_text_excerpt": "amazing",
+      "needs_review": false,
+      "source_page_flagged_block_count": 12,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-01431b46f1-en",
+        "CQ12-word-01431b46f1-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 53,
+      "block_id": "dbea36a09084dff4624334769-p0053-b0053",
+      "source_block_text_excerpt": "afternoon",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-c8e07c1ac2-en",
+        "CQ12-word-c8e07c1ac2-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 67,
+      "block_id": "dbea36a09084dff4624334769-p0067-b0012",
+      "source_block_text_excerpt": "adjectives",
+      "needs_review": false,
+      "source_page_flagged_block_count": 10,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-83494d9584-en",
+        "CQ12-word-83494d9584-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "page": 68,
+      "block_id": "dc5d6f203b865e84b180657af-p0068-b0067",
+      "source_block_text_excerpt": "ancient",
+      "needs_review": false,
+      "source_page_flagged_block_count": 7,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-41dda3b211-en",
+        "CQ12-word-41dda3b211-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "page": 63,
+      "block_id": "deaaaf74bc013a0c46be4b170-p0063-b0010",
+      "source_block_text_excerpt": "adjectives",
+      "needs_review": false,
+      "source_page_flagged_block_count": 9,
+      "targeted_cq_ids": [
+        "CQ12"
+      ],
+      "candidate_ids": [
+        "CQ12-word-83494d9584-en",
+        "CQ12-word-83494d9584-vi"
+      ],
+      "review_priority": 52,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 8,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+      "source_block_text_excerpt": "Hi, I'm Bill.",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g01v1-en",
+        "CQ05-g01v1-vi",
+        "CQ06-g01v1-en",
+        "CQ06-g01v1-vi",
+        "CQ10-g01v1-en",
+        "CQ10-g01v1-vi",
+        "CQ16-g01v1-en",
+        "CQ16-g01v1-vi"
+      ],
+      "review_priority": 48,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 8,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0008-b0019",
+      "source_block_text_excerpt": "4. A: Where were your family last summer?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g05v2-en",
+        "CQ05-g05v2-vi",
+        "CQ06-g05v2-en",
+        "CQ06-g05v2-vi",
+        "CQ10-g05v2-en",
+        "CQ10-g05v2-vi",
+        "CQ16-g05v2-en",
+        "CQ16-g05v2-vi"
+      ],
+      "review_priority": 48,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 8,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+      "source_block_text_excerpt": "I like pasta.",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g02v1-en",
+        "CQ05-g02v1-vi",
+        "CQ06-g02v1-en",
+        "CQ06-g02v1-vi",
+        "CQ10-g02v1-en",
+        "CQ10-g02v1-vi",
+        "CQ16-g02v1-en",
+        "CQ16-g02v1-vi"
+      ],
+      "review_priority": 48,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 15,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0015-b0041",
+      "source_block_text_excerpt": "I like listening to music every day, and Lan likes it too. I don't like exercising,",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g07v1-en",
+        "CQ05-g07v1-vi",
+        "CQ06-g07v1-en",
+        "CQ06-g07v1-vi",
+        "CQ10-g07v1-en",
+        "CQ10-g07v1-vi",
+        "CQ16-g07v1-en",
+        "CQ16-g07v1-vi"
+      ],
+      "review_priority": 48,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "page": 16,
+      "block_id": "dc5d6f203b865e84b180657af-p0016-b0040",
+      "source_block_text_excerpt": "Can I give you a hand?",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ05",
+        "CQ06",
+        "CQ10",
+        "CQ16"
+      ],
+      "candidate_ids": [
+        "CQ05-g11v1-en",
+        "CQ05-g11v1-vi",
+        "CQ06-g11v1-en",
+        "CQ06-g11v1-vi",
+        "CQ10-g11v1-en",
+        "CQ10-g11v1-vi",
+        "CQ16-g11v1-en",
+        "CQ16-g11v1-vi"
+      ],
+      "review_priority": 48,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "page": 8,
+      "block_id": "d481abaf85a3e039affa2a234-p0008-b0002",
+      "source_block_text_excerpt": "LOCAL COMMUNITY",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g09v1-en",
+        "CQ01-g09v1-vi",
+        "CQ02-g09v1-en",
+        "CQ02-g09v1-vi",
+        "CQ10-g09v1-en",
+        "CQ10-g09v1-vi"
+      ],
+      "review_priority": 46,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "page": 8,
+      "block_id": "deaaaf74bc013a0c46be4b170-p0008-b0002",
+      "source_block_text_excerpt": "TELEVISION",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g06v2-en",
+        "CQ01-g06v2-vi",
+        "CQ02-g06v2-en",
+        "CQ02-g06v2-vi",
+        "CQ10-g06v2-en",
+        "CQ10-g06v2-vi"
+      ],
+      "review_priority": 46,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 59,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0059-b0002",
+      "source_block_text_excerpt": "OURTETHOLIDAY",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-b848035ffb-en",
+        "CQ11-title-b848035ffb-vi",
+        "CQ13-title-b848035ffb-en",
+        "CQ13-title-b848035ffb-vi"
+      ],
+      "review_priority": 44,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+      "page": 13,
+      "block_id": "d0d20233d637d6d93be110392-p0013-b0017",
+      "source_block_text_excerpt": "Hello and goodbye",
+      "needs_review": false,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g03v1-en",
+        "CQ04-g03v1-vi",
+        "CQ07-g03v1-en",
+        "CQ07-g03v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 9,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0009-b0031",
+      "source_block_text_excerpt": "interesting places",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g05v2-en",
+        "CQ04-g05v2-vi",
+        "CQ07-g05v2-en",
+        "CQ07-g05v2-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "page": 10,
+      "block_id": "d4c25ec1073b6ef91d48c274a-p0010-b0016",
+      "source_block_text_excerpt": "a busy street",
+      "needs_review": false,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g04v2-en",
+        "CQ04-g04v2-vi",
+        "CQ07-g04v2-en",
+        "CQ07-g04v2-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "page": 6,
+      "block_id": "d8181c9225c20091dd681725f-p0006-b0023",
+      "source_block_text_excerpt": "mother",
+      "needs_review": false,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g03v2-en",
+        "CQ04-g03v2-vi",
+        "CQ07-g03v2-en",
+        "CQ07-g03v2-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+      "page": 10,
+      "block_id": "d840270e070c001c4b456b88b-p0010-b0007",
+      "source_block_text_excerpt": "somethingamazingapersondoessuccessfully",
+      "needs_review": false,
+      "source_page_flagged_block_count": 10,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g12v1-en",
+        "CQ04-g12v1-vi",
+        "CQ07-g12v1-en",
+        "CQ07-g12v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+      "page": 10,
+      "block_id": "d84d8a62e667c3358c1da24ff-p0010-b0011",
+      "source_block_text_excerpt": "doing puzzles",
+      "needs_review": false,
+      "source_page_flagged_block_count": 7,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g08v1-en",
+        "CQ04-g08v1-vi",
+        "CQ07-g08v1-en",
+        "CQ07-g08v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "page": 12,
+      "block_id": "d9d116addc2d7f578142c1b83-p0012-b0031",
+      "source_block_text_excerpt": "city",
+      "needs_review": false,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g05v1-en",
+        "CQ04-g05v1-vi",
+        "CQ07-g05v1-en",
+        "CQ07-g05v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "page": 11,
+      "block_id": "daff8ccacae1a6818a9005ae9-p0011-b0018",
+      "source_block_text_excerpt": "doing",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g07v1-en",
+        "CQ04-g07v1-vi",
+        "CQ07-g07v1-en",
+        "CQ07-g07v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+      "page": 8,
+      "block_id": "dbb317b4d66d05bb1a25fd291-p0008-b0005",
+      "source_block_text_excerpt": "subjects",
+      "needs_review": false,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g06v1-en",
+        "CQ04-g06v1-vi",
+        "CQ07-g06v1-en",
+        "CQ07-g06v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 9,
+      "block_id": "dbea36a09084dff4624334769-p0009-b0044",
+      "source_block_text_excerpt": "breadwinner",
+      "needs_review": false,
+      "source_page_flagged_block_count": 5,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g10v1-en",
+        "CQ04-g10v1-vi",
+        "CQ07-g10v1-en",
+        "CQ07-g10v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+      "page": 10,
+      "block_id": "dc5d6f203b865e84b180657af-p0010-b0034",
+      "source_block_text_excerpt": "forms",
+      "needs_review": false,
+      "source_page_flagged_block_count": 7,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g11v1-en",
+        "CQ04-g11v1-vi",
+        "CQ07-g11v1-en",
+        "CQ07-g11v1-vi"
+      ],
+      "review_priority": 14,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+      "page": 9,
+      "block_id": "d481abaf85a3e039affa2a234-p0009-b0014",
+      "source_block_text_excerpt": "widerstreets and",
+      "needs_review": false,
+      "source_page_flagged_block_count": 0,
+      "targeted_cq_ids": [
+        "CQ04",
+        "CQ07"
+      ],
+      "candidate_ids": [
+        "CQ04-g09v1-en",
+        "CQ04-g09v1-vi",
+        "CQ07-g09v1-en",
+        "CQ07-g09v1-vi"
+      ],
+      "review_priority": 4,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    }
+  ],
+  "all_direct_flagged_candidate_evidence": [
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 12,
+      "block_id": "d363b9c046091818d1b37cb20-p0012-b0003",
+      "source_block_text_excerpt": "My friends",
+      "needs_review": true,
+      "source_page_flagged_block_count": 4,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10",
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ01-g04v1-en",
+        "CQ01-g04v1-vi",
+        "CQ02-g04v1-en",
+        "CQ02-g04v1-vi",
+        "CQ10-g04v1-en",
+        "CQ10-g04v1-vi",
+        "CQ11-title-13458c0a97-en",
+        "CQ11-title-13458c0a97-vi",
+        "CQ13-title-13458c0a97-en",
+        "CQ13-title-13458c0a97-vi"
+      ],
+      "review_priority": 160,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+      "page": 8,
+      "block_id": "dbea36a09084dff4624334769-p0008-b0002",
+      "source_block_text_excerpt": "Family life",
+      "needs_review": true,
+      "source_page_flagged_block_count": 2,
+      "targeted_cq_ids": [
+        "CQ01",
+        "CQ02",
+        "CQ10"
+      ],
+      "candidate_ids": [
+        "CQ01-g10v1-en",
+        "CQ01-g10v1-vi",
+        "CQ02-g10v1-en",
+        "CQ02-g10v1-vi",
+        "CQ10-g10v1-en",
+        "CQ10-g10v1-vi"
+      ],
+      "review_priority": 156,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 26,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003",
+      "source_block_text_excerpt": "In the classroom",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-e5398c8f19-en",
+        "CQ11-title-e5398c8f19-vi",
+        "CQ13-title-e5398c8f19-en",
+        "CQ13-title-e5398c8f19-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 43,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003",
+      "source_block_text_excerpt": "At the zoo",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-1ee8fc03c5-en",
+        "CQ11-title-1ee8fc03c5-vi",
+        "CQ13-title-1ee8fc03c5-en",
+        "CQ13-title-1ee8fc03c5-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+      "page": 68,
+      "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003",
+      "source_block_text_excerpt": "At home",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-cc61fe0567-en",
+        "CQ11-title-cc61fe0567-vi",
+        "CQ13-title-cc61fe0567-en",
+        "CQ13-title-cc61fe0567-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 13,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0013-b0003",
+      "source_block_text_excerpt": "Our Tet holiday",
+      "needs_review": true,
+      "source_page_flagged_block_count": 6,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-b848035ffb-en",
+        "CQ11-title-b848035ffb-vi",
+        "CQ13-title-b848035ffb-en",
+        "CQ13-title-b848035ffb-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "page": 65,
+      "block_id": "d1d6dbee9a76bcd48c5698f44-p0065-b0002",
+      "source_block_text_excerpt": "our summer",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-dcc27b3213-en",
+        "CQ11-title-dcc27b3213-vi",
+        "CQ13-title-dcc27b3213-en",
+        "CQ13-title-dcc27b3213-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 24,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003",
+      "source_block_text_excerpt": "In the classroom",
+      "needs_review": true,
+      "source_page_flagged_block_count": 3,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-e5398c8f19-en",
+        "CQ11-title-e5398c8f19-vi",
+        "CQ13-title-e5398c8f19-en",
+        "CQ13-title-e5398c8f19-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 44,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003",
+      "source_block_text_excerpt": "At the zoo",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-1ee8fc03c5-en",
+        "CQ11-title-1ee8fc03c5-vi",
+        "CQ13-title-1ee8fc03c5-en",
+        "CQ13-title-1ee8fc03c5-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+      "page": 61,
+      "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003",
+      "source_block_text_excerpt": "At home",
+      "needs_review": true,
+      "source_page_flagged_block_count": 1,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-cc61fe0567-en",
+        "CQ11-title-cc61fe0567-vi",
+        "CQ13-title-cc61fe0567-en",
+        "CQ13-title-cc61fe0567-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    },
+    {
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "page": 70,
+      "block_id": "d363b9c046091818d1b37cb20-p0070-b0002",
+      "source_block_text_excerpt": "our summer",
+      "needs_review": true,
+      "source_page_flagged_block_count": 9,
+      "targeted_cq_ids": [
+        "CQ11",
+        "CQ13"
+      ],
+      "candidate_ids": [
+        "CQ11-title-dcc27b3213-en",
+        "CQ11-title-dcc27b3213-vi",
+        "CQ13-title-dcc27b3213-en",
+        "CQ13-title-dcc27b3213-vi"
+      ],
+      "review_priority": 154,
+      "decision": "PENDING_ORIGINAL_PDF_HUMAN_REVIEW",
+      "original_pdf_checked": false
+    }
+  ],
+  "review_instructions": "Open original registered PDF and verify printed text/page/Unit, reconcile OCR in a reviewed staging layer, record human reviewer and never silently mutate the canonical Dataset or Gold signature."
+}

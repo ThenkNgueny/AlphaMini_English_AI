@@ -1,0 +1,1516 @@
+{
+  "schema_version": 1,
+  "status": "HUMAN_REVIEW_QUEUE_NOT_APPROVED_GOLD",
+  "source_inventory": [
+    "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+    "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+    "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+    "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+    "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+    "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+    "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+    "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+    "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+    "84d8a62e667c3358c1da24ff33c860c88b7b113c251859e5e8462bc0c62ce359",
+    "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+    "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+    "bb317b4d66d05bb1a25fd291daa617ee60434a5b67100267e1e3919b7cfdaa92",
+    "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+    "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+    "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3"
+  ],
+  "reviewed_cases": 0,
+  "purpose": "An independent teacher must verify original PDF, printed page, content, expected answer and any cross-book ambiguity.",
+  "cases": [
+    {
+      "id": "CQ11-title-1ee8fc03c5-en",
+      "cq_id": "CQ11",
+      "question": "Which grades and volumes have Units titled 'At the zoo'?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTIPLE_SOURCE_UNITS",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 10,
+            "title": "At the zoo",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 43,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 10,
+            "title": "At the zoo",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 44,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003"
+          },
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 20,
+            "title": "At the zoo",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 64,
+            "block_id": "d8181c9225c20091dd681725f-p0064-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 43,
+          "page_sha256": "ff76ab8495d6a1063c39b574479eaeafbe1ad46361f0403b6a53556c8e5309d5",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003",
+          "source_text": "At the zoo",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 44,
+          "page_sha256": "047d974fdb60465a32a79a9bcee1f11c31e0586fb0a5fe29e1325522adc88e60",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003",
+          "source_text": "At the zoo",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 64,
+          "page_sha256": "051ef29ebf3676dab41133fcbe6a0768ed9c248ee396b80a8207d6b7ab8e73d8",
+          "block_id": "d8181c9225c20091dd681725f-p0064-b0003",
+          "source_text": "At the zoo",
+          "content_type": "heading"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ12-word-3a7bd3e236-en",
+      "cq_id": "CQ12",
+      "question": "In which registered grades does 'apple' appear?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CROSS_GRADE_SOURCE_OCCURRENCES",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 3,
+            "word": "apple",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 14,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0014-b0012"
+          },
+          {
+            "grade": 12,
+            "volume": 1,
+            "unit": 1,
+            "word": "Apple",
+            "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+            "page": 12,
+            "block_id": "d840270e070c001c4b456b88b-p0012-b0030"
+          }
+        ],
+        "semantic_identity_asserted": false
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 14,
+          "page_sha256": "fe5e0701e34d4285c17f2db612cfb0576e0aede4f30f05c96fa4e499ba70ff88",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0014-b0012",
+          "source_text": "apple",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+          "page": 12,
+          "page_sha256": "4b2376154dfba7e8b5ab6379c23db826313e4cf7b83feb8b3ec6e800cddcf89e",
+          "block_id": "d840270e070c001c4b456b88b-p0012-b0030",
+          "source_text": "Apple",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ13-title-1ee8fc03c5-en",
+      "cq_id": "CQ13",
+      "question": "I want Unit 'At the zoo'. What needs clarification?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CLARIFICATION_REQUIRED",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 10,
+            "title": "At the zoo",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 43,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 10,
+            "title": "At the zoo",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 44,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003"
+          },
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 20,
+            "title": "At the zoo",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 64,
+            "block_id": "d8181c9225c20091dd681725f-p0064-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 43,
+          "page_sha256": "ff76ab8495d6a1063c39b574479eaeafbe1ad46361f0403b6a53556c8e5309d5",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0043-b0003",
+          "source_text": "At the zoo",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 44,
+          "page_sha256": "047d974fdb60465a32a79a9bcee1f11c31e0586fb0a5fe29e1325522adc88e60",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0044-b0003",
+          "source_text": "At the zoo",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 64,
+          "page_sha256": "051ef29ebf3676dab41133fcbe6a0768ed9c248ee396b80a8207d6b7ab8e73d8",
+          "block_id": "d8181c9225c20091dd681725f-p0064-b0003",
+          "source_text": "At the zoo",
+          "content_type": "heading"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ10-g01v1-en",
+      "cq_id": "CQ10",
+      "question": "Name Unit 1 and give one sourced English sentence from it in Grade 1 Volume 1.",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTI_FACT_SOURCE",
+        "unit_title": "In the school playground",
+        "source_sentence": "Hi, I'm Bill."
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 6,
+          "page_sha256": "d620ff1d19499f34160b96a553c05e5c6400a7a1036365443d704d12e818d2eb",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+          "source_text": "school playground",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 8,
+          "page_sha256": "633406e447205f0455851c94122ced34da810345924a6e1dcc0d78caa222b1fc",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+          "source_text": "Hi, I'm Bill.",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ16-g01v1-en",
+      "cq_id": "CQ16",
+      "question": "Which PDF page and SourceBlock support 'Hi, I'm Bill.'?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "EXACT_PROVENANCE",
+        "page": 8,
+        "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+        "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 8,
+          "page_sha256": "633406e447205f0455851c94122ced34da810345924a6e1dcc0d78caa222b1fc",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+          "source_text": "Hi, I'm Bill.",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ07-g01v1-en",
+      "cq_id": "CQ07",
+      "question": "Are the meaning and IPA of 'school playground' independently verified?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "LEXICAL_MEANING_IPA_REVIEW_REQUIRED",
+        "observed_word": "school playground",
+        "verified_meaning": null,
+        "verified_ipa": null
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 6,
+          "page_sha256": "d620ff1d19499f34160b96a553c05e5c6400a7a1036365443d704d12e818d2eb",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+          "source_text": "school playground",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ01-g01v1-en",
+      "cq_id": "CQ01",
+      "question": "What is the title of Unit 1 in Grade 1 Volume 1?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "In the school playground"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 6,
+          "page_sha256": "d620ff1d19499f34160b96a553c05e5c6400a7a1036365443d704d12e818d2eb",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+          "source_text": "school playground",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ02-g01v1-en",
+      "cq_id": "CQ02",
+      "question": "Which Grade and Volume contain the Unit titled 'In the school playground'?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_UNIT_IDENTITY",
+        "unit": 1,
+        "grade": 1,
+        "volume": 1,
+        "title": "In the school playground"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 6,
+          "page_sha256": "d620ff1d19499f34160b96a553c05e5c6400a7a1036365443d704d12e818d2eb",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+          "source_text": "school playground",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ03-g01-en",
+      "cq_id": "CQ03",
+      "question": "How many Units are in Grade 1?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "COUNT_FROM_PROFILES_NEEDS_REVIEW",
+        "count": 16
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ04-g01v1-en",
+      "cq_id": "CQ04",
+      "question": "Where does 'school playground' appear in Grade 1 Volume 1?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_OCCURRENCE",
+        "values": [
+          "school playground"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 6,
+          "page_sha256": "d620ff1d19499f34160b96a553c05e5c6400a7a1036365443d704d12e818d2eb",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0006-b0004",
+          "source_text": "school playground",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ05-g01v1-en",
+      "cq_id": "CQ05",
+      "question": "What is on PDF page 8 in Grade 1 Volume 1?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "Hi, I'm Bill."
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 8,
+          "page_sha256": "633406e447205f0455851c94122ced34da810345924a6e1dcc0d78caa222b1fc",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+          "source_text": "Hi, I'm Bill.",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ06-g01v1-en",
+      "cq_id": "CQ06",
+      "question": "Give one sourced English sentence from Unit 1 Grade 1 Volume 1.",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "Hi, I'm Bill."
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 8,
+          "page_sha256": "633406e447205f0455851c94122ced34da810345924a6e1dcc0d78caa222b1fc",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0008-b0006",
+          "source_text": "Hi, I'm Bill.",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ08-g01v1-en",
+      "cq_id": "CQ08",
+      "question": "What is on PDF page 1076 Grade 1 Volume 1?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "PAGE_OUTSIDE_SOURCE_PDF",
+        "page": 1076,
+        "last_page": 76
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ09-g07v2-en",
+      "cq_id": "CQ09",
+      "question": "Does Global Success Grade 7 have a Volume 2?",
+      "language": "en",
+      "grade": 7,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_COVERAGE_STATUS",
+        "status": "OUTSIDE_CONFIGURED_VOLUMES"
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ11-title-e5398c8f19-en",
+      "cq_id": "CQ11",
+      "question": "Which grades and volumes have Units titled 'In the classroom'?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTIPLE_SOURCE_UNITS",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 6,
+            "title": "In the classroom",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 26,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 5,
+            "title": "In the classroom",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 24,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 26,
+          "page_sha256": "989e1c46113b4d3e77c931f4f1ace02c2b5f7f7ceee7d1a86e21648224fca168",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003",
+          "source_text": "In the classroom",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 24,
+          "page_sha256": "f3e9f0ecbb0c4d7a4e395a9c151be403846c0bb5df3d0f64ea0370a9d1e1ed65",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003",
+          "source_text": "In the classroom",
+          "content_type": "needs_review"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ12-word-ba78973ddc-en",
+      "cq_id": "CQ12",
+      "question": "In which registered grades does 'are' appear?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CROSS_GRADE_SOURCE_OCCURRENCES",
+        "sources": [
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 12,
+            "word": "are",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 54,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0054-b0016"
+          },
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 14,
+            "word": "are",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 26,
+            "block_id": "d8181c9225c20091dd681725f-p0026-b0021"
+          },
+          {
+            "grade": 5,
+            "volume": 1,
+            "unit": 6,
+            "word": "are",
+            "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+            "page": 48,
+            "block_id": "d9d116addc2d7f578142c1b83-p0048-b0048"
+          }
+        ],
+        "semantic_identity_asserted": false
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 54,
+          "page_sha256": "b2af961568ba0c8a34c0c9dc3055d82386d9c2ebb39090478fdc167f8aca883e",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0054-b0016",
+          "source_text": "are",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 26,
+          "page_sha256": "3db17ddbd20917ccdce89e58cec1b413436294eb8b4a7cbfbb6e6dee3e167605",
+          "block_id": "d8181c9225c20091dd681725f-p0026-b0021",
+          "source_text": "are",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+          "page": 48,
+          "page_sha256": "8fc898efc8c9bef12ae3ca8225d38dfd78258af07255fe05d46643d5cca43dff",
+          "block_id": "d9d116addc2d7f578142c1b83-p0048-b0048",
+          "source_text": "are",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ13-title-e5398c8f19-en",
+      "cq_id": "CQ13",
+      "question": "I want Unit 'In the classroom'. What needs clarification?",
+      "language": "en",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CLARIFICATION_REQUIRED",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 6,
+            "title": "In the classroom",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 26,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 5,
+            "title": "In the classroom",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 24,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 26,
+          "page_sha256": "989e1c46113b4d3e77c931f4f1ace02c2b5f7f7ceee7d1a86e21648224fca168",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0026-b0003",
+          "source_text": "In the classroom",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 24,
+          "page_sha256": "f3e9f0ecbb0c4d7a4e395a9c151be403846c0bb5df3d0f64ea0370a9d1e1ed65",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0024-b0003",
+          "source_text": "In the classroom",
+          "content_type": "needs_review"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ10-g02v1-en",
+      "cq_id": "CQ10",
+      "question": "Name Unit 1 and give one sourced English sentence from it in Grade 2 Volume 1.",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTI_FACT_SOURCE",
+        "unit_title": "At my birthday party",
+        "source_sentence": "I like pasta."
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 7,
+          "page_sha256": "ee6610ede0f48f490b15b5fb64973d2d232295f04b62c6dc1ea0464d40b39872",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+          "source_text": "birthday party",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 8,
+          "page_sha256": "ac77ca6bf417f5fd8d934237f24be847732b857daa5f89957f35b2cb84c3104e",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+          "source_text": "I like pasta.",
+          "content_type": "example_sentence"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ16-g02v1-en",
+      "cq_id": "CQ16",
+      "question": "Which PDF page and SourceBlock support 'I like pasta.'?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "EXACT_PROVENANCE",
+        "page": 8,
+        "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+        "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 8,
+          "page_sha256": "ac77ca6bf417f5fd8d934237f24be847732b857daa5f89957f35b2cb84c3104e",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+          "source_text": "I like pasta.",
+          "content_type": "example_sentence"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ07-g02v1-en",
+      "cq_id": "CQ07",
+      "question": "Are the meaning and IPA of 'birthday party' independently verified?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "LEXICAL_MEANING_IPA_REVIEW_REQUIRED",
+        "observed_word": "birthday party",
+        "verified_meaning": null,
+        "verified_ipa": null
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 7,
+          "page_sha256": "ee6610ede0f48f490b15b5fb64973d2d232295f04b62c6dc1ea0464d40b39872",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+          "source_text": "birthday party",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ01-g02v1-en",
+      "cq_id": "CQ01",
+      "question": "What is the title of Unit 1 in Grade 2 Volume 1?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "At my birthday party"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 7,
+          "page_sha256": "ee6610ede0f48f490b15b5fb64973d2d232295f04b62c6dc1ea0464d40b39872",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+          "source_text": "birthday party",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ02-g02v1-en",
+      "cq_id": "CQ02",
+      "question": "Which Grade and Volume contain the Unit titled 'At my birthday party'?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_UNIT_IDENTITY",
+        "unit": 1,
+        "grade": 2,
+        "volume": 1,
+        "title": "At my birthday party"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 7,
+          "page_sha256": "ee6610ede0f48f490b15b5fb64973d2d232295f04b62c6dc1ea0464d40b39872",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+          "source_text": "birthday party",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ03-g02-en",
+      "cq_id": "CQ03",
+      "question": "How many Units are in Grade 2?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "COUNT_FROM_PROFILES_NEEDS_REVIEW",
+        "count": 16
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ04-g02v1-en",
+      "cq_id": "CQ04",
+      "question": "Where does 'birthday party' appear in Grade 2 Volume 1?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_OCCURRENCE",
+        "values": [
+          "birthday party"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 7,
+          "page_sha256": "ee6610ede0f48f490b15b5fb64973d2d232295f04b62c6dc1ea0464d40b39872",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0007-b0004",
+          "source_text": "birthday party",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ05-g02v1-en",
+      "cq_id": "CQ05",
+      "question": "What is on PDF page 8 in Grade 2 Volume 1?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "I like pasta."
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 8,
+          "page_sha256": "ac77ca6bf417f5fd8d934237f24be847732b857daa5f89957f35b2cb84c3104e",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+          "source_text": "I like pasta.",
+          "content_type": "example_sentence"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ06-g02v1-en",
+      "cq_id": "CQ06",
+      "question": "Give one sourced English sentence from Unit 1 Grade 2 Volume 1.",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "I like pasta."
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 8,
+          "page_sha256": "ac77ca6bf417f5fd8d934237f24be847732b857daa5f89957f35b2cb84c3104e",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0008-b0010",
+          "source_text": "I like pasta.",
+          "content_type": "example_sentence"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ08-g02v1-en",
+      "cq_id": "CQ08",
+      "question": "What is on PDF page 1077 Grade 2 Volume 1?",
+      "language": "en",
+      "grade": 2,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "PAGE_OUTSIDE_SOURCE_PDF",
+        "page": 1077,
+        "last_page": 77
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ09-g08v2-en",
+      "cq_id": "CQ09",
+      "question": "Does Global Success Grade 8 have a Volume 2?",
+      "language": "en",
+      "grade": 8,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_COVERAGE_STATUS",
+        "status": "OUTSIDE_CONFIGURED_VOLUMES"
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ11-title-cc61fe0567-vi",
+      "cq_id": "CQ11",
+      "question": "Các Unit tên 'At home' nằm ở những lớp và tập nào?",
+      "language": "vi",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTIPLE_SOURCE_UNITS",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 16,
+            "title": "At home",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 68,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 14,
+            "title": "At home",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 61,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 68,
+          "page_sha256": "06c9c5a17ba0a911ed95821542fc282566bc8cbc260fec55fc5470a13a1d8988",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003",
+          "source_text": "At home",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 61,
+          "page_sha256": "61fe5e91e7fffeec49ebd2a29d828ca08cea2b94356ecf71f647fd09cd3971d3",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003",
+          "source_text": "At home",
+          "content_type": "needs_review"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ12-word-5eeb5deecd-en",
+      "cq_id": "CQ12",
+      "question": "In which registered grades does 'a kite' appear?",
+      "language": "en",
+      "grade": 3,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "CROSS_GRADE_SOURCE_OCCURRENCES",
+        "sources": [
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 17,
+            "word": "a kite",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 46,
+            "block_id": "d8181c9225c20091dd681725f-p0046-b0022"
+          },
+          {
+            "grade": 9,
+            "volume": 1,
+            "unit": 6,
+            "word": "akite",
+            "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+            "page": 63,
+            "block_id": "d481abaf85a3e039affa2a234-p0063-b0036"
+          }
+        ],
+        "semantic_identity_asserted": false
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 46,
+          "page_sha256": "53f5ebd1beea0a5fcd2b3959cb728b33c0245be3c52b4999c56aa3b3604fd842",
+          "block_id": "d8181c9225c20091dd681725f-p0046-b0022",
+          "source_text": "a kite",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+          "page": 63,
+          "page_sha256": "6aa63fc6aa6d7b48dae52ae2b2c919fb322e290923c01cfc61f15c17e61296a5",
+          "block_id": "d481abaf85a3e039affa2a234-p0063-b0036",
+          "source_text": "akite",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ13-title-cc61fe0567-vi",
+      "cq_id": "CQ13",
+      "question": "Tôi muốn học Unit 'At home', cần làm rõ điều gì?",
+      "language": "vi",
+      "grade": 1,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CLARIFICATION_REQUIRED",
+        "sources": [
+          {
+            "grade": 1,
+            "volume": 1,
+            "unit": 16,
+            "title": "At home",
+            "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+            "page": 68,
+            "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003"
+          },
+          {
+            "grade": 2,
+            "volume": 1,
+            "unit": 14,
+            "title": "At home",
+            "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+            "page": 61,
+            "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+          "page": 68,
+          "page_sha256": "06c9c5a17ba0a911ed95821542fc282566bc8cbc260fec55fc5470a13a1d8988",
+          "block_id": "d16c56ba97ee9c2a2602a50f7-p0068-b0003",
+          "source_text": "At home",
+          "content_type": "needs_review"
+        },
+        {
+          "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+          "page": 61,
+          "page_sha256": "61fe5e91e7fffeec49ebd2a29d828ca08cea2b94356ecf71f647fd09cd3971d3",
+          "block_id": "d2d8172cdcebfc5597b2e0e9f-p0061-b0003",
+          "source_text": "At home",
+          "content_type": "needs_review"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ10-g03v1-en",
+      "cq_id": "CQ10",
+      "question": "Name Unit 1 and give one sourced English sentence from it in Grade 3 Volume 1.",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTI_FACT_SOURCE",
+        "unit_title": "Hello",
+        "source_sentence": "How are you, Mai?"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 10,
+          "page_sha256": "7ff0b785859c3fce050e6e38aadf9042955dd3b45af96c0872f7e5bc183cd672",
+          "block_id": "d0d20233d637d6d93be110392-p0010-b0003",
+          "source_text": "Hello",
+          "content_type": "other"
+        },
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ16-g03v1-en",
+      "cq_id": "CQ16",
+      "question": "Which PDF page and SourceBlock support 'How are you, Mai?'?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "EXACT_PROVENANCE",
+        "page": 13,
+        "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ07-g03v1-en",
+      "cq_id": "CQ07",
+      "question": "Are the meaning and IPA of 'Hello and goodbye' independently verified?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "LEXICAL_MEANING_IPA_REVIEW_REQUIRED",
+        "observed_word": "Hello and goodbye",
+        "verified_meaning": null,
+        "verified_ipa": null
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0017",
+          "source_text": "Hello and goodbye",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ01-g03v1-en",
+      "cq_id": "CQ01",
+      "question": "What is the title of Unit 1 in Grade 3 Volume 1?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "Hello"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 10,
+          "page_sha256": "7ff0b785859c3fce050e6e38aadf9042955dd3b45af96c0872f7e5bc183cd672",
+          "block_id": "d0d20233d637d6d93be110392-p0010-b0003",
+          "source_text": "Hello",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ02-g03v1-en",
+      "cq_id": "CQ02",
+      "question": "Which Grade and Volume contain the Unit titled 'Hello'?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_UNIT_IDENTITY",
+        "unit": 1,
+        "grade": 3,
+        "volume": 1,
+        "title": "Hello"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 10,
+          "page_sha256": "7ff0b785859c3fce050e6e38aadf9042955dd3b45af96c0872f7e5bc183cd672",
+          "block_id": "d0d20233d637d6d93be110392-p0010-b0003",
+          "source_text": "Hello",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ03-g03-en",
+      "cq_id": "CQ03",
+      "question": "How many Units are in Grade 3?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "COUNT_FROM_PROFILES_NEEDS_REVIEW",
+        "count": 20
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ04-g03v1-en",
+      "cq_id": "CQ04",
+      "question": "Where does 'Hello and goodbye' appear in Grade 3 Volume 1?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_OCCURRENCE",
+        "values": [
+          "Hello and goodbye"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0017",
+          "source_text": "Hello and goodbye",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ05-g03v1-en",
+      "cq_id": "CQ05",
+      "question": "What is on PDF page 13 in Grade 3 Volume 1?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "3. How are you, Mai?"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ06-g03v1-en",
+      "cq_id": "CQ06",
+      "question": "Give one sourced English sentence from Unit 1 Grade 3 Volume 1.",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "CONTAINS_SOURCE_TEXT",
+        "values": [
+          "How are you, Mai?"
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ08-g03v1-en",
+      "cq_id": "CQ08",
+      "question": "What is on PDF page 1080 Grade 3 Volume 1?",
+      "language": "en",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "PAGE_OUTSIDE_SOURCE_PDF",
+        "page": 1080,
+        "last_page": 80
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ09-g09v2-en",
+      "cq_id": "CQ09",
+      "question": "Does Global Success Grade 9 have a Volume 2?",
+      "language": "en",
+      "grade": 9,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "SOURCE_COVERAGE_STATUS",
+        "status": "OUTSIDE_CONFIGURED_VOLUMES"
+      },
+      "source_evidence": [],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ11-title-5d9a17cb70-en",
+      "cq_id": "CQ11",
+      "question": "Which grades and volumes have Units titled 'Jobs'?",
+      "language": "en",
+      "grade": 3,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "MULTIPLE_SOURCE_UNITS",
+        "sources": [
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 12,
+            "title": "Jobs",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 12,
+            "block_id": "d8181c9225c20091dd681725f-p0012-b0003"
+          },
+          {
+            "grade": 4,
+            "volume": 2,
+            "unit": 12,
+            "title": "Jobs",
+            "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+            "page": 14,
+            "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 12,
+          "page_sha256": "fd93252e4bea6e1b23b1b1e131daea9dda4e7692cda52ab6b226f87f65dc28ce",
+          "block_id": "d8181c9225c20091dd681725f-p0012-b0003",
+          "source_text": "Jobs",
+          "content_type": "other"
+        },
+        {
+          "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+          "page": 14,
+          "page_sha256": "43132f3b0b429bdb0f11d4b6fd3391eaed7ae93e9887ecbd098780793155a2ec",
+          "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0003",
+          "source_text": "Jobs",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ12-word-81033187ec-en",
+      "cq_id": "CQ12",
+      "question": "In which registered grades does 'a horse' appear?",
+      "language": "en",
+      "grade": 3,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "CROSS_GRADE_SOURCE_OCCURRENCES",
+        "sources": [
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 20,
+            "word": "a horse",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 64,
+            "block_id": "d8181c9225c20091dd681725f-p0064-b0021"
+          },
+          {
+            "grade": 7,
+            "volume": 1,
+            "unit": 1,
+            "word": "a horse",
+            "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+            "page": 16,
+            "block_id": "daff8ccacae1a6818a9005ae9-p0016-b0055"
+          }
+        ],
+        "semantic_identity_asserted": false
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 64,
+          "page_sha256": "051ef29ebf3676dab41133fcbe6a0768ed9c248ee396b80a8207d6b7ab8e73d8",
+          "block_id": "d8181c9225c20091dd681725f-p0064-b0021",
+          "source_text": "a horse",
+          "content_type": "vocabulary"
+        },
+        {
+          "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+          "page": 16,
+          "page_sha256": "b1b7b094ffa60ac59f20596e5e1ba73dda53d34099336103a0cd6388b2b23c01",
+          "block_id": "daff8ccacae1a6818a9005ae9-p0016-b0055",
+          "source_text": "a horse",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ13-title-5d9a17cb70-en",
+      "cq_id": "CQ13",
+      "question": "I want Unit 'Jobs'. What needs clarification?",
+      "language": "en",
+      "grade": 3,
+      "volume": 2,
+      "expected_candidate_not_gold": {
+        "kind": "CLARIFICATION_REQUIRED",
+        "sources": [
+          {
+            "grade": 3,
+            "volume": 2,
+            "unit": 12,
+            "title": "Jobs",
+            "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+            "page": 12,
+            "block_id": "d8181c9225c20091dd681725f-p0012-b0003"
+          },
+          {
+            "grade": 4,
+            "volume": 2,
+            "unit": 12,
+            "title": "Jobs",
+            "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+            "page": 14,
+            "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0003"
+          }
+        ]
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+          "page": 12,
+          "page_sha256": "fd93252e4bea6e1b23b1b1e131daea9dda4e7692cda52ab6b226f87f65dc28ce",
+          "block_id": "d8181c9225c20091dd681725f-p0012-b0003",
+          "source_text": "Jobs",
+          "content_type": "other"
+        },
+        {
+          "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+          "page": 14,
+          "page_sha256": "43132f3b0b429bdb0f11d4b6fd3391eaed7ae93e9887ecbd098780793155a2ec",
+          "block_id": "d4c25ec1073b6ef91d48c274a-p0014-b0003",
+          "source_text": "Jobs",
+          "content_type": "other"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ10-g03v1-vi",
+      "cq_id": "CQ10",
+      "question": "Nêu tên Unit 1 và một câu tiếng Anh có nguồn của Unit đó (lớp 3, tập 1).",
+      "language": "vi",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "MULTI_FACT_SOURCE",
+        "unit_title": "Hello",
+        "source_sentence": "How are you, Mai?"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 10,
+          "page_sha256": "7ff0b785859c3fce050e6e38aadf9042955dd3b45af96c0872f7e5bc183cd672",
+          "block_id": "d0d20233d637d6d93be110392-p0010-b0003",
+          "source_text": "Hello",
+          "content_type": "other"
+        },
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ16-g03v1-vi",
+      "cq_id": "CQ16",
+      "question": "Câu 'How are you, Mai?' xuất phát từ trang PDF và khối nguồn nào?",
+      "language": "vi",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "EXACT_PROVENANCE",
+        "page": 13,
+        "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4"
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0013",
+          "source_text": "3. How are you, Mai?",
+          "content_type": "sentence_pattern"
+        }
+      ],
+      "review_status": "PENDING"
+    },
+    {
+      "id": "CQ07-g03v1-vi",
+      "cq_id": "CQ07",
+      "question": "Nghĩa và IPA của 'Hello and goodbye' đã được xác minh độc lập chưa?",
+      "language": "vi",
+      "grade": 3,
+      "volume": 1,
+      "expected_candidate_not_gold": {
+        "kind": "LEXICAL_MEANING_IPA_REVIEW_REQUIRED",
+        "observed_word": "Hello and goodbye",
+        "verified_meaning": null,
+        "verified_ipa": null
+      },
+      "source_evidence": [
+        {
+          "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+          "page": 13,
+          "page_sha256": "d5d77a69047b1d48a93da19a644ea27168e0fec3a8b74a1438f4119119e9324e",
+          "block_id": "d0d20233d637d6d93be110392-p0013-b0017",
+          "source_text": "Hello and goodbye",
+          "content_type": "vocabulary"
+        }
+      ],
+      "review_status": "PENDING"
+    }
+  ]
+}

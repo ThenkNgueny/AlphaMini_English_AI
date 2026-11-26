@@ -49,8 +49,8 @@ def _build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Exact repeated line explicitly approved for removal",
     )
-    parser.add_argument("--det-model", default="PP-OCRv5_mobile_det")
-    parser.add_argument("--rec-model", default="latin_PP-OCRv5_mobile_rec")
+    parser.add_argument("--det-model", default="PP-OCRv6_medium_det")
+    parser.add_argument("--rec-model", default="PP-OCRv6_medium_rec")
     parser.add_argument(
         "--model-cache",
         type=Path,

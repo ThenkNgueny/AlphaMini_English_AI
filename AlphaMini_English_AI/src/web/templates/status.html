@@ -1,0 +1,26 @@
+<header class="workbench-page-heading">
+  <div><span class="eyebrow">04 / SYSTEM HEALTH</span><h1>Trạng thái hệ thống</h1><p>Theo dõi sức khỏe Fuseki, dữ liệu của web và các job nhập tài liệu. Số liệu được đọc từ hệ thống hiện tại, không phải số minh họa.</p></div>
+  <span class="workbench-heading-badge">Dữ liệu trực tiếp · Chỉ đọc</span>
+</header>
+<section class="workbench-kpi-grid" aria-label="Thông tin trạng thái">
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Fuseki 3030 <span class="workbench-kpi-icon">◉</span></span><strong id="fusekiPing" class="badge muted" style="font-size:19px;width:max-content">…</strong><small id="fusekiLatency">Đang kiểm tra thời gian phản hồi</small></div>
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Dataset chính <span class="workbench-kpi-icon">◈</span></span><strong style="font-size:19px;overflow-wrap:anywhere" id="fusekiDataset">—</strong><small id="fusekiEndpoint">127.0.0.1:3030</small></div>
+  <div class="workbench-kpi"><span class="workbench-kpi-top">Metadata SQLite <span class="workbench-kpi-icon">▦</span></span><strong style="font-size:19px" id="dbVersion">…</strong><small>Phiên bản schema · Web app</small></div>
+</section>
+<div class="workbench-grid">
+  <section class="card span-8">
+    <div class="workbench-section-title"><h2>Named Graph trong Fuseki</h2><small>TRIPLE COUNTS</small></div>
+    <div class="table-wrap"><table class="data" id="graphTable"><thead><tr><th>Tên graph</th><th>Số triple</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <aside class="card span-4">
+    <div class="workbench-section-title"><h2>Cơ sở dữ liệu web</h2></div>
+    <p class="muted small">Đường dẫn SQLite</p>
+    <p class="mono" id="dbPath" style="overflow-wrap:anywhere;font-size:11px">Đang tải…</p>
+    <div class="table-wrap"><table class="data" id="dbTables"><thead><tr><th>Bảng</th><th>Số dòng</th></tr></thead><tbody></tbody></table></div>
+  </aside>
+</div>
+<section class="card">
+  <div class="workbench-section-title"><h2>Job nhập dữ liệu gần đây</h2><button type="button" class="secondary" id="reloadJobs">Làm mới ↻</button></div>
+  <div class="table-wrap"><table class="data" id="jobTable"><thead><tr><th>Job</th><th>Upload</th><th>Trạng thái</th><th>Bắt đầu</th><th>Thời lượng</th></tr></thead><tbody></tbody></table></div>
+</section>
+<script src="/static/js/status.js?v=workbench-v4-20261113" defer></script>

@@ -241,17 +241,23 @@ class TestReprocessHistoricalFailedStillFailed:
         assert 2 not in state.processed_pages
 
 
-# ---------------------------------------------------------------------------
-# 5. Genuine conflict: page with real blocks + caller says FAILED
-# ---------------------------------------------------------------------------
+# -------------------------------------------------------------------
+# 5. Page with real blocks reported as FAILED → recovered, not an error
+# -------------------------------------------------------------------
 
-class TestGenuineConflictRaises:
-    def test_written_with_blocks_and_reported_failed_raises(
+class TestPageWithBlocksIsRecovered:
+    def test_written_with_blocks_and_reported_failed_is_recovered(
         self, temp_pdf: Path, tmp_path: Path
     ) -> None:
         """Một trang đã có >=1 block trên disk nhưng caller báo FAILED
-        (chưa từng có trong state.failed_pages) là conflict thật.
-        Phải raise để operator quyết định — không được âm thầm đè.
+        không phải conflict: block trên disk là bằng chứng vật lý
+        rằng lần trích xuất đã thành công.
+
+        Trang được đưa về phía "processed" và run record ghi lại việc
+        recover, thay vì abort cả job.  Hành vi cũ (raise) khiến mọi
+        lần ingest sau của cùng nguồn thất bại, dù user chỉ xin một
+        page range hoàn toàn khác — vì caller truyền FAILED set của
+        *toàn bộ* canonical.
         """
         datasets_root = tmp_path / "datasets"
         # First write: page 1 with real blocks.
@@ -260,16 +266,25 @@ class TestGenuineConflictRaises:
             temp_pdf, first, _book_info(page_count=10),
             datasets_root=datasets_root,
         )
-        # Now try to mark page 1 as failed in a new run, even
-        # though it has real content on disk. Must raise.
-        with pytest.raises(
-            ValueError, match="physically written .* and reported FAILED"
-        ):
-            write_dataset(
-                temp_pdf, first, _book_info(page_count=10),
-                datasets_root=datasets_root,
-                failed_page_numbers={1},
-            )
+        # Now report page 1 as failed even though it has real content
+        # on disk. The page is recovered, the job does not fail.
+        dataset_id, ds_dir, _ = write_dataset(
+            temp_pdf, first, _book_info(page_count=10),
+            datasets_root=datasets_root,
+            failed_page_numbers={1},
+        )
+
+        ds = read_dataset(ds_dir)
+        written = {p["page_number"] for p in ds["pages"]}
+        assert 1 in written
+        assert ds["pages"][0]["blocks"], "the real blocks must be kept"
+
+        state = load_state(dataset_id, datasets_root)
+        assert state is not None
+        assert 1 in state.processed_pages
+        assert 1 not in state.failed_pages
+        # The recovery is auditable, not invisible.
+        assert state.runs[-1].recovered_pages == [1]
 
 
 # ---------------------------------------------------------------------------
