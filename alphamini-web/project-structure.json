@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "active": {
+    "backend": [
+      "backend/bridge.py",
+      "backend/multilingual_asr_service.py",
+      "backend/workers/windows_alpha_worker.py",
+      "backend/workers/ble_bridge_windows.py"
+    ],
+    "frontend": [
+      "frontend/index.html",
+      "frontend/control.html",
+      "frontend/assistant.html",
+      "frontend/camera.html"
+    ],
+    "sdk": "sdk/mini/",
+    "config": "config/",
+    "scripts": "scripts/"
+  },
+  "volatile": [
+    "runtime/",
+    "logs/"
+  ],
+  "developer": [
+    "tools/",
+    "tests/",
+    "docs/"
+  ],
+  "historical": [
+    "archive/"
+  ],
+  "connection_policy": "manual-only"
+}

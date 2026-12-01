@@ -1,0 +1,14 @@
+{
+  "port": 8083,
+  "host": "127.0.0.1",
+  "default_model": "gemini-3.6-flash",
+  "cookie_file": "runtime/gemini_cookies.json",
+  "log_requests": true,
+  "strip_system_messages": false,
+  "strip_openclaw_user_context": false,
+  "retry_attempts": 1,
+  "retry_delay_sec": 0.2,
+  "request_timeout_sec": 60,
+  "temporary_chats": true,
+  "prewarm": true
+}

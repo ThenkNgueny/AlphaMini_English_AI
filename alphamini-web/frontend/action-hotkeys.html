@@ -1,0 +1,49 @@
+<!-- BEGIN AlphaMini Action Hotkeys -->
+<details class="hk-manager" id="hkManager">
+  <summary class="hk-summary">
+    <span class="hk-summary-icon" aria-hidden="true">⌨</span>
+    <span class="hk-summary-copy"><strong>Gán phím tắt cho hành động</strong><small>Nhấn phím trên máy tính để gửi action đến robot đang chọn</small></span>
+    <span class="hk-summary-count" id="hkSummaryCount">0 phím đã gán</span>
+  </summary>
+  <div class="hk-content">
+    <div class="hk-header">
+      <div class="hk-toggle-title">
+        <strong>Cho phép điều khiển bằng phím tắt</strong>
+        <small>Gán phím xong sẽ tự bật. Chỉ hoạt động khi trang Điều khiển đang mở, đã chọn robot và không nhập vào ô tìm kiếm.</small>
+      </div>
+      <label class="hk-switch">
+        <input type="checkbox" id="hkEnabled" aria-label="Bật điều khiển bằng phím tắt">
+        <span aria-hidden="true"></span><b id="hkEnabledLabel">Đang tắt</b>
+      </label>
+    </div>
+    <div class="hk-editor">
+      <div class="hk-field hk-field-action">
+        <label for="hkActionFilter">Tìm hành động</label>
+        <input id="hkActionFilter" type="search" autocomplete="off" placeholder="Vẫy chào, bắt tay, múa…" aria-label="Lọc hành động có thể gán">
+      </div>
+      <div class="hk-field hk-field-select">
+        <label for="hkActionSelect">Hành động của robot</label>
+        <select id="hkActionSelect" aria-label="Chọn hành động để gán phím">
+          <option value="">Đang tải danh sách action…</option>
+        </select>
+      </div>
+      <div class="hk-field hk-field-capture">
+        <label>Phím được gán</label>
+        <button type="button" id="hkCapture" class="hk-capture" disabled>⌨ Nhấn để gán phím</button>
+      </div>
+    </div>
+    <p id="hkMessage" class="hk-message" role="status" aria-live="polite">Chọn hành động → Gán phím → nhấn phím trên bàn phím. Sau khi gán, hệ thống tự bật, chỉ phát lệnh khi không nhập văn bản.</p>
+    <div class="hk-map-head">
+      <strong>Danh sách phím tắt</strong>
+      <button type="button" id="hkClearAll" class="hk-remove-all" disabled>Xóa tất cả</button>
+    </div>
+    <div id="hkBindingList" class="hk-bindings" aria-label="Các hành động đã được gán phím">
+      <div class="hk-empty">Chưa có phím tắt. Chọn hành động rồi nhấn “Gán phím”.</div>
+    </div>
+    <div class="hk-footer">
+      <span><kbd>W A S D</kbd> và <kbd>↑ ↓ ← →</kbd> được giữ cho điều khiển di chuyển.</span>
+      <span>Không dùng Ctrl/Alt/Shift, không chiếm phím trong ô nhập hoặc hộp thoại. <kbd>Esc</kbd> hủy gán.</span>
+    </div>
+  </div>
+</details>
+<!-- END AlphaMini Action Hotkeys -->

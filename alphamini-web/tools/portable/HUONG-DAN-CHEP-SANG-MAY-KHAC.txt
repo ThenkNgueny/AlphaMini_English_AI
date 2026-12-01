@@ -1,0 +1,73 @@
+ALPHAMINI STUDIO - WINDOWS x64 - PHIEN BAN DONG GOI 03/11/2026
+=============================================================
+
+1. YEU CAU MAY NHAN
+- Windows 10/11 64-bit, may tinh co Wi-Fi; Bluetooth neu muon cau hinh Wi-Fi cho robot qua BLE.
+- Robot UBTECH Alpha Mini va may tinh cung mang Wi-Fi/LAN.
+- KHONG can cai Python, pip, Node.js hay bo cong cu phat trien. Python va thu vien Windows duoc dong kem.
+- Neu truy cap qua may khac trong LAN, Windows Firewall can cho phep TCP 8765 tren mang Private.
+- Cac cong 8765, 8766, 8798, 8770..8785 khong bi ung dung khac chiem dung.
+- TCP 8798 tu robot toi PC can duoc phep qua Windows Firewall (Private LAN) de Whisper nhan file am thanh.
+
+2. CACH CHAY
+A. Giai nen TOAN BO file AlphaMini-Studio-Windows-x64-20261103-action-hotkeys.zip. KHONG mo/chay file bat tu ben trong ZIP.
+B. Mo thu muc AlphaMini-Studio.
+C. Double-click START-MINI.bat. Cho den khi thay ALPHAMINI STUDIO - RUNNING.
+D. Web se mo tai http://127.0.0.1:8765. Dong lenh START-MINI hien PIN dang nhap moi tren may nay.
+E. Quet robot tren trang Tong quan, CHON robot va bam Ket noi. He thong khong tu dong ket noi robot.
+F. Neu giao dien chua mo, mo http://127.0.0.1:8765 bang trinh duyet.
+
+3. TAT / KIEM TRA
+- STOP-MINI.bat: dung tien trinh cua rieng ban dong goi nay.
+- CHECK-MINI.bat: kiem tra Web/BLE/SDK/Whisper va tai nguyen Camera.
+- Trang http://127.0.0.1:8765/system.html: health tung thanh phan (can PIN), xuat bao cao da luoc thong tin ca nhan.
+- Khong xoa thu muc runtime neu muon giu lai PIN va trang thai cua may nhan.
+
+4. TINH NANG DUOC DONG GOI
+- 6 trang UI: Tong quan, Dieu khien, Tro ly AI, Camera, Listening Lab, System Health Center.
+- Backend HTTP, LAN workers, BLE Windows, Alpha Mini SDK.
+- 5 file bai nghe MP3 mau Global Success lop 1 den lop 5.
+- Python 3.14 x64, thu vien BLE/SDK, thu vien faster-whisper CPU/int8, model base va small offline.
+- Chon Whisper base tren may RAM duoi 8GB, small neu RAM tu 8GB; khi ASR khong tai duoc thi dung SDK robot.
+- So PIN moi sinh ngay lan chay dau tien va chi luu tai may nhan.
+
+5. NHUNG DIEM CAN CAU HINH RIENG
+- Tro ly AI: vao trang Tro ly AI, chon provider (OpenAI/Gemini/...),
+  dien model va API key cua ban. KHONG co khoa API/lich su dang nhap duoc dong goi.
+- Gemini web2api local va cookie/profile tren MAY GOC KHONG DUOC CHUYEN SANG MAY NHAN.
+  Neu ban muon dung dich vu AI localhost, can cai va cau hinh rieng tren may nhan.
+- ASR faster-whisper da duoc dong goi offline; khong can tai model hay pip khi khoi dong.
+  May chua GPU van chay duoc bang CPU neu CPU x64 va DLL ho tro; toc do thay doi theo may.
+  Xem CHECK-MINI.bat de kiem tra ASR va chon ngon ngu trong trang Tro ly AI.
+  Tinh nang Live Transcript dang nghien cuu vi chua xac minh PCM streaming tren micro robot.
+  Chua kiem chung ASR truc tiep tren tat ca cau hinh may Windows khac nhau.
+- Camera: kem dung tools/camera/silent_preview.dex; khong su dung TakePicture/CMD9 de tranh tieng chup.
+  Robot ket noi nguoc tu mang LAN ve PC qua mot cong TCP callback dong; firewall Private can cho phep ung dung Python nghe inbound neu muon dung camera. Khong mo cong nay tren Public Network.
+  Camera chi bao LIVE khi da co du lieu camera thuc duoc xac minh;
+  firmware/SDK robot co the khong ho tro preview lien tuc.
+- Pin va am luong chi xac minh khi SDK robot tra du lieu that.
+
+6. HO TRO VA XU LY SU CO
+- Port bi chiem: chay STOP-MINI.bat neu ban da mo, sau do START-MINI.bat.
+- Windows Defender Firewall: cho phep TCP port 8765 tren Private Network
+  neu muon vao web tu dien thoai/may khac; khong can mo public internet.
+- Loi BLE: kiem tra Bluetooth, quyen truy cap va Windows Bluetooth services.
+- Loi SDK: kiem tra robot/may cung mang va TCP 8800 den robot.
+- Loi Python/thu vien: xac nhan da giai nen day du thu muc python, vendor, asr_vendor va models,
+  Windows 64-bit. Xin dung sua file thu vien thu cong.
+- Log chi duoc tao tren may nhan: xem thu muc logs sau khi chay.
+- May nhan co the can Microsoft Visual C++ x64 Redistributable neu Windows thieu DLL.
+
+7. QUY TAC AN TOAN
+- Khong public cong 8765 len Internet. Chi dung trong LAN tin cay.
+- He thong co PIN dang nhap. Khong chia se PIN khi khong can thiet.
+- Lan quet LAN/BLE chi phat hien robot. Robot chi ket noi khi nguoi dung bam.
+- Ban zip da loai bo cookie, API key, PIN, danh sach robot da ket noi, log, cache,
+  va file APK/tooling nghien cuu cua may goc. Chi co mot file DEX runtime cho silent camera preview.
+- Khong chia se log hay file bao cao co noi dung hoi thoai hoc sinh khi khong duoc phep.
+
+BAN QUYEN VA KIEM THU
+- Python PSF LICENSE.txt duoc giu trong python/. Thu vien ben thu ba
+  giu metadata/licensing trong vendor/.
+- Goi nay duoc build va smoke test tren Windows x64 may goc (offline/no robot).
+  Ket noi robot/ASR/AI bang tai khoan rieng tren may nhan can kiem tra lai.

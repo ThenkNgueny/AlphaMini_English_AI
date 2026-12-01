@@ -1,0 +1,4 @@
+# Optional AlphaMini MCP sidecar only; does not change the main robot bridge.
+# v1.29.0 was tested against the local MCP stdio protocol on 04/11/2026.
+# MCP SDK v2 is current stable upstream, but requires separate compatibility testing.
+mcp==1.29.0
