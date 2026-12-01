@@ -1,0 +1,86 @@
+<!-- BEGIN AlphaMini V3 Dashboard -->
+<section id="v3CommandCenter" class="v3-command-center" aria-labelledby="v3OpsTitle">
+  <div class="v3-section-heading">
+    <div class="v3-heading-copy">
+      <div class="v3-overline"><span class="v3-overline-mark" aria-hidden="true"></span> BẢNG ĐIỀU HÀNH THIẾT BỊ</div>
+      <h2 id="v3OpsTitle">Trạng thái vận hành</h2>
+      <p>Tổng hợp dữ liệu thực từ Windows Bridge và robot AlphaMini đang có trên mạng.</p>
+    </div>
+    <div class="v3-heading-tools">
+      <a href="#fleetPanel" class="v3-fleet-cta">[[icon:plug-connected]] Kết nối nhiều AlphaMini</a>
+      <span class="v3-last-update" id="v3LastUpdate">Chưa có dữ liệu kiểm tra</span>
+      <button id="v3Refresh" class="v3-btn-outline" type="button" aria-label="Cập nhật trạng thái toàn hệ thống">
+        [[icon:refresh]] Kiểm tra lại
+      </button>
+    </div>
+  </div>
+  <div class="v3-metrics" aria-label="Các chỉ số đã xác minh">
+    <article class="v3-metric v3-metric-primary">
+      <div class="v3-metric-top"><span>Robot đã kết nối SDK</span><span class="v3-metric-icon">[[icon:robot]]</span></div>
+      <strong id="v3Connected">—</strong>
+      <small id="v3ConnectedNote">Đang đọc trạng thái từ SDK</small>
+    </article>
+    <article class="v3-metric">
+      <div class="v3-metric-top"><span>Thiết bị có tín hiệu</span><span class="v3-metric-icon">[[icon:wifi]]</span></div>
+      <strong id="v3Detected">—</strong>
+      <small>Đã kết nối hoặc được xác nhận online</small>
+    </article>
+    <article class="v3-metric">
+      <div class="v3-metric-top"><span>Thành phần sẵn sàng</span><span class="v3-metric-icon">[[icon:server]]</span></div>
+      <strong id="v3Services">—</strong>
+      <small>Từ trạng thái dịch vụ tại Windows</small>
+    </article>
+    <article class="v3-metric">
+      <div class="v3-metric-top"><span>Cần kiểm tra</span><span class="v3-metric-icon">[[icon:activity-heartbeat]]</span></div>
+      <strong id="v3Issues">—</strong>
+      <small id="v3IssuesNote">Chưa có kết quả kiểm tra</small>
+    </article>
+  </div>
+
+  <div class="v3-ops-columns">
+    <section class="v3-surface v3-fleet-surface" aria-labelledby="v3FleetTitle">
+      <header class="v3-surface-header">
+        <div><div class="v3-surface-eyebrow">FLEET MONITOR</div><h3 id="v3FleetTitle">Robot trong phiên</h3></div>
+        <span class="v3-pill v3-pill-muted" id="v3FleetSummary">Chưa xác minh</span>
+      </header>
+      <div class="v3-fleet-live" id="v3FleetLive" aria-label="Danh sách robot khả dụng">
+        <div class="v3-empty-state">
+          <span class="v3-empty-icon">[[icon:robot]]</span>
+          <strong>Đang kiểm tra robot</strong>
+          <p>Danh sách sẽ chỉ hiển thị robot có tín hiệu hoặc đã kết nối SDK.</p>
+        </div>
+      </div>
+      <footer class="v3-surface-footer">
+        <a class="v3-text-link" href="#fleetPanel">Quản lý kết nối robot [[icon:arrow-right]]</a>
+        <span>Không hiển thị thiết bị offline đã lưu</span>
+      </footer>
+    </section>
+    <aside class="v3-surface v3-services-surface" aria-labelledby="v3ServicesTitle">
+      <header class="v3-surface-header">
+        <div><div class="v3-surface-eyebrow">SYSTEM READINESS</div><h3 id="v3ServicesTitle">Tình trạng dịch vụ</h3></div>
+        <span class="v3-pill v3-pill-muted" id="v3SystemBadge">Đang kiểm tra</span>
+      </header>
+      <div id="v3ServiceList" class="v3-service-list" aria-label="Các thành phần dịch vụ">
+        <div class="v3-service-pending">Đang đọc Web Bridge, SDK, Bluetooth, Whisper và Camera…</div>
+      </div>
+      <footer class="v3-surface-footer">
+        <a class="v3-text-link" href="system.html">Mở chẩn đoán chi tiết [[icon:arrow-right]]</a>
+        <span id="v3StateNotice" role="status" aria-live="polite">Trạng thái sẽ tự cập nhật khi đang mở trang</span>
+      </footer>
+    </aside>
+  </div>
+
+  <section class="v3-workflows" aria-labelledby="v3WorkflowsTitle">
+    <div class="v3-section-heading v3-section-heading-compact">
+      <div class="v3-heading-copy"><div class="v3-overline">CÔNG VIỆC THƯỜNG DÙNG</div><h2 id="v3WorkflowsTitle">Truy cập nhanh</h2></div>
+      <span class="v3-workflow-hint">Chọn tác vụ để mở trang điều khiển tương ứng</span>
+    </div>
+    <div class="v3-shortcut-grid">
+      <a href="control.html" class="v3-shortcut"><span class="v3-shortcut-icon">[[icon:robot]]</span><span><strong>Điều khiển</strong><small>Chuyển động, hành động & TTS</small></span>[[icon:arrow-up-right]]</a>
+      <a href="assistant.html" class="v3-shortcut"><span class="v3-shortcut-icon">[[icon:microphone]]</span><span><strong>Trợ lý giọng nói</strong><small>Whisper, ASR và hội thoại</small></span>[[icon:arrow-up-right]]</a>
+      <a href="camera.html" class="v3-shortcut"><span class="v3-shortcut-icon">[[icon:camera]]</span><span><strong>Camera robot</strong><small>Chỉ hiển thị frame thật</small></span>[[icon:arrow-up-right]]</a>
+      <a href="listening.html" class="v3-shortcut"><span class="v3-shortcut-icon">[[icon:headphones]]</span><span><strong>Bài nghe tiếng Anh</strong><small>Phát MP3 qua loa Mini</small></span>[[icon:arrow-up-right]]</a>
+    </div>
+  </section>
+</section>
+<!-- END AlphaMini V3 Dashboard -->

@@ -1,0 +1,39 @@
+<!-- BEGIN AlphaMini Fleet Manager -->
+<div class="fleet-v4">
+  <div class="fleet-v4-heading">
+    <div class="fleet-v4-heading-copy">
+      <span class="fleet-v4-eyebrow">MULTI-ROBOT CONNECTION MANAGER</span>
+      <h3>Quản lý kết nối đồng thời</h3>
+      <p>Chọn từng AlphaMini hoặc kết nối nhiều robot. Mỗi robot sử dụng phiên SDK riêng; tiến trình và lỗi được theo dõi độc lập.</p>
+    </div>
+    <div id="fleetLiveSummary" class="fleet-v4-badges" aria-label="Trạng thái kết nối">
+      <span class="fleet-v4-badge"><strong id="fleetVisibleCount">0</strong> phát hiện</span>
+      <span class="fleet-v4-badge green"><strong id="fleetConnectedCount">0</strong> đã kết nối</span>
+      <span class="fleet-v4-badge indigo"><strong id="fleetAvailableCount">0</strong> chờ kết nối</span>
+    </div>
+  </div>
+  <div class="fleet-v4-toolbar">
+    <label class="fleet-v4-search" for="fleetSearch">
+      <span class="fleet-v4-search-icon" aria-hidden="true">⌕</span>
+      <input id="fleetSearch" type="search" placeholder="Tìm theo tên robot hoặc IP…" autocomplete="off" aria-label="Tìm AlphaMini theo tên hoặc IP">
+    </label>
+    <div id="fleetFilterGroup" class="fleet-v4-filter" role="group" aria-label="Lọc trạng thái robot">
+      <button type="button" class="fleet-v4-filter-btn active" data-fleet-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="fleet-v4-filter-btn" data-fleet-filter="connected" aria-pressed="false">Đã kết nối</button>
+      <button type="button" class="fleet-v4-filter-btn" data-fleet-filter="available" aria-pressed="false">Chưa kết nối</button>
+    </div>
+  </div>
+  <div id="fleetOperationBanner" class="fleet-v4-operation" role="status" aria-live="polite">
+    <span id="fleetOperationStatus">Sẵn sàng. Có thể chọn tối đa nhiều robot để kết nối theo từng đợt.</span>
+    <span id="fleetLastSync">Chưa cập nhật danh sách</span>
+  </div>
+  <div id="fleetProgressWrap" class="fleet-v4-progress-wrap" hidden>
+    <div class="fleet-v4-progress-title">
+      <strong id="fleetProgressTitle">Đang xử lý robot…</strong>
+      <span id="fleetProgressCount">0/0</span>
+    </div>
+    <progress id="fleetProgress" max="1" value="0" aria-label="Tiến độ kết nối robot"></progress>
+  </div>
+  <div id="fleetBatchResult" class="fleet-v4-results" hidden aria-live="polite"></div>
+</div>
+<!-- END AlphaMini Fleet Manager -->

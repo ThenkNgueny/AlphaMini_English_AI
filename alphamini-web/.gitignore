@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.log
+logs/*
+!logs/.gitkeep
+.venv/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+runtime/
+archive/
+*.pre-*
+*.bak
+
+# Keep robot identity, pairing secrets, voice recordings and runtime state private.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cookie
+*.cookies
