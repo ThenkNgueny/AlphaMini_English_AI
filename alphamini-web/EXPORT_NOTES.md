@@ -10,4 +10,4 @@ Install Python requirements and launch `start.bat` from this folder. Web: http:/
 
 The original `config/assistant.json` and `config/gemini-alphamini.json` were exported with credential-like fields cleared; reconfigure private provider keys locally. The original runtime, logs, archives, release bundles, virtual environments, reverse-engineering reference binaries and cache artifacts were not exported.
 
-Audio source metadata and hashes are in `audio/`; third-party MP3s and ZIP were not included in this public-repository export pending distribution rights.
+Audio source metadata and hashes are in `audio/`; third-party MP3s and ZIP were not included in this public-repository export pending distribution rights. To restore legitimately obtained MP3 recordings locally, use `python scripts/install_listening_audio.py --source <local_audio_folder>`; the installer checks SHA-256 before copying.
