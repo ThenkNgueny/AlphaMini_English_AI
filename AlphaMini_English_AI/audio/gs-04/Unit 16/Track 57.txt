@@ -1,0 +1,24 @@
+Page 42, Lesson 2, Activity 2
+Listen, Point and Say
+A
+Food stall, Yes
+B
+Bookshop, No
+C
+Supermarket, Yes
+D
+Bakery
+No
+A
+Do you want to go to the food stall?
+Great! Let's go!
+B
+Do you want to go to the bookshop?
+Sorry, I can't.
+C
+D
+Do you want to go to the supermarket?
+Great, let's go!
+D
+Do you want to go to the bakery?
+Sorry, I can't.

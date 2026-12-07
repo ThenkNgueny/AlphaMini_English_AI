@@ -1,0 +1,23 @@
+page 46, lesson 2, activity 2
+listen, point and say
+A
+playgrounds, 1
+B
+computer rooms, 2
+C
+gardens, 1
+D
+Buildings
+3
+A
+How many playgrounds are there at your school?
+There is one.
+B
+How many computer rooms are there at your school?
+There are two.
+C
+How many gardens are there at your school?
+There is one.
+D
+How many buildings are there at your school?
+There are three.

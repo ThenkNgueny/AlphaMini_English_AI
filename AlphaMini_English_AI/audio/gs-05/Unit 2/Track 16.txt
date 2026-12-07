@@ -1,0 +1,26 @@
+Page 16, Lesson 1, Activity 2
+Listen, Point and Say
+A
+House
+Yes
+B
+Flat
+No
+C
+Building
+Yes
+D
+Tower
+No
+A
+Do you live in this house?
+Yes, I do.
+B
+Do you live in this flat?
+No, I don't.
+C
+Do you live in that building?
+Yes, I do.
+D
+Do you live in that tower?
+No, I don't.

@@ -1,0 +1,25 @@
+page 62 lesson 1 activity 2
+listen point and say a
+theater
+Yes
+be
+Aquarium
+Yes
+See
+campsite
+no
+d
+funfair
+no
+a
+Were you at the theatre yesterday?
+Yes, we were.
+b
+Were you at the aquarium yesterday?
+Yes, we were.
+C
+Were you at the campsite yesterday?
+No, we weren't.
+D
+Were you at the fun fair yesterday?
+No, we weren't.

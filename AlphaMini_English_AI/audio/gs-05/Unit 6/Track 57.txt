@@ -1,0 +1,19 @@
+page 44 lesson 1 activity 2
+listen point and say
+a
+Artroom
+Ground floor
+Library
+First floor
+Computer room
+Second floor
+Music room
+Third floor
+Where's the art room?
+It's on the ground floor.
+Where's the library?
+It's on the first floor.
+Where's the computer room?
+It's on the second floor.
+Where's the music room?
+It's on the third floor.

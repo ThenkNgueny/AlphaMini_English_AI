@@ -1,0 +1,18 @@
+Unit 6. Artificial Intelligence. Page 82. Listening. Operating a home robot.
+Activity 3. Listen to the second part of the conversation and complete each gap
+in the diagram with no more than two words.
+How is Ali controlled?
+Well, it's programmed in advance so you can control it by using the Ali Connect app.
+But you need to download it first to your phone.
+OK, sounds easy. What's the next step?
+Log in to the app using the serial number printed at its back head.
+Then you press the start button and choose the function you want it to perform.
+Great! I can remotely move Ali through the app from anywhere in the world.
+That's right. You can also control Ali by voice commands such as Hello Ali, move forward.
+Is it capable of answering questions?
+Yes, of course. Just say, Hey Ali, followed by a question and it'll give you the answer.
+When Ali finishes a task, what should I do?
+A notification will be sent to your phone when Ali completes it.
+Open the app, choose standby mode and Ali will get back to its charging station.
+Great!
+I hope I can save enough money to buy this amazing robot.
