@@ -61,6 +61,52 @@ def _fts_query(question: str) -> str:
     return " OR ".join('"' + word.replace('"', '') + '"' for word in filtered[:7])
 
 
+# A small query-overlap tie-breaker addresses the weak point of OR-based BM25:
+# a short passage containing several adjacent query terms can lose to multiple
+# longer, unrelated passages sharing one common token. It is a generic lexical
+# signal only: no PDF page, Unit title, source ID or benchmark label enters it.
+# Keeping the additive range small preserves the existing BM25/E5 RRF ordering.
+_QUERY_STOP = frozenset((
+    "and", "or", "the", "are", "you", "for", "with", "to",
+    "from", "of", "an", "is", "a", "i", "m",
+))
+
+
+def _query_terms(text: str) -> list[str]:
+    normalized = unicodedata.normalize("NFKC", text.casefold().replace("’", "'"))
+    tokens = re.findall(r"[^\W_]+", normalized)
+    terms = [t for t in tokens if len(t) > 1 and not t.isdigit()
+             and t not in _QUERY_STOP and t not in _STOP]
+    return terms
+
+
+def _proximity_bonus(query_terms: Sequence[str], passage: str) -> float:
+    """Conservative coverage, ordered-token and adjacent-bigram reranking.
+
+    Operates solely on the actual stored passage and query. For single-term
+    queries, trust existing BM25/E5 ranking instead of inflating word matches.
+    """
+    if len(set(query_terms)) < 2:
+        return 0.0
+    tokens = re.findall(
+        r"[^\W_]+",
+        unicodedata.normalize("NFKC", passage.casefold().replace("’", "'")),
+    )
+    if not tokens:
+        return 0.0
+    coverage = len(set(query_terms).intersection(tokens)) / len(set(query_terms))
+    query_bigrams = set(zip(query_terms, query_terms[1:]))
+    passage_bigrams = set(zip(tokens, tokens[1:]))
+    adjacent = len(query_bigrams & passage_bigrams) / max(1, len(query_bigrams))
+    # How many query terms occur in the right order (not necessarily adjacent).
+    matched = 0
+    for token in tokens:
+        if matched < len(query_terms) and token == query_terms[matched]:
+            matched += 1
+    in_order = matched / len(query_terms)
+    return 0.0015 * coverage + 0.0020 * adjacent + 0.0010 * in_order
+
+
 def create_index(db_path: Path, chunks: Sequence[dict]) -> None:
     """Build a new self-contained FTS index and atomically replace the old one."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -162,10 +208,22 @@ def hybrid_rank(
         )
         info["rrf"] += 1.0 / (50 + idx)
         info["lexical"] = True
-    ranked = sorted(fused.items(), key=lambda row: row[1]["rrf"], reverse=True)
+    # RRF is the base signal. Query/passage proximity is a small general
+    # tie-breaker for lexical candidates; it never uses page numbers or
+    # expected benchmark answers.
+    terms = _query_terms(question)
+    scores = {
+        cid: info["rrf"] + _proximity_bonus(terms, by_id[cid].text)
+        for cid, info in fused.items()
+    }
+    ranked = sorted(
+        fused.items(),
+        key=lambda row: (scores[row[0]], row[1]["rrf"], row[0]),
+        reverse=True,
+    )
     return [
         HybridRanking(
-            chunk_id=cid, score=round(info["rrf"], 7),
+            chunk_id=cid, score=round(scores[cid], 7),
             dense_score=info["dense"], lexical_match=info["lexical"],
         )
         for cid, info in ranked[:top_k]

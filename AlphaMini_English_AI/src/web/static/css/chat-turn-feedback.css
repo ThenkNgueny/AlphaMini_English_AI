@@ -1,0 +1,22 @@
+/* Shared learner-visible feedback for Chat NLP and Robot Chat. */
+.am-turn-status {
+  box-sizing: border-box;
+  width: min(100%, 955px);
+  margin: 0 auto 6px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: inherit;
+}
+.am-turn-status[hidden] { display: none !important; }
+.am-turn-status[data-state="pending"] { background: rgba(83,127,230,.16); border-color: rgba(105,153,247,.5); }
+.am-turn-status[data-state="choice"] { background: rgba(210,145,36,.16); border-color: rgba(216,156,59,.55); }
+.am-turn-status[data-state="error"] { background: rgba(218,65,85,.15); border-color: rgba(220,74,96,.65); }
+.am-turn-status[data-state="success"] { background: rgba(48,157,113,.13); border-color: rgba(62,170,126,.45); }
+.am-grade-choice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.am-grade-choice button { min-height: 36px; padding: 5px 12px; border-radius: 8px; font: inherit; font-weight: 600; color: inherit; border: 1px solid rgba(108,153,234,.6); background: rgba(83,127,230,.14); cursor: pointer; }
+.am-grade-choice button:first-child { color: white; background: #315bb1; border-color: #315bb1; }
+.am-grade-choice button:hover { filter: brightness(1.14); }
+.am-grade-choice button:focus-visible { outline: 2px solid #6093ee; outline-offset: 3px; }

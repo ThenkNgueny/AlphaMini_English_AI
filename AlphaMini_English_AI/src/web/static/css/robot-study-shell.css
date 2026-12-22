@@ -1,0 +1,19 @@
+/* A learner page has no workbench chrome. Keep the whole viewport for chat. */
+body[data-page="robot_chat"] .robot-study-content.container {
+  width:100%;
+  max-width:none;
+  min-height:100dvh;
+  margin:0;
+}
+body[data-page="robot_chat"] .robot-study-content .robot-chat-native #app,
+body[data-page="robot_chat"] .robot-study-content .robot-chat-native .panel.chat {
+  min-height:0;
+}
+body[data-page="robot_chat"] .robot-study-content .robot-chat-native #app:not(.hidden) {
+  min-height:calc(100dvh - 30px);
+}
+@media(max-width:600px) {
+  body[data-page="robot_chat"] .robot-study-content .robot-chat-native #app:not(.hidden) {
+    min-height:calc(100dvh - 12px);
+  }
+}

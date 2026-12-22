@@ -239,7 +239,7 @@ def fuse_chat_rag(
             raw["source"] = "rag_kb_verified_scope"
             evidence.append({
                 "subject": hit.source_graph,
-                "predicate": f"RAG · Lớp {hit.grade} · Tập {hit.volume} · Unit {hit.unit} · PDF p.{hit.page}",
+                "predicate": f"RAG · Lớp {hit.grade} · Tập {hit.volume} · "+(f"Unit {hit.unit}" if hit.unit else "Chưa gán Unit")+f" · PDF p.{hit.page}",
                 "object": hit.text[:650],
                 "raw": raw,
             })

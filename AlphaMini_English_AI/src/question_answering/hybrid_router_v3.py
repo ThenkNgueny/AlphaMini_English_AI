@@ -262,7 +262,12 @@ def validate_frame(raw: Any, *, question: str, context: Any,
 def _qwen_frame(question: str, context: Any,
                 relations: list[str]) -> dict[str, Any]:
     """Bounded Qwen3 JSON-only *parser*, not a source of educational facts."""
-    model, endpoint, _, _, _ = _config()
+    from src.llm import cloud_provider
+    use_cloud=cloud_provider.is_active()
+    if use_cloud:
+        model,endpoint=cloud_provider.model_for("qa"),""
+    else:
+        model, endpoint, _, _, _ = _config()
     try:
         timeout = int(os.getenv("ALPHAMINI_HYBRID_TIMEOUT_SEC", "18"))
     except (ValueError, TypeError):
@@ -340,6 +345,11 @@ def _qwen_frame(question: str, context: Any,
             }, ensure_ascii=False, separators=(",", ":")) + "\n/no_think"},
         ],
     }
+    if use_cloud:
+        # All model slots are typed here and validated by validate_frame()
+        # before any KB execution. No arbitrary model SPARQL/graph URI.
+        return cloud_provider.generate_json(body["messages"],frame_schema,
+                                            task="qa",timeout=timeout,tokens=320)
     req = Request(
         endpoint, data=json.dumps(body, ensure_ascii=False).encode("utf8"),
         headers={"Content-Type": "application/json"}, method="POST",
@@ -438,17 +448,19 @@ def begin_hybrid_turn(service: Any, question: str):
         meta["status"] = "fast_path"
         return None
     try:
-        from .ontology_dynamic_qa import semantic_model_enabled
-        from .local_llm_v3 import local_model_status
-        engine = os.getenv("ALPHAMINI_NL2SPARQL_ENGINE", "").lower()
-        if engine not in ("", "ollama"):
-            meta["status"] = "not_local_qwen3"
-            return None
-        # The built-in qwen3:0.6b / 127.0.0.1 defaults work without copying
-        # environment variables into a launcher. Probe only when necessary.
-        if not semantic_model_enabled() and not local_model_status()["model_connected"]:
-            meta["status"] = "model_not_installed_or_offline"
-            return None
+        from src.llm import cloud_provider
+        if not cloud_provider.is_active():
+            from .ontology_dynamic_qa import semantic_model_enabled
+            from .local_llm_v3 import local_model_status
+            engine = os.getenv("ALPHAMINI_NL2SPARQL_ENGINE", "").lower()
+            if engine not in ("", "ollama"):
+                meta["status"] = "not_local_qwen3"
+                return None
+            # The local planner remains optional and is only probed when
+            # cloud mode is explicitly disabled.
+            if not semantic_model_enabled() and not local_model_status()["model_connected"]:
+                meta["status"] = "model_not_installed_or_offline"
+                return None
         ontology = OntologyRegistry()
         relation_ids = list(ontology.objects) + list(ontology.datatypes)
         start = time.monotonic()

@@ -25,7 +25,7 @@ from . import _path  # noqa: F401
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictBool
 
 # UTF-8 stdout
 for _stream in (sys.stdout, sys.stderr):
@@ -113,6 +113,8 @@ async def api_upload(
     pages_from: Annotated[int, Form()] = 1,
     pages_to: Annotated[int, Form()] = 0,
     ocr_backend: Annotated[str, Form()] = "auto",
+    learn_ontology: Annotated[bool, Form()] = False,
+    domain_name: Annotated[str, Form()] = "",
 ) -> UploadAccepted:
     """Nhận PDF, lưu vào store, tạo upload + job record. Trả job_id.
 
@@ -120,6 +122,12 @@ async def api_upload(
     """
     if not file.filename:
         raise HTTPException(400, "missing filename")
+
+    from src.ontology.source_domains_v1 import normalize_name, set_domain
+    try:
+        domain_name=normalize_name(domain_name)
+    except ValueError as exc:
+        raise HTTPException(400,str(exc)) from exc
 
     # Save to temp
     tmp = upload_store.save_stream_to_temp(file.file, suffix=".pdf")
@@ -137,6 +145,11 @@ async def api_upload(
                 tmp.unlink()
             except OSError:
                 pass
+
+    try:
+        set_domain(sha,domain_name,datasets_root=Path.cwd()/"data/datasets")
+    except (ValueError,OSError) as exc:
+        raise HTTPException(409,str(exc)) from exc
 
     # Dedup detection: nếu file đã tồn tại trước, store_upload trả về path
     # hiện tại và KHÔNG move. Ta xác định dedup bằng cách check upload row
@@ -157,6 +170,21 @@ async def api_upload(
         pages_from=pages_from, pages_to=pages_to,
     )
     pipeline_fp = compute_pipeline_fingerprint()
+    # New/unregistered content must never fall into the legacy publisher.
+    # Source identity is based on SHA, not filename or grade guessing.
+    from hashlib import sha256 as hash_text
+    import json as _json_module
+    registry_path = Path(__file__).resolve().parents[2] / "data/collections/official_sources.json"
+    try:
+        registry = _json_module.loads(registry_path.read_text(encoding="utf-8"))
+        registered = any(isinstance(item, dict) and item.get("source_sha256") == sha
+                         for item in registry["sources"])
+    except (OSError, ValueError, KeyError, TypeError):
+        registered = False
+        log.warning("Official source registry unavailable; routing upload to isolated review")
+    learn_ontology = bool(learn_ontology or not registered)
+    if learn_ontology:
+        pipeline_fp = hash_text((pipeline_fp + "|ontology-learning-v1").encode("utf8")).hexdigest()
     # OCR engine participates in the dedup identity: PaddleOCR output must
     # never be served from a job that ran RapidOCR.
     engine = _map_ocr_backend(ocr_backend)
@@ -199,6 +227,7 @@ async def api_upload(
         scheduled = ingest_runner.schedule(
             job_id=job_id,
             source_pdf=stored,
+            learn_ontology=learn_ontology,
             **identity_kw,
         )
     except Exception as exc:  # noqa: BLE001
@@ -229,6 +258,72 @@ async def api_upload(
         deduplicated=deduplicated,
         dataset_id=dataset_id,
     )
+
+
+@router.get("/api/ontology/official-books")
+def api_ontology_official_books():
+    from src.ontology.source_domains_v1 import official_books
+    try:return official_books()
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise HTTPException(409,"Không đọc được danh mục Global Success.") from exc
+
+
+@router.get("/api/ontology/domains")
+def api_ontology_domains():
+    from src.ontology.source_domains_v1 import list_domains
+    try:return list_domains(datasets_root=Path.cwd()/"data/datasets")
+    except (OSError,ValueError) as exc:
+        raise HTTPException(409,"Không đọc được danh mục lĩnh vực.") from exc
+
+
+# --- Read-only ontology candidate catalogue ---
+@router.get("/api/ontology/candidates")
+def api_ontology_candidates(limit: int = Query(20,ge=1,le=30)):
+    from src.ontology.learning_catalog_v1 import list_candidates
+    return list_candidates(limit=limit)
+
+
+@router.get("/api/ontology/candidates/{sha}/{run}")
+def api_ontology_candidate(sha: str,run: str):
+    from src.ontology.learning_catalog_v1 import detail
+    try:return detail(sha,run)
+    except FileNotFoundError as exc:
+        raise HTTPException(404,"Không tìm thấy bản ứng viên.") from exc
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise HTTPException(409,"Bản ứng viên không vượt kiểm tra định danh/toàn vẹn.") from exc
+
+
+class LibraryReviewIn(BaseModel):
+    reviewer: str
+    acknowledged: StrictBool
+    manifest_sha256: str
+
+
+class LibraryDeactivateIn(BaseModel):
+    release_id: str
+
+
+@router.get("/api/ontology/library")
+def api_ontology_library():
+    from src.ontology.learning_library_v1 import list_active
+    return list_active()
+
+
+@router.post("/api/ontology/library/{sha}/{run}/activate")
+def api_ontology_activate(sha: str,run: str,body: LibraryReviewIn):
+    from src.ontology.learning_library_v1 import activate
+    try:
+        return activate(sha,run,body.reviewer,acknowledged=body.acknowledged,manifest_sha256=body.manifest_sha256)
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError) as exc:
+        raise HTTPException(409,str(exc)[:500]) from exc
+
+
+@router.post("/api/ontology/library/{sha}/deactivate")
+def api_ontology_deactivate(sha: str,body: LibraryDeactivateIn):
+    from src.ontology.learning_library_v1 import deactivate
+    try:return deactivate(sha,body.release_id)
+    except (OSError,ValueError,KeyError,TypeError) as exc:
+        raise HTTPException(409,str(exc)[:500]) from exc
 
 
 # --- GET /api/uploads ---
@@ -287,7 +382,7 @@ async def api_job_events(job_id: str) -> StreamingResponse:
         last_count = 0
         idle_polls = 0
         max_idle = 120  # ~60s không có event mới + job đã xong -> đóng
-        terminal = {"SUCCESS", "FAILED", "NEEDS_REVIEW"}
+        terminal = {"SUCCESS", "FAILED", "NEEDS_REVIEW", "CACHE_HIT"}
 
         # Replay các events đã có
         cur = webdb.get_job(job_id)
@@ -316,7 +411,7 @@ async def api_job_events(job_id: str) -> StreamingResponse:
                 "events": len(evs),
             }})
 
-            if cur.status in terminal:
+            if cur.status in terminal and cur.finished_at:
                 yield _sse({"event": "done", "data": {
                     "status": cur.status,
                     "duration_ms": cur.duration_ms,

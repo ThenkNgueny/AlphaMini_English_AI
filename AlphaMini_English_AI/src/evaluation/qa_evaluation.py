@@ -13,7 +13,7 @@ không ai biết hệ thống đúng bao nhiêu — chỉ biết nó không cras
 
 Thiết kế
 --------
-* **Bộ case có nhãn** nằm ở ``tests/data/m09_5_golden_set.json`` — nhãn
+* **Bộ case có nhãn** nằm ở ``data/qa_eval/m09_5_golden_set.json`` — nhãn
   là **dữ liệu**, không phải code, nên đổi bộ đánh giá không phải sửa
   test.
 * **Runner** đo từng case và tổng hợp theo *loại câu hỏi*.
@@ -43,7 +43,7 @@ __version__ = "1.0.0"
 
 
 #: Nơi bộ case có nhãn được nạp từ (mặc định).
-DEFAULT_GOLDEN_SET = Path("tests/data/m09_5_golden_set.json")
+DEFAULT_GOLDEN_SET = Path("data/qa_eval/m09_5_golden_set.json")
 
 #: Các loại câu hỏi M09.5 yêu cầu bộ đánh giá phải phủ.
 REQUIRED_KINDS: tuple[str, ...] = (

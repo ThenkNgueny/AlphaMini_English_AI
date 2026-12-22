@@ -89,7 +89,7 @@ def _may_use_property(class_uri: str, prop_name: str) -> bool:
     does not allow (e.g. ``Unit belongsTo Lesson``).
     """
     domains = _property_domains(prop_name)
-    if not domains:
+    if domains is None:
         return True
     local = str(class_uri).rsplit("#", 1)[-1].rsplit("/", 1)[-1]
     return local in domains
@@ -112,8 +112,10 @@ def _may_point_at(
     catch it, so the graph would carry a wrong hierarchy.
     """
     ranges = _property_ranges(prop_name)
-    if not ranges:
+    if ranges is None:
         return True
+    if not ranges:
+        return False
     if not nodes_by_uri:
         return True
     node = nodes_by_uri.get(target_uri)

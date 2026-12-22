@@ -27,19 +27,20 @@ def normalize_question(question: str) -> str:
 
 
 _QUOTED_TERM = re.compile(
-    r"""\b(?:từ|word)\b\s*[:]?\s*["“'‘]\s*([A-Za-z][A-Za-z\- ]{0,39}?)\s*["”'’]""",
+    r"""\b(?:từ|word)\b\s*[:]?\s*["“'‘]\s*([A-Za-z][A-Za-z'\- ]{0,39}?)\s*(?:\((?:n|v|adj|adv|ad|np|phr\.?\s*v|noun|verb)\))?\s*["”'’](?![A-Za-z])""",
     re.IGNORECASE,
 )
 _UNQUOTED_TERM = re.compile(
     r"\b(?:từ|word)\s+"
-    r"([A-Za-z][A-Za-z\-]{0,39}"
+    r"([A-Za-z][A-Za-z'\-]{0,39}"
     r"(?:\s+(?!(?:unit|lesson|grade|class|volume|page|ipa|"
     r"meaning|mean|means|pronunciation|pronounce|translation|"
+    r"trong|ở|o|của|cua|"
     r"nghĩa|phát|âm|đọc|cách|giao|tiếp|dùng|xuất|hiện|có|là)\b)"
-    r"[A-Za-z][A-Za-z\-]{0,39}){0,4})\b",
+    r"[A-Za-z][A-Za-z'\-]{0,39}){0,4})\b",
     re.IGNORECASE,
 )
-_QUOTED_ANY = re.compile(r"""["“'‘]\s*([A-Za-z][A-Za-z\- ]{0,39}?)\s*["”'’]""")
+_QUOTED_ANY = re.compile(r"""["“'‘]\s*([A-Za-z][A-Za-z'\- ]{0,39}?)\s*(?:\((?:n|v|adj|adv|ad|np|phr\.?\s*v|noun|verb)\))?\s*["”'’](?![A-Za-z])""")
 # "Từ vựng six là gì?" names ONE headword, not a request to list vocabulary.
 # Scope words (lớp/Unit/trang...) must remain generic list queries.
 _SINGLE_VOCAB_TERM = re.compile(
@@ -64,6 +65,44 @@ _READ_WORD = re.compile(
 )
 
 
+# Remove only a trailing scope qualifier from the candidate, never from
+# the original question: grade/Unit guards still see the original turn.
+_LEXICAL_SCOPE_SUFFIX = re.compile(
+    r"\s+(?:"
+    r"(?:trong|theo|ở|thuộc)\s+(?:(?:(?:unit|lesson|grade|class|lớp|khối|tập|bài|trang)\s*(?:[0-9]{1,3}|này))\b|bài\s+này\b|sách(?:\s+này)?\b)"
+    r"|(?:in|from|of)\s+(?:(?:this|the|current)\s+(?:unit|lesson|book)\b|(?:unit|lesson|grade|class)\s*[0-9]{1,3}\b)"
+    r"|(?:unit|lesson|grade|class|lớp|khối|tập)\s*[0-9]{1,3}\b"
+    r").*$", re.I,
+)
+_EXPLICIT_FACET_TARGET = re.compile(
+    r"\b(?:meaning|definition|translation|pronunciation|IPA|phonetic\s+transcription)"
+    r"\s+(?:of|for|của|cho)\s+(?:(?:the\s+word|từ(?:\s+tiếng\s+anh)?)\s+)?"
+    r"(?P<target>.+)$", re.I,
+)
+_EN_HEADWORD = re.compile(r"[a-z][a-z'-]*(?: [a-z][a-z'-]*){0,7}", re.I | re.ASCII)
+
+def _strip_lexical_scope(text: str) -> str:
+    return _LEXICAL_SCOPE_SUFFIX.sub("", text.rstrip(" ?.!,;:")).strip()
+
+def _explicit_facet_target(question: str) -> str | None:
+    candidate = _EXPLICIT_FACET_TARGET.search(question)
+    if not candidate:
+        return None
+    raw = _strip_lexical_scope(candidate["target"])
+    raw = re.sub(r"\s+(?:là\s+gì|nghĩa\s+là\s+gì|như\s+thế\s+nào|ạ|nhé|vậy|please)\s*$",
+                 "", raw, flags=re.I)
+    result = " ".join(raw.strip(chr(34)+chr(39)+" .?!:").casefold().split())
+    if (not 1 <= len(result) <= 40 or not _EN_HEADWORD.fullmatch(result)
+            or (result.startswith(("it ", "this ", "that ", "the word ",
+                                   "vocabulary ", "unit ", "lesson ")) and not raw.startswith(("'", '"')))
+            or result in {"it","this","that","them","these","those","no","tu nay",
+                          "cua no","nao","gi","meaning","pronunciation","ipa",
+                          "the","word","unit","lesson","english","vietnamese",
+                          "a word","this word","that word","bai nay","tu nao"}):
+        return None
+    return result
+
+
 _MEANING_OF = re.compile(
     r"\b(?:nghĩa\s+(?:của\s+)?(?:từ\s+)?|"
     r"(?:pronunciation|ipa|phonetic\s+transcription|"
@@ -73,6 +112,13 @@ _MEANING_OF = re.compile(
     re.I,
 )
 # One English-word target, never a dictionary-specific hardcoded term.
+# Vietnamese lexical request with an optional language qualifier before the
+# actual English headword: "nghĩa của từ tiếng Anh ball". Do not mistake
+# "tiếng Anh" itself for a word or infer a term when none is provided.
+_VI_MEANING_OF_ENGLISH_WORD = re.compile(
+    r"\bnghĩa\s+(?:của\s+)?từ\s+(?:tiếng\s+anh\s+)?([A-Za-z][A-Za-z-]{0,39})\b",
+    re.I,
+)
 _ENGLISH_FORWARD_TERM = re.compile(
     r"\b(?:what(?:'s|\s+is)\s+(?:the\s+word\s+)?"
     r"(?P<in_vi>[A-Za-z][A-Za-z-]{0,39})\s+in\s+vietnamese\b|"
@@ -81,6 +127,41 @@ _ENGLISH_FORWARD_TERM = re.compile(
     r"pronounce|translate|dịch|define)\s+(?:the\s+word\s+)?"
     r"(?P<verb>[A-Za-z][A-Za-z-]{0,39})\b)",
     re.I,
+)
+# Source-agnostic phrase grammar. The words themselves are NOT hardcoded;
+# a candidate is only answerable after exact registered Wordlist matching.
+_BARE_PHRASE = re.compile(
+    r"^\s*([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})\s+"
+    r"(?:có\s+)?(?:nghĩa|phiên\s+âm|phát\s+âm|đọc)\b", re.I,
+)
+_WHAT_PHRASE_MEANS = re.compile(
+    r"\bwhat\s+(?:does|do)\s+(?:the\s+word\s+)?"
+    r"([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})\s+mean\b",re.I,
+)
+_READ_PHRASE = re.compile(
+    r"\bđọc\s+(?:từ\s+)?"
+    r"([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})\s+"
+    r"(?:như|thế|ra)\s+", re.I,
+)
+_PREFIX_PHRASE = re.compile(
+    r"\b(?:nghĩa\s+(?:của\s+)?(?:từ\s+)?|"
+    r"(?:meaning|definition|translation)\s+(?:of|for)\s+(?:the\s+word\s+)?|"
+    r"(?:phiên\s+âm|phát\s+âm)\s+(?:của\s+)?(?:từ\s+)?)"
+    r"([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})"
+    r"(?=\s*(?:[?.!]|$|lớp\b|khối\b|unit\b|tập\b|"
+    r"là\s+gì\b|trong\s+(?:lớp|unit)\b))", re.I,
+)
+_PRONOUNCE_PHRASE_EN = re.compile(
+    r"\b(?:how\s+(?:do|can)\s+you\s+(?:pronounce|say)|"
+    r"how\s+to\s+(?:pronounce|say)|pronounce)\s+"
+    r"(?:the\s+word\s+)?"
+    r"([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})"
+    r"(?=\s*[?.!]*$)",re.I,
+)
+_WHAT_PHRASE_VI = re.compile(
+    r"\bwhat(?:'s|\s+is)\s+(?:the\s+word\s+)?"
+    r"([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,7})"
+    r"\s+in\s+vietnamese\b",re.I,
 )
 _BARE_TERM = re.compile(
     r"^\s*([A-Za-z][A-Za-z\-]{0,39})\s+"
@@ -292,7 +373,7 @@ def parse_reverse_lexical_question(question: str) -> LexicalQuestion | None:
         found = pattern.search(q)
         if not found:
             continue
-        phrase = found.group(1).strip().strip(chr(34)+chr(39)+" .?!:,")
+        phrase = _strip_lexical_scope(found.group(1)).strip(chr(34)+chr(39)+" .?!:,")
         phrase = re.sub(
             r"\s+(?:lớp|lop|grade)\s*(?:1[0-2]|[1-9])\b.*$", "", phrase, flags=re.I,
         )
@@ -330,7 +411,10 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
         vocab_headword, _QUOTED_ANY.search(question),
     )
     implicit = (
-        _MEANING_OF.search(question), _PRONOUNCE_TERM.search(question),
+        _BARE_PHRASE.search(question), _WHAT_PHRASE_MEANS.search(question),
+        _READ_PHRASE.search(question), _PREFIX_PHRASE.search(question),
+        _PRONOUNCE_PHRASE_EN.search(question), _WHAT_PHRASE_VI.search(question),
+        _MEANING_OF.search(question), _VI_MEANING_OF_ENGLISH_WORD.search(question), _PRONOUNCE_TERM.search(question),
         _BARE_TERM.search(question), _WHAT_MEANS.search(question),
         _READ_WORD.search(question),
         _ENGLISH_FORWARD_TERM.search(question),
@@ -343,8 +427,10 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
         "nay", "do", "cua", "the", "only", "of", "for", "by",
         "into", "its", "mean", "means", "said", "say",
     }
-    term = None
+    term = _explicit_facet_target(question)
     for index, match in enumerate(direct):
+        if term is not None:
+            break
         if match:
             candidate = " ".join(match.group(1).casefold().split())
             # In "Which word means ..." the verb "means" is not a
@@ -354,7 +440,7 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
                 "which", "what", "does", "do",
             }:
                 continue
-            if re.fullmatch(r"[a-z][a-z -]{0,39}", candidate):
+            if re.fullmatch(r"[a-z][a-z '-]{0,39}", candidate):
                 term = candidate
                 break
     if term is None:
@@ -363,7 +449,7 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
                 named = match.group(1) or (match.group(2) if match.lastindex and
                                            match.lastindex >= 2 else None)
                 candidate = " ".join((named or "").casefold().split())
-                if (re.fullmatch(r"[a-z][a-z -]{0,39}", candidate)
+                if (re.fullmatch(r"[a-z][a-z '-]{0,39}", candidate)
                         and candidate not in _deictic_words):
                     term = candidate
                     break
@@ -377,7 +463,8 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
     # "What is school in Vietnamese?" is a translation/meaning query,
     # although it does not contain the literal verb "mean".
     explicit_english = _ENGLISH_FORWARD_TERM.search(question)
-    if explicit_english and explicit_english.group("in_vi"):
+    if ((explicit_english and explicit_english.group("in_vi"))
+            or _WHAT_PHRASE_VI.search(question)):
         meaning = True
     pronunciation = bool(_PRON_REQUEST.search(question))
     usage = bool(_USAGE_REQUEST.search(question))

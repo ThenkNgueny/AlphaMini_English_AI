@@ -23,6 +23,25 @@
   const datasetSelect = document.getElementById("qaDatasetSelect");
   const graphSelect = document.getElementById("qaGraphSelect");
   const refreshButton = document.getElementById("qaRefreshDatasets");
+  const librarySelect = document.getElementById("qaLibrarySource");
+  const gradeSelect = document.getElementById("qaGradeScope");
+  const unitTag = document.getElementById("qaLearningUnit");
+  const unitKey = (sid) => "alphamini.chat.selected_unit." + sid;
+  let runtimeUnit = null;
+  function unitFor(sid, grade) {
+    if (!sid || !grade) return null;
+    if (runtimeUnit?.sid === sid && runtimeUnit.grade === Number(grade)) return runtimeUnit.unit;
+    try {
+      const v = JSON.parse(localStorage.getItem(unitKey(sid)) || "null");
+      return v && v.grade === Number(grade) && Number.isInteger(v.unit) && v.unit >= 1 && v.unit <= 30 ? v.unit : null;
+    } catch (_) { return null; }
+  }
+  function showUnit(unit) {
+    if (!unitTag) return;
+    unitTag.hidden = unit === null;
+    unitTag.textContent = unit === null ? "" : "Đang khóa Unit " + unit;
+  }
+
   const kbToggle = document.getElementById("qaKbEnabled");
   const ragToggle = document.getElementById("qaRagEnabled");
   const ollamaToggle = document.getElementById("qaOllamaEnabled");
@@ -35,18 +54,57 @@
   let currentDataset = "AlphaminiEnglishAi";
   let currentGraph = "";
   let datasetInfos = [];
+  const GRADE_KEY = "alphamini.chat.grade_scope";
+  let gradeScope = "";
+  try {
+    const savedGrade = localStorage.getItem(GRADE_KEY) || "";
+    if (/^(?:[1-9]|1[0-2])$/.test(savedGrade)) gradeScope = savedGrade;
+  } catch (_) {}
+  if (gradeSelect) gradeSelect.value = gradeScope;
+  let libraryScope = "";
   try {
     const saved = JSON.parse(localStorage.getItem(SELECTION_KEY) || "{}");
     if (typeof saved.dataset === "string" && /^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(saved.dataset))
       currentDataset = saved.dataset;
     if (typeof saved.graph === "string" && saved.graph.length < 1024)
       currentGraph = saved.graph;
+    if (typeof saved.library === "string" && /^[a-f0-9]{64}$/.test(saved.library))
+      libraryScope = saved.library;
   } catch (_) { /* storage disabled or old source format */ }
   let sessionId = "";
   let pending = false;
   let sessionEpoch = 0;
   let sourceCheckEpoch = 0;
 
+  function applyConversationalScope(data, sid) {
+  if (data.route === "learning_scope_selected" &&
+      data.coverage?.scope_applied === true && data.coverage?.all_grades === true) {
+    gradeScope = "";
+    runtimeUnit = null;
+    if (gradeSelect) gradeSelect.value = "";
+    try {
+      localStorage.removeItem(GRADE_KEY);
+      localStorage.removeItem(unitKey(sid));
+    } catch (_) {}
+    showUnit(null);
+    input.placeholder = "Hỏi kiến thức Global Success từ lớp 1 đến lớp 12…";
+    return;
+  }
+  if (data.route === "learning_scope_selected" && data.coverage?.scope_applied === true &&
+      Number.isInteger(data.grade_scope) && data.grade_scope >= 1 && data.grade_scope <= 12) {
+    gradeScope = String(data.grade_scope);
+    if (gradeSelect) gradeSelect.value = gradeScope;
+    const learnedUnit = Number.isInteger(data.unit_scope) ? data.unit_scope : null;
+    runtimeUnit = {sid, grade:data.grade_scope, unit:learnedUnit};
+    try {
+      localStorage.setItem(GRADE_KEY, gradeScope);
+      if (learnedUnit === null) localStorage.removeItem(unitKey(sid));
+      else localStorage.setItem(unitKey(sid), JSON.stringify({grade:data.grade_scope, unit:learnedUnit}));
+    } catch (_) {}
+    showUnit(learnedUnit);
+    input.placeholder = "Hỏi kiến thức lớp " + gradeScope + (learnedUnit ? ", Unit " + learnedUnit : "") + "…";
+  }
+  }
   function analysisModeForTurn() { return analysisPreference; }
   function useQwen3() { return false; }
   const SOURCES_KEY = "alphamini.chat.source_switches.v1";
@@ -59,7 +117,7 @@
   } catch (_) { /* browser storage disabled */ }
   function updateSourceControls() {
     for (const control of [kbToggle, ragToggle, ollamaToggle]) {
-      if (control) control.disabled = pending;
+      if (control) control.disabled = pending || (control === ollamaToggle && !!libraryScope);
     }
   }
   for (const control of [kbToggle, ragToggle, ollamaToggle]) {
@@ -79,14 +137,15 @@
     }[ch]));
   }
   function storageKey() {
+    if (libraryScope) return STORAGE_KEY + ".library." + encodeURIComponent(libraryScope);
     return STORAGE_KEY + "." + encodeURIComponent(currentDataset) + "." +
       encodeURIComponent(currentGraph || "all");
   }
-  function getSid() {
+  function getSid(fresh = false) {
     const key = storageKey();
-    try {
+    if (!fresh) try {
       let existing = localStorage.getItem(key);
-      if (!existing && currentDataset === "AlphaminiEnglishAi" && !currentGraph)
+      if (!existing && !libraryScope && currentDataset === "AlphaminiEnglishAi" && !currentGraph)
         existing = localStorage.getItem(STORAGE_KEY);
       if (existing && /^[a-zA-Z0-9-]{12,70}$/.test(existing)) {
         localStorage.setItem(key, existing);
@@ -134,28 +193,36 @@
     if (!Array.from(graphSelect.options).some(option => option.value === currentGraph))
       currentGraph = "";
     graphSelect.value = currentGraph;
-    graphSelect.disabled = pending || !item || !item.graph_count;
+    graphSelect.disabled = pending || !!libraryScope || !item || !item.graph_count;
   }
   function persistSelection() {
     try { localStorage.setItem(SELECTION_KEY, JSON.stringify({
-      dataset: currentDataset, graph: currentGraph
+      dataset: currentDataset, graph: currentGraph, library: libraryScope
     })); } catch (_) {}
   }
-  function switchSource(dataset, graph) {
-    if (pending || (dataset === currentDataset && graph === currentGraph)) return;
+  function beginSourceSession() {
+    // New source, new session. Do not delete the previous SQLite history.
+    chatStatus("", "");
     sessionEpoch += 1;
     sourceCheckEpoch += 1;
-    currentDataset = dataset;
-    currentGraph = graph || "";
     persistSelection();
-    sessionId = getSid();
+    sessionId = getSid(true);
     thread.querySelectorAll(".msg").forEach(node => node.remove());
     showWelcome();
     input.value = "";
     resizeInput();
+    loadHistory();
+  }
+  function switchSource(dataset, graph) {
+    graph = graph || "";
+    if (pending || (dataset === currentDataset && graph === currentGraph)) return;
+    currentDataset = dataset;
+    currentGraph = graph;
     fillGraphOptions();
     if (datasetSelect) datasetSelect.value = currentDataset;
-    loadHistory();
+    // The official dataset selector is inactive while a library is selected.
+    if (!libraryScope) beginSourceSession();
+    else persistSelection();
     refreshSourceStatus();
   }
   async function loadDatasets(refresh = false) {
@@ -191,14 +258,7 @@
         if (previousGraph !== currentGraph) {
           // The graph was deleted or renamed: the old history belongs to a
           // different scope and must not appear under the new graph choice.
-          sessionEpoch += 1;
-          sourceCheckEpoch += 1;
-          sessionId = getSid();
-          thread.querySelectorAll(".msg").forEach(node => node.remove());
-          showWelcome();
-          input.value = "";
-          resizeInput();
-          loadHistory();
+          if (!libraryScope) beginSourceSession();
         }
       }
       persistSelection();
@@ -259,9 +319,11 @@
   function sessionBusy(value) {
     pending = Boolean(value);
     send.disabled = pending;
+    if (gradeSelect) gradeSelect.disabled = pending || !!libraryScope;
+    if (librarySelect) librarySelect.disabled = pending;
     input.disabled = pending;
-    if (datasetSelect) datasetSelect.disabled = pending;
-    if (graphSelect) graphSelect.disabled = pending || !datasetInfos.some(row =>
+    if (datasetSelect) datasetSelect.disabled = pending || !!libraryScope;
+    if (graphSelect) graphSelect.disabled = pending || !!libraryScope || !datasetInfos.some(row =>
       row.name === currentDataset && row.graph_count > 0);
     if (refreshButton) refreshButton.disabled = pending;
     if (newButton) newButton.disabled = pending;
@@ -301,11 +363,11 @@
     if (meta.router_telemetry && typeof meta.router_telemetry === "object") {
       const telemetry = meta.router_telemetry;
       const modeName = {kb_only: "KB thuần", hybrid_auto: "Hybrid tự động",
-        qwen_always: "Qwen3 luôn phân tích"}[meta.analysis_mode] || meta.analysis_mode || "";
+        qwen_always: "LLM luôn phân tích"}[meta.analysis_mode] || meta.analysis_mode || "";
       sections.push('<div><h4>Bộ điều phối NLP</h4><p>' +
         safe(modeName) + " · Độ tin cậy: " + safe(telemetry.confidence ?? "—") +
         " · " + safe(telemetry.status || "—") +
-        " · Qwen3: " + safe(telemetry.model_ms ?? 0) +
+        " · LLM: " + safe(telemetry.model_ms ?? 0) +
         ' ms</p><p>' +
         'Đã gọi mô hình: ' + safe(telemetry.model_called === true ? 'Có' : 'Không') +
         ' · JSON được xác minh: ' + safe(telemetry.model_valid === true ? 'Có' : 'Không') +
@@ -314,7 +376,7 @@
         (telemetry.validation_error ?
           '<p>Lỗi bộ phân tích: ' + safe(telemetry.validation_error) + '</p>' : '') +
         (telemetry.validated_slots ?
-          '<h4>Tham số Qwen3 đã xác minh</h4><pre><code>' +
+          '<h4>Tham số LLM đã xác minh</h4><pre><code>' +
           safe(JSON.stringify(telemetry.validated_slots, null, 2)) +
           '</code></pre>' : '') +
         '</div>');
@@ -329,7 +391,7 @@
         (kb.duration_ms != null ? ' · ' + safe(kb.duration_ms) + ' ms' : '') +
         ' · RAG: ' + (meta.rag_enabled ? safe(rag.status || 'Đang bật') : 'Tắt') +
         (rag.duration_ms != null ? ' · ' + safe(rag.duration_ms) + ' ms' : '') +
-        ' · Ollama diễn đạt: ' + (meta.ollama_enabled ? safe(l.status || 'Đã bật') : 'Tắt') +
+        ' · AI: ' + (meta.ollama_enabled ? safe(l.status || 'Đã bật') : 'Tắt') +
         '</p></div>');
     }
     if (meta.rag_telemetry && typeof meta.rag_telemetry === "object") {
@@ -440,18 +502,50 @@
           : "Lượt này không có SPARQL được ghi nhận.") + '</p></div>');
     }
     if (evidenceRows.length) {
-      sections.push('<div><h4>Bằng chứng nội dung (' + evidenceRows.length + ')</h4>' +
-        '<div class="table-wrap"><table class="data"><thead><tr><th>Khối nguồn</th><th>Loại</th><th>Trích đoạn xác minh</th></tr></thead><tbody>' +
-        evidenceRows.slice(0, 50).map(item => '<tr><td>' + safe(item.subject || "—") + '</td><td>' +
-          safe(item.predicate || "—") + '</td><td>' + safe(item.object) + '</td></tr>').join("") +
-        '</tbody></table></div></div>');
+      // A wide 50-row HTML table becomes a giant blank grid when exported
+      // as text by some accessibility/Markdown clients. Source excerpts
+      // are content, not tabular measurements: render compact readable
+      // evidence entries with explicit page and authenticated SourceBlock.
+      const preview = facts.map(item => {
+        const raw = item && typeof item.raw === "object" && item.raw ? item.raw : {};
+        const excerpt = String(item?.object || raw.excerpt || raw.label || raw.text || "");
+        const block = String(raw.block || raw.source_block_id ||
+          (Array.isArray(raw.source_block_ids) ? raw.source_block_ids[0] : "") || "");
+        const page = raw.pdf_page ?? raw.page;
+        const grade = raw.grade;
+        const unit = raw.unit_number;
+        return {excerpt, block, page, grade, unit};
+      }).filter(item => item.excerpt.trim() && item.block);
+      const shown = preview.slice(0, 16);
+      sections.push('<div class="ai-trace-evidence"><h4>Trích đoạn PDF (' +
+        evidenceRows.length + ')</h4>' +
+        (shown.length ? '<ol class="ai-evidence-list">' +
+          shown.map(item => '<li><div class="ai-evidence-origin">' +
+            (item.grade != null ? 'Lớp ' + safe(item.grade) + ' · ' : '') +
+            (item.unit != null ? 'Unit ' + safe(item.unit) + ' · ' : '') +
+            (item.page != null ? 'PDF trang ' + safe(item.page) : 'Trang nguồn') +
+            '</div><p>' + safe(item.excerpt.slice(0, 360)) + '</p>' +
+            '<code>' + safe(item.block) + '</code></li>').join("") +
+          '</ol>' +
+          (preview.length > shown.length ?
+            '<p class="ai-evidence-more">Đang hiển thị ' + shown.length +
+            ' trong ' + preview.length + ' đoạn; các dẫn chứng còn lại được giữ trong API.</p>' : '')
+          : '<p>Chưa có trích đoạn gắn SourceBlock để hiển thị.</p>') +
+        '</div>');
     }
     if (meta.error) {
       sections.push('<div role="alert"><h4>Thông tin lỗi</h4><p>' + safe(meta.error) + '</p></div>');
     }
-    return '<details class="ai-trace"><summary>Truy vấn &amp; nguồn dữ liệu' +
+    // Visitors see the actual book passages first. Debugging stays one click
+    // deeper for teachers without removing any KB/RDF provenance.
+    const excerpts = sections.filter(part => part.includes('class="ai-trace-evidence"'));
+    const technical = sections.filter(part => !part.includes('class="ai-trace-evidence"'));
+    return '<details class="ai-trace"><summary>📚 Xem nguồn bài học' +
       (evidenceRows.length ? ' · ' + evidenceRows.length + ' trích đoạn' : '') +
-      '</summary><div class="ai-trace-body">' + sections.join("") + '</div></details>';
+      '</summary><div class="ai-trace-body">' +
+      (excerpts.length ? excerpts.join("") : '<p>Chưa có đoạn trích riêng để hiển thị.</p>') +
+      '<details class="ai-technical-details"><summary>Thông tin kỹ thuật dành cho giáo viên</summary>' +
+      '<div>' + technical.join("") + '</div></details></div></details>';
   }
 
   function unitChoicesMarkup(meta) {
@@ -485,20 +579,123 @@
       ? renderer.render(value)
       : safe(value).replace(/\n/g, "<br>");
   }
-  function makeMessage(role, content, createdAt, meta, { loading = false } = {}) {
+  // Presentation only. Never infer meanings, merge distinct senses, or drop
+  // qualifiers. Unrecognized response formats retain the safe Markdown view.
+  function glossaryMarkup(content){
+    const lines=String(content||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const title=/^Từ “([^”]+)” — nghĩa và cách đọc theo bảng từ vựng Global Success\.$/.exec(lines.shift()||"");
+    if(!title||!lines.length)return null;
+    const groups=[];let current=null;
+    for(const line of lines){
+      const src=/^• (Lớp \d+, tập \d+, trang PDF \d+(?: \([^)]*\))?):$/.exec(line);
+      if(src){current={source:src[1],fields:[]};groups.push(current);continue;}
+      const field=/^(Nghĩa tiếng Việt|Phiên âm IPA|Phiên âm OCR \(chưa đối chiếu PDF\)|Phiên âm|Chú thích cấu trúc):\s*(.+)$/.exec(line);
+      if(!current||!field)return null;
+      current.fields.push([field[1],field[2]]);
+    }
+    if(groups.some(g=>!g.fields.length||g.fields[0][0]!=="Nghĩa tiếng Việt"))return null;
+    const merged=new Map();
+    for(const g of groups){
+      const key=JSON.stringify(g.fields);
+      if(!merged.has(key))merged.set(key,{fields:g.fields,sources:[]});
+      merged.get(key).sources.push(g.source);
+    }
+    const entries=[...merged.values()];
+    const ordered=g=>[...g.fields].sort((a,b)=>{
+      const rank=field=>field.startsWith("Phiên âm")?0:field==="Nghĩa tiếng Việt"?1:2;
+      return rank(a[0])-rank(b[0]);
+    });
+    const html='<div class="ai-lexical"><h2 class="ai-lexical-word">'+safe(title[1])+'</h2>'+
+      entries.map((g,i)=>'<section class="ai-lexical-entry">'+
+        (entries.length>1?'<div class="ai-lexical-sense">Mục '+(i+1)+'</div>':'')+
+        ordered(g).map(([label,value])=>'<p class="ai-lexical-line"><strong>'+safe(label)+':</strong> '+safe(value)+'</p>').join("")+
+        '</section>').join("")+'</div>';
+    const sources='<div class="ai-lexical-sources"><span>Nguồn sách · Global Success</span>'+
+      entries.map((g,i)=>(entries.length>1?'<div class="ai-lexical-sense">Mục '+(i+1)+'</div>':'')+
+        '<ul>'+g.sources.map(src=>'<li>'+safe(src)+'</li>').join("")+'</ul>').join("")+'</div>';
+    return {html,sources};
+  }
+  function answerPresentation(content,meta){
+    let text=String(content||"");
+    const scope=/^\*\*Phạm vi tra cứu:\*\*\s*([^\r\n]+)\r?\n(?:\r?\n)?/.exec(text);
+    if(scope)text=text.slice(scope[0].length);
+    const lexical=!meta?.error?glossaryMarkup(text):null;
+    return {scope:scope?'<div class="ai-answer-scope"><span>Phạm vi tra cứu</span><strong>'+safe(scope[1])+'</strong></div>':"",
+      html:lexical?lexical.html:safeAnswer(text),sources:lexical?.sources||"",lexical:!!lexical};
+  }
+  let factcardQueue=Promise.resolve();
+  function attachFactcard(item,meta,sid,cacheOnly=false){
+    // Only a dedicated single-headword answer may receive an illustration.
+    const lines=String(item._answerText||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(lines[0]?.startsWith("**Phạm vi tra cứu:**"))lines.shift();
+    if(!/^Từ “[^”]+” — nghĩa và cách đọc theo bảng từ vựng Global Success\.$/.test(lines[0]||""))return;
+    if(lines.some(line=>/^\*\*(?:Unit |Từ vựng|Mẫu câu)/.test(line)))return;
+    if(!meta?.message_id||meta.error||!Array.isArray(meta.evidence)||!meta.evidence.length)return;
+    const layout=item.querySelector(".ai-answer-layout");
+    if(!layout||item._factcardRequested)return;
+    item._factcardRequested=true;
+    async function request(){
+      if(!item.isConnected)return;
+      try{
+        const r=await fetch("/api/factcard",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({session_id:sid,message_id:meta.message_id,cache_only:cacheOnly})});
+        if(!r.ok)return;
+        const d=await r.json();
+        if(!item.isConnected||d.status!=="ready"||!/^\/api\/factcard\/image\/[a-f0-9]{64}$/.test(d.image_url))return;
+        // Do not insert any UI until the image itself has loaded.
+        const slot=document.createElement("div");slot.className="ai-factcard";
+        const figure=document.createElement("figure"),img=document.createElement("img"),caption=document.createElement("figcaption");
+        img.alt="Hình minh họa bằng biểu tượng được AI lựa chọn";
+        caption.textContent="Minh họa AI · Không phải hình gốc trong sách";
+        img.addEventListener("load",()=>{
+          if(item.isConnected){figure.append(img,caption);slot.append(figure);layout.append(slot);}
+        },{once:true});
+        img.addEventListener("error",()=>slot.remove(),{once:true});
+        img.src=d.image_url;
+      }catch(_){/* Optional illustration: leave the text answer unchanged. */}
+    }
+    if(cacheOnly)request();
+    else factcardQueue=factcardQueue.catch(()=>{}).then(request);
+  }
+  const chatFeedback = window.AlphaMiniChatTurn;
+  const chatStatus = (text, state) => chatFeedback.status(document.getElementById("amTurnStatus"), text, state);
+  function appendGradeChoices(item, meta, sid) {
+    if (meta?.route !== "learning_grade_conflict" || libraryScope) return;
+    const grade = meta.grade_scope;
+    const unit = meta.unit_scope ?? null;
+    const epoch = sessionEpoch;
+    const sameScope = () => sid === sessionId && epoch === sessionEpoch && !libraryScope &&
+      Number(gradeScope) === grade && unitFor(sid, grade) === unit;
+    if (!sameScope()) return;
+    chatFeedback.scopeChoices(item.querySelector(".msg-body")?.parentElement || item,
+      {current_grade:grade,requested_grade:meta.coverage?.requested_grade}, {
+      isActive: () => sameScope() && !pending,
+      choose: question => submitQuestion(question),
+      keep: current => { chatStatus("Vẫn học lớp " + current + ".", "success"); input.focus(); },
+    });
+  }
+  function makeMessage(role, content, createdAt, meta, { loading = false, animate = true } = {}) {
     const item = document.createElement("article");
+    item._answerText=String(content||"");
     item.className = "msg msg-" + (role === "user" ? "user" : "assistant") +
-      (loading ? " ai-chat-pending" : "");
+      (loading ? " ai-chat-pending" : "") + (animate ? " ai-chat-enter" : "");
     const isUser = role === "user";
     const badgeData = [];
+    const isScopeNotice = ["learning_grade_conflict","learning_scope_prompt","learning_scope_selected"].includes(meta?.route);
     // A toggle being ON does NOT mean Qwen3 was actually called; this
     // annotation distinguishes KB-only, KB-first and actual model requests.
-    if (!isUser && !loading && meta?.source_mode && meta.source_mode !== "legacy") {
+    if (!isScopeNotice && !isUser && !loading && meta?.source_mode && meta.source_mode !== "legacy") {
       const titles = {kb_rag:"KB + RAG",kb_only:"Chỉ KB",rag_only:"Chỉ RAG",off:"Chưa chọn nguồn"};
       badgeData.push('<span class="badge muted">' + safe(titles[meta.source_mode] || meta.source_mode) + '</span>');
-      if (meta.ollama_telemetry?.used)
+      // Old native responses predate the in-answer heading. Show their
+      // saved scope without relabelling them when the selector changes.
+      if (!String(content || "").startsWith("**Phạm vi tra cứu:**"))
+        badgeData.push('<span class="badge muted">' + safe(meta.grade_scope ? "Lớp " + meta.grade_scope : "Tất cả các lớp") + '</span>');
+      if (meta.ollama_telemetry?.role === 'sentence_practice' && meta.ollama_telemetry?.generated_count > 0)
+        badgeData.push('<span class="badge muted">Luyện tập · ' + safe(meta.ollama_telemetry.generated_count) + ' câu mới</span>');
+      else if (meta.ollama_telemetry?.used)
         badgeData.push('<span class="badge muted">Ollama · diễn đạt</span>');
-    } else if (!isUser && !loading && typeof meta?.qwen3_enabled === "boolean") {
+    } else if (!isScopeNotice && !isUser && !loading && typeof meta?.qwen3_enabled === "boolean") {
       const telemetry = meta.router_telemetry || {};
       const qwenTiming = telemetry.model_called === true ?
         " · " + String(telemetry.model_ms ?? 0) + " ms" : "";
@@ -507,15 +704,15 @@
         telemetry.model_valid === true ? "JSON hợp lệ · đối chiếu KB" :
         meta.qwen3_called ? "JSON lỗi · KB dự phòng" : "KB dự phòng";
       const label = meta.analysis_mode === "qwen_always"
-        ? (meta.qwen3_called ? "Qwen3 kiểm thử · " + qwenOutcome + qwenTiming
-             : "Qwen3 chưa gọi · KB dự phòng")
+        ? (meta.qwen3_called ? "LLM kiểm thử · " + qwenOutcome + qwenTiming
+             : "LLM chưa gọi · KB dự phòng")
         : meta.analysis_mode === "hybrid_auto"
           ? (meta.qwen3_called ? "Hybrid · " + qwenOutcome + qwenTiming
               : "Hybrid · NLP/KB xử lý nhanh")
           : meta.qwen3_enabled === false
-        ? "KB thuần · Qwen3 tắt"
-        : meta.qwen3_called === true ? "Qwen3 · " + qwenOutcome + qwenTiming
-          : "KB xử lý · Qwen3 không cần gọi";
+        ? "KB thuần · LLM tắt"
+        : meta.qwen3_called === true ? "LLM · " + qwenOutcome + qwenTiming
+          : "KB xử lý · LLM không cần gọi";
       badgeData.push('<span class="badge muted ai-qwen-turn-badge">' +
         safe(label) + '</span>');
     }
@@ -527,21 +724,49 @@
                Number(meta.rag_telemetry?.hits) > 0) {
       badgeData.push('<span class="badge muted">' + safe(meta.rag_telemetry.hits) + ' nguồn</span>');
     }
+    const presentation=!isUser&&!loading?answerPresentation(content,meta):null;
+    if(presentation)item.classList.add("ai-answer-ready");
     const body = loading
-      ? '<span>Đang tìm trong cơ sở tri thức</span><span class="ai-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
-      : (isUser ? safe(content) : safeAnswer(content));
+      ? '<span>AlphaMini đang xử lý câu hỏi</span><span class="ai-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
+      : (isUser ? safe(content) : presentation.html);
     item.innerHTML =
-      '<span class="msg-avatar" aria-hidden="true">' + (isUser ? 'B' : '✦') + '</span>' +
+      '<span class="msg-avatar" aria-hidden="true">' + (isUser ? 'B' : '<img src="/static/alphamini-robot-64.png" width="32" height="32" alt="">') + '</span>' +
       '<div class="msg-content">' +
       '<div class="msg-head"><strong>' + (isUser ? "Bạn" : "AlphaMini") +
       '</strong><time>' + safe(hhmm(createdAt)) + '</time></div>' +
+      (presentation?'<div class="ai-answer-panel">'+'<div class="ai-answer-layout'+(presentation.lexical?' is-lexical':'')+'">':"")+
       '<div class="msg-body">' + body + '</div>' +
-      (!isUser && !loading ? unitChoicesMarkup(meta) : "") +
-      (!isUser && !loading ? '<div class="msg-tools"><button type="button" class="ai-copy" data-copy-answer>Sao chép câu trả lời</button></div>' : '') +
+      (presentation?'</div>'+unitChoicesMarkup(meta)+presentation.sources+presentation.scope+'<div class="ai-answer-footer">':"")+
+       (!isUser && !loading ? '<div class="msg-tools">' +
+         '<button type="button" class="ai-copy" data-copy-answer><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Sao chép</button></div>' : '') +
       (!isUser && badgeData.length ? '<div class="msg-meta">' + badgeData.join("") + '</div>' : '') +
-      (!isUser && !loading ? traceMarkup(meta) : "") +
+      (presentation?'</div>'+traceMarkup(meta)+'</div>':"") +
       '</div>';
     if (!isUser && !loading) {
+      // Source-backed corrected questions: plain textContent, never raw HTML.
+      const suggested = meta?.coverage?.question_suggestions;
+      if (meta?.intent === "CLARIFICATION_NEEDED" && Array.isArray(suggested)) {
+        const wrap = document.createElement("div");
+        wrap.className = "ai-unit-choices";
+        wrap.setAttribute("role", "group");
+        wrap.setAttribute("aria-label", "Chọn câu hỏi đã sửa");
+        for (const option of suggested.slice(0, 3)) {
+          if (!option || typeof option.question !== "string" ||
+              option.question.length > 1800 || typeof option.label !== "string") continue;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "ai-unit-choice";
+          button.textContent = option.label + " · Hỏi lại";
+          button.addEventListener("click", () => {
+            if (pending || !button.isConnected) return;
+            input.value = option.question;
+            resizeInput();
+            submitQuestion();
+          });
+          wrap.appendChild(button);
+        }
+        if (wrap.childElementCount) item.querySelector(".msg-body")?.after(wrap);
+      }
       item.querySelectorAll("[data-unit-choice]").forEach(button => {
         button.addEventListener("click", () => {
           if (pending || !button.isConnected) return;
@@ -581,18 +806,21 @@
 
   async function loadHistory() {
     const sid = sessionId;
+    showUnit(libraryScope ? null : unitFor(sid, gradeScope));
     const epoch = sessionEpoch;
     try {
       const response = await fetch("/api/chat/history?session_id=" + encodeURIComponent(sid), { cache: "no-store" });
       if (!response.ok) throw new Error("Không tải được lịch sử");
       const result = await response.json();
-      if (sessionEpoch !== epoch || sid !== sessionId) return;
+      if (sessionEpoch !== epoch || sid !== sessionId || pending) return;
       thread.querySelectorAll(".msg").forEach(el => el.remove());
       const messages = Array.isArray(result.messages) ? result.messages : [];
       if (!messages.length) { showWelcome(); return; }
       for (const message of messages) {
-        makeMessage(message.role, message.content, message.created_at,
-          message.meta && typeof message.meta === "object" ? message.meta : {});
+        const meta=message.meta && typeof message.meta==="object"?{...message.meta,message_id:message.id}:{};
+        const item=makeMessage(message.role,message.content,message.created_at,meta,{animate:false});
+        if (message.role === "assistant" && message === messages.at(-1)) appendGradeChoices(item, meta, sid);
+        if(message.role==="assistant" && messages.indexOf(message)>=messages.length-20)attachFactcard(item,meta,sid,true);
       }
     } catch (error) {
       console.warn("Chat history:", error);
@@ -616,10 +844,14 @@
       if (!result.reset || !/^[a-zA-Z0-9-]{12,70}$/.test(result.session_id) || result.session_id === previousSession)
         throw new Error("Máy chủ không xác nhận phiên trò chuyện mới.");
       sessionEpoch += 1; // invalidate any pending history/source DOM updates
+      chatStatus("", "");
       sessionId = result.session_id;
+      runtimeUnit = null;
+      showUnit(null);
       try {
+        localStorage.removeItem(unitKey(previousSession));
         localStorage.setItem(storageKey(), sessionId);
-        if (currentDataset === "AlphaminiEnglishAi" && !currentGraph)
+        if (!libraryScope && currentDataset === "AlphaminiEnglishAi" && !currentGraph)
           localStorage.removeItem(STORAGE_KEY);
       } catch (_) {}
       thread.querySelectorAll(".msg").forEach(item => item.remove());
@@ -636,16 +868,22 @@
     }
   }
 
-  async function submitQuestion() {
+  async function submitQuestion(selectedAction = null) {
     if (pending) return;
-    const question = input.value.trim();
-    if (!question) return;
+    const question = selectedAction ?? input.value; // Preserve exactly what the learner typed.
+    // Whitespace-only messages are rejected, but never rewrite the visible text.
+    if (!question.trim()) return;
     const epoch = sessionEpoch;
     const sid = sessionId;
     const analysisForTurn = analysisModeForTurn();
     const qwenEnabledForTurn = useQwen3();
-    input.value = "";
+    const libraryForTurn = libraryScope;
+    const gradeForTurn = libraryForTurn ? null : gradeScope ? Number(gradeScope) : null;
+    const unitForTurn = unitFor(sid, gradeForTurn);
+    const scopeHeading = "**Phạm vi tra cứu:** " + (libraryForTurn ? librarySelect.selectedOptions[0].textContent : gradeForTurn ? "Lớp " + gradeForTurn + (unitForTurn ? ", Unit " + unitForTurn : "") : "Tất cả các lớp (1–12)") + "\n\n";
+    if (selectedAction === null) input.value = "";
     resizeInput();
+    thread.querySelectorAll(".am-grade-choice").forEach(group => group.remove());
     // A new question invalidates all earlier clarification controls.
     thread.querySelectorAll("[data-unit-choice]").forEach(button => {
       button.disabled = true;
@@ -653,31 +891,38 @@
     makeMessage("user", question, now(), {});
     sessionBusy(true);
     const waiting = makeMessage("assistant", "", now(), {}, { loading: true });
+    const feedback = chatFeedback.start(document.getElementById("amTurnStatus"));
     try {
       const response = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question, session_id: sid, dataset: currentDataset,
-          graph: currentGraph || null, use_qwen3: qwenEnabledForTurn,
+          grade_scope: gradeForTurn, unit_scope: unitForTurn, library_source: libraryForTurn || null,
+          graph: libraryForTurn ? null : currentGraph || null, use_qwen3: qwenEnabledForTurn,
           analysis_mode: analysisForTurn,
           kb_enabled: kbToggle?.checked === true,
           rag_enabled: ragToggle?.checked === true,
-          ollama_enabled: ollamaToggle?.checked === true
+          ollama_enabled: !libraryForTurn && ollamaToggle?.checked === true
         }),
       });
       const data = await response.json();
+      await feedback.ready();
       if (epoch !== sessionEpoch) return;
       waiting.remove();
       if (!response.ok) {
-        makeMessage("assistant", "Không thể xử lý câu hỏi: " +
+        if (!input.value) { input.value = question; resizeInput(); }
+        chatStatus("Không xử lý được câu hỏi. Tin nhắn vẫn còn để gửi lại.", "error");
+        makeMessage("assistant", scopeHeading + "Không thể xử lý câu hỏi: " +
           (typeof data.detail === "string" ? data.detail : response.statusText),
           now(), { intent: "error", error: data.detail || response.statusText });
         refreshSourceStatus();
         return;
       }
+      applyConversationalScope(data, sid);
       const meta = {
+        message_id: data.message_id,
         intent: data.intent, qa_backend: data.qa_backend, route: data.route,
-        dataset: data.dataset, graph: data.graph,
+        dataset: data.dataset, graph: data.graph, grade_scope: data.grade_scope, unit_scope: data.unit_scope,
         duration_ms: data.duration_ms,
         row_count: Array.isArray(data.rows) ? data.rows.length : 0,
         entities: data.entities, evidence: data.evidence,
@@ -692,16 +937,28 @@
         ollama_enabled: data.ollama_enabled,
         ollama_telemetry: data.ollama_telemetry
       };
-      makeMessage("assistant", data.answer_text || "Chưa có câu trả lời.", now(), meta);
+      const item=makeMessage("assistant", data.answer_text || "Chưa có câu trả lời.", now(), meta);
+      appendGradeChoices(item, meta, sid);
+      attachFactcard(item,meta,sid);
+      if (data.route === "learning_grade_conflict") chatStatus("Chưa đổi lớp · Hãy chọn cách tiếp tục.", "choice");
+      else if (data.route === "learning_scope_selected") chatStatus(data.coverage?.all_grades ? "Đã chuyển sang tất cả các lớp (1–12)." : "Đã chọn lớp " + data.grade_scope + (data.unit_scope ? ", Unit " + data.unit_scope : "") + ".", "success");
+      else if (data.intent === "CLARIFICATION_NEEDED") chatStatus("AlphaMini cần bạn làm rõ câu hỏi.", "choice");
+      else if (data.error) chatStatus("Chưa có đáp án phù hợp. Xem giải thích trong chat.", "choice");
+      else chatStatus("Đã trả lời.", "success");
+      // Choices and the status line can resize the thread after makeMessage.
+      toBottom();
       // Query errors do not prove Fuseki is down; check the actual QA Dataset.
       refreshSourceStatus();
     } catch (error) {
       if (epoch !== sessionEpoch) return;
       waiting.remove();
-      makeMessage("assistant", "Không thể kết nối máy chủ QA. " + error.message, now(),
+      if (!input.value) { input.value = question; resizeInput(); }
+      chatStatus("Không nhận được phản hồi. Tin nhắn vẫn còn để gửi lại.", "error");
+      makeMessage("assistant", scopeHeading + "Không thể kết nối máy chủ QA. " + error.message, now(),
         { intent: "error", error: error.message });
       refreshSourceStatus();
     } finally {
+      feedback.close();
       if (epoch === sessionEpoch) {
         sessionBusy(false);
         input.focus();
@@ -709,6 +966,75 @@
     }
   }
 
+  async function loadLibrarySources() {
+    if (!librarySelect) return;
+    try {
+      const r = await fetch("/api/ontology/library", {cache:"no-store"});
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const sources = await r.json();
+      const groups=new Map();
+      for (const item of sources) {
+        const name=item.domain_name||"Chưa phân loại";
+        if(!groups.has(name)){
+          const group=document.createElement("optgroup");
+          group.label=name;groups.set(name,group);librarySelect.append(group);
+        }
+        for (const existing of Array.from(librarySelect.options)) {
+          if (existing.value === item.source_sha256) existing.remove();
+        }
+        const option=document.createElement("option");
+        option.value=item.source_sha256;
+        option.textContent=item.filename;
+        groups.get(name).append(option);
+      }
+      if (libraryScope) {
+        if (!Array.from(librarySelect.options).some(o => o.value === libraryScope))
+          librarySelect.add(new Option("Nguồn đã chọn (hiện chưa khả dụng)", libraryScope));
+        librarySelect.value = libraryScope;
+      }
+      librarySelect.title = "Chọn sách mở rộng đã duyệt. Sách mới trả trích đoạn có nguồn, không dùng Ollama sinh đáp án.";
+    } catch (_) {
+      if (libraryScope && !Array.from(librarySelect.options).some(o => o.value === libraryScope)) {
+        librarySelect.add(new Option("Nguồn đã chọn (hiện chưa khả dụng)", libraryScope));
+        librarySelect.value = libraryScope;
+      }
+      librarySelect.title = "Chưa đọc được kho mở rộng; tải lại trang để thử lại.";
+    }
+  }
+  librarySelect?.addEventListener("change", () => {
+    if (pending) {librarySelect.value=libraryScope;return;}
+    if (librarySelect.value === libraryScope) return;
+    libraryScope=librarySelect.value;
+    beginSourceSession();
+    thread.querySelectorAll("[data-unit-choice]").forEach(button=>{button.disabled=true;});
+    sessionBusy(false);
+    input.placeholder=libraryScope ? "Tra cứu trích đoạn trong sách mở rộng…" :
+      gradeScope ? "Hỏi kiến thức lớp "+gradeScope+"…" : "Nhập câu hỏi về kho tri thức đang chọn…";
+  });
+  if (librarySelect && libraryScope) {
+    librarySelect.add(new Option("Nguồn đã chọn (đang tải)", libraryScope));
+    librarySelect.value = libraryScope;
+  }
+  sessionBusy(false);
+  loadLibrarySources();
+  gradeSelect?.addEventListener("change", () => {
+    if (pending) { gradeSelect.value = gradeScope; return; }
+    gradeScope = gradeSelect.value;
+    runtimeUnit = null;
+    try {
+      localStorage.setItem(GRADE_KEY, gradeScope);
+      if (sessionId) localStorage.removeItem(unitKey(sessionId));
+    } catch (_) {}
+    showUnit(null);
+    // A grade is a filter for the NEXT turn, not a new conversation.
+    // The backend independently cuts referent history at scope boundaries.
+    thread.querySelectorAll("[data-unit-choice]").forEach(button => {
+      button.disabled = true;
+    });
+    input.placeholder = gradeScope ? "Hỏi kiến thức lớp " + gradeScope + "…" : "Nhập câu hỏi về kho tri thức đang chọn…";
+  });
+  if (libraryScope) input.placeholder = "Tra cứu trích đoạn trong sách mở rộng…";
+  else if (gradeScope) input.placeholder = "Hỏi kiến thức lớp " + gradeScope + "…";
   form.addEventListener("submit", (event) => { event.preventDefault(); submitQuestion(); });
   input.addEventListener("input", resizeInput);
   input.addEventListener("keydown", (event) => {
@@ -796,20 +1122,20 @@
       if (!response.ok) throw new Error("Status HTTP " + response.status);
       const state = await response.json();
         if (ollamaStatus && ollamaLabel) {
-        const running = state.ollama_running === true;
+        const cloud = !!state.provider && state.provider !== "ollama";
+        const running = cloud || state.ollama_running === true;
         const modelReady = state.model_connected === true;
         ollamaStatus.dataset.state = !running ? "offline" : modelReady ? "online" : "no-model";
-        ollamaLabel.textContent = "Ollama";
-        ollamaStatus.title = !running
-          ? "Không kết nối được Ollama tại 127.0.0.1:11434"
-          : modelReady
-            ? "Ollama đã kết nối · " + (state.model || "Qwen3") + " sẵn sàng"
-            : "Ollama đang chạy nhưng thiếu mô hình " + (state.model || "Qwen3");
+        ollamaLabel.textContent = cloud ? (state.provider + " API") : "Ollama";
+        ollamaStatus.title = cloud
+          ? (modelReady ? "Cloud AI đã cấu hình · " : "Cloud AI thiếu khóa · ") + (state.model || "LLM")
+          : !running ? "Không kết nối được Ollama local"
+          : modelReady ? "Ollama đã kết nối · " + (state.model || "LLM") : "Ollama thiếu model";
       }
       if (understandingMode) {
         understandingMode.textContent = state.model_connected === true
-          ? "KB chuẩn · RAG mở rộng · Ollama sẵn sàng diễn đạt"
-          : "KB chuẩn · RAG mở rộng · Ollama tùy chọn";
+          ? "KB chuẩn · RAG mở rộng · " + (state.provider || "AI") + " hỗ trợ"
+          : "KB chuẩn · RAG mở rộng · AI tùy chọn";
         understandingMode.title = state.description || "";
       }
     } catch (error) {

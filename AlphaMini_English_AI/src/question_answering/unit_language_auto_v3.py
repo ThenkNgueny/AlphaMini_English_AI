@@ -27,8 +27,8 @@ _CACHE_VERSION = "source-bound-unit-language-v3"
 
 
 def _model_name() -> str:
-    return (os.getenv("ALPHAMINI_UNIT_LANGUAGE_MODEL")
-            or os.getenv("ALPHAMINI_NL2SPARQL_MODEL") or "qwen3:0.6b").strip()
+    from src.llm.manager import model_for
+    return model_for("unit_language")
 
 
 def _semantic_filter(payload: dict, words: dict, sentences: dict) -> dict:

@@ -1,0 +1,108 @@
+/* AlphaMini Chat tri thức — plain, readable answer layout.
+ * Scoped ONLY to /chat; Robot TTS and /robot/chat retain their own UI.
+ * Loaded after student-experience.css to restore the unboxed answer layout. */
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-answer-panel {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-content {
+  width: 100%;
+  max-width: 940px;
+  min-width: 0;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-answer-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-body {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  line-height: 1.78;
+  color: var(--kid-text, var(--fg));
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-head {
+  margin-bottom: 8px;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-answer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 0;
+  border-bottom: 1px solid var(--kid-line, var(--border));
+  padding: 5px 0 15px;
+  margin: 9px 0 0;
+  background: transparent;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-tools {
+  margin: 0;
+  gap: 8px;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-copy {
+  padding: 5px 8px;
+  min-height: 31px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-answer-scope {
+  margin-top: 4px;
+  padding: 3px 0;
+  border: 0;
+  color: var(--kid-muted, var(--muted));
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-trace {
+  margin-top: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-trace > summary {
+  min-height: 34px;
+  padding: 5px 0;
+  border-radius: 0;
+  background: transparent;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-trace-body {
+  margin-top: 6px;
+  padding: 11px 0 4px;
+  border-top: 1px solid var(--kid-line, var(--border));
+  background: transparent;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-lexical-word {
+  margin: 1px 0 7px;
+}
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .qa-markdown {
+  max-width: 100%;
+}
+/* Keep compact *user* speech bubbles while assistant replies remain open text. */
+body[data-page="chat"] .workbench-content .ai-chat-thread .msg-user .msg-content {
+  max-width: min(85%, 690px);
+}
+@media (max-width: 720px) {
+  body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-content {
+    max-width: 100%;
+  }
+  body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .ai-answer-footer {
+    margin-top: 7px;
+    padding-bottom: 12px;
+  }
+  body[data-page="chat"] .workbench-content .ai-chat-thread .msg-assistant .msg-body {
+    line-height: 1.7;
+  }
+}

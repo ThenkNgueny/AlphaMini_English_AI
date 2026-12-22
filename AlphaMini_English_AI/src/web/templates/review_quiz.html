@@ -1,0 +1,76 @@
+<section class="review-app" id="reviewApp">
+  <header class="review-header">
+    <div>
+      <span class="review-eyebrow">ALPHAMINI · ÔN TẬP</span>
+      <h1>Kiểm tra kiến thức</h1>
+      <p>Luyện tập theo mảng kiến thức và tài liệu đã đăng ký, với câu hỏi trắc nghiệm, đếm giờ và chấm điểm ngay.</p>
+    </div>
+  </header>
+
+  <section class="review-panel" id="reviewSetup">
+    <div class="review-panel-title"><div><h2>Tạo bài kiểm tra</h2><p>Chọn phạm vi, hệ thống lấy câu hỏi từ nguồn sách đã đối chiếu.</p></div><span class="review-pill">Một người chơi</span></div>
+    <form class="review-form" id="reviewForm">
+      <label>Mảng kiến thức
+        <select id="reviewSubject" required aria-label="Mảng kiến thức"></select>
+      </label>
+      <label>Khối lớp
+        <select id="reviewGrade" required></select>
+      </label>
+      <label>Sách / tập tài liệu
+        <select id="reviewVolume" required aria-label="Tài liệu hoặc tập sách"></select>
+      </label>
+      <label>Phạm vi
+        <select id="reviewUnit"><option value="">Cả tập</option></select>
+      </label>
+      <label>Số câu
+        <select id="reviewCount"><option value="5">5 câu</option><option value="10" selected>10 câu</option><option value="15">15 câu</option><option value="20">20 câu</option></select>
+      </label>
+      <label>Thời gian mỗi câu
+        <select id="reviewTime"><option value="15">15 giây</option><option value="20" selected>20 giây</option><option value="30">30 giây</option></select>
+      </label>
+      <div class="review-form-action"><button id="reviewStart" type="submit" disabled>Bắt đầu kiểm tra <span aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="review-source-tools">
+      <p class="review-note" id="reviewAvailability" role="status" aria-live="polite">Đang đọc danh mục tài liệu trong KB…</p>
+      <button type="button" class="review-secondary" id="reviewSourcesRefresh">Làm mới tài liệu</button>
+    </div>
+    <p class="review-source-note">Có hai dạng câu hỏi từ dữ liệu gốc: chọn nghĩa từ đã đối chiếu và điền từ trong câu trích nguyên văn SGK. Nội dung OCR chưa được giáo viên thẩm định độc lập; không dùng làm đề thi chính thức.</p>
+  </section>
+
+  <section id="reviewPlay" class="review-panel review-playing" hidden>
+    <div class="review-topline">
+      <span id="reviewPosition">Câu 1/10</span><span id="reviewScore">0 điểm</span>
+      <span class="review-clock" id="reviewClock" aria-live="off">20s</span>
+    </div>
+    <div class="review-progress"><div id="reviewProgressBar"></div></div>
+    <div class="review-question">
+      <span class="review-eyebrow" id="reviewQuestionLabel">ÔN TẬP THEO SÁCH</span>
+      <h2 id="reviewWord">book</h2>
+      <p id="reviewQuestionInstruction">Chọn đáp án đúng theo nội dung sách.</p>
+      <p id="reviewSourcePage" class="review-source-page"></p>
+    </div>
+    <div class="review-options" id="reviewOptions" role="group" aria-label="Các lựa chọn đáp án"></div>
+    <div class="review-feedback" id="reviewFeedback" hidden aria-live="polite"></div>
+    <div class="review-play-footer"><button type="button" class="review-secondary" id="reviewExit">Quay lại chọn đề</button><button type="button" id="reviewNext" hidden>Câu tiếp theo →</button></div>
+  </section>
+
+  <section id="reviewResult" class="review-panel review-result" hidden>
+    <span class="review-eyebrow">HOÀN THÀNH</span><h2>Kết quả ôn tập</h2>
+    <div class="review-result-numbers">
+      <div><strong id="reviewFinalScore">0</strong><span>Điểm</span></div>
+      <div><strong id="reviewCorrect">0/0</strong><span>Câu đúng</span></div>
+      <div><strong id="reviewAccuracy">0%</strong><span>Độ chính xác</span></div>
+    </div>
+    <h3>Xem lại câu hỏi</h3>
+    <div id="reviewMistakes" class="review-review-list"></div>
+    <div class="review-actions"><button id="reviewAgain" type="button">Tạo bài mới</button></div>
+  </section>
+
+  <section class="review-panel review-history" id="reviewHistoryPanel">
+    <div class="review-panel-title"><div><h2>Lịch sử ôn tập</h2><p>Các lượt kiểm tra được lưu cục bộ trên máy.</p></div><button type="button" class="review-secondary" id="reviewHistoryRefresh">Làm mới</button></div>
+    <div id="reviewHistory" class="review-review-list"><p class="review-note">Chưa có bài kiểm tra.</p></div>
+  </section>
+  <p id="reviewError" class="review-error" role="alert" aria-live="polite" hidden></p>
+</section>
+<link rel="stylesheet" href="/static/css/review-quiz.css?v=review-source-reading-20261202">
+<script src="/static/js/review-quiz.js?v=review-source-reading-20261202" defer></script>

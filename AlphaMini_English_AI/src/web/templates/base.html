@@ -6,11 +6,16 @@
   <meta name="theme-color" content="#111e36">
   <meta name="description" content="AlphaMini English AI — Không gian quản lý dữ liệu sách Global Success, Chat NLP và tra cứu nguồn tri thức.">
   <title>$title · AlphaMini English AI</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/alphamini-robot-64.png?v=robot-20261205-2">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=robot-20261205-2">
   <link rel="stylesheet" href="/static/css/app.css?v=$asset_v">
-  <link rel="stylesheet" href="/static/css/chat-v2.css?v=$asset_v">
-  <link rel="stylesheet" href="/static/css/qa-markdown.css?v=qa-source-renderer-20261124">
-  <link rel="stylesheet" href="/static/css/workbench-v4.css?v=$asset_v">
+  <link rel="stylesheet" href="/static/css/chat-v2.css?v=chat-motion-20261216-3">
+  <link rel="stylesheet" href="/static/css/qa-markdown.css?v=coursework-visual-20261201-2">
+  <link rel="stylesheet" href="/static/css/workbench-v4.css?v=chat-typography-20261129">
   <link rel="stylesheet" href="/static/css/themes.css?v=$asset_v">
+  <link rel="stylesheet" href="/static/css/upload-compact.css?v=20261130-6">
+  <link rel="stylesheet" href="/static/css/upload-readable.css?v=20261201-4">
+  <link rel="stylesheet" href="/static/css/factcard.css?v=20261130-3">
   <script>
     /* Set theme before first paint; script is intentionally tiny and offline. */
     (function () {
@@ -24,31 +29,56 @@
       document.documentElement.style.colorScheme = dark ? "dark" : "light";
     }());
   </script>
+<link rel="stylesheet" href="/static/css/robot-native.css?v=compact-fast-20261202">
+  <link rel="stylesheet" href="/static/css/robot-chat-simple.css?v=studio-simplified-20261208&sim=robot-speech-preview-20261209">
+  <link rel="stylesheet" href="/static/css/sidebar-accordion.css?v=click-only-20261202">
+  <link rel="stylesheet" href="/static/css/student-experience.css?v=20261209-1">
+  <link rel="stylesheet" href="/static/css/robot-chat-focus.css?v=focus-room-20261209-2&motion=20261216-4&reading=calm&vocab=20261214-readable-grammar-2&families=4-groups&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&scope=20261214-full-unit&dark-contrast=20261214-v1&fullscreen-hamburger=20261214-v1">
+  <link rel="stylesheet" href="/static/css/chat-plain-answer.css?v=plain-response-20261212-1">
 </head>
 <body class="alpha-app $page_layout" data-page="$page_key">
 <div class="workbench-layout">
   <aside class="workbench-sidebar" id="workspaceSidebar" aria-label="Điều hướng AlphaMini">
     <button type="button" class="workbench-drawer-close" id="navDrawerClose" aria-label="Đóng menu điều hướng" title="Đóng menu"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
     <a class="workbench-brand" href="/" aria-label="AlphaMini English AI — Trang chủ">
-      <span class="workbench-brand-symbol" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M7 8.5c4.4-.7 7.4.7 9 2.8 1.7-2.1 4.6-3.5 9-2.8v15.1c-4.3-.6-7.4.6-9 2.7-1.6-2.1-4.7-3.3-9-2.7V8.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 11.3v14.1M11 14h2.1M19 14h2.1M11 18h2.1M19 18h2.1" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="workbench-brand-symbol" aria-hidden="true"><img src="/static/alphamini-robot-64.png?v=robot-20261205-2" alt="" width="30" height="30" style="display:block;width:30px;height:30px;object-fit:cover;border-radius:8px"></span>
       <span class="workbench-brand-copy"><strong>AlphaMini</strong><small>ENGLISH AI · WORKSPACE</small></span>
     </a>
-    <div class="workbench-sidebar-group">
-      <span class="workbench-side-caption">KHÔNG GIAN LÀM VIỆC</span>
+    <details class="workbench-sidebar-group workbench-sidebar-accordion" name="alphamini-nav" data-nav-group="workspace">
+      <summary class="workbench-nav-summary"><span>Không gian làm việc</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
       <nav class="workbench-nav nav" id="workspaceNav" aria-label="Chức năng">
         <a class="workbench-nav-item $nav_home" href="/" data-page="home"><span class="workbench-nav-icon" aria-hidden="true">⌂</span><span>Tổng quan</span></a>
         <a class="workbench-nav-item $nav_chat" href="/chat" data-page="chat"><span class="workbench-nav-icon" aria-hidden="true">✦</span><span>Chat tri thức</span><span class="workbench-nav-hint">AI</span></a>
+        <a class="workbench-nav-item $nav_library" href="/library" data-page="library"><span class="workbench-nav-icon" aria-hidden="true">▤</span><span>Thư viện tri thức</span></a>
         <a class="workbench-nav-item $nav_upload" href="/upload" data-page="upload"><span class="workbench-nav-icon" aria-hidden="true">⇧</span><span>Upload PDF</span></a>
         <a class="workbench-nav-item $nav_mapping" href="/mapping" data-page="mapping" title="Mapping RDF · Tra cứu sách"><span class="workbench-nav-icon" aria-hidden="true">⌕</span><span>Tra cứu sách</span></a>
       </nav>
-    </div>
-    <div class="workbench-sidebar-group">
-      <span class="workbench-side-caption">QUẢN TRỊ</span>
-      <nav class="workbench-nav" aria-label="Quản trị">
+    </details>
+    <details class="workbench-sidebar-group workbench-sidebar-accordion" name="alphamini-nav" data-nav-group="robot">
+      <summary class="workbench-nav-summary"><span>Tương tác Robot</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+      <nav class="workbench-nav" id="robotNav" aria-label="Robot">
+        <a class="workbench-nav-item $nav_robot" href="/robot" data-page="robot"><span class="workbench-nav-icon" aria-hidden="true">◉</span><span>Kết nối Robot</span></a>
+        <a class="workbench-nav-item $nav_robot_chat" href="/robot/chat" data-page="robot_chat"><span class="workbench-nav-icon" aria-hidden="true">◍</span><span>Chat với Robot</span></a>
+        <a class="workbench-nav-item $nav_robot_control" href="/robot/control" data-page="robot_control"><span class="workbench-nav-icon" aria-hidden="true">⌘</span><span>Điều khiển Robot</span></a>
+        <a class="workbench-nav-item $nav_robot_listening" href="/robot/listening" data-page="robot_listening"><span class="workbench-nav-icon" aria-hidden="true">♫</span><span>Luyện nghe</span></a>
+        <a class="workbench-nav-item $nav_robot_system" href="/robot/system" data-page="robot_system"><span class="workbench-nav-icon" aria-hidden="true">▣</span><span>Trạng thái Robot</span></a>
+      </nav>
+    </details>
+    <details class="workbench-sidebar-group workbench-sidebar-accordion" name="alphamini-nav" data-nav-group="review">
+      <summary class="workbench-nav-summary"><span>Ôn tập</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+      <nav class="workbench-nav" aria-label="Ôn tập">
+        <a class="workbench-nav-item $nav_review_quiz" href="/review/quiz" data-page="review_quiz"><span class="workbench-nav-icon" aria-hidden="true">◈</span><span>Kiểm tra</span></a>
+        <a class="workbench-nav-item $nav_review_game" href="/review/game" data-page="review_game"><span class="workbench-nav-icon" aria-hidden="true">✦</span><span>Trò chơi <small>(sắp có)</small></span></a>
+      </nav>
+    </details>
+    <details class="workbench-sidebar-group workbench-sidebar-accordion" name="alphamini-nav" data-nav-group="admin">
+      <summary class="workbench-nav-summary"><span>Quản trị & hệ thống</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+      <nav class="workbench-nav" id="adminNav" aria-label="Quản trị">
+        <a class="workbench-nav-item $nav_llm" href="/llm" data-page="llm"><span class="workbench-nav-icon" aria-hidden="true">◈</span><span>Quản lý AI / LLM</span></a>
         <a class="workbench-nav-item $nav_status" href="/status" data-page="status"><span class="workbench-nav-icon" aria-hidden="true">◫</span><span>Trạng thái hệ thống</span></a>
         <a class="workbench-nav-item" href="/api/docs" target="_blank" rel="noopener noreferrer"><span class="workbench-nav-icon" aria-hidden="true">⌁</span><span>Tài liệu API</span><span class="workbench-nav-external" aria-hidden="true">↗</span></a>
       </nav>
-    </div>
+    </details>
     <div class="workbench-sidebar-theme" aria-label="Chủ đề giao diện">
       <span class="workbench-side-caption">CHỦ ĐỀ GIAO DIỆN</span>
       <div class="sidebar-theme-options" role="group" aria-label="Chọn chế độ sáng tối">
@@ -112,7 +142,7 @@
   </div>
 </div>
 <script src="/static/js/theme.js?v=$asset_v" defer></script>
-<script src="/static/js/nav.js?v=$asset_v" defer></script>
+<script src="/static/js/nav.js?v=click-only-20261202" defer></script>
 <script src="/static/js/fuseki-badge.js?v=$asset_v" defer></script>
 </body>
 </html>

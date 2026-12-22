@@ -38,6 +38,7 @@
   function render(input) {
     const source = String(input ?? "").replace(/\r\n?/g, "\n");
     if (!source.trim()) return "";
+    const coursework = /^## (?:Bài tập và thực hành|Ôn tập và thực hành|Ôn tập kiến thức|Nội dung học theo cấu trúc sách)\s*$/m.test(source);
     const lines = source.split("\n");
     const out = [];
     let index = 0;
@@ -64,6 +65,30 @@
         continue;
       }
 
+      // Only the exact server-generated pair of independent matching lists
+      // receives the two-column layout. No raw HTML or model-supplied classes.
+      if (coursework && line === "**Cột A**") {
+        let j=index+1;
+        const readColumn=()=>{
+          while(j<lines.length && !lines[j].trim()) j++;
+          const items=[];
+          while(j<lines.length && /^-\s+/.test(lines[j].trim())) {
+            items.push(lines[j].trim().replace(/^-\s+/,""));j++;
+          }
+          while(j<lines.length && !lines[j].trim()) j++;
+          return items;
+        };
+        const a=readColumn();
+        if (a.length && lines[j]?.trim()==="**Cột B**") {
+          j++;const b=readColumn();
+          if(b.length) {
+            closeList();
+            const column=(name,items)=>'<div class="qa-match-column"><h4>'+name+'</h4><ul>'+items.map(x=>'<li>'+inline(x)+'</li>').join("")+'</ul></div>';
+            out.push('<div class="qa-match-grid">'+column("Cột A",a)+column("Cột B",b)+'</div>');
+            index=j;continue;
+          }
+        }
+      }
       const heading = /^(#{1,5})\s+(.+)$/.exec(line);
       if (heading) {
         closeList();
@@ -94,15 +119,15 @@
       }
 
       const bullet = /^[-*]\s+(.+)$/.exec(line);
-      const numbered = /^\d{1,3}[.)]\s+(.+)$/.exec(line);
+      const numbered = /^(\d{1,3})[.)]\s+(.+)$/.exec(line);
       if (bullet || numbered) {
         const kind = bullet ? "ul" : "ol";
         if (kind !== list) {
           closeList();
-          out.push("<" + kind + ">");
+          out.push(numbered ? '<ol start="' + Number(numbered[1]) + '">' : "<ul>");
           list = kind;
         }
-        out.push("<li>" + inline((bullet || numbered)[1]) + "</li>");
+        out.push((numbered ? '<li value="' + Number(numbered[1]) + '">' : "<li>") + inline(bullet ? bullet[1] : numbered[2]) + "</li>");
         index++;continue;
       }
       closeList();
@@ -121,7 +146,7 @@
       else { out.push("<p>" + inline(line) + "</p>");index++; }
     }
     closeList();
-    return '<div class="qa-markdown">' + out.join("") + "</div>";
+    return '<div class="qa-markdown' + (coursework ? ' qa-coursework' : '') + '">' + out.join("") + "</div>";
   }
   return {escapeHtml, inline, render};
 });

@@ -76,9 +76,21 @@ def read_cross_grade_fragment(path: str | Path, label: str) -> bytes:
     if label not in ("CROSS_GRADE_TBOX", "CROSS_GRADE_SHACL"):
         raise ValueError(f"Unknown ontology section: {label}")
     contents = Path(path).read_bytes()
-    start = (f"# BEGIN ALPHAMINI {label} "
-             "(legacy section, source-state SHA preserved)\n").encode()
-    end = f"\n# END ALPHAMINI {label}\n".encode()
+    # The two canonical source files can have *mixed* LF/CRLF even in
+    # one checkout. Match each delimiter independently without changing a
+    # single byte inside the SHA-pinned embedded archival fragment.
+    prefix = (f"# BEGIN ALPHAMINI {label} "
+              "(legacy section, source-state SHA preserved)").encode()
+    suffix = f"# END ALPHAMINI {label}".encode()
+    starts = [prefix + line_end for line_end in (b"\n", b"\r\n")
+              if contents.count(prefix + line_end) == 1]
+    ends = [line_end + suffix + closing for line_end in (b"\n", b"\r\n")
+            for closing in (b"\n", b"\r\n")
+            if contents.count(line_end + suffix + closing) == 1]
+    if not starts or not ends:
+        raise ValueError(f"Canonical extension missing or duplicated: {label}")
+    # A LF marker may be a suffix of a CRLF marker. The longer match wins.
+    start, end = max(starts, key=len), max(ends, key=len)
     if contents.count(start) != 1 or contents.count(end) != 1:
         raise ValueError(f"Canonical extension missing or duplicated: {label}")
     begin = contents.index(start) + len(start)

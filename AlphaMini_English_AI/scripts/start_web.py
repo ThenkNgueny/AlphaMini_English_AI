@@ -16,7 +16,9 @@ Never stop an unrelated listener or create another Web on port 8001.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
+import re
 import socket
 import sys
 import time
@@ -77,15 +79,75 @@ def _is_owned_web_entrypoint(process):
     )
 
 
-def _is_reload_worker(process):
-    """Windows Uvicorn reload child, not an arbitrary Python subprocess."""
-    args = _project_python_args(process)
-    return bool(
-        args and len(args) >= 3 and args[0] == "-c"
-        and "multiprocessing.spawn" in args[1]
-        and "spawn_main" in args[1]
-        and "--multiprocessing-fork" in args[2:]
+def _is_reload_worker(process, *, parent_pid=None):
+    """Prove the spawned Uvicorn worker, including the Windows base Python."""
+    argv = process.cmdline()
+    if not argv or Path(process.cwd()).resolve() != PROJECT_ROOT:
+        return False
+    venv_python = PROJECT_ROOT / ".venv" / "Scripts" / "python.exe"
+    allowed = {p.resolve() for p in (venv_python, Path(sys._base_executable))}
+    executable = Path(argv[0])
+    if not executable.is_absolute():
+        executable = PROJECT_ROOT / executable
+    if executable.resolve() not in allowed or Path(process.exe()).resolve() not in allowed:
+        return False
+    args = argv[1:]
+    while args and args[0] in {"-B", "-s", "-E", "-I"}:
+        args = args[1:]
+    if len(args) != 3 or args[0] != "-c" or args[2] != "--multiprocessing-fork":
+        return False
+    match = re.fullmatch(
+        r"from multiprocessing\.spawn import spawn_main; spawn_main\(parent_pid=(\d+), pipe_handle=\d+\)",
+        args[1],
     )
+    return bool(match and int(match[1]) == (parent_pid if parent_pid is not None else process.ppid()))
+
+
+def _orphaned_reload_worker(psutil, parent_pid: int, port: int):
+    """Recover only a ghost Windows listener from a proven project reload log."""
+    if sys.platform != "win32" or port != DEFAULT_PORT or psutil.pid_exists(parent_pid):
+        return None
+    log = PROJECT_ROOT / ".runtime" / "web_start.err.log"
+    try:
+        with log.open("rb") as stream:
+            # Require the launch header too; a truncated or rotated log is not
+            # sufficient proof. Fail closed for excessively large files.
+            raw = stream.read(4 * 1024 * 1024 + 1)
+        if len(raw) > 4 * 1024 * 1024:
+            return None
+        lines = raw.decode("utf-8", errors="replace")
+    except OSError:
+        return None
+    parent = re.findall(r"(?m)^INFO:\s+Started reloader process \[(\d+)\]", lines)
+    launch = rf"Uvicorn running on http://127\.0\.0\.1:{port}(?:[ \r\n]|$)"
+    if (parent != [str(parent_pid)] or not re.search(launch, lines)
+            or "Stopping reloader process" in lines
+            or repr(str(PROJECT_ROOT / "src")) not in lines):
+        return None
+    starts = list(re.finditer(r"(?m)^INFO:\s+Started server process \[(\d+)\]", lines))
+    if not starts:
+        return None
+    worker_pid = int(starts[-1][1])
+    recent = lines[starts[-1].end():]
+    if (not re.search(r"(?m)^INFO:\s+Application startup complete\.\s*$", recent)
+            or "Shutting down" in recent or "Finished server process" in recent):
+        return None
+    boot = re.search(
+        r"(?m)^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}) INFO web DB initialized,", recent,
+    )
+    if not boot:
+        return None
+    try:
+        worker = psutil.Process(worker_pid)
+        boot_time = datetime.strptime(boot[1], "%Y-%m-%d %H:%M:%S,%f").timestamp()
+        if (worker.ppid() == parent_pid
+                and 0 <= boot_time - worker.create_time() <= 20
+                and _is_reload_worker(worker, parent_pid=parent_pid)
+                and not psutil.pid_exists(parent_pid)):
+            return worker
+    except (psutil.Error, OSError, ValueError):
+        pass
+    return None
 
 
 def _owned_server_process(port: int):
@@ -108,7 +170,10 @@ def _owned_server_process(port: int):
                 or listener.laddr.port != port
             ):
                 continue
-            process = psutil.Process(listener.pid)
+            try:
+                process = psutil.Process(listener.pid)
+            except psutil.NoSuchProcess:
+                return _orphaned_reload_worker(psutil, listener.pid, port)
             if _is_owned_web_entrypoint(process):
                 return process
             if _is_reload_worker(process):

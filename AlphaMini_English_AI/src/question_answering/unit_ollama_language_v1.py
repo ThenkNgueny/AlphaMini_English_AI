@@ -58,7 +58,7 @@ def _cached_request(model: str, endpoint: str, source_key: str,
                     words: tuple[str, ...], examples: tuple[str, ...],
                     wordlist_hints: tuple[tuple[str,str], ...] = ()) -> dict:
     prompt = {
-        "task": "Translate only the listed EXISTING English items into natural Vietnamese. Where a same-book Vietnamese Wordlist OCR hint is supplied, restore accents or OCR dropped letters while keeping its SAME meaning (no new sense). If unsure omit a translation. Never alter English, source words, examples, page numbers or add new words. Return strict JSON words:[{word,meaning_vi,ipa}],sentences:[{en,vi}].",
+        "task": "Translate only the listed EXISTING English items into natural Vietnamese. Preserve all source nouns, actions, quantities, negations, names and concrete objects without substituting another one. Where a same-book Vietnamese Wordlist OCR hint is supplied, restore accents or OCR dropped letters while keeping its SAME meaning (no new sense). If unsure omit a translation. Never alter English, source words, examples, page numbers or add new words. Return strict JSON words:[{word,meaning_vi,ipa}],sentences:[{en,vi}].",
         "words": list(words), "sentences": list(examples),
         "wordlist_ocr_hints": dict(wordlist_hints),
         "source_fingerprint": source_key,
@@ -68,7 +68,7 @@ def _cached_request(model: str, endpoint: str, source_key: str,
         "keep_alive": "5m",
         "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 700},
         "messages": [
-            {"role": "system", "content": "You translate English to natural Vietnamese. No new facts, English source words or source sentences. JSON only. /no_think"},
+            {"role": "system", "content": "You translate English to natural Vietnamese. Preserve each source noun, object, action, number, name and negation without substitutions or omissions. If uncertain, omit the candidate instead of guessing. No new facts, English source words or source sentences. JSON only. /no_think"},
             {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
         ],
     }
@@ -94,12 +94,22 @@ def optional_unit_language(profile: dict, words: list[str], examples: list[str],
     if not enabled or (not words and not examples):
         return {"words": {}, "sentences": {}}
     try:
-        model, endpoint, *_ = _config()  # validates local-only approved address
-        override = os.getenv("ALPHAMINI_UNIT_LANGUAGE_MODEL", "").strip()
-        if override:
-            if not re.fullmatch(r"[A-Za-z0-9_.:/-]{1,90}", override):
-                raise ValueError("Invalid local Unit language model identifier")
-            model = override
+        from src.llm import cloud_provider
+        if cloud_provider.is_active():
+            selected_words=list(words[:9]); selected_examples=list(examples[:3])
+            hints={k:v for k,v in (wordlist_hints or {}).items()
+                   if k in selected_words and isinstance(v,str) and 2<=len(v)<=120}
+            schema={"type":"object","additionalProperties":False,
+                    "properties":{"words":{"type":"array","items":{"type":"object"},"maxItems":9},
+                                  "sentences":{"type":"array","items":{"type":"object"},"maxItems":3}},
+                    "required":["words","sentences"]}
+            suggestion=cloud_provider.generate_json(
+                [{"role":"system","content":"Only translate these existing English source words and sentences into natural Vietnamese. If uncertain omit. Never add source claims. Do not invent book facts, citations or IPA. JSON words:[{word,meaning_vi,ipa}], sentences:[{en,vi}]."},
+                 {"role":"user","content":json.dumps({"words":selected_words,"sentences":selected_examples,"ocr_hints":hints},ensure_ascii=False)}],
+                schema,task="unit_language",timeout=14,tokens=700)
+            return _decode_suggestions(suggestion,selected_words,selected_examples)
+        from src.llm.manager import config
+        model, endpoint, *_ = config("unit_language")
         return _cached_request(model, endpoint, str(profile.get("content_sha256", "")),
                                tuple(words[:9]), tuple(examples[:3]),
                                tuple(sorted((k,v) for k,v in (wordlist_hints or {}).items()

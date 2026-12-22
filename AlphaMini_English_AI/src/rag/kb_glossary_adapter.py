@@ -39,7 +39,19 @@ def checked_glossary_answer(
 
     found: list[dict] = []
     # top_k is for approximate retrieval, not a full Unit Wordlist request.
-    candidates = unit_wordlist_terms(profile, maximum=10000)
+    from src.question_answering.unit_wordlist_fuseki_reader_v1 import fetch_unit_words
+    from src.kb.fuseki_client import FusekiError
+    try:
+        candidates = fetch_unit_words(profile)
+    except (FusekiError,OSError,ValueError,TypeError):
+        return None
+    # Fields for the legacy evidence contract are reconstructed only from
+    # each published RDF assertion's exact PDF source anchor.
+    candidates = [{**row,
+                   'source_block_ids':[row['source']['block']],
+                   'wordlist_page':int(row['source']['page']),
+                   'ai_draft_fields':(['meaning_vi'] if row.get('verification_status')=='AI_DRAFT_NOT_GOLD' else [])}
+                  for row in candidates]
     if requested:
         candidates = [row for row in candidates if str(row.get("word") or "").strip().casefold() == requested]
     pending_review = 0
@@ -47,11 +59,12 @@ def checked_glossary_answer(
         word = str(row.get("word") or "").strip()
         if not word or (requested and word.casefold() != requested):
             continue
-        # OCR-only IPA/meaning is never promoted into a factual answer.
-        if (row.get("source_status") != "pdf_image_checked"
-                or not row.get("meaning_vi")):
+        # Only render actual source-linked meaning; AI drafts are explicitly
+        # distinguished from checked text in every returned evidence record.
+        if not row.get("meaning_vi"):
+            # Keep the English headword in the answer; disclose the missing
+            # meaning rather than silently dropping a published RDF entry.
             pending_review += 1
-            continue
         provenance = row.get("source") or {}
         blocks = row.get("source_block_ids") or []
         page = row.get("wordlist_page")
@@ -63,8 +76,8 @@ def checked_glossary_answer(
         validated = {
             "citation": f"S{len(found)+1}",
             "source_type": "kb_canonical_source_block",
-            "verification_status": "kb_canonical_text_not_teacher_approved",
-            "evidence_role": "glossary_image_checked_not_teacher_approved",
+            "verification_status": row.get("verification_status") or "INCOMPLETE",
+            "evidence_role": row.get("lexical_origin") or "source_wordlist",
             "source_graph": graph,
             "source_sha256": source.source_sha256,
             "source_block_ids": blocks,
@@ -73,12 +86,15 @@ def checked_glossary_answer(
             "unit_number": unit, "unit_title": title,
             "pdf_page": page, "printed_page": None,
             "english": word,
-            "vietnamese": str(row["meaning_vi"]),
+            "vietnamese": str(row.get("meaning_vi") or "(chưa có nghĩa đã kiểm chứng)"),
+            "meaning_missing": not bool(row.get("meaning_vi")),
             "ipa": row.get("ipa"),
-            "lexical_verification": "pdf_image_checked",
-            "excerpt": (word + " — " + str(row["meaning_vi"])
+            "lexical_verification": row.get("lexical_origin") or "source_wordlist",
+            "lexical_complete": bool(row.get("lexical_complete")),
+            "ai_draft_fields": row.get("ai_draft_fields") or [],
+            "excerpt": (word + " — " + str(row.get("meaning_vi") or "(chưa có nghĩa đã kiểm chứng)")
                         + (" — " + str(row["ipa"]) if row.get("ipa") else "")),
-            "content": (word + " — " + str(row["meaning_vi"])
+            "content": (word + " — " + str(row.get("meaning_vi") or "(chưa có nghĩa đã kiểm chứng)")
                         + (" — " + str(row["ipa"]) if row.get("ipa") else "")),
         }
         found.append(validated)
@@ -96,7 +112,7 @@ def checked_glossary_answer(
         if item["ipa"]:
             line += f" — {item['ipa']}"
         else:
-            line += " — *(IPA chưa đối chiếu)*"
+            line += " *(phiên âm chưa có nguồn đáng tin cậy)*"
         line += f" *(Glossary PDF {item['pdf_page']})* [{item['citation']}]"
         lines.append(line)
     if intent == "unit_vocabulary":
@@ -110,8 +126,8 @@ def checked_glossary_answer(
                 "chưa sử dụng nghĩa hoặc IPA từ OCR chưa duyệt.*"
             )
     lines.append(
-        "*Nghĩa và các IPA hiển thị đã đối chiếu ảnh sách; "
-        "chưa thay thế việc nghiệm thu của giáo viên.*"
+        "*Nghĩa OCR có thể thiếu dấu; IPA chỉ hiển thị khi có nguồn "
+        "đối chiếu. Bản gợi ý AI không phải dữ liệu giáo viên phê duyệt.*"
     )
     missing_ipa = sum(not item.get("ipa") for item in found)
     warnings = ["glossary_image_checked_not_independent_teacher_approved"]

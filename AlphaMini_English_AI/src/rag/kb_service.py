@@ -56,10 +56,13 @@ class KBBackedRagService:
         self,
         *,
         reader: KBDataReader | None = None,
-        rag_root: Path = Path("data/rag/kb"),
+        rag_root: Path | None = None,
         embedder: Embedder | None = None,
     ) -> None:
         self.reader = reader or KBDataReader()
+        if rag_root is None:
+            from src.data_source import rag_root_for
+            rag_root = rag_root_for(self.reader.datasets_root)
         self.rag_root = Path(rag_root)
         self.embedder = embedder or HashBagEmbedder()
 

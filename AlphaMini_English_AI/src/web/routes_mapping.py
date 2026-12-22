@@ -4,9 +4,9 @@ GET /api/mapping/search?kind=<kind>&identifier=<id|pattern> -> {rows, count, kin
 
 Supported kinds:
     entity    -> search ?s matching identifier (regex) anywhere in subject URI
-    book      -> subject is rdf:type CurriculumSeries (or matching identifier)
+    book      -> subject is rdf:type Book (or matching identifier)
     chunk     -> subject is Chunk / block / page chunk
-    block     -> subject is TextBlock
+    block     -> subject is SourceBlock
     page      -> subject is Page
 
 All queries are LIMIT 200 to keep the UI responsive. Audit row logged
@@ -40,7 +40,7 @@ log = logging.getLogger("src.web.routes_mapping")
 @router.get("/api/mapping/content-search")
 def api_mapping_content_search(
     q: str = Query(..., min_length=2, max_length=180),
-    grade: int | None = Query(None, ge=1, le=5),
+    grade: int | None = Query(None, ge=1, le=12),
     volume: int | None = Query(None, ge=1, le=2),
     kind: str = Query("all", pattern="^(all|vocabulary|grammar|sentence_pattern|example_sentence|exercise|instruction|dialogue)$"),
     limit: int = Query(30, ge=1, le=60),
@@ -57,69 +57,26 @@ NS_EDU = "https://alphamini.edu.vn/ontology#"
 
 # class URIs (chỉ TBox có sẵn; khi pipeline ingest thật, sẽ có Book/Page/Block instances)
 KIND_CLASS = {
-    "book":  f"<{NS_EDU}CurriculumSeries>",
+    "book":  f"<{NS_EDU}Book>",
     "chunk": f"<{NS_EDU}Chunk>",
-    "block": f"<{NS_EDU}TextBlock>",
-    "page":  f"<{NS_EDU}Page>",
+    "block": f"<{NS_EDU}SourceBlock>",
+    "page":  f"<{NS_EDU}SourcePage>",
     "entity": None,  # wildcard
 }
 
 KIND_LABELS = {
-    "book": "Book / CurriculumSeries",
+    "book": "Book / Book",
     "chunk": "Chunk",
-    "block": "TextBlock",
-    "page": "Page",
+    "block": "SourceBlock",
+    "page": "SourcePage",
     "entity": "Entity (wildcard)",
 }
 
 
 def _build_sparql(kind: str, identifier: str) -> str:
-    """Build a SPARQL SELECT cho kind + identifier.
-
-    identifier có thể là:
-        - URI đầy đủ (http(s)://...)
-        - URI fragment (#xxx)
-        - local name (GS-G1, ...)
-        - pattern với * (GS-G3*) — chuyển sang regex
-    """
-    safe_id = identifier.replace("\\", "\\\\").replace('"', '\\"')
-
-    if kind == "entity":
-        # Wildcard: regex trên subject URI
-        if "*" in identifier:
-            pattern = "^" + safe_id.replace("*", ".*") + "$"
-            return (
-                'SELECT ?s ?p ?o WHERE {\n'
-                f'  ?s ?p ?o . FILTER(REGEX(STR(?s), "{pattern}"))\n'
-                '}\nLIMIT 200'
-            )
-        # Exact match by local name OR full URI
-        return (
-            'SELECT ?s ?p ?o WHERE {\n'
-            f'  {{ ?s ?p ?o . FILTER(?s = <{identifier}>) }}\n'
-            '  UNION\n'
-            f'  {{ ?s ?p ?o . FILTER(REGEX(STR(?s), "#{re.escape(safe_id)}$")) }}\n'
-            '}\nLIMIT 200'
-        )
-
-    cls = KIND_CLASS.get(kind)
-    if cls is None:
-        raise HTTPException(400, f"unknown kind: {kind}")
-
-    if "*" in identifier:
-        pattern = "^" + safe_id.replace("*", ".*") + "$"
-        return (
-            'SELECT ?s ?p ?o WHERE {\n'
-            f'  ?s a {cls} ; ?p ?o .\n'
-            f'  FILTER(REGEX(STR(?s), "{pattern}"))\n'
-            '}\nLIMIT 200'
-        )
-    return (
-        'SELECT ?s ?p ?o WHERE {\n'
-        f'  ?s a {cls} ; ?p ?o .\n'
-        f'  FILTER(REGEX(STR(?s), "#{re.escape(safe_id)}$") || ?s = <{identifier}>)\n'
-        '}\nLIMIT 200'
-    )
+    """Compile a restricted, validated read-only mapping query."""
+    from .mapping_query_safety_v1 import build_mapping_sparql
+    return build_mapping_sparql(kind, identifier)
 
 
 def _bindings_to_rows(bindings: list[dict]) -> list[dict[str, str]]:

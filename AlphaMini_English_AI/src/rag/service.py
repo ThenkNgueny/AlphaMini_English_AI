@@ -78,7 +78,7 @@ class RagService:
         """
         from .kb_service import KBBackedRagService
         return KBBackedRagService(
-            rag_root=self.rag_root / "kb", embedder=self.embedder,
+            rag_root=None if self.rag_root.resolve()==Path("data/rag").resolve() else self.rag_root / "kb", embedder=self.embedder,
         ).sync_from_kb(grade, volume, unit=unit, max_tokens=max_tokens)
 
     def query_from_kb(self, grade: int, volume: int, question: str, *,
@@ -86,7 +86,7 @@ class RagService:
         """Search the matching KB-bound RAG index, returning source IDs."""
         from .kb_service import KBBackedRagService
         return KBBackedRagService(
-            rag_root=self.rag_root / "kb", embedder=self.embedder,
+            rag_root=None if self.rag_root.resolve()==Path("data/rag").resolve() else self.rag_root / "kb", embedder=self.embedder,
         ).search(question, grade=grade, volume=volume, unit=unit, top_k=top_k)
 
     # ----- build -----

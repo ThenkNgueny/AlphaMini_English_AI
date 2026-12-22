@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111e36">
+  <meta name="description" content="Học tiếng Anh với AlphaMini.">
+  <title>$title · AlphaMini English AI</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/alphamini-robot-64.png?v=robot-20261205-2">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=robot-20261205-2">
+  <link rel="stylesheet" href="/static/css/app.css?v=$asset_v">
+  <link rel="stylesheet" href="/static/css/chat-v2.css?v=chat-motion-20261216-3">
+  <link rel="stylesheet" href="/static/css/qa-markdown.css?v=coursework-visual-20261201-2">
+  <link rel="stylesheet" href="/static/css/workbench-v4.css?v=chat-typography-20261129">
+  <link rel="stylesheet" href="/static/css/themes.css?v=$asset_v">
+  <script>
+    /* Set theme before first paint; script is intentionally tiny and offline. */
+    (function () {
+      var mode = "system";
+      try { mode = localStorage.getItem("alphamini.ui.theme") || "system"; } catch (_) {}
+      if (["system", "light", "dark"].indexOf(mode) < 0) mode = "system";
+      var dark = mode === "dark" || (mode === "system" &&
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.themePreference = mode;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    }());
+  </script>
+<link rel="stylesheet" href="/static/css/robot-native.css?v=compact-fast-20261202">
+  <link rel="stylesheet" href="/static/css/robot-chat-simple.css?v=studio-simplified-20261208&sim=robot-speech-preview-20261209">
+  <link rel="stylesheet" href="/static/css/student-experience.css?v=20261209-1">
+  <link rel="stylesheet" href="/static/css/robot-chat-focus.css?v=focus-room-20261209-2&motion=20261216-4&reading=calm&vocab=20261214-readable-grammar-2&families=4-groups&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&scope=20261214-full-unit&dark-contrast=20261214-v1&fullscreen-hamburger=20261214-v1">
+  <link rel="stylesheet" href="/static/css/chat-plain-answer.css?v=plain-response-20261212-1">
+  <link rel="stylesheet" href="/static/css/robot-study-shell.css?v=20261221">
+</head>
+<body class="alpha-app page-overview sidebar-collapsed" data-page="robot_chat">
+  <main class="container workbench-content robot-study-content" id="mainContent">
+    {{ content }}
+  </main>
+</body>
+</html>

@@ -19,19 +19,20 @@ router = APIRouter()
 def _page(page_template: str, *, nav_active: str, title: str, **ctx: object) -> HTMLResponse:
     """Render ``base.html`` với content = render(page_template, **ctx)."""
     content = templates.render(page_template, **ctx)
-    asset_v = "kb-rag-compact-toggles-20261120"
-    nav_map = {"home": "", "upload": "", "chat": "", "mapping": "", "status": ""}
+    asset_v = "cloud-ai-manager-20261209"
+    nav_map = dict.fromkeys(("home","upload","chat","mapping","status","llm","library","robot","robot_chat","robot_control","robot_listening","robot_system","review_quiz","review_game"), "")
     nav_map[nav_active] = "active"
     html = templates.render(
         "base.html",
         title=title,
-        page_layout="page-overview" if nav_active == "home" else "page-focus",
+        page_layout="page-overview" if nav_active in {"home","library","llm"} or nav_active.startswith("robot") or nav_active.startswith("review") else "page-focus",
         page_key=nav_active,
         nav_home=nav_map["home"],
         nav_upload=nav_map["upload"],
         nav_chat=nav_map["chat"],
         nav_mapping=nav_map["mapping"],
         nav_status=nav_map["status"],
+        **{f"nav_{key}": nav_map[key] for key in ("llm","library","robot","robot_chat","robot_control","robot_listening","robot_system","review_quiz","review_game")},
         app_version="0.11.0",
         asset_v=asset_v,
         content=content,
@@ -69,3 +70,50 @@ def page_mapping() -> HTMLResponse:
 @router.get("/status", response_class=HTMLResponse)
 def page_status() -> HTMLResponse:
     return _page("status.html", nav_active="status", title="Trạng thái")
+
+# All robot pages render native Core templates, never an external frame.
+_ROBOT_PAGES = {
+    "robot": ("Kết nối Robot", "robot_connect.html"),
+    "robot_chat": ("Chat với Robot", "robot_chat.html"),
+    "robot_control": ("Điều khiển Robot", "robot_control.html"),
+    "robot_listening": ("Luyện nghe", "robot_listening.html"),
+    "robot_system": ("Trạng thái Robot", "robot_system.html"),
+}
+def _robot_page(key: str) -> HTMLResponse:
+    title, template = _ROBOT_PAGES[key]
+    return _page(template, nav_active=key, title=title)
+@router.get("/robot", response_class=HTMLResponse)
+def robot_connect(): return _robot_page("robot")
+@router.get("/robot/chat", response_class=HTMLResponse)
+def robot_chat():
+    # Restore the existing workspace shell: it owns the original hamburger
+    # and expandable sidebar. Do not replace it with a separate robot shell.
+    return _page("robot_chat.html", nav_active="robot_chat",
+                 title="Học cùng AlphaMini")
+
+@router.get("/robot/control", response_class=HTMLResponse)
+def robot_control(): return _robot_page("robot_control")
+@router.get("/robot/listening", response_class=HTMLResponse)
+def robot_listening(): return _robot_page("robot_listening")
+@router.get("/robot/system", response_class=HTMLResponse)
+def robot_system(): return _robot_page("robot_system")
+
+@router.get("/library", response_class=HTMLResponse)
+def page_library():
+    return _page("library.html", nav_active="library", title="Thư viện tri thức")
+
+
+@router.get("/llm", response_class=HTMLResponse)
+def page_llm():
+    return _page("llm.html", nav_active="llm", title="Quản lý AI / LLM")
+
+
+@router.get("/review", response_class=HTMLResponse)
+@router.get("/review/quiz", response_class=HTMLResponse)
+def review_quiz_page():
+    return _page("review_quiz.html", nav_active="review_quiz", title="Ôn tập · Kiểm tra")
+
+
+@router.get("/review/game", response_class=HTMLResponse)
+def review_game_page():
+    return _page("review_game.html", nav_active="review_game", title="Ôn tập · Trò chơi")

@@ -64,6 +64,12 @@ def parse_cross_grade_request(question: str) -> CrossGradeRequest | None:
         )
         if found:
             return CrossGradeRequest("WORD_ACROSS_GRADES",found.group(1).strip())
+        # Exactly one quoted lexical form (word or short phrase), with an
+        # explicit grade + occurrence request. Keep boundaries for a word.
+        quoted = re.findall(r"""(?<!\w)['"“‘]([A-Za-z][A-Za-z-]{0,48}(?: [A-Za-z][A-Za-z-]{0,48}){0,6})['"”’](?!\w)""", question)
+        quoted=[value for value in quoted if len(value)<=75]
+        if len(quoted) == 1:
+            return CrossGradeRequest("WORD_ACROSS_GRADES", quoted[0])
     if re.search(r"(?:lien\s+ket|ket\s+noi|link)\s+(?:du\s+lieu\s+)?",folded) and (
         re.search(r"12\s+lop|toan\s+bo\s+lop|cac\s+lop|12\s+grades",folded)
     ):
@@ -79,6 +85,66 @@ def _grade(uri: str) -> int | None:
 def _rows(service, sparql: str) -> list[dict]:
     return service._bindings_to_rows(
         service.fuseki.query(sparql).get("results",{}).get("bindings",[]))
+
+
+def _reviewed_printed_forms(service, term):
+    """Allow only visually read OCR repairs pinned to exact physical source."""
+    import hashlib
+    from .unit_source_glossary_v2 import ROOT, _cached_verified_pdf
+    from src.rag.kb_adapter import KBDataReader
+    path=ROOT/"data/reviewed/cross_grade_visual_lexical_repairs_v1.json"
+    try:
+        doc=json.loads(path.read_text("utf8"))
+        if doc.get("schema")!="alphamini-cross-grade-visual-repairs-v1" or doc.get("human_gold") is not False:
+            return []
+        reader=KBDataReader()
+        rows=[]
+        for ref in doc["entries"]:
+            if ref.get("printed","").casefold()!=term:
+                continue
+            g,v,p=int(ref["grade"]),int(ref["volume"]),int(ref["page"])
+            book=reader.registered_source(g,v)
+            sha=book.source_sha256; graph="urn:alphamini:kb-v3:source:"+sha
+            if sha!=ref["sha256"] or graph not in service._graph_index().dataset_graphs:
+                continue
+            pdf=ROOT/"data/canonical"/("s-"+sha[:32])/"sources/original.pdf"
+            st=pdf.stat()
+            if _cached_verified_pdf(str(pdf),st.st_size,st.st_mtime_ns)!=sha:
+                continue
+            image=path.parent/f"{ref['block']}.jpg"
+            if not re.fullmatch(r"d[a-z0-9-]{10,100}",ref["block"]) or hashlib.sha256(image.read_bytes()).hexdigest()!=ref["image_sha256"]:
+                continue
+            actual=next((b for pg in reader._dataset(book)["pages"] if int(pg["page_number"])==p
+                         for b in pg["blocks"] if b.get("block_id")==ref["block"]),{})
+            if actual.get("normalized_text")!=ref["ocr_text"] or actual.get("content_type")!="vocabulary":
+                continue
+            proof_query=PREFIX+f"""SELECT DISTINCT ?label ?pdfPage WHERE {{
+ GRAPH <{graph}> {{
+  ?b a ex:SourceBlock ; ex:sourceBlockId {json.dumps(ref["block"])} ;
+      ex:labelEn ?label ; ex:partOfPage ?p .
+  ?p ex:pageNumber ?pdfPage .
+ }}
+}} LIMIT 2"""
+            readback=_rows(service,proof_query)
+            if len(readback)!=1 or (readback[0].get("label"),str(readback[0].get("pdfPage")))!=(ref["ocr_text"],str(p)):
+                continue
+            unit_matches=[]
+            for candidate in (reader.profiles_root/sha).glob("unit-*.json"):
+                profile=json.loads(candidate.read_text("utf8"))
+                pages=profile["pdf_pages"]
+                if (profile.get("source_graph")==graph and int(profile["grade"])==g
+                        and int(profile["volume"])==v and int(pages["start"])<=p<int(pages["exclusive_end"])):
+                    unit_matches.append(int(profile["unit"]))
+            # Preserve the original OCR for audit; do not imply a WordSense.
+            rows.append({"kind":"cross_grade_lexical_evidence","word":ref["ocr_text"],
+                         "printed_word":ref["printed"],"grade":str(g),"volume":str(v),
+                         "page":str(p),"block":ref["block"],"graph":graph,
+                         "label":ref["ocr_text"],"unit_title":"",
+                         "unit_number":unit_matches[0] if len(unit_matches)==1 else None,
+                         "source_status":"ORIGINAL_IMAGE_REPAIRED_OCR_NOT_HUMAN_GOLD"})
+        return rows
+    except (OSError,ValueError,TypeError,KeyError):
+        return []
 
 
 def answer_cross_grade(service, question: str, request: CrossGradeRequest) -> QAResult:
@@ -229,6 +295,9 @@ def answer_cross_grade(service, question: str, request: CrossGradeRequest) -> QA
                 "page":row["pageNum"],"book":row.get("book",""),
                 "block":row["bId"],"graph":row["g"],"label":row["label"],
             })
+        for corrected in _reviewed_printed_forms(service,term):
+            if not any((r["graph"],r["block"])==(corrected["graph"],corrected["block"]) for r in found):
+                found.append(corrected)
         grades=sorted({int(r["grade"]) for r in found})
         if not grades:
             return respond([],
@@ -244,8 +313,12 @@ def answer_cross_grade(service, question: str, request: CrossGradeRequest) -> QA
         for r in found[:25]:
             lines.append(
                 f"- Lớp {r['grade']}, "
-                + (f"Unit {r['unit_title']}, " if r['unit_title'] else "Wordlist/ngoài Unit, ")
-                + f"trang PDF {r['page']} (SourceBlock {r['block']}).")
+                + (f"Unit {r['unit_title']}, " if r['unit_title']
+                   else f"Unit {r['unit_number']}, " if r.get('unit_number')
+                   else "Unit chưa xác minh, ")
+                + f"trang PDF {r['page']} (SourceBlock {r['block']})."
+                + (f" Ảnh PDF in ‘{r['printed_word']}’; OCR ghi ‘{r['word']}’."
+                   if r.get("printed_word") else ""))
         return respond(found, "\n".join(lines),query)
 
     wanted=("SentencePattern" if request.kind ==

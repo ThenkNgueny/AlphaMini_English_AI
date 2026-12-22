@@ -493,7 +493,7 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
     The local model can translate or suggest IPA for locked source items only.
     It cannot create vocabulary, example sentences, Unit titles or evidence.
     """
-    from .unit_lexical_facets_v1 import unit_vocabulary_candidates
+    from .unit_lexical_facets_v1 import unit_vocabulary_candidates, unit_wordlist_terms
 
     title = str(profile.get("title") or "").strip()
     grade, volume, unit = (int(profile[k]) for k in ("grade", "volume", "unit"))
@@ -501,8 +501,12 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
     ctx = profile.get("main_context") or {}
     lines = [f"**Unit {unit} – {title}** (Lớp {grade}, tập {volume})"]
 
-    words = [item for item in unit_vocabulary_candidates(profile, maximum=12)
-             if _clean_teaching_word(item.get("word", ""))]
+    printed = unit_wordlist_terms(profile, maximum=100)
+    recovered = [item for item in printed if item.get("geometry_recovered")]
+    # Show all reconstructed printed rows, not an incidental sentence shortlist.
+    complete_table = bool(printed)
+    words = [item for item in (printed if complete_table else unit_vocabulary_candidates(profile, maximum=12))
+             if item.get("source_status") == "pdf_image_checked" or item.get("bookmap_page") is not None or _clean_teaching_word(item.get("word", ""))]
     # OCR fragments can be mislabelled VocabularyItem (e.g. two joined
     # words) even when absent from every complete source example and the
     # verified Wordlist. Do not teach isolated fragments as headwords.
@@ -515,10 +519,10 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
         return any(re.search(pattern, sentence, re.I) for sentence in source_examples)
     selected = [
         x for x in words if (
-            x.get("wordlist_page") is not None or not source_examples
+            x.get("wordlist_page") is not None or x.get("bookmap_page") is not None or not source_examples
             or supported_in_sentences(x["word"])
         )
-    ][:9]
+    ][:100 if complete_table else 9]
     examples = _unit_example_sentences(profile, vocabulary=[x["word"] for x in selected])
     from .unit_source_glossary_v2 import book_wordlist_meanings
     from .unit_topic_translator_v1 import WORDS as GENERAL_VI_LEXICON
@@ -533,9 +537,17 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
     # 170 Units share the same machine-proposal overlay, keyed to the original
     # SHA, exact unit fingerprint, source block and Wordlist row.
     machine_glosses = source_bound_machine_meanings(profile, selected, book_glosses)
-    # Local Ollama annotations remain available for offline enrichment/review,
-    # but the student renderer must not trigger a costly model just to discard
-    # unverified drafts. This avoids unnecessary RAM/KV-cache residency.
+    # Optional LLM translation used to be disconnected from this renderer:
+    # use_model was accepted but never invoked. The user-controlled Ollama
+    # switch now activates the existing, source-locked translator ONLY for
+    # actual selected Unit words and verbatim SourceBlock sentences. Never
+    # use its suggestions as printed textbook/teacher-Gold evidence.
+    language_ai = {"words": {}, "sentences": {}}
+    if use_model and (selected or examples):
+        from .unit_language_auto_v3 import unit_language_annotations
+        language_ai = unit_language_annotations(
+            profile, selected[:9], examples[:3], use_model=True
+        )
     topic_vi = str(ctx.get("topic_vi") or "").strip()
     if topic_vi:
         lines.append(f"**Chủ đề:** {topic_vi}.")
@@ -549,42 +561,20 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
         "nguồn văn bản", "nguồn hiện có", "chưa đủ", "chưa có",
         "chưa chứng minh", "không đủ căn cứ", "chưa thể kết luận",
     ))
-    selected_names = {item["word"].casefold() for item in selected}
-    if {"reduce", "reuse", "recycle"}.issubset(selected_names):
-        lines.append("**Trọng tâm bài học:** Sống xanh và bảo vệ môi trường qua "
-                     "3R: giảm sử dụng (Reduce), tái sử dụng (Reuse), tái chế (Recycle); "
-                     "tìm hiểu cách giảm rác thải và sử dụng đồ dùng thân thiện môi trường.")
-    elif summary and not noisy and summary.casefold() != title.casefold():
-        lines.append(f"**Trọng tâm bài học:** {summary}")
+    if summary and not noisy and summary.casefold() != title.casefold():
+        lines.append(f"**Trọng tâm bài học (nguồn ngữ cảnh):** {summary}")
     else:
-        # A list of disconnected Wordlist glosses is NOT a coherent Unit
-        # learning objective. For upper grades, use only syllabus headings
-        # printed in the KB source instead of composing misleading topics
-        # such as "nghĩa là, đồng tâm, vòng tròn...".
+        # Only the printed syllabus describes the current book. Never infer
+        # Unit topics from a hardcoded word cluster or a single example term.
         printed = profile.get("printed_learning_outline") or {}
         headings = [str(row.get("label_vi") or "").strip()
                     for row in printed.get("fields") or []
                     if row.get("evidence")
                     and row.get("source_type") == "printed_unit_syllabus_heading"
                     and str(row.get("label_vi") or "").strip()]
-        if grade >= 6 and ctx.get("confidence") == "source_heading_only" and headings:
-            distinct = list(dict.fromkeys(headings))
-            lines.append("**Các phần học theo sách:** " + ", ".join(distinct[:5]) + ".")
-        else:
-            themes = []
-            if any("environment" in str(ex.get("text") or "").casefold()
-                   for ex in profile.get("language_examples") or []
-                   if ex.get("evidence")):
-                themes.append("bảo vệ môi trường")
-            for term in selected:
-                gloss = (term.get("meaning_vi") or
-                         _LEXICAL_TOPIC_HINTS.get(term["word"].casefold()))
-                if gloss and gloss not in themes:
-                    themes.append(gloss)
-            if themes:
-                lines.append("**Trọng tâm bài học:** Tìm hiểu và thực hành các nội dung về "
-                             + ", ".join(themes[:5]) + ".")
-
+        if headings:
+            lines.append("**Các phần học theo sách:** "
+                         + ", ".join(dict.fromkeys(headings)) + ".")
     # Primary-grade communicative objectives can be explicitly grounded by
     # verified sentence patterns; upper-grade objectives remain unset unless
     # supported by a separate typed source check.
@@ -642,19 +632,20 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
                        or _LEXICAL_TOPIC_HINTS.get(key)
                        or reliable_book)
             meaning = choose_student_gloss(
-                reviewed=reviewed.get("meaning_vi"),
+                reviewed=(item.get("meaning_vi") if item.get("source_status") == "pdf_image_checked" else None) or reviewed.get("meaning_vi"),
                 visual=visual.get("meaning_vi"),
                 curated=curated,
                 machine_visual=machine.get("meaning_vi"),
                 model_source=((model_source_glosses.get(key) or {}).get("meaning_vi")
                               or (repaired_glosses.get(key) or {}).get("meaning_vi")
                               or (contextual_glosses.get(key) or {}).get("meaning_vi")
-                              or (selected_model_glosses.get(key) or {}).get("meaning_vi")),
+                              or (selected_model_glosses.get(key) or {}).get("meaning_vi")
+                              or (language_ai.get("words", {}).get(key) or {}).get("meaning_vi")),
                 dictionary=GENERAL_VI_LEXICON.get(key),
             )
             # A capitalised character name in an exercise is not a vocabulary
             # word and must never receive an invented dictionary definition.
-            if is_name_in_source(profile, word) and not (
+            if item.get("bookmap_page") is None and is_name_in_source(profile, word) and not (
                 reviewed or visual or book or item.get("meaning_vi")
             ):
                 continue
@@ -662,15 +653,29 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
             # Vietnamese meaning exists; do not print damaged OCR as a fact.
             if meaning:
                 learner_lexicon[key] = meaning
-            source_display=(selected_model_glosses.get(key) or {}).get("display_word") or word
-            phrase = f"**{source_display}**" + (f" — {meaning}" if meaning else "")
+            if item.get("source_status") == "pdf_image_checked" and item.get("meaning_vi"):
+                meaning = item["meaning_vi"]
+            source_display=word if item.get("source_status") == "pdf_image_checked" else ((selected_model_glosses.get(key) or {}).get("display_word") or word)
+            phrase = f"**{source_display}**"
             if item.get("ipa"):
                 phrase += f" — {item['ipa']}"
+            elif item.get("wordlist_page") is not None or item.get("bookmap_page") is not None:
+                phrase += " — IPA: chưa đối chiếu PDF"
+            if meaning:
+                phrase += f" — {meaning}"
+            elif item.get("wordlist_page") is not None or item.get("bookmap_page") is not None:
+                phrase += " — Nghĩa: chưa đối chiếu PDF"
+            if (meaning and meaning == (language_ai.get("words", {}).get(key) or {}).get("meaning_vi")
+                    and not (reviewed.get("meaning_vi") or visual.get("meaning_vi")
+                             or item.get("source_status") == "pdf_image_checked")):
+                phrase += " *(dịch gợi ý từ LLM, chưa nghiệm thu từ PDF)*"
             listed.append(phrase)
         if listed:
-            lines.append("**Từ vựng trong Unit:**\n" +
+            lines.append(("**Từ vựng trong Unit (Book map OCR):**\n" if any(x.get("bookmap_page") for x in selected) else "**Từ vựng trong Unit (Wordlist nhận diện được):**\n" if complete_table else "**Từ vựng tiêu biểu trong Unit:**\n") +
                          "\n".join("- " + phrase for phrase in listed))
 
+    if selected:
+        lines.append("Danh sách trên không phải toàn bộ từ xuất hiện trong bài đọc, hội thoại hoặc bài tập. Có thể hỏi riêng một từ có xuất hiện trong Unit này không.")
     if examples:
         from .unit_language_validation_v1 import (
             accepted_sentence_translation, checked_unit_translations,
@@ -684,9 +689,16 @@ def render_unit_profile_compact(profile: dict, *, use_model: bool = False) -> tu
             composed = compositional_sentence_translation(
                 sentence, learner_lexicon,
             )
+            from .unit_translation_roundtrip_v2 import verified_model_sentence_translation
+            model_translation = verified_model_sentence_translation(
+                sentence, language_ai.get("sentences", {}).get(sentence),
+                book_lexicon=book_glosses,
+            )
             text = f"- {sentence}"
             if verified or composed:
                 text += f"\n  - Dịch: {verified or composed}"
+            elif model_translation:
+                text += f"\n  - Dịch gợi ý từ LLM (chưa nghiệm thu): {model_translation}"
             sentences.append(text)
         lines.append("**Mẫu câu trong Unit:**\n" + "\n".join(sentences))
 

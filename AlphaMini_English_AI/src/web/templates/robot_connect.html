@@ -1,0 +1,32 @@
+<section class="native-robot" data-robot-page="connect">
+  <header class="rb-page-head"><div><span class="rb-eyebrow">AlphaMini Studio</span><h1>Kết nối Robot</h1><p class="robot-muted">Quản lý thiết bị Alpha Mini qua mạng LAN và Bluetooth.</p></div><a class="rb-link" href="/robot/chat">Chat với Robot →</a></header>
+  <div class="robot-auth"></div>
+  <div class="robot-content" hidden>
+    <div class="rb-summary" id="connectionSummary" aria-live="polite"></div>
+    <div class="rb-grid rb-connect-grid">
+      <section class="robot-panel"><header class="rb-panel-head"><span class="rb-symbol" aria-hidden="true">↔</span><div><h2>Thêm thiết bị</h2><p class="robot-muted">Nhập IP của robot cùng mạng Wi-Fi với máy tính.</p></div></header>
+        <form id="connectForm" class="rb-form"><label>Địa chỉ IPv4<input id="robotIp" required placeholder="192.168.x.x" autocomplete="off" inputmode="decimal"></label><label>Tên thiết bị<input id="robotName" value="Alpha Mini"></label><button type="submit">Kết nối robot</button></form>
+        <div class="rb-separator"></div>
+        <h2>1. Tìm robot qua BLE</h2><p class="robot-muted">Bật robot và chế độ thiết lập Wi-Fi, để robot gần máy tính.</p>
+        <button type="button" class="secondary" id="bleScan">Quét Bluetooth (BLE)</button>
+        <div id="bleDevices" class="rb-detail" aria-live="polite"></div>
+        <section id="wifiSetup" hidden>
+          <h2>2. Thiết lập Wi-Fi cho robot</h2>
+          <p id="bleSelected" class="robot-muted"></p>
+          <button type="button" class="secondary" id="robotWifiScan">Quét Wi-Fi từ robot</button>
+          <form id="robotWifiForm" class="rb-form" hidden>
+            <label>Mạng Wi-Fi<select id="robotWifiNetwork" required></select></label>
+            <label>Mật khẩu Wi-Fi<input id="robotWifiPassword" type="password" autocomplete="off" maxlength="128" placeholder="Để trống nếu mạng mở"></label>
+            <button type="submit">Thiết lập Wi-Fi</button>
+          </form>
+          <p id="wifiResult" class="rb-detail" aria-live="polite"></p>
+        </section>
+        <div class="rb-separator"></div><h2>3. Quét LAN và kết nối SDK</h2>
+        <p class="robot-muted">Máy tính và robot phải cùng mạng. Chọn robot được phát hiện hoặc nhập IP thủ công ở trên.</p>
+        <button type="button" class="secondary" id="discover">Quét LAN</button>
+        <div id="lanDevices" class="rb-list" aria-live="polite"></div>
+      </section>
+      <section class="robot-panel"><header class="rb-panel-head rb-between"><div><h2>Danh sách robot</h2><p class="robot-muted">Kết nối hoặc ngắt từng thiết bị.</p></div><button class="secondary" id="refreshRobots">Làm mới</button></header><div id="robotList" class="rb-list"></div></section>
+    </div>
+  </div><p class="robot-error" role="status" aria-live="polite"></p>
+</section><script src="/static/js/robot-native.js?v=robot-provision-20261216" defer></script>

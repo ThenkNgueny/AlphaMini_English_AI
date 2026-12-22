@@ -857,6 +857,21 @@ def append_chat_message(
         return int(cur.lastrowid)
 
 
+def append_chat_turn(session_id: str, question: str, answer: str, meta: dict[str, Any]) -> int:
+    """Record a completed clarification as a pair so a polling UI sees both or neither."""
+    now = _now_iso()
+    with connect() as con:
+        con.execute(
+            "INSERT OR IGNORE INTO chat_session (id, created_at, updated_at) VALUES (?, ?, ?)",
+            (session_id, now, now),
+        )
+        insert = "INSERT INTO chat_message (session_id, role, content, meta, created_at) VALUES (?, ?, ?, ?, ?)"
+        con.execute(insert, (session_id, "user", question, None, now))
+        cur = con.execute(insert, (session_id, "assistant", answer, json.dumps(meta, ensure_ascii=False), now))
+        con.execute("UPDATE chat_session SET updated_at = ? WHERE id = ?", (now, session_id))
+        return int(cur.lastrowid)
+
+
 def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]]:
     with connect() as con:
         rows = con.execute(
@@ -864,13 +879,13 @@ def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]
             SELECT id, role, content, meta, created_at
             FROM chat_message
             WHERE session_id = ?
-            ORDER BY id ASC
+            ORDER BY id DESC
             LIMIT ?
             """,
             (session_id, limit),
         ).fetchall()
         out = []
-        for r in rows:
+        for r in reversed(rows):
             out.append({
                 "id": r["id"],
                 "role": r["role"],
@@ -882,14 +897,14 @@ def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]
 
 
 def list_recent_chat_messages(
-    session_id: str, limit: int = 24,
+    session_id: str, limit: int = 96,
 ) -> list[dict[str, Any]]:
     """Read the latest complete turns for durable chat context reconstruction.
 
     ORDER BY id DESC makes this efficient even for sessions with hundreds
     of messages. Reverse the bounded result to chronological order.
     """
-    limit = max(1, min(int(limit), 64))
+    limit = max(1, min(int(limit), 128))
     with connect() as con:
         rows = con.execute(
             """

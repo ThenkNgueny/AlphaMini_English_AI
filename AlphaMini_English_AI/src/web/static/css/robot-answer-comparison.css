@@ -1,0 +1,139 @@
+/* AlphaMini Robot: universal response readability layer.
+   Scoped to assistant answer content only. No sidebar/composer/nav changes. */
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) .rb-answer-readable {
+  --ra-border: var(--rb-focus-line,#dce5f1);
+  --ra-text: var(--rb-focus-ink,#263852);
+  --ra-muted: var(--rb-focus-muted,#63718a);
+  color:var(--ra-text);
+  font-size:15px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable > :is(p,ul,ol,table,blockquote,pre) {
+  margin-block:10px 14px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable :is(h1,h2,h3,h4) {
+  clear:both;
+  margin:22px 0 11px;
+  padding:0 0 7px;
+  border-bottom:1px solid var(--ra-border);
+  line-height:1.45;
+  font-weight:720;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable :is(h1,h2,h3,h4):first-child { margin-top:0; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable p {
+  margin:7px 0 12px;
+  max-width:85ch;
+  line-height:1.7;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable :is(ul,ol).rb-answer-list {
+  padding-left:1.4em;
+  margin:10px 0 17px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-list > li {
+  margin:0 0 10px;
+  padding-left:4px;
+  line-height:1.67;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-list > li:last-child { margin-bottom:0; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable :is(ul,ol).rb-answer-detail-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:12px;
+  padding:0;
+  margin:12px 0 18px;
+  list-style:none;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:11px;
+  padding:15px 17px;
+  margin:0;
+  list-style:none;
+  border:1px solid var(--ra-border);
+  border-radius:12px;
+  background:var(--rb-focus-surface,#fff);
+  box-shadow:0 1px 5px rgba(15,35,65,.035);
+  line-height:1.5;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--ra-border);
+  padding:0 0 9px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-title {
+  font-size:17px!important;
+  font-weight:740!important;
+  color:var(--ra-text)!important;
+  line-height:1.35!important;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-badge {
+  border-radius:999px;
+  padding:4px 10px;
+  background:var(--rb-sub,#edf2f9);
+  font-size:12px;
+  font-weight:650;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-field {
+  display:grid;
+  gap:3px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-field-name {
+  font-weight:650;
+  font-size:12px;
+  color:var(--ra-muted);
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-field-value {
+  font-size:15px;
+  color:var(--ra-text);
+  overflow-wrap:anywhere;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-source {
+  font-size:12px;
+  color:var(--ra-muted);
+  padding-top:9px;
+  margin-top:auto;
+  border-top:1px solid var(--ra-border);
+  overflow-wrap:anywhere;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .qa-table-wrap {
+  overflow-x:auto;
+  max-width:100%;
+  margin:12px 0 17px;
+  border-radius:10px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .qa-md-table {
+  border-collapse:collapse;
+  min-width:400px;
+  width:100%;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .qa-md-table :is(th,td) {
+  border:1px solid var(--ra-border);
+  padding:10px 12px;
+  line-height:1.55;
+  vertical-align:top;
+  text-align:left;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .qa-md-table th {
+  background:var(--rb-sub,#edf2f9);
+  font-weight:700;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable :is(pre,blockquote) {
+  border-radius:9px;
+  padding:12px 14px;
+  overflow-x:auto;
+}
+@media(max-width:680px){
+  body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-card {
+    padding:12px 13px;
+  }
+}

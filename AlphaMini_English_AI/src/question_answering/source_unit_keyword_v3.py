@@ -30,7 +30,7 @@ _UNIT_COUNT = re.compile(r"(?<!\d)(\d{1,2})\s*(?:units?|bài\s+học)\b", re.I)
 _CONTAINS_WORD = re.compile(
     r"\b(?:(?:có|chứa)\s+từ|(?:contains?|containing|with)\s+"
     r"(?:the\s+)?word)\s+['\"“”‘’]?([A-Za-z][A-Za-z'’-]{0,39})"
-    r"['\"“”‘’]?(?![A-Za-z])", re.I,
+    r"['\"“”‘’]?(?!\w)", re.I,
 )
 # Queries asking WHERE a word occurs in Units are different from generic
 # lexical occurrence/page queries, even if "contains the word" is not used.
@@ -73,18 +73,35 @@ class UnitKeywordRequest:
     # Unbounded queries: "which Units?" differs from "give me 10 Units".
     all_units: bool = False
     grades: tuple[int, ...] = ()
+    unit_number: int | None = None
 
 
 def parse_unit_keyword_request(question: str) -> UnitKeywordRequest | None:
     """Interpret an explicit word-occurrence request as Units, not LIST_UNITS."""
     text = " ".join((question or "").split())
-    if (len(text) > 700 or not _UNIT.search(text)
-            or re.search(r"\bunit\s+\d+\b", text, re.I)):
+    text = re.sub(r"""['"“‘]\s*([A-Za-z][A-Za-z'-]{0,39})\s*['"”’]""", r'"\1"', text)
+    if len(text) > 700:
         return None
+    numbered = re.findall(r"\bunit\s*(\d{1,2})\b", text, re.I)
+    if len(set(numbered)) > 1:
+        return None
+    unit_number = int(numbered[0]) if numbered else None
     match = _CONTAINS_WORD.search(text) or _WORD_APPEARS_IN_UNITS.search(text)
     if match is None:
+        # Standalone quoted/bare headword + explicit occurrence predicate.
+        match = re.search(
+            r"^(?:từ\s+|word\s+)?['\"“”‘’]?([A-Za-z][A-Za-z'’-]{0,39})"
+            r"['\"“”‘’]?\s+(?:có\s+)?(?:xuất\s+hiện|có\s+ở|có\s+trong|nằm\s+trong)"
+            r"\s+(?:ở\s+đâu|trong\s+unit|ở\s+(?:các\s+|những\s+)?unit|unit)",
+            text, re.I)
+    if match is None:
         return None
-    count_match = _UNIT_COUNT.search(text)
+    if not _UNIT.search(text) and not re.search(r"xuất\s+hiện\s+ở\s+đâu", text, re.I):
+        return None
+    # Pronunciation/meaning combinations have their own facet handlers.
+    if re.search(r"\b(?:phát\s+âm|phiên\s+âm|nghĩa|ipa|pronunciation|meaning)\b", text, re.I):
+        return None
+    count_match = None if unit_number is not None else _UNIT_COUNT.search(text)
     count = int(count_match.group(1)) if count_match else 10
     entities = link_entities(text)
     if len(entities.volumes) > 1:
@@ -103,8 +120,8 @@ def parse_unit_keyword_request(question: str) -> UnitKeywordRequest | None:
     return UnitKeywordRequest(
         word=match.group(1), count=count, grade=grade,
         volume=entities.volumes[0] if entities.volumes else None,
-        all_units=count_match is None and bool(_WHICH_UNITS.search(text)),
-        grades=grades,
+        all_units=count_match is None,
+        grades=grades, unit_number=unit_number,
     )
 
 
@@ -432,6 +449,8 @@ LIMIT {_MAX_ROWS}"""
         if position < 0:
             continue  # TOC/book map before first Unit is not Unit evidence.
         start_page, section_kind, number, title = info["sections"][position]
+        if request.unit_number is not None and number != request.unit_number:
+            continue
         if section_kind != "unit":
             continue  # Review/Fun-time contents never inherit previous Unit.
         key = (graph, number)
@@ -456,12 +475,48 @@ LIMIT {_MAX_ROWS}"""
             "source_type": "verified_source_block",
             "source_kind": kind,
         }
+    # Cross-check the exact forward Wordlist relation, not LLM interpretation.
+    # A printed headword and an incidental occurrence are different facts.
+    from pathlib import Path
+    from .unit_lexical_facets_v1 import unit_wordlist_terms
+    for key, row in evidence.items():
+        graph, number = key
+        sha = graph.rsplit(":", 1)[-1]
+        profile_path = Path("data/working/unit_profiles_v1") / sha / f"unit-{number:02d}.json"
+        row["wordlist_membership"] = "unknown"
+        try:
+            profile = json.loads(profile_path.read_text(encoding="utf8"))
+            if (profile.get("source_graph"), int(profile["unit"]), int(profile["grade"]), int(profile["volume"])) != (
+                    graph, number, int(row["grade"]), int(row["volume"])):
+                continue
+            printed = unit_wordlist_terms(profile, maximum=10000)
+            entry = next((x for x in printed if x["word"].casefold() == request.word.casefold()), None)
+            if entry:
+                row["wordlist_membership"] = "listed"
+                row["wordlist_page"] = str(entry["wordlist_page"])
+                row["wordlist_block"] = entry["source"]["block"]
+            elif printed:
+                row["wordlist_membership"] = "not_found"
+        except (OSError, ValueError, TypeError, KeyError):
+            pass
+    def membership_note(row):
+        status = row.get("wordlist_membership")
+        if status == "listed":
+            return f" Có trong Wordlist của Unit (trang PDF {row['wordlist_page']})."
+        if status == "not_found":
+            return " Có trong nội dung bài; chưa tìm thấy trong Wordlist của Unit."
+        return " Chưa xác định được danh sách Wordlist của Unit."
     ordered_rows = sorted(
         evidence.values(), key=lambda row: (
             int(row["grade"]), int(row["volume"]),
             int(row["unit_number"]), int(row["page"]),
         ))
     rows = ordered_rows if request.all_units else ordered_rows[:request.count]
+    if request.unit_number is not None and not rows:
+        return build([], f"Chưa tìm thấy từ “{request.word}” trong nội dung Unit {request.unit_number}"
+                     + (f" lớp {request.grade}" if request.grade else "")
+                     + " từ dữ liệu đã xác minh. Không khẳng định từ không có trong sách.",
+                     sparql=query, graphs=[])
     if request.all_units:
         grade_count = len({book.grade for book in books.values()})
         lines = [
@@ -479,11 +534,11 @@ LIMIT {_MAX_ROWS}"""
                 snippet = snippet[:117].rstrip() + "…"
             lines.append(
                 f"- Tập {row['volume']}, **{row['unit']}** "
-                f"— trang PDF {row['page']}. Trích: “{snippet}”"
+                f"— trang PDF {row['page']}. Trích: “{snippet}”" + membership_note(row)
             )
         lines.append(
             "Chỉ tính văn bản nằm trong phạm vi Unit đã xác minh từ sách gốc; "
-            "Wordlist/mục lục nằm ngoài Unit không tự động được gán vào bài học. "
+             "Wordlist được kiểm tra riêng theo tiêu đề Unit; danh sách từ vựng không bao gồm mọi từ xuất hiện trong bài. "
             "Trùng mặt chữ không có nghĩa là mọi ngữ cảnh đều dùng cùng một nghĩa."
         )
     else:
@@ -500,7 +555,7 @@ LIMIT {_MAX_ROWS}"""
                 f"{row['unit']}** (trang PDF {row['page']}; "
                 f"Unit bắt đầu trang {row['unit_start_page']})."
             )
-            lines.append(f"   Trích đoạn nguồn: {snippet}")
+            lines.append(f"   Trích đoạn nguồn: {snippet}" + membership_note(row))
         if len(rows) < request.count:
             lines.append(
                 f"Chỉ có {len(rows)}/{request.count} Unit được xác minh trong phạm vi "

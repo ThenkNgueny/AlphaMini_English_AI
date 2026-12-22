@@ -229,8 +229,10 @@ def _resolve_dataset_graph(
         return None
     if dataset_hint:
         hinted = [g for g in candidates if dataset_hint in g]
-        if hinted:
-            candidates = hinted
+        if not hinted:
+            # Explicit scopes must never silently fall back to another book.
+            return None
+        candidates = hinted
     # The graph URI ends with the timestamp of the content change, so a
     # plain string sort is a chronological sort: the last one is the
     # most recent dataset.
@@ -251,7 +253,8 @@ def _resolve_dataset_graph(
                 return graph
         except Exception:
             continue
-    return candidates[-1] if candidates else None
+    # A graph whose size could not be verified is not a safe evidence source.
+    return None
 
 
 def _search_in_graph(graph: str, term: str) -> tuple[str, list[str]]:

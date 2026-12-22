@@ -70,15 +70,25 @@ _WEEKDAY_GLOSSES = {
 }
 
 
-_REQUIRED_CONCEPTS = (
-    (r"\bpick\s+up\b", ("nhat", "thu gom")),
-    (r"\btoo\s+much\b", ("qua nhieu",)),
-    (r"\brubbish\b", ("rac",)),
-    (r"\bbags?\b", ("tui",)),
-    (r"\bpaper\b", ("giay",)),
-    (r"\benvironment\b", ("moi truong",)),
-    (r"\bif\b", ("neu",)),
-)
+# Source-owned bilingual terms, not a per-sentence phrase whitelist.
+# Only independently checked/approved Wordlist entries may guard meaning.
+def protected_translation_terms(
+    english: str, book_lexicon: dict[str, dict] | None = None,
+) -> dict[str, str]:
+    sentence = str(english or "").casefold()
+    protected = {}
+    for word, row in (book_lexicon or {}).items():
+        if not isinstance(row, dict) or row.get("status") not in (
+            "pdf_image_checked", "INDEPENDENT_HUMAN_PDF_APPROVED",
+            "APPROVED_INDEPENDENT_PDF_CHECK",
+        ):
+            continue
+        meaning = str(row.get("meaning_vi") or "").strip()
+        term = str(word).casefold().strip()
+        if (term and meaning and len(term) <= 70
+                and re.search(r"(?<![a-z])" + re.escape(term) + r"(?![a-z])", sentence)):
+            protected[term] = meaning
+    return protected
 
 
 def accepted_sentence_translation(
@@ -114,8 +124,11 @@ def accepted_sentence_translation(
             continue
         if meaning not in folded:
             return None
-    for pattern, required in _REQUIRED_CONCEPTS:
-        if re.search(pattern, en) and not any(term in folded for term in required):
+    # Generic source-bound lexical consistency. Unreviewed OCR may not impose
+    # mandatory Vietnamese wording; other sentence candidates are checked by
+    # the independent blind reverse-translation gate at display time.
+    for term in protected_translation_terms(english, book_lexicon).values():
+        if fold_vi(term) not in folded:
             return None
     return value
 

@@ -25,9 +25,8 @@ is hard-coded** anywhere in the pipeline.
 Caching
 -------
 The TBox is parsed once per process; the result of every lookup is
-memoised.  The loader falls back to ``None`` ("the TBox does not
-constrain this property") when the ontology cannot be read, so the
-pipeline keeps its previous behaviour instead of crashing.
+memoised.  An unreadable or malformed expression returns an empty allowlist,
+so it cannot silently permit invalid relations.
 """
 from __future__ import annotations
 
@@ -36,7 +35,8 @@ __version__ = "1.2.0"
 import logging
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import RDFS
+from rdflib.namespace import RDFS, OWL
+from src.ontology.class_expressions import allowed_named_classes
 
 from src.ontology.loader import ONTOLOGY_NS, load_ontology
 
@@ -53,17 +53,19 @@ def _local(uri: object) -> str:
 
 
 def _classes_of(graph: Graph, prop: URIRef, predicate: URIRef) -> frozenset[str] | None:
-    classes = {_local(c) for c in graph.objects(prop, predicate)}
-    return frozenset(classes) if classes else None
+    # Only the existing 3.0.0 TBox uses the legacy named alternatives.
+    # Correct OWL semantics are mandatory for 3.1.0 and other documents.
+    versions = {str(v) for v in graph.objects(None, OWL.versionInfo)}
+    classes = allowed_named_classes(graph, prop, predicate, legacy_named_alternatives=versions == {"3.0.0"})
+    return None if classes is None else frozenset(_local(c) for c in classes)
 
 
 def property_domains(prop_name: str) -> frozenset[str] | None:
     """The classes that may *carry* ``prop_name`` (``rdfs:domain``).
 
     ``None`` means the TBox does not constrain the property — the
-    caller may then use it anywhere.  An empty frozenset means the TBox
-    declares the property without a domain, which is treated as "not
-    constrained" as well.
+    caller may then use it anywhere. An empty frozenset means no
+    asserted named class can satisfy the expression; fail closed.
     """
     if prop_name in _DOMAIN_CACHE:
         return _DOMAIN_CACHE[prop_name]
@@ -74,7 +76,7 @@ def property_domains(prop_name: str) -> frozenset[str] | None:
         )
     except Exception as exc:  # pragma: no cover - defensive
         log.warning("cannot read the domain of %s: %s", prop_name, exc)
-        result = None
+        result = frozenset()
     _DOMAIN_CACHE[prop_name] = result
     return result
 
@@ -94,7 +96,7 @@ def property_ranges(prop_name: str) -> frozenset[str] | None:
         )
     except Exception as exc:  # pragma: no cover - defensive
         log.warning("cannot read the range of %s: %s", prop_name, exc)
-        result = None
+        result = frozenset()
     _RANGE_CACHE[prop_name] = result
     return result
 
@@ -106,7 +108,7 @@ def may_point_at(prop_name: str, target_class: str) -> bool:
     property with a range may only point at one of the declared classes.
     """
     ranges = property_ranges(prop_name)
-    if not ranges:
+    if ranges is None:
         return True
     return _local(target_class) in ranges
 
@@ -114,7 +116,7 @@ def may_point_at(prop_name: str, target_class: str) -> bool:
 def may_carry(prop_name: str, subject_class: str) -> bool:
     """True when an instance of ``subject_class`` may carry ``prop_name``."""
     domains = property_domains(prop_name)
-    if not domains:
+    if domains is None:
         return True
     return _local(subject_class) in domains
 

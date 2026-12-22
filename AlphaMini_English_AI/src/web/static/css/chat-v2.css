@@ -455,3 +455,42 @@ body:has(.ai-chat-shell) .footer { display: none; }
 @media(prefers-reduced-motion:reduce){
  .ai-toggle-chip,.ai-toggle-track,.ai-toggle-track::after {transition:none}
 }
+
+/* Grade scope shares the composer toolbar, wraps on narrow screens. */
+.workbench-content .ai-chat-composer .ai-composer-preferences {flex-wrap:wrap;}
+.workbench-content .ai-composer-preferences > .ai-grade-scope {display:inline-flex;margin:0;flex:0 0 auto;}
+.ai-grade-scope select {max-width:145px;min-height:32px;padding:4px 8px;border:1px solid #c3d7fa;border-radius:999px;background:#eef4ff;color:#2253b0;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+[data-theme="dark"] .ai-grade-scope select {background:#243c64;color:#e0ecff;border-color:#466fae;}
+
+
+/* Evidence is a list of bounded source excerpts, not a 50-row empty grid. */
+.ai-trace .ai-evidence-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.ai-trace .ai-evidence-list li {
+  padding: 10px 12px; border: 1px solid #e7edf7; border-radius: 9px;
+  background: #f8faff; min-width: 0; overflow-wrap: anywhere;
+}
+.ai-trace .ai-evidence-origin { font-size: .76rem; font-weight: 700; color: #345781; margin-bottom: 4px; }
+.ai-trace .ai-evidence-list p { font-size: .82rem; line-height: 1.5; white-space: pre-wrap; }
+.ai-trace .ai-evidence-list code { display: block; margin-top: 5px; color: #7b8394; font-size: .68rem; word-break: break-all; }
+.ai-trace .ai-evidence-more { margin-top: 9px; color: #7b8394; font-size: .77rem; }
+
+/* Dot-like gentle message entrance; preserve raw user text and line breaks. */
+.ai-chat-thread .msg.ai-chat-enter { animation: alpha-chat-enter .32s cubic-bezier(.2,.7,.2,1) both; }
+.ai-chat-thread .msg-user .msg-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+@keyframes alpha-chat-enter { from { opacity:0; transform:translateY(9px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .ai-chat-thread .msg.ai-chat-enter { animation:none; } }
+
+/* Shared calm, accessible conversational motion. */
+.ai-chat-thread .ai-chat-pending .msg-content { animation: alpha-chat-wait .35s ease-out both; }
+.ai-chat-thread .ai-chat-pending .msg-body { font-style: normal; }
+.ai-chat-thread .ai-typing i { width:7px; height:7px; background:currentColor; color:#7694cd; animation:alpha-chat-dots 1.15s ease-in-out infinite; }
+.ai-chat-thread .ai-typing i:nth-child(2){animation-delay:.14s}
+.ai-chat-thread .ai-typing i:nth-child(3){animation-delay:.28s}
+@keyframes alpha-chat-wait { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+@keyframes alpha-chat-dots { 0%,65%,100% {opacity:.3;transform:translateY(0)} 32% {opacity:1;transform:translateY(-4px)} }
+@media(prefers-reduced-motion:reduce) { .ai-chat-thread .ai-chat-pending .msg-content,.ai-chat-thread .ai-typing i {animation:none!important;} }
+
+/* Soft received-message reveal, no bouncing/scaling or sudden upward flight. */
+.ai-chat-thread .msg.ai-chat-enter {animation:alpha-soft-arrival .55s cubic-bezier(.16,1,.3,1) both;}
+@keyframes alpha-soft-arrival {0%{opacity:0;transform:translateY(4px)} 55%{opacity:.9} 100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ai-chat-thread .msg.ai-chat-enter{animation:none!important}}

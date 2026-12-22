@@ -369,6 +369,52 @@ def build_collections(
         "collections": [collections[g] for g in sorted(collections)],
     }
 
+
+# Runtime-only catalogue cache. Strict ingestion/audit callers continue using
+# build_collections() directly. Revalidate on any ordinary file/registry change
+# or after a short maximum lifetime, and never cache failed validations.
+from threading import RLock
+from time import monotonic
+from copy import deepcopy
+
+_runtime_catalogue_lock = RLock()
+_runtime_catalogue_state = None
+
+
+def _runtime_catalogue_fingerprint():
+    src = Path(os.getenv("ALPHAMINI_SOURCE_PDF_ROOT", "TaiLieu")).resolve()
+    root = Path("data/datasets").resolve()
+    registry = _registry_path(root)
+    official = root.parent / "collections" / "official_sources.json"
+    paths = {registry, official, *root.glob("ds-*/dataset.json"), *src.glob("*.pdf")}
+    if registry.is_file():
+        payload = json.loads(registry.read_text("utf8"))
+        for item in payload.get("sources", []):
+            paths.add(Path(item["source_path"]).resolve())
+    def version(p):
+        try:
+            st = p.stat()
+            return (str(p), st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        except FileNotFoundError:
+            return (str(p), None, None, None)
+    return (str(src), str(root), tuple(version(p) for p in sorted(paths,key=str)))
+
+
+def runtime_collections() -> dict:
+    """Share validated metadata across live QA/RAG, never mutable QA state."""
+    global _runtime_catalogue_state
+    with _runtime_catalogue_lock:
+        fingerprint = _runtime_catalogue_fingerprint()
+        previous = _runtime_catalogue_state
+        if previous and previous[0] == fingerprint and monotonic()-previous[1]<60:
+            return deepcopy(previous[2])
+        catalogue = build_collections()
+        if _runtime_catalogue_fingerprint() != fingerprint:
+            raise RuntimeError("Source inventory changed during validation; retry")
+        _runtime_catalogue_state = (fingerprint, monotonic(), catalogue)
+        return deepcopy(catalogue)
+
+
 def write_collections(catalogue: dict, output_root: str | Path = "data/collections") -> list[Path]:
     """Write only logical manifests; never move/copy/rewrite physical Datasets."""
     root = Path(output_root)

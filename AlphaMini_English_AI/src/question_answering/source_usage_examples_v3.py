@@ -60,6 +60,7 @@ def answer_word_usage(
     service: QAService, question: str, *, term: str,
     intent: IntentDecision, entities: EntityLinkingResult,
     ignore_context: bool = False,
+    count_explicit: bool = True,
 ) -> QAResult:
     """Query source sentences, not made-up text or a generic vocabulary list."""
     if not re.fullmatch(r"[a-z][a-z -]{0,39}", term):
@@ -164,13 +165,14 @@ def answer_word_usage(
         for sentence in verified_sentence_spans(original, target):
             if sentence_term_usage_score(sentence, term) is None:
                 continue
-            key = sentence.casefold()
+            key = " ".join(sentence.casefold().replace("’", "'").replace("‘", "'").split())
             if key in seen:
                 continue
             seen.add(key)
             book = books[graph]
             chosen.append({
-                "kind": "usage_example", "label": original,
+                "kind": "usage_example", "word": term, "label": original,
+                "sentence_origin": "source_pdf", "source_type": "verified_source_block",
                 "display_label": sentence, "block": block,
                 "page": str(page_num),
                 "grade": str(book.grade), "volume": str(book.volume),
@@ -182,6 +184,53 @@ def answer_word_usage(
                 break
         if len(chosen) == count:
             break
+    # Physical PDF line geometry recovery (source-only, no sentence invention).
+    # The RDF route remains first. Only the missing portion is filled by
+    # verifying adjacent OCR blocks from the same registered source page.
+    if len(chosen)<count:
+        from .source_sentence_recovery_v2 import recover_registered_sentences
+
+        remaining = count-len(chosen)
+        recovered = recover_registered_sentences(
+            reader=__import__(
+                "src.rag.kb_adapter", fromlist=["KBDataReader"]
+            ).KBDataReader(),
+            word=term, graphs=selected,
+            grade=entities.grades[0] if len(entities.grades)==1 else None,
+            volume=entities.volumes[0] if len(entities.volumes)==1 else None,
+            units=entities.units or None,
+            pages=entities.pages or None,
+            max_sentences=min(20,count),
+        )
+        for sentence in recovered:
+            graph=SOURCE_GRAPH_PREFIX+sentence.source_sha256
+            if graph not in books:
+                continue
+            if (page_ranges is not None and not any(
+                    g==graph and start<=sentence.page<stop
+                    for g,start,stop in page_ranges)):
+                continue
+            key=" ".join(sentence.text.casefold().replace("’","'").split())
+            if key in seen:
+                continue
+            seen.add(key)
+            book=books[graph]
+            chosen.append({
+                "kind":"usage_example","word":term,
+                "label":sentence.originals[0],
+                "sentence_origin":"source_pdf",
+                "source_type":"verified_source_block",
+                "display_label":sentence.text,
+                "block":sentence.block_ids[0],
+                "source_block_ids":list(sentence.block_ids),
+                "source_block_originals":list(sentence.originals),
+                "sentence_recovery_method":sentence.method,
+                "page":str(sentence.page),
+                "grade":str(book.grade),"volume":str(book.volume),
+                "pdf":"","graph":graph,"translation_vi":"",
+                "source_fragment_of_block":True,
+            })
+            if len(chosen)>=count:break
     if not chosen:
         return QAResult(question=question, intent=intent, entities=entities,
             planned=None, sparql_query=query, rows=[], graphs=selected,
@@ -193,12 +242,14 @@ def answer_word_usage(
     lines = [f"{len(chosen)} câu tiếng Anh dùng từ “{term}” "
              "trong Global Success (có nguồn PDF):"]
     for i, row in enumerate(chosen, 1):
-        lines.append(f"{i}. {row['display_label']}")
+        lines.append(f"{i}. **{row['display_label']}**")
         lines.append(f"   Nguồn: Lớp {row['grade']}, tập {row['volume']}, "
                      f"trang PDF {row['page']}.")
-    if len(chosen) < count:
+    if count_explicit and len(chosen) < count:
         lines.append(f"Chỉ tìm được {len(chosen)}/{count} câu hoàn chỉnh có nguồn, "
                      "không tự tạo câu để lấp chỗ trống.")
+    elif not count_explicit and len(chosen) == count:
+        lines.append(f"Hiển thị tối đa {count} câu có nguồn mỗi lượt.")
     return QAResult(question=question, intent=intent, entities=entities,
         planned=None, sparql_query=query, rows=chosen,
         answer_text="\n".join(lines), error=None, raw_bindings=bindings,

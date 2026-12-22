@@ -1,0 +1,108 @@
+/* Native AlphaMini Review — scoped. No CDN/fonts/framework dependencies. */
+.review-app{
+  --rv-text:#172645;--rv-muted:#69788c;--rv-card:#fff;--rv-bg:#f5f7ff;
+  --rv-border:#dce4f4;--rv-primary:#315fd5;--rv-choice:#f6f8fe;
+  --rv-success:#107d52;--rv-success-bg:#e8f8f0;--rv-error:#b93347;--rv-error-bg:#fff0f2;
+  display:grid;gap:18px;max-width:1100px;margin:0 auto;
+  color:var(--rv-text);padding-bottom:28px
+}
+html[data-theme="dark"] .review-app{
+  --rv-text:#eef2ff;--rv-muted:#adc1d5;--rv-card:#1a2742;--rv-bg:#141f35;
+  --rv-border:#364c69;--rv-primary:#99b4ff;--rv-choice:#233453;
+  --rv-success:#b0f1d2;--rv-success-bg:#1a4137;--rv-error:#ffc2cb;--rv-error-bg:#482d38
+}
+.review-app *, .review-app *::before,.review-app *::after{box-sizing:border-box}
+.review-app [hidden]{display:none!important}
+.review-app h1,.review-app h2,.review-app h3,.review-app p{margin:0;color:inherit}
+.review-app h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em}
+.review-app h2{font-size:21px;letter-spacing:-.02em}
+.review-app h3{font-size:17px}
+.review-app p{line-height:1.6;color:var(--rv-muted)}
+.review-eyebrow{display:block;font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--rv-primary);margin-bottom:7px}
+.review-header{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.review-header p{margin-top:6px}
+.review-game-link{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:11px 14px;
+  background:var(--rv-card);border:1px solid var(--rv-border);border-radius:12px;
+  color:var(--rv-primary);font-size:13px;font-weight:700;text-decoration:none}
+.review-game-link span{padding:3px 6px;border-radius:7px;background:var(--rv-bg);font-size:10px;color:var(--rv-muted)}
+.review-panel{background:var(--rv-card);border:1px solid var(--rv-border);border-radius:20px;padding:clamp(17px,3vw,28px);box-shadow:0 10px 28px #223b7310;min-width:0}
+.review-panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.review-panel-title p{font-size:13px;margin-top:4px}
+.review-pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 11px;
+  background:var(--rv-bg);color:var(--rv-primary);font-size:12px;font-weight:700}
+.review-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.review-form label{display:grid;gap:6px;font-weight:650;font-size:12px;min-width:0}
+.review-app select{width:100%;min-height:44px;padding:9px;border:1px solid var(--rv-border);border-radius:10px;
+  background:var(--rv-bg);color:var(--rv-text);font-size:14px;font:inherit}
+.review-app button{min-height:43px;padding:10px 18px;border-radius:10px;border:1px solid var(--rv-primary);
+  background:var(--rv-primary);color:#fff;cursor:pointer;font:inherit;font-weight:750;font-size:13px}
+html[data-theme="dark"] .review-app button:not(.review-secondary){color:#13213b}
+.review-app button:disabled{opacity:.5;cursor:not-allowed}
+.review-app button:focus-visible,.review-app select:focus-visible,.review-game-link:focus-visible{
+  outline:3px solid #88a7f9;outline-offset:3px}
+.review-app .review-secondary{background:transparent;color:var(--rv-muted);border-color:var(--rv-border)}
+.review-app .review-form-action{display:flex;align-items:end;grid-column:span 3}
+.review-form-action button{width:100%;display:flex;align-items:center;justify-content:space-between}
+.review-note,.review-source-note{font-size:12px;margin-top:15px!important}
+.review-source-note{border-top:1px solid var(--rv-border);padding-top:12px}
+.review-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+ font-size:13px;font-weight:700}
+.review-clock{padding:6px 12px;background:var(--rv-bg);border-radius:10px;font-size:18px;
+ min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.review-clock[data-urgent="true"]{color:var(--rv-error);background:var(--rv-error-bg)}
+.review-progress{height:8px;border-radius:999px;overflow:hidden;background:var(--rv-bg);margin-top:10px}
+.review-progress>div{width:0%;height:100%;background:var(--rv-primary);transition:width .2s}
+.review-question{text-align:center;background:var(--rv-bg);border-radius:14px;
+ padding:clamp(20px,4vw,34px) 14px;margin:23px 0 16px}
+.review-question h2{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.review-question p{margin-top:5px;font-size:13px}
+.review-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review-app .review-choice{display:flex;align-items:center;gap:11px;justify-content:flex-start;
+ background:var(--rv-choice);border:1px solid var(--rv-border);color:var(--rv-text);
+ min-height:80px;text-align:left;padding:15px;font-size:15px;line-height:1.45;
+ font-weight:700;white-space:normal;overflow-wrap:anywhere;transition:transform .15s,border-color .15s}
+.review-choice:hover:not(:disabled){transform:translateY(-2px);border-color:var(--rv-primary)}
+.review-choice span{display:grid;place-items:center;flex:none;width:30px;height:30px;
+ border-radius:8px;background:var(--rv-card);font-weight:900}
+.review-app .review-choice.correct{background:var(--rv-success-bg);border-color:var(--rv-success);color:var(--rv-success)}
+.review-app .review-choice.wrong{background:var(--rv-error-bg);border-color:var(--rv-error);color:var(--rv-error)}
+.review-feedback{margin-top:14px;padding:13px;border:1px solid var(--rv-border);
+ background:var(--rv-bg);border-radius:12px;font-size:14px;font-weight:650}
+.review-feedback[data-correct="true"]{background:var(--rv-success-bg);color:var(--rv-success)}
+.review-feedback[data-correct="false"]{background:var(--rv-error-bg);color:var(--rv-error)}
+.review-play-footer{margin-top:15px;display:flex;gap:10px;justify-content:space-between}
+.review-result{text-align:center}
+.review-result h2{font-size:29px}
+.review-result h3{text-align:left;margin-top:23px}
+.review-result-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.review-result-numbers>div{padding:17px 8px;display:grid;gap:3px;border-radius:13px;background:var(--rv-bg)}
+.review-result-numbers strong{font-size:clamp(20px,3vw,29px);font-variant-numeric:tabular-nums}
+.review-result-numbers span{font-size:12px;color:var(--rv-muted)}
+.review-review-list{display:grid;gap:8px;margin-top:12px}
+.review-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;
+ padding:11px 13px;border-radius:10px;border:1px solid var(--rv-border);text-align:left}
+.review-review-row strong{overflow-wrap:anywhere}
+.review-review-row small{display:block;color:var(--rv-muted);margin-top:2px;overflow-wrap:anywhere}
+.review-review-row .review-bullet{font-weight:800;font-size:12px;color:var(--rv-success)}
+.review-review-row .review-bullet.wrong{color:var(--rv-error)}
+.review-actions{display:flex;justify-content:center;margin-top:20px}
+.review-history .review-panel-title{margin-bottom:3px}
+.review-error{padding:13px!important;background:var(--rv-error-bg);color:var(--rv-error)!important;
+ border-radius:11px;border:1px solid var(--rv-error);font-size:13px}
+.review-coming-soon{padding:30px 0}
+.review-coming-soon .review-panel{display:grid;gap:15px;margin-top:20px}
+@media(max-width:760px){.review-form{grid-template-columns:repeat(2,minmax(0,1fr))}.review-app .review-form-action{grid-column:span 2}}
+@media(max-width:560px){.review-options{grid-template-columns:1fr}.review-app .review-choice{min-height:55px}.review-panel{border-radius:14px}.review-header{gap:10px}}
+@media(max-width:400px){.review-form{grid-template-columns:1fr}.review-app .review-form-action{grid-column:span 1}.review-result-numbers{gap:5px}}
+@media(prefers-reduced-motion:reduce){.review-app *{transition:none!important}}
+
+
+/* Source-catalogue controls, scoped to Review. */
+.review-app .review-source-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:12px}
+.review-app .review-source-tools .review-note{flex:1;min-width:230px;margin-top:0!important}
+.review-app .review-source-tools button{min-height:34px;padding:7px 12px;flex:none}
+.review-app #reviewSubject:disabled,.review-app #reviewGrade:disabled,.review-app #reviewVolume:disabled{opacity:.6;cursor:not-allowed}
+
+
+.review-app .review-question .review-source-page{font-size:11px;margin-top:8px;color:var(--rv-muted)}
+.review-app .review-question h2{font-size:clamp(22px,4.4vw,44px);line-height:1.4;letter-spacing:-.02em}

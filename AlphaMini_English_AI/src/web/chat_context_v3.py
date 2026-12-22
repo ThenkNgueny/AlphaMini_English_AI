@@ -142,9 +142,15 @@ def _validated_sentence_context(value: object) -> list[dict[str, str]]:
                 or not isinstance(line, str) or not 2 <= len(line) <= 600
                 or item.get("sentence_origin") != "source_pdf"):
             continue
-        numeric = (("page", 1, 9999), ("grade", 1, 6), ("volume", 1, 2))
-        if any(not str(item.get(k, "")).isdigit() or
+        from src.ingestion.grade_collections import ALL_VOLUMES
+        # Use the actual configured curriculum, not the original grade 1-6
+        # pilot. Reject malformed numbers and non-existent textbook volumes.
+        numeric = (("page", 1, 9999), ("grade", 1, max(ALL_VOLUMES)),
+                   ("volume", 1, max(v for vs in ALL_VOLUMES.values() for v in vs)))
+        if any(not re.fullmatch(r"[0-9]+", str(item.get(k, ""))) or
                not lo <= int(item[k]) <= hi for k, lo, hi in numeric):
+            continue
+        if int(item["volume"]) not in ALL_VOLUMES.get(int(item["grade"]), ()):
             continue
         row = {k: str(item.get(k, ""))[:800] for k in (
             "word", "label", "display_label", "graph", "block", "page",
@@ -307,7 +313,7 @@ def _from_metadata(meta: dict[str, Any]) -> ConversationContext | None:
         sentence_include_translation=False,  # Ignore stale preferences.
         sentence_last_mode=(
             state["sentence_last_mode"] if state.get("sentence_last_mode")
-            in ("corpus", "combined", "previous") else None),
+            in ("corpus", "combined", "previous", "named") else None),
         sentence_last_rows=_validated_sentence_context(state.get("sentence_last_rows")),
         lexical_seen=[w for w in state.get("lexical_seen", [])[-240:]
                       if isinstance(w,str) and _WORD_RE.fullmatch(w)]
@@ -401,6 +407,33 @@ def _recover_legacy_unit_sample(
     context.unit_sample_grades = list(request.grades)
     context.unit_sample_declared_groups = request.declared_groups
     return True
+
+
+def scoped_chat_history(
+    messages: list[dict[str, Any]], *, dataset: str, graph: str | None,
+    source_mode: str, default_dataset: str, grade_scope: int | None = None,
+    unit_scope: int | None = None,
+) -> list[dict[str, Any]]:
+    """Return only the contiguous history after the last source boundary.
+
+    Every recovery path must see the same scoped history, including fallback
+    evidence and legacy state. Never look past an incompatible assistant turn
+    to resurrect stale evidence from an earlier selection.
+    """
+    for index in range(len(messages) - 1, -1, -1):
+        message = messages[index]
+        if message.get("role") != "assistant":
+            continue
+        meta = message.get("meta")
+        if not isinstance(meta, dict) or (
+            (meta.get("dataset") or default_dataset) != dataset
+            or (meta.get("graph") or None) != graph
+            or (meta.get("source_mode") or "legacy") != source_mode
+            or meta.get("grade_scope") != grade_scope
+            or meta.get("unit_scope") != unit_scope
+        ):
+            return messages[index + 1:]
+    return messages
 
 
 def restore_chat_context(messages: list[dict[str, Any]]) -> ConversationContext:

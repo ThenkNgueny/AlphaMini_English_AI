@@ -1,0 +1,67 @@
+/* Reading-first room. Hardware and speech settings never consume chat height. */
+body[data-page="robot_chat"] .robot-chat-native .rb-chat-identity #state {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-head-actions { gap:8px; }
+body[data-page="robot_chat"] .robot-chat-native .rb-head-actions #stop[hidden] { display:none !important; }
+body[data-page="robot_chat"] .robot-chat-native .rb-head-actions .rb-session {
+  display:inline-block; border:1px solid var(--rb-reading-line); border-radius:99px; padding:3px 8px;
+  white-space:nowrap; max-width:34vw; overflow:hidden; text-overflow:ellipsis;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages { gap:16px; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) {
+  background:transparent; border-color:transparent; box-shadow:none;
+  padding:7px 0; min-width:0;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) .rb-msg-actions { margin-top:5px; }
+body[data-page="robot_chat"] .robot-chat-native .compose #amTurnStatus {
+  max-width:var(--rb-reading-rail); margin:0 auto; padding:1px 1px 3px;
+  border:0; background:transparent; font-size:12px;
+}
+body[data-page="robot_chat"] .robot-chat-native .compose #amTurnStatus[data-state="error"] {
+  padding:6px 9px; border:1px solid rgba(220,74,96,.65); background:rgba(218,65,85,.14);
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools {
+  padding:10px 0; min-width:0; border-bottom:1px solid var(--rb-focus-line);
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools>summary {
+  cursor:pointer; font-weight:650; font-size:13px; padding:5px 0;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-command-bar {
+  display:grid; padding:9px 0; gap:8px; border:0; background:transparent;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-device-strip,
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-device-select {
+  display:grid; gap:5px; width:100%; min-width:0; max-width:none;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-device-strip .rb-chip {
+  display:inline-flex; justify-self:start; white-space:normal;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-device-actions {
+  flex-wrap:wrap; margin:0;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-voice-expanded {
+  position:static; width:100%; max-height:none; box-shadow:none; padding:8px; margin-top:8px;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-voice-actions { flex-wrap:wrap; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-simulator[hidden] { display:none !important; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-summary { padding:6px 0; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-summary-copy { display:grid; gap:2px; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-body { padding:8px 0; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-head { flex-wrap:wrap; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-title { font-size:12px; }
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-sim-controls select { max-width:100%; }
+@media(max-width:650px){
+ body[data-page="robot_chat"] .robot-chat-native .rb-head-actions { gap:5px; }
+ body[data-page="robot_chat"] .robot-chat-native .rb-head-actions button { padding-inline:7px; }
+ body[data-page="robot_chat"] .robot-chat-native .rb-head-actions .rb-session { max-width:22vw;padding-inline:5px; }
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-heading #closeRobotSettings {
+  width:33px; min-height:33px; padding:0; font-size:21px; line-height:1;
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-settings-tools .rb-device-select label { display:block; }
+body[data-page="robot_chat"] .robot-chat-native .compose #question { overflow-wrap:anywhere; overflow-y:hidden; }

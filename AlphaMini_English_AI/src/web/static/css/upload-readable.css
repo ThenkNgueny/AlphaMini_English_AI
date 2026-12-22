@@ -1,0 +1,204 @@
+/* Readable import workspace. Scoped to /upload; no changes to chat or mapping. */
+body[data-page="upload"] .workbench-content.container:not(:has(.ai-chat-shell)){
+  display:block;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:68px clamp(16px,3vw,44px) 28px;scrollbar-gutter:stable;
+}
+body[data-page="upload"] .upload-workspace{
+  display:flex;flex-direction:column;max-width:1320px;width:100%;height:auto;min-height:0;gap:18px;
+  font-size:16px;line-height:1.5;
+}
+body[data-page="upload"] .upload-heading{flex-wrap:wrap}
+body[data-page="upload"] .upload-kicker{display:block;font-size:12px;letter-spacing:.09em}
+body[data-page="upload"] .upload-heading h1{font-size:34px;line-height:1.2;letter-spacing:-.025em}
+body[data-page="upload"] .upload-heading p{display:block;font-size:15px;line-height:1.5}
+body[data-page="upload"] .upload-local{font-size:13px;padding:9px 12px}
+body[data-page="upload"] .upload-progress{max-height:none;overflow:visible;padding:18px 22px!important}
+body[data-page="upload"] .upload-progress-head h2{font-size:18px}
+body[data-page="upload"] #jobStatus,body[data-page="upload"] #jobId{font-size:13px}
+body[data-page="upload"] .upload-steps{margin-bottom:12px;gap:8px}
+body[data-page="upload"] .upload-steps li{font-size:14px;font-weight:600;line-height:1.4;gap:7px}
+body[data-page="upload"] .upload-step-number{width:34px;height:34px;font-size:15px}
+body[data-page="upload"] .upload-steps li:not(:last-child)::after{top:16px;left:calc(50% + 17px);width:calc(100% - 26px)}
+body[data-page="upload"] .upload-progress progress{height:9px}
+body[data-page="upload"] .upload-progress-foot{font-size:14px;margin-top:9px}
+body[data-page="upload"] #uploadProgressText{max-height:none;overflow:visible}
+body[data-page="upload"] .upload-body{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px);
+  flex:0 0 auto;overflow:visible;gap:18px;align-items:start;
+}
+body[data-page="upload"] .upload-main,body[data-page="upload"] .upload-ontology-side{max-height:none;min-height:0;overflow:visible}
+body[data-page="upload"] .upload-main{padding:0;gap:14px}
+body[data-page="upload"] .upload-form-card{padding:24px!important}
+body[data-page="upload"] .upload-section-head{margin-bottom:16px}
+body[data-page="upload"] .upload-section-head h2{font-size:23px!important;line-height:1.3}
+body[data-page="upload"] .upload-section-head p{display:block;font-size:15px;line-height:1.5}
+body[data-page="upload"] .upload-tag{font-size:12px}
+body[data-page="upload"] .workbench-upload-drop{padding:19px;gap:14px;min-height:96px;grid-template-columns:50px minmax(0,1fr) auto}
+body[data-page="upload"] .workbench-upload-drop-icon{width:48px;height:48px}
+body[data-page="upload"] .workbench-upload-drop strong{font-size:17px;line-height:1.4}
+body[data-page="upload"] .workbench-upload-drop small{font-size:14px;line-height:1.45}
+body[data-page="upload"] .upload-pick-file{font-size:15px;min-height:44px;padding:10px 14px}
+body[data-page="upload"] .upload-domain-row{margin-top:12px;padding:12px 0;gap:16px}
+body[data-page="upload"] .upload-domain-row label,
+body[data-page="upload"] .workbench-upload-grid label{font-size:15px;font-weight:650;color:var(--fg);line-height:1.4;margin-bottom:7px}
+body[data-page="upload"] .upload-domain-row small,
+body[data-page="upload"] .workbench-upload-grid small{font-size:13px;color:var(--muted);line-height:1.5}
+body[data-page="upload"] .upload-config-title{margin:18px 0 12px!important}
+body[data-page="upload"] .upload-config-title h3{font-size:18px;line-height:1.4}
+body[data-page="upload"] .workbench-upload-grid{gap:14px}
+body[data-page="upload"] .upload-domain-control :is(input,select),
+body[data-page="upload"] .workbench-upload-grid :is(input,select),
+body[data-page="upload"] #officialBookSearch,
+body[data-page="upload"] #ontologyReviewer{
+  font-family:inherit;font-size:16px;min-height:46px;padding:10px 12px;
+  color:var(--fg);background:var(--bg);border:1px solid var(--border-strong);border-radius:9px;
+}
+body[data-page="upload"] .upload-workspace :is(input:not([type=file]):not([type=checkbox]):not([type=hidden]),select):focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+body[data-page="upload"] .upload-learning-option{margin:16px 0 0;padding:15px}
+body[data-page="upload"] .upload-switch-copy strong{font-size:17px;line-height:1.4}
+body[data-page="upload"] .upload-switch-copy small{font-size:14px;line-height:1.5}
+body[data-page="upload"] .upload-learning-option p{font-size:13px;line-height:1.5;padding-top:9px;margin-top:9px}
+body[data-page="upload"] .upload-switch,body[data-page="upload"] .upload-switch-track{width:46px;height:26px}
+body[data-page="upload"] .upload-switch-track::after{width:20px;height:20px}
+body[data-page="upload"] .upload-switch input:checked+.upload-switch-track::after{transform:translateX(20px)}
+body[data-page="upload"] .workbench-upload-submit{position:static;margin-top:17px;padding:14px 0 0;gap:12px}
+body[data-page="upload"] .upload-safe{font-size:14px;line-height:1.5}
+body[data-page="upload"] #uploadBtn{font-size:16px;min-height:48px;padding:12px 19px}
+body[data-page="upload"] #uploadFeedback{font-size:14px}
+body[data-page="upload"] .upload-ontology-side{padding:20px!important}
+body[data-page="upload"] .upload-side-heading h2{font-size:22px;line-height:1.3}
+body[data-page="upload"] .upload-side-heading p,body[data-page="upload"] .upload-series-name{font-size:14px}
+body[data-page="upload"] .upload-small-btn{min-width:40px!important;min-height:40px;font-size:19px!important}
+body[data-page="upload"] .upload-side-group summary{font-size:16px;padding:13px 0}
+body[data-page="upload"] .upload-count{font-size:13px}
+body[data-page="upload"] .upload-side-list{font-size:14px;max-height:310px}
+body[data-page="upload"] #officialBookList{max-height:260px;gap:5px}
+body[data-page="upload"] .upload-book-link{font-size:15px;min-height:42px;padding:9px 10px;line-height:1.4}
+body[data-page="upload"] .upload-side-item strong{font-size:15px}
+body[data-page="upload"] .upload-side-item small{font-size:13px}
+body[data-page="upload"] .upload-side-item button{font-size:14px!important;min-height:36px}
+body[data-page="upload"] .upload-official-links,body[data-page="upload"] .upload-side-link{font-size:14px}
+body[data-page="upload"] .upload-side-help{font-size:13px;padding:12px;line-height:1.5}
+body[data-page="upload"] .upload-log summary{font-size:16px}
+body[data-page="upload"] .upload-log .timeline li,body[data-page="upload"] .timeline .stage{font-size:14px}
+body[data-page="upload"] .timeline time{font-size:12px}
+body[data-page="upload"] .upload-detail-dialog{width:min(780px,calc(100vw - 28px));padding:22px}
+body[data-page="upload"] .upload-dialog-head h2{font-size:21px}
+body[data-page="upload"] .upload-detail-dialog pre,body[data-page="upload"] .upload-detail-dialog #ontologyReview label{font-size:14px}
+@media(max-width:1050px){
+  body[data-page="upload"] .upload-body{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+  body[data-page="upload"] .workbench-content.container:not(:has(.ai-chat-shell)){padding:64px 12px 20px}
+  body[data-page="upload"] .upload-heading h1{font-size:28px}
+  body[data-page="upload"] .upload-workspace{gap:14px}
+  body[data-page="upload"] .upload-form-card,body[data-page="upload"] .upload-ontology-side{padding:16px!important}
+  body[data-page="upload"] .upload-progress{padding:14px!important}
+  body[data-page="upload"] .upload-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:13px}
+  body[data-page="upload"] .upload-steps li:nth-child(3)::after{display:none}
+  body[data-page="upload"] .upload-domain-row{grid-template-columns:1fr;gap:8px}
+  body[data-page="upload"] .workbench-upload-grid{grid-template-columns:1fr}
+  body[data-page="upload"] .workbench-upload-drop{grid-template-columns:44px minmax(0,1fr);padding:14px;gap:10px}
+  body[data-page="upload"] .workbench-upload-drop-icon{width:42px;height:42px}
+  body[data-page="upload"] .upload-pick-file{grid-column:1/-1;justify-content:center}
+  body[data-page="upload"] .workbench-upload-submit{flex-direction:column;align-items:stretch}
+  body[data-page="upload"] #uploadBtn{width:100%}
+}
+
+/* Single-screen desktop: use available workspace width, not viewport width. */
+@media(min-width:1051px) and (min-height:650px){
+ body[data-page="upload"] .workbench-main{grid-column:2;min-width:0;max-width:100%;width:100%;min-height:0}
+ body[data-page="upload"] .workbench-content.container:not(:has(.ai-chat-shell)){display:flex;flex-direction:column;align-items:center;overflow:auto;padding:clamp(14px,2.2vh,24px) clamp(18px,2.6vw,40px) 16px;max-width:100%;width:100%;margin:0;scrollbar-gutter:auto}
+ body[data-page="upload"] .upload-workspace{height:auto;flex:1 1 auto;min-height:0;width:100%;max-width:1280px;margin:0 auto;gap:clamp(10px,1.6vh,17px)}
+ body[data-page="upload"] .upload-heading{margin:0;padding-left:clamp(40px,4vw,60px);flex:0 0 auto}
+ body[data-page="upload"] .upload-heading h1{font-size:30px;margin:0 0 3px}
+ body[data-page="upload"] .upload-heading p{font-size:14px;line-height:1.35}
+ body[data-page="upload"] .upload-kicker{font-size:11px;margin-bottom:3px}
+ body[data-page="upload"] .upload-progress{padding:13px 20px!important;flex:0 0 auto}
+ body[data-page="upload"] .upload-progress-head{margin-bottom:8px}
+ body[data-page="upload"] .upload-steps{margin-bottom:8px}
+ body[data-page="upload"] .upload-steps li{gap:4px;font-size:13px}
+ body[data-page="upload"] .upload-step-number{height:29px;width:29px;font-size:13px}
+ body[data-page="upload"] .upload-steps li:not(:last-child)::after{top:14px;left:calc(50% + 14px);width:calc(100% - 20px)}
+ body[data-page="upload"] .upload-progress-foot{margin-top:6px;line-height:1.3}
+ body[data-page="upload"] .upload-body{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(240px,300px);align-items:stretch;gap:16px;overflow:visible}
+ body[data-page="upload"] .upload-main{display:flex;flex-direction:column;min-height:0;position:relative;gap:0}
+ body[data-page="upload"] .upload-form-card{padding:clamp(14px,2vh,22px) 22px!important;flex:1 0 auto;display:flex;flex-direction:column;min-height:0;overflow:visible}
+ body[data-page="upload"] .upload-section-head{margin:0 0 12px}
+ body[data-page="upload"] .upload-section-head h2{font-size:22px!important}
+ body[data-page="upload"] .upload-section-head p{font-size:14px;line-height:1.35}
+ body[data-page="upload"] #uploadForm{display:flex;flex-direction:column;flex:1 0 auto;min-height:0;justify-content:space-between;gap:clamp(8px,1.35vh,15px)}
+ body[data-page="upload"] .workbench-upload-drop{min-height:0;padding:13px 15px;gap:12px;flex-shrink:0;margin:0}
+ body[data-page="upload"] .workbench-upload-drop-icon{width:44px;height:44px}
+ body[data-page="upload"] .upload-pick-file{min-height:40px;padding:8px 12px}
+ body[data-page="upload"] .upload-domain-row{padding:0 0 10px;margin:0;gap:12px}
+ body[data-page="upload"] .upload-config-title{margin:0!important}
+ body[data-page="upload"] .upload-config-title h3{font-size:17px}
+ body[data-page="upload"] .workbench-upload-grid{gap:14px}
+ body[data-page="upload"] .upload-domain-row label,body[data-page="upload"] .workbench-upload-grid label{margin-bottom:5px;font-size:15px}
+ body[data-page="upload"] .upload-domain-control :is(input,select),body[data-page="upload"] .workbench-upload-grid :is(input,select),body[data-page="upload"] #officialBookSearch{min-height:42px;padding:8px 10px;font-size:16px}
+ body[data-page="upload"] .upload-domain-row small,body[data-page="upload"] .workbench-upload-grid small{font-size:13px;line-height:1.35}
+ body[data-page="upload"] .upload-learning-option{padding:12px 14px;margin:0}
+ body[data-page="upload"] .upload-switch-copy strong{font-size:16px}
+ body[data-page="upload"] .upload-switch-copy small{font-size:13px}
+ body[data-page="upload"] .upload-learning-option p{margin-top:6px;padding-top:6px;font-size:12px;line-height:1.4}
+ body[data-page="upload"] .workbench-upload-submit{margin:0;padding-top:10px;flex-shrink:0}
+ body[data-page="upload"] #uploadBtn{min-height:44px;padding:9px 16px;font-size:15px}
+ body[data-page="upload"] .upload-ontology-side{padding:17px!important;overflow:auto;min-height:0;scrollbar-width:thin}
+ body[data-page="upload"] .upload-side-heading{padding-bottom:10px}
+ body[data-page="upload"] .upload-side-group summary{padding:10px 0}
+ body[data-page="upload"] .upload-series-name{margin-bottom:6px;font-size:13px}
+ body[data-page="upload"] #officialBookList{max-height:none;overflow:visible;gap:5px}
+ body[data-page="upload"] .upload-book-link{min-height:36px;padding:7px 9px;font-size:14px}
+ body[data-page="upload"] .upload-official-links{margin:7px 0;font-size:13px}
+ body[data-page="upload"] .upload-side-help{font-size:12px;padding:10px;margin-top:8px}
+ body[data-page="upload"] .upload-log:not([hidden]){position:absolute;bottom:0;left:0;right:0;z-index:4;box-shadow:0 -4px 24px #0002}
+ body[data-page="upload"] .upload-main:has(.upload-log:not([hidden])) .upload-form-card{padding-bottom:52px!important}
+ body[data-page="upload"] .upload-log[open] .timeline{max-height:38dvh}
+}
+@media(min-width:1051px) and (min-height:650px) and (max-height:800px){
+ body[data-page="upload"] .upload-workspace{gap:9px}
+ body[data-page="upload"] .upload-heading h1{font-size:26px}
+ body[data-page="upload"] .upload-kicker{display:none}
+ body[data-page="upload"] .upload-progress{padding:9px 15px!important}
+ body[data-page="upload"] .upload-progress-head{margin-bottom:4px}
+ body[data-page="upload"] .upload-steps{margin-bottom:5px}
+ body[data-page="upload"] .upload-step-number{width:26px;height:26px}
+ body[data-page="upload"] .upload-steps li:not(:last-child)::after{top:12px}
+ body[data-page="upload"] .upload-form-card{padding:12px 18px!important}
+ body[data-page="upload"] .upload-section-head{margin-bottom:7px}
+ body[data-page="upload"] .upload-section-head h2{font-size:20px!important}
+ body[data-page="upload"] #uploadForm{gap:7px}
+ body[data-page="upload"] .workbench-upload-drop{padding:8px 12px}
+ body[data-page="upload"] .upload-domain-row{padding-bottom:6px}
+ body[data-page="upload"] .upload-learning-option{padding:8px 12px}
+ body[data-page="upload"] .upload-domain-control :is(input,select),body[data-page="upload"] .workbench-upload-grid :is(input,select){min-height:38px;padding:6px 9px}
+ body[data-page="upload"] .upload-ontology-side{padding:12px!important}
+ body[data-page="upload"] .upload-side-group summary{padding:7px 0}
+ body[data-page="upload"] .upload-side-help{padding:7px;margin-top:5px}
+}
+@media(min-width:801px) and (max-width:1050px){
+ body[data-page="upload"] .workbench-main{grid-column:2;max-width:100%;min-width:0}
+}
+.upload-book-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0;font-size:13px;color:var(--muted)}
+.upload-book-pagination button{min-height:30px;padding:3px 9px;font-size:14px;line-height:1.2}
+.upload-book-pagination button:disabled{opacity:.4;cursor:default}
+
+@media(min-width:1450px) and (min-height:650px){body[data-page="upload"] .upload-heading{padding-left:0}}
+@media(min-width:1051px) and (min-height:650px){
+ body[data-page="upload"] .upload-ontology-side .upload-side-group summary{padding:8px 0}
+ body[data-page="upload"] .upload-book-pagination .upload-small-btn{min-height:30px!important;min-width:34px!important;font-size:15px!important}
+ body[data-page="upload"] .upload-side-help{padding:8px;margin-top:5px}
+}
+@media(min-width:1051px) and (min-height:650px) and (max-height:750px){
+ body[data-page="upload"] .upload-progress{padding:7px 14px!important}
+ body[data-page="upload"] .upload-section-head p{font-size:13px}
+ body[data-page="upload"] .upload-form-card{padding:10px 16px!important}
+ body[data-page="upload"] #uploadForm{gap:5px}
+ body[data-page="upload"] .upload-learning-option p{margin-top:4px;padding-top:4px}
+ body[data-page="upload"] .workbench-upload-submit{padding-top:7px}
+ body[data-page="upload"] .upload-book-link{min-height:30px;padding:4px 7px}
+ body[data-page="upload"] .upload-ontology-side .upload-side-group summary{padding:6px 0}
+}

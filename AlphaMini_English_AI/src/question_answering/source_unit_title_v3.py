@@ -21,7 +21,7 @@ from .source_typed_listing_v3 import _source_ranges
 from .source_unit_keyword_v3 import _SOURCE, _BLOCK, _unit_sections
 from .source_sentence_fallback_v3 import verified_sentence_spans
 
-_NUMBERED_UNIT = re.compile(r"\b(?:unit|bài\s+học|bài)\s*(\d{1,2})\b", re.I)
+_NUMBERED_UNIT = re.compile(r"\b(?:unit|bài\s+học|bài)\s*(\d{1,6})\b", re.I)
 _DESCRIBE = re.compile(
     r"(?:dạy[ ]+(?:về[ ]+)?(?:cái[ ]+)?gì|"
     r"dạy[ ]+về|nói[ ]+(?:về[ ]+)?(?:cái[ ]+)?gì|"
@@ -96,19 +96,63 @@ class UnitTitleRequest:
     topic_question: bool
 
 
+def is_numbered_unit_overview(question: str) -> bool:
+    """Shared semantic gate, no enumerated question templates or book IDs."""
+    from .intent_classifier import classify_intent
+    from .source_sentence_batch_v3 import parse_sentence_request
+    from .lexical_intent_v3 import parse_lexical_question
+    entities = link_entities(question)
+    # Retain out-of-range numeric identifiers to refuse rather than guess.
+    number = _NUMBERED_UNIT.search(question)
+    if number is None and not entities.units:
+        return False
+    if entities.pages or entities.lessons or len(entities.units)>1:
+        return False
+    if parse_sentence_request(question,None) is not None:
+        return False
+    if parse_lexical_question(question) is not None:
+        return False
+    # Prevent multi-Unit comparison and unsupported facets from being
+    # silently reduced to a single Unit overview.
+    if re.search(r"\b(?:so sánh|so sanh|compare|between|giữa|giua)\b|\b(?:all|each)\s+(?:units?|grades?|classes?)\b|\b(?:tất cả|tat ca|mỗi)\s+(?:các\s+)?(?:unit|lớp|lop)\b", question,re.I):
+        return False
+    return classify_intent(question).intent in ("GET_UNIT_INFO","GET_TOPIC")
+
+
+def explicit_unit_scope_errors(question: str) -> list[str]:
+    """Check explicit invalid identifiers BEFORE filtered entity extraction."""
+    folded = unicodedata.normalize("NFKD",question.casefold().replace("đ","d"))
+    folded = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    errors=[]
+    for label, pattern, maximum in (
+        ("lớp",r"\b(?:lop|khoi|grade|class|global\s+success|tieng\s+anh)\s*(\d+)\b",12),
+        ("tập",r"\b(?:tap|quyen|volume|vol\.?)\s*(\d+)\b",2),
+        ("Unit",r"\bunit\s*(\d+)\b",30),
+    ):
+        if any(not 1<=int(n)<=maximum for n in re.findall(pattern,folded)):
+            errors.append(label)
+    return errors
+
+
 def parse_unit_title_request(question: str) -> UnitTitleRequest | None:
     """Narrow candidate gate. Actual title matching is entirely data-driven."""
     text = " ".join((question or "").split()).strip()
     if not 2 <= len(text) <= 450:
         return None
     number = _NUMBERED_UNIT.search(text)
-    is_topic = bool(_DESCRIBE.search(text))
+    from .source_named_unit_study_v1 import _named_title
+    # Natural Vietnamese teaching questions may include a misspelt
+    # interrogative; matching the English Unit heading remains source-only.
+    is_topic = bool(_DESCRIBE.search(text) or _named_title(text) is not None)
     if number:
-        # Leave numeric Unit queries for specific tasks (exercise/lesson/page,
-        # searching words within Unit). Only describe Unit when requested.
-        if is_topic or re.search(r"\b(?:what|which|about|meaning)\b", text, re.I):
+        # Use the shared semantic gate even for "what ... about" requests:
+        # vocabulary, page, count and grammar questions retain their routes.
+        if is_numbered_unit_overview(text):
             return UnitTitleRequest(int(number.group(1)), True)
         return None
+    entities = link_entities(text)
+    if len(entities.units)==1 and is_numbered_unit_overview(text):
+        return UnitTitleRequest(entities.units[0], True)
     if is_topic:
         return UnitTitleRequest(None, True)
     # A short bare heading can be a user follow-up after a catalogue listing.
@@ -132,13 +176,15 @@ def _error_result(service, question, entities, answer, error, matches=None):
 
 def answer_unit_by_title(service, question: str, request: UnitTitleRequest):
     entities = link_entities(question)
-    if (_GRADE_MENTION.search(question) and not entities.grades
-            and not _ALL_GRADES.search(question)):
-        return _error_result(
-            service, question, entities,
-            "Bạn đã nhắc đến lớp nhưng chưa nhập số lớp. Hãy ghi rõ "
-            "lớp 1 đến lớp 12.", "missing_grade",
-        )
+    invalid = explicit_unit_scope_errors(question)
+    if invalid:
+        return _error_result(service,question,entities,
+            "Phạm vi không hợp lệ: " + ", ".join(invalid) + ". Hãy kiểm tra số lớp/tập/Unit.",
+            "invalid_unit_scope")
+    grade_label_without_number = bool(
+        _GRADE_MENTION.search(question) and not entities.grades
+        and not _ALL_GRADES.search(question)
+    )
     if len(entities.grades) > 1 or len(entities.volumes) > 1:
         return _error_result(
             service, question, entities,
@@ -210,12 +256,14 @@ def answer_unit_by_title(service, question: str, request: UnitTitleRequest):
     # A user's explicit name is an additional constraint, not a decoration.
     # Previously numeric Unit queries ignored the title entirely and exposed
     # every grade's Unit N as a candidate even when the source name was exact.
+    numbered_title_verified = False
     if request.unit_number is not None:
         numbered_tail = _numbered_title_tail(question)
         if numbered_tail is not None:
             tail, has_separator = numbered_tail
             exact = [row for row in candidates
                      if _numbered_title_matches_tail(tail, row["title"])]
+            numbered_title_verified = bool(exact)
             if exact:
                 candidates = exact
             elif (has_separator and tail and
@@ -227,6 +275,17 @@ def answer_unit_by_title(service, question: str, request: UnitTitleRequest):
                     "Hãy kiểm tra lại tên bài hoặc số Unit.",
                     "unit_number_title_mismatch",
                 )
+    # "Unit 3 – Music lớp dạy gì?" contains a dangling "lớp" but a
+    # complete named Unit. Resolve the grade ONLY when the immutable
+    # registered book catalogue yields one exact title+Unit match.
+    # "Unit 3 lớp học gì?" remains missing_grade and never guesses.
+    if grade_label_without_number and not numbered_title_verified:
+        return _error_result(
+            service, question, entities,
+            "Bạn đã nhắc đến lớp nhưng chưa nhập số lớp, và chưa cung cấp "
+            "tên Unit đủ để xác định duy nhất lớp. Hãy ghi rõ lớp 1 đến 12.",
+            "missing_grade",
+        )
     candidates.sort(key=lambda row: (
         row["grade"], row["volume"], row["number"],
     ))
@@ -321,11 +380,86 @@ LIMIT 1800"""
         ("0", "false", "no", "off")
     )
     profile = enrich_main_context(profile, use_model=semantic_requested)
-    description, evidence = render_unit_profile_compact(
-        profile, use_model=(
-            semantic_requested or bool(getattr(service, "unit_language_enabled", False))
-        ),
+    # A topic question needs a concise explanation, not an entire Wordlist.
+    # The optional synopsis is rechecked against live Fuseki SourceBlock rows.
+    # Detailed vocabulary/IPA/grammar requests retain the full renderer.
+    from .unit_topic_brief_v1 import (
+        unit_topic_overview, requests_detail, reviewed_unit_topic_brief,
     )
+    from .source_unit_study_summary_v2 import (
+        parse_study_intent, render_unit_study_summary,
+    )
+    # Favor an already PDF-image-compared lesson synopsis for a short
+    # question, while comprehensive or multi-facet questions use the entire
+    # printed syllabus and evidence throughout the Unit. Never conflate a
+    # pronunciation subheading with the subject of the whole course.
+    study_request=parse_study_intent(question) if request.topic_question else None
+    # The beginning grades teach concrete words, phonics and oral language
+    # through short songs/dialogues. A topic-only brief hides that learning.
+    # Generic source-verified explanation, never a Unit/title-specific script.
+    from .unit_learning_explainer_v1 import render_unit_learning
+    primary_learning=(
+        render_unit_learning(
+            profile,all_rows,question,use_model=semantic_requested,
+        )
+        if request.topic_question and (
+            int(profile["grade"])<=5 or (
+                study_request is None and request.unit_number is not None
+            )
+        ) else None
+    )
+    reviewed_brief=(
+        reviewed_unit_topic_brief(profile,all_rows)
+        if request.topic_question and study_request is not None
+        and not study_request.facets else None
+    )
+    comprehensive=(
+        render_unit_study_summary(
+            profile,all_rows,question,
+            use_model=(
+                semantic_requested or bool(
+                    getattr(service,"unit_language_enabled",False)
+                )
+            ),
+        )
+        if (request.topic_question and study_request is not None
+            and reviewed_brief is None) else None
+    )
+    # Report the actual local model call rather than conflating the UI
+    # Ollama toggle with successful use of model-generated language.
+    if profile.get("_study_llm_called"):
+        service.qwen3_called=True
+    if profile.get("_study_llm_used"):
+        service.qwen3_used=True
+    brief=(primary_learning or reviewed_brief or comprehensive or (
+        unit_topic_overview(profile,all_rows)
+        if request.topic_question and not requests_detail(question) else None
+    ))
+    if brief is not None:
+        description, evidence = brief
+    else:
+        description, evidence = render_unit_profile_compact(
+            profile, use_model=(
+                semantic_requested or bool(getattr(service, "unit_language_enabled", False))
+            ),
+        )
+    # Cite the exact verified original Unit heading, not only later excerpts.
+    # Every candidate is already an RDF SourceBlock returned for this same graph.
+    header_id = str(chosen.get("header_block") or "")
+    title_anchor = next((
+        row for row in all_rows
+        if row.get("source_type") == "verified_source_block"
+        and row.get("graph") == graph
+        and str(row.get("page")) == str(chosen["first"])
+        and str(row.get("unit_number")) == str(chosen["number"])
+        and (str(row.get("block")) == header_id if header_id else
+             _fold(chosen["title"]) in _fold(row.get("label") or ""))
+    ), None)
+    if title_anchor is not None and not any(
+        item.get("graph") == graph and item.get("block") == title_anchor["block"]
+        for item in evidence
+    ):
+        evidence = [title_anchor, *evidence]
     try:
         _, _ = persist_unit_profile(profile)
     except OSError:

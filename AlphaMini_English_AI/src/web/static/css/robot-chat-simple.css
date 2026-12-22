@@ -1,0 +1,253 @@
+/* AlphaMini Chat • streamlined classroom interface. Scoped: does not affect Robot Control. */
+.robot-chat-native {
+  --rb-primary:#285cc6;
+  --rb-sub:#f4f7fc;
+  --rb-border:#dce5f2;
+}
+.robot-chat-native #app {
+  grid-template-columns:minmax(225px,258px) minmax(0,1fr);
+  gap:12px;
+}
+.robot-chat-native .side {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:18px 15px;
+  border-radius:17px;
+  background:var(--rb-card);
+}
+.robot-chat-native .rb-side-intro {
+  padding:0 1px 17px;
+  border-bottom:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-side-intro h2 {font-size:17px;line-height:1.4;letter-spacing:-.02em}
+.robot-chat-native .rb-side-intro p {margin-top:5px}
+.robot-chat-native .rb-side-section {display:grid;gap:12px;padding:19px 0;border-bottom:1px solid var(--rb-border)}
+.robot-chat-native .rb-side-section h3 {display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:-.01em}
+.robot-chat-native .rb-section-number {
+  display:grid;place-items:center;
+  width:25px;height:25px;flex:none;
+  border-radius:8px;
+  background:var(--rb-sub);
+  color:var(--rb-primary);
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.robot-chat-native .side .rb-form {gap:12px}
+.robot-chat-native .side .rb-form label {font-size:12px;color:var(--rb-muted)}
+.robot-chat-native .side :is(select,button) {min-height:40px;padding:8px 10px;font-size:12px}
+.robot-chat-native .side select {font-size:13px;color:var(--rb-text)}
+.robot-chat-native .side #apply {font-weight:700;min-height:42px}
+.robot-chat-native .rb-help {font-size:11px;line-height:1.5;color:var(--rb-muted)}
+.robot-chat-native .rb-advanced {border-bottom:1px solid var(--rb-border)}
+.robot-chat-native .rb-advanced summary {
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;min-height:48px;padding:10px 2px;
+  color:var(--rb-muted);font-weight:700;font-size:12px;
+}
+.robot-chat-native .rb-advanced summary::-webkit-details-marker {display:none}
+.robot-chat-native .rb-advanced summary span {color:var(--rb-primary);font-size:18px;transition:transform .15s ease}
+.robot-chat-native .rb-advanced[open] summary span {transform:rotate(180deg)}
+.robot-chat-native .rb-advanced-content {display:grid;gap:12px;padding:2px 0 16px}
+.robot-chat-native .rb-advanced-content .rb-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+.robot-chat-native .rb-advanced-content .rb-options label {justify-content:center;font-size:11px}
+.robot-chat-native .rb-advanced-content .rb-check {font-size:12px;line-height:1.5}
+.robot-chat-native .rb-advanced-content #micSource {font-size:11px}
+.robot-chat-native .rb-side-footer {display:grid;gap:10px;margin-top:18px}
+.robot-chat-native .rb-side-footer button {width:100%;font-weight:700}
+.robot-chat-native .rb-side-footer p {font-size:10px}
+.robot-chat-native .chat {border-radius:17px;min-height:0;overflow:hidden}
+.robot-chat-native .rb-chat-head {
+  padding:13px 18px;min-height:67px;
+  border-bottom:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-chat-identity h1 {font-size:18px}
+.robot-chat-native .rb-chat-identity .status {font-size:12px;margin-top:2px}
+.robot-chat-native .rb-chat-identity .rb-avatar {width:39px;height:39px;font-size:20px}
+.robot-chat-native .rb-head-actions {gap:9px}
+.robot-chat-native .rb-head-actions button {border-radius:10px}
+.robot-chat-native .rb-device-strip {
+  display:flex;align-items:center;gap:12px;
+  padding:10px 18px;min-height:71px;
+  background:var(--rb-card);
+  border-bottom:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-device-select {display:flex;flex:1;align-items:center;gap:11px;min-width:150px;max-width:510px}
+.robot-chat-native .rb-device-select label {flex:none;font-size:12px;color:var(--rb-muted)}
+.robot-chat-native .rb-device-select select {
+  flex:1;width:100%;min-width:0;min-height:40px;
+  background:var(--rb-card);font-size:13px;font-weight:600;
+  border-radius:10px;
+}
+.robot-chat-native .rb-device-strip .rb-chip {flex:none}
+.robot-chat-native .rb-device-actions {margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.robot-chat-native .rb-connect-link {
+  color:var(--rb-primary);font-weight:700;
+  font-size:12px;text-decoration:none;
+  padding:8px 10px;border-radius:9px;
+  white-space:nowrap;
+}
+.robot-chat-native .rb-connect-link:hover {background:var(--rb-sub)}
+.robot-chat-native .rb-voice-toolbar {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:12px 18px;gap:12px;
+  background:var(--rb-sub);
+  border-bottom:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-voice-copy {display:grid;gap:3px;max-width:400px;min-width:170px}
+.robot-chat-native .rb-voice-copy strong {font-size:13px}
+.robot-chat-native .rb-voice-hint {font-size:11px;color:var(--rb-muted);line-height:1.45}
+.robot-chat-native .rb-voice-hint[data-state="ready"] {color:var(--rb-ready)}
+.robot-chat-native .rb-voice-hint[data-state="busy"] {color:var(--rb-primary)}
+.robot-chat-native .rb-voice-hint[data-state="error"] {color:var(--rb-error)}
+.robot-chat-native .rb-voice-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.robot-chat-native .rb-voice-actions button {min-height:40px;padding:8px 13px;border-radius:10px}
+.robot-chat-native .rb-voice-actions #start {min-width:138px}
+.robot-chat-native .rb-voice-actions #stop:not(:disabled) {font-weight:750}
+.robot-chat-native .rb-read-toggle {
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:40px;padding:7px 10px;
+  background:var(--rb-card);
+  border:1px solid var(--rb-border);
+  border-radius:10px;font-size:11px;
+  cursor:pointer;white-space:nowrap;
+}
+.robot-chat-native .messages {background:var(--rb-bg);padding:16px clamp(16px,3vw,36px);gap:14px}
+.robot-chat-native .rb-welcome {
+  margin:clamp(24px,6vh,64px) auto auto;
+  width:min(100%,550px);
+  max-width:none;
+  gap:11px;
+  padding:12px 8px;
+}
+.robot-chat-native .rb-welcome .rb-avatar {width:44px;height:44px;font-size:22px;border-radius:14px}
+.robot-chat-native .rb-welcome h2 {font-size:21px;line-height:1.4}
+.robot-chat-native .rb-welcome p {font-size:13px;line-height:1.65}
+.robot-chat-native .rb-suggestions {gap:9px;margin-top:7px}
+.robot-chat-native .rb-suggestions button {
+  padding:13px 15px;
+  min-height:47px;
+  text-align:left;
+  font-weight:600;
+  font-size:12px;
+  border-radius:12px;
+  background:var(--rb-card);
+}
+.robot-chat-native .rb-suggestions button:hover:not(:disabled) {
+  border-color:var(--rb-primary);background:var(--rb-sub);
+}
+.robot-chat-native .rb-spoken-details {
+  flex:none;background:var(--rb-card);
+  border-top:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-spoken-details summary {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 17px;cursor:pointer;min-height:37px;
+  font-size:12px;font-weight:650;
+}
+.robot-chat-native .rb-spoken-details summary::-webkit-details-marker {display:none}
+.robot-chat-native .rb-spoken-expand {color:var(--rb-primary);font-size:11px;font-weight:600}
+.robot-chat-native .rb-spoken-inner {display:flex;align-items:flex-start;gap:8px;padding:0 13px 10px}
+.robot-chat-native .rb-spoken {flex:1;max-height:75px;min-height:0;border:1px solid var(--rb-border);border-radius:9px;background:var(--rb-sub);padding:8px 10px;line-height:1.5}
+.robot-chat-native .rb-spoken-inner #repeatSpeech {min-height:36px;flex:none}
+.robot-chat-native .compose {gap:8px;padding:12px 17px 11px;background:var(--rb-card)}
+.robot-chat-native .rb-compose-label {font-size:12px;font-weight:700}
+.robot-chat-native .rb-compose-main {display:flex;align-items:stretch;gap:9px}
+.robot-chat-native .rb-compose-main textarea {
+  min-height:59px;max-height:110px;width:100%;flex:1;
+  resize:vertical;
+  border-radius:12px;
+  background:var(--rb-card);
+  padding:11px 13px;
+  line-height:1.45;
+}
+.robot-chat-native .rb-compose-main .rb-send {
+  align-self:stretch;min-width:88px;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:12px;font-size:13px;font-weight:750;
+}
+.robot-chat-native .rb-compose-foot {margin-top:1px}
+.robot-chat-native .rb-compose-foot .muted {font-size:10px}
+.robot-chat-native .rb-voice-progress {background:var(--rb-card)}
+.robot-chat-native #app.settings-collapsed {grid-template-columns:minmax(0,1fr)}
+.robot-chat-native #app.settings-collapsed .side {display:none}
+@container (max-width:1120px){
+  .robot-chat-native .rb-voice-copy{max-width:none;width:100%}
+  .robot-chat-native .rb-voice-toolbar{gap:9px}
+}
+@container (max-width:780px){
+  .robot-chat-native #app {grid-template-columns:minmax(0,1fr)}
+  .robot-chat-native .side {
+    display:none;position:absolute;z-index:7;top:0;bottom:0;left:0;
+    width:min(310px,90%);
+    box-shadow:0 14px 35px rgba(0,0,0,.2);
+  }
+  .robot-chat-native #app:not(.settings-collapsed) .side {display:flex}
+  .robot-chat-native .rb-device-strip {flex-wrap:wrap;gap:8px;padding:9px 12px}
+  .robot-chat-native .rb-device-select {max-width:none;min-width:100%;flex:auto}
+  .robot-chat-native .rb-device-actions {margin-left:0}
+  .robot-chat-native .rb-voice-toolbar {padding:10px 12px}
+  .robot-chat-native .rb-chat-head {padding:11px 12px}
+  .robot-chat-native .rb-welcome {margin-top:25px}
+}
+@container (max-width:510px){
+  .robot-chat-native .rb-voice-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .robot-chat-native .rb-voice-actions button {min-width:0!important}
+  .robot-chat-native .rb-read-toggle {grid-column:1/-1}
+  .robot-chat-native .rb-device-select {flex-wrap:wrap;gap:4px}
+  .robot-chat-native .rb-device-select label {width:100%}
+  .robot-chat-native .rb-device-actions {width:100%;justify-content:flex-end}
+  .robot-chat-native .rb-suggestions {grid-template-columns:1fr 1fr}
+  .robot-chat-native .rb-suggestions button {padding:10px}
+  .robot-chat-native .rb-spoken-inner {flex-wrap:wrap}
+  .robot-chat-native .rb-compose-main .rb-send {min-width:68px}
+  .robot-chat-native .rb-chat-head .rb-head-actions .rb-session {display:none}
+}
+@media (max-height:700px) {
+  .robot-chat-native .rb-welcome {margin-top:18px}
+  .robot-chat-native .rb-voice-toolbar {padding-top:7px;padding-bottom:7px}
+  .robot-chat-native .rb-device-strip {min-height:55px}
+  .robot-chat-native .rb-chat-head {min-height:54px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .robot-chat-native .rb-advanced summary span {transition:none}
+}
+
+/* Robot speech simulation: strictly visual/browser-only; no SDK status claims. */
+.robot-chat-native .rb-simulator {
+  flex:none;display:grid;gap:9px;padding:13px 17px 12px;
+  background:var(--rb-card);border-top:1px solid var(--rb-border);
+}
+.robot-chat-native .rb-simulator[hidden]{display:none}
+.robot-chat-native .rb-sim-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.robot-chat-native .rb-sim-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+.robot-chat-native .rb-sim-title strong{font-weight:750}
+.robot-chat-native .rb-sim-badge{
+  display:inline-block;font-size:10px;font-weight:650;border:1px solid var(--rb-border);
+  border-radius:50px;padding:3px 8px;color:var(--rb-primary);background:var(--rb-sub)
+}
+.robot-chat-native .rb-sim-auto{font-size:12px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.robot-chat-native .rb-sim-auto input{width:15px;height:15px;accent-color:var(--rb-primary)}
+.robot-chat-native .rb-sim-intro{font-size:11px;line-height:1.55;color:var(--rb-muted)}
+.robot-chat-native .rb-sim-text{
+  overflow:auto;max-height:110px;min-height:42px;padding:9px 12px;
+  border:1px solid var(--rb-border);border-radius:10px;background:var(--rb-sub);
+  font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.robot-chat-native .rb-sim-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.robot-chat-native .rb-sim-controls button{min-height:36px;font-size:12px}
+.robot-chat-native .rb-sim-controls .rb-sim-play{background:var(--rb-primary);color:#fff;border-radius:9px}
+.robot-chat-native .rb-sim-controls label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--rb-muted)}
+.robot-chat-native .rb-sim-controls select{
+  min-height:36px;max-width:200px;border:1px solid var(--rb-border);
+  border-radius:8px;background:var(--rb-card);padding:6px;font-size:11px;color:var(--rb-text)
+}
+.robot-chat-native .rb-sim-status{min-height:16px;font-size:11px;color:var(--rb-muted);line-height:1.4}
+.robot-chat-native .rb-sim-status[data-state="error"]{color:var(--rb-danger,#b91c1c)}
+.robot-chat-native .rb-sim-status[data-state="ready"]{color:var(--rb-primary)}
+@container (max-width:510px){
+ .robot-chat-native .rb-simulator{padding:11px 12px}
+ .robot-chat-native .rb-sim-controls button{flex:1}
+ .robot-chat-native .rb-sim-controls label{flex:1;justify-content:space-between}
+ .robot-chat-native .rb-sim-controls select{max-width:130px}
+ .robot-chat-native .rb-sim-text{max-height:90px}
+}

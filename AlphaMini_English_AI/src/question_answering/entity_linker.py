@@ -84,7 +84,7 @@ CONTENT_TYPES: tuple[str, ...] = (
 # --- Grade -----------------------------------------------------------------
 
 _GRADE_RE = re.compile(
-    r"\b(?:khoi|khối|lop|lớp|grade)\s*((?:1[0-2]|[1-9]))\b", re.IGNORECASE
+    r"\b(?:khoi|khối|lop|lớp|grade|class)\s*((?:1[0-2]|[1-9]))\b", re.IGNORECASE
 )
 _GRADE_DIGIT_RE = re.compile(r"\bg((?:1[0-2]|[1-9]))\b", re.IGNORECASE)
 #: "Global Success 3" — con so sau ten series la khoi lop.
@@ -96,13 +96,13 @@ _GRADE_GS_RE = re.compile(r"\bgs[-\s]*g?((?:1[0-2]|[1-9]))\b", re.IGNORECASE)
 
 # Explicit local textbook name, not a random digit in a sentence.
 _GRADE_VI_BOOK_RE = re.compile(
-    r"\b(?:sách\s+)?tiếng\s+anh\s+((?:1[0-2]|[1-9]))\b", re.I
+    r"\b(?:(?:sách|sach)\s+)?(?:tiếng|tieng)\s+anh\s+((?:1[0-2]|[1-9]))\b", re.I
 )
 
 # --- Volume (tap) ----------------------------------------------------------
 
 _VOLUME_RE = re.compile(
-    r"\b(?:tap|tập|volume|vol\.?|book)\s*([1-9])\b", re.IGNORECASE
+    r"\b(?:tap|tập|quyen|quyển|volume|vol\.?|book)\s*([1-9])\b", re.IGNORECASE
 )
 
 # --- Unit / Lesson / Page --------------------------------------------------
@@ -299,7 +299,7 @@ def detect_scope(text: str) -> str:
             matches.append("unit")
         elif label in ("vol","volume","book","tập","tap") and 1 <= count <= 2:
             matches.append("book")
-        elif label in ("grade","lớp","lop","khối","khoi") and 1 <= count <= 12:
+        elif label in ("grade","class","lớp","lop","khối","khoi") and 1 <= count <= 12:
             matches.append("grade")
     for scope in ("page","lesson","unit","book","grade"):
         if scope in matches:
@@ -407,7 +407,7 @@ _EN_CARDINAL_FRAGMENT = (
     _EN_UNDER_HUNDRED_FRAGMENT + ")"
 )
 _SPOKEN_SCOPE_RE = re.compile(
-    r"\b(?P<scope>grade|lớp|lop|khối|khoi|"
+    r"\b(?P<scope>grade|class|lớp|lop|khối|khoi|"
     r"vol(?:ume)?\.?|book|tập|tap|unit|lesson|page|trang)\s+"
     r"(?P<count>" + _EN_CARDINAL_FRAGMENT + r")\b", re.I,
 )
@@ -495,7 +495,7 @@ def link_entities(question: str) -> EntityLinkingResult:
         label = m.group("scope").casefold().rstrip(".")
         if number is None:
             continue
-        if label in ("grade","lớp","lop","khối","khoi") and 1 <= number <= 12:
+        if label in ("grade","class","lớp","lop","khối","khoi") and 1 <= number <= 12:
             _append_unique(result.grades, number)
         elif label in ("vol","volume","book","tập","tap") and 1 <= number <= 2:
             _append_unique(result.volumes, number)

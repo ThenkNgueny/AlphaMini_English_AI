@@ -319,7 +319,21 @@ def route(question: str, *, grade: int | None = None, volume: int | None = None,
     qgrade, gconf = _extract_one(GRADE_RE, q)
     qvolume, vconf = _extract_one(VOLUME_RE, q)
     qunit, uconf = _extract_one(UNIT_RE, q)
+    from src.question_answering.source_unit_title_v3 import (
+        is_numbered_unit_overview, explicit_unit_scope_errors,
+    )
+    structural_overview = is_numbered_unit_overview(question)
     conflicts = []
+    if structural_overview:
+        from src.question_answering.entity_linker import link_entities
+        e = link_entities(question)
+        for label in explicit_unit_scope_errors(question):
+            conflicts.append(label)
+        if len(e.grades)>1 or len(e.volumes)>1 or len(e.units)>1:
+            conflicts.append("ambiguous_scope")
+        qgrade = e.grades[0] if len(e.grades)==1 else qgrade
+        qvolume = e.volumes[0] if len(e.volumes)==1 else qvolume
+        qunit = e.units[0] if len(e.units)==1 else qunit
     for name, explicit, param, bad in (("grade", qgrade, grade, gconf),
                                         ("volume", qvolume, volume, vconf),
                                         ("unit_number", qunit, unit_number, uconf)):
@@ -363,6 +377,9 @@ def route(question: str, *, grade: int | None = None, volume: int | None = None,
         intent = "unit_resources"
     elif is_audio:
         intent = "unsupported"  # Routed to verified audio activity retrieval.
+    elif structural_overview:
+        intent = "unit_overview"
+        term = None
     elif (unit_number is not None and UNIT_OVERVIEW_RE.search(q)
           and not UNIT_VOCAB_RE.search(q) and not GRAMMAR_RE.search(q)
           and not re.search(r"\b(?:lesson|part|section)\s*\d{1,2}\b", q, re.I)):

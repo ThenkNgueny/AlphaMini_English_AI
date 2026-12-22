@@ -400,6 +400,12 @@ ont:labelVi a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     skos:prefLabel "Label (VI)"@en .
 
+ont:labelViTranslationStatus a owl:DatatypeProperty ;
+    rdfs:label "Vietnamese label verification status"@en ;
+    rdfs:comment "A provenance status for Vietnamese Unit labels; does not assert independently verified translations."@en ;
+    rdfs:domain ont:Unit ;
+    rdfs:range xsd:string .
+
 ont:labelVi_short a owl:DatatypeProperty ;
     rdfs:label "Short Label (Vietnamese)"@en ;
     rdfs:comment "Tên Việt ngắn gọn (1-2 từ), dùng cho display."@en ;

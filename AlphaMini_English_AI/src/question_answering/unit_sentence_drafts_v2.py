@@ -5,6 +5,7 @@ exact source-English text and matching Unit boundary. AI translations are not
 publisher/teacher-approved, never become Gold, and never alter KB or RDF.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import hashlib
@@ -18,7 +19,7 @@ _SHA_GRAPH = re.compile(r"urn:alphamini:kb-v3:source:([0-9a-f]{64})\Z")
 
 @lru_cache(maxsize=32)
 def _load_book(sha: str, stat_mtime_ns: int, stat_size: int) -> dict:
-    p = ROOT / "data/datasets" / ("ds-" + sha[:16]) / "dataset.json"
+    p = source_dataset_path(sha)
     data = json.loads(p.read_text(encoding="utf8"))
     if data.get("source_sha256") != sha:
         return {}
@@ -30,7 +31,7 @@ def anchored_sentence_drafts(profile: dict, examples: list[str]) -> dict[str, st
         return {}
     sha = profile["source_graph"].rsplit(":", 1)[-1]
     pdf = ROOT / "data/canonical" / ("s-" + sha[:32]) / "sources/original.pdf"
-    dataset_path = ROOT / "data/datasets" / ("ds-" + sha[:16]) / "dataset.json"
+    dataset_path = source_dataset_path(sha)
     draft_file = ROOT / "data/working/unit_translation_drafts_v2" / (sha + ".json")
     if not pdf.is_file() or not dataset_path.is_file() or not draft_file.is_file():
         return {}

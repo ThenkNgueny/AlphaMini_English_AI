@@ -7,6 +7,7 @@ headword SourceBlocks. At answer time the Unit SourceBlock and page must
 still exist in the current verified source book.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import hashlib
@@ -62,7 +63,7 @@ def _book(sha:str, expected_ds_sha:str|None=None):
     if not _SHA.fullmatch(sha):
         return None
     pdf=ROOT/"data/canonical"/("s-"+sha[:32])/"sources/original.pdf"
-    dataset=ROOT/"data/datasets"/("ds-"+sha[:16])/"dataset.json"
+    dataset=source_dataset_path(sha)
     if not pdf.is_file() or not dataset.is_file():
         return None
     st=pdf.stat()

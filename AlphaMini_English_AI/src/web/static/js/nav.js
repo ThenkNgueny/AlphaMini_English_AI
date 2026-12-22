@@ -76,6 +76,40 @@
     button.title = collapsed ? "Hiện thanh điều hướng" : "Ẩn thanh điều hướng";
   }
 
+  // Click-only accordion: hovering never opens, closes or animates a menu.
+  // Keep exactly one group expanded; active-page navigation always wins.
+  const navGroups = [...aside.querySelectorAll(".workbench-sidebar-accordion[data-nav-group]")];
+  const GROUP_KEY = "alphamini.workspace.sidebar_group";
+  function selectGroup(group) {
+    navGroups.forEach(item => {
+      if (item !== group && item.open) item.open = false;
+    });
+    if (group && !group.open) group.open = true;
+    try {
+      if (group) localStorage.setItem(GROUP_KEY, group.dataset.navGroup);
+      else localStorage.removeItem(GROUP_KEY);
+    } catch (_) {}
+  }
+  const activeGroup = aside.querySelector(".workbench-nav-item.active")?.closest(".workbench-sidebar-accordion");
+  let preferred = activeGroup;
+  if (!preferred) {
+    try {
+      const saved = localStorage.getItem(GROUP_KEY);
+      preferred = navGroups.find(item => item.dataset.navGroup === saved);
+    } catch (_) {}
+  }
+  selectGroup(preferred || navGroups[0] || null);
+  navGroups.forEach(group => {
+    const heading = group.querySelector(".workbench-nav-summary");
+    if (!heading) return;
+    heading.addEventListener("click", event => {
+      event.preventDefault();
+      selectGroup(group.open ? null : group);
+    });
+    group.querySelectorAll("a[href]").forEach(link => {
+      link.addEventListener("click", () => selectGroup(group));
+    });
+  });
   // Do not restore an old dashboard collapse: Overview starts with two bars.
   document.body.classList.remove("sidebar-collapsed");
   syncLayout();

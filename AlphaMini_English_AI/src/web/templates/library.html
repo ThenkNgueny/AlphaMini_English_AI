@@ -1,0 +1,13 @@
+<section class="knowledge-library" aria-label="Thư viện tri thức">
+  <div class="library-head"><div><h1>Thư viện tri thức</h1><p>Danh mục nguồn học tập đang có trong Base. Thêm tài liệu bằng quy trình Upload PDF hiện tại.</p></div><a class="library-action" href="/upload">+ Thêm tài liệu</a></div>
+  <div id="libraryStatus" role="status">Đang tải danh mục…</div>
+  <div id="domainCards" class="domain-cards"></div>
+  <h2>Sách Global Success</h2><label for="libraryGrade">Lọc lớp</label><select id="libraryGrade"><option value="">Tất cả lớp</option></select>
+  <div class="library-table-scroll"><table><thead><tr><th>Lớp</th><th>Tập</th><th>Tài liệu</th><th>Trang đã xử lý</th></tr></thead><tbody id="officialBooks"></tbody></table></div>
+  <h2>Tài liệu mở rộng đang kích hoạt</h2><div id="extraBooks"></div>
+  <p class="library-note">Số trang xử lý không phải tỷ lệ chính xác OCR. Tài liệu mới cần vượt qua kiểm định và kích hoạt trước khi sử dụng.</p>
+</section>
+<style>
+.knowledge-library{display:grid;gap:16px;min-width:0}.library-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.library-head h1,.knowledge-library h2{margin:0}.library-head p,.library-note{font-size:13px;opacity:.8}.library-action{background:#3265ef;color:white!important;padding:10px 14px;border-radius:8px;text-decoration:none}.domain-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.domain-card{border:1px solid #9099a65c;border-radius:12px;padding:14px;display:grid;gap:5px}.library-table-scroll{overflow:auto;border:1px solid #9099a65c;border-radius:10px}.knowledge-library table{width:100%;border-collapse:collapse;text-align:left}.knowledge-library th,.knowledge-library td{padding:10px;border-bottom:1px solid #9099a63b;overflow-wrap:anywhere}.knowledge-library select{width:fit-content;max-width:100%;padding:8px;background:transparent;color:inherit;border:1px solid #9099a65c;border-radius:8px}
+</style>
+<script src="/static/js/library-portal.js?v=20261202" defer></script>

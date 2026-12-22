@@ -24,7 +24,9 @@ _EXPLICIT_WORD_PAIR = re.compile(
     r"\s*(?:,|và|and|&)\s*[\"']?\s*([A-Za-z][A-Za-z'-]{0,39})\b",
     re.IGNORECASE,
 )
-_QUOTED_HEADWORD = re.compile(r"""["']\s*([A-Za-z][A-Za-z'-]{0,39})\s*["']""")
+_QUOTED_HEADWORD = re.compile(
+    r"""["']\s*([A-Za-z][A-Za-z'-]*(?:\s+[A-Za-z][A-Za-z'-]*){0,7})\s*["']"""
+)
 
 # Different topic families in one request cannot be safely represented by a
 # single query plan, even when old classifier picks one by regex priority.
@@ -59,6 +61,17 @@ def analyze_question(
     intent = classify_intent(normalized)
     from .semantic_facets_v3 import interpret
     semantic = interpret(normalized) if lexical is None else None
+    # Both KB and RAG have a source-verified grade-wide unit roster. Detect
+    # general grade questions before the UNKNOWN clarification is chosen.
+    if lexical is None:
+        from .source_grade_study_summary_v1 import parse_grade_study_intent
+        if parse_grade_study_intent(normalized) is not None:
+            return QuestionUnderstanding(
+                question,normalized,
+                IntentDecision("GET_GRADE_STUDY",0.99,
+                               "verified_grade_curriculum_overview"),
+                entities,None,"source_grade_study",
+            )
     issue = None
     clarification = None
     contextual = False
@@ -99,8 +112,22 @@ def analyze_question(
     pair = _EXPLICIT_WORD_PAIR.search(normalized)
     quotes = [term.casefold() for term in _QUOTED_HEADWORD.findall(normalized)]
     if pair and pair.group(1).casefold()!=pair.group(2).casefold():
-        issue = "multiple_headwords"
-    elif len(set(quotes))>1 and (lexical is not None or "từ" in normalized.casefold()):
+        # "fish and chips" may be a single real Wordlist headword, while
+        # "cat, dog" and "cat và dog" are separate requested entries.
+        # Preserve the complete English candidate for exact SOURCE lookup;
+        # no guessed lexical meaning is created without a matching entry.
+        joined = pair.group(1).casefold() + " and " + pair.group(2).casefold()
+        # A trailing comma plus another named English term is a list, not
+        # part of the same headword even if the first term contains "and".
+        remaining = normalized[pair.end():]
+        has_second_entry = bool(re.match(
+            r"\s*(?:,|&|và|and)\s+['\"]?[A-Za-z]",remaining,re.I
+        ))
+        if not (lexical is not None and lexical.term.casefold() == joined
+                and re.search(r"\band\b", pair.group(0), re.I)
+                and not has_second_entry):
+            issue = "multiple_headwords"
+    if len(set(quotes))>1 and (lexical is not None or "từ" in normalized.casefold()):
         issue = "multiple_headwords"
     if issue == "multiple_headwords":
         clarification = (
@@ -209,6 +236,13 @@ def analyze_question(
         route="clarification"
     elif unit_count_request is not None:
         route="source_unit_count"
+    elif (not lexical and semantic is not None and
+          semantic.facets and all(f in ("exercise","activity","review","test") for f in semantic.facets)):
+        target = ("GET_REVIEW" if "review" in semantic.facets else "GET_TEST" if "test" in semantic.facets
+                  else "GET_EXERCISE" if "exercise" in semantic.facets else "GET_ACTIVITY")
+        intent = IntentDecision(target, 0.90, "structured_coursework_concepts",
+                                action=semantic.operation, content_type="exercise")
+        route="source_coursework"
     elif (not lexical and semantic is not None and
           (intent.intent in ("UNKNOWN","GET_UNIT_INFO","GET_BOOK_INFO",
                              "GET_PAGE_CONTENT","GET_LESSON_CONTENT") or
