@@ -1,0 +1,66 @@
+<section class="native-robot" aria-label="Quản lý AI / LLM">
+  <h1>Quản lý AI / LLM</h1>
+  <p class="robot-muted">Chọn mô hình AI cho Chat và Robot Alpha Mini. KB, RDF/Fuseki và RAG vẫn xử lý tri thức từ sách; mô hình AI không được thay thế bằng chứng nguồn.</p>
+  <div class="robot-panel">
+    <h2>Trạng thái AI đang dùng</h2>
+    <p id="llmStatus" role="status">Đang kiểm tra...</p>
+    <p id="llmEndpoint" class="robot-muted"></p>
+    <button id="llmRefresh" type="button" class="secondary">Làm mới trạng thái</button>
+  </div>
+  <form id="cloudForm" class="robot-panel" autocomplete="off">
+    <h2>Kết nối AI bằng API Key</h2>
+    <p class="robot-muted">Dùng OpenAI, Gemini hoặc dịch vụ hỗ trợ OpenAI-compatible API. Không cần khởi động Ollama. API có thể phát sinh chi phí; xác minh model và hạn mức tại nhà cung cấp của bạn.</p>
+    <div class="robot-row">
+      <label for="cloudProvider">Nhà cung cấp</label>
+      <select id="cloudProvider" required>
+        <option value="openai">OpenAI API</option>
+        <option value="gemini">Google Gemini API</option>
+        <option value="compatible">API tương thích OpenAI (HTTPS)</option>
+      </select>
+    </div>
+    <div class="robot-row">
+      <label for="cloudModel">Model Chat / NLP / QA</label>
+      <input id="cloudModel" type="text" maxlength="128" spellcheck="false" placeholder="Nhập model ID do nhà cung cấp cấp" required>
+    </div>
+    <div class="robot-row">
+      <label for="cloudRobotModel">Model Robot (tùy chọn)</label>
+      <input id="cloudRobotModel" type="text" maxlength="128" spellcheck="false" placeholder="Để trống để dùng chung model Chat">
+    </div>
+    <div class="robot-row" id="cloudBaseRow" hidden>
+      <label for="cloudBaseUrl">API Base URL (HTTPS)</label>
+      <input id="cloudBaseUrl" type="url" maxlength="255" spellcheck="false" placeholder="https://api.nhacungcap.com/v1">
+    </div>
+    <div class="robot-row">
+      <label for="cloudKey">API key cá nhân</label>
+      <input id="cloudKey" type="password" maxlength="4096" spellcheck="false" autocomplete="new-password" placeholder="Nhập key để kết nối; để trống nếu đã lưu">
+    </div>
+    <p id="cloudKeyState" class="robot-muted">API key được mã hóa bằng Windows DPAPI trên máy này; không hiển thị lại ở trình duyệt.</p>
+    <div class="robot-row" style="gap:10px;flex-wrap:wrap">
+      <button id="cloudTest" type="button" class="secondary">Kiểm tra kết nối</button>
+      <button id="cloudApply" type="submit">Kiểm tra và sử dụng Cloud AI</button>
+      <button id="cloudDisable" type="button" class="secondary">Chuyển về Ollama local</button>
+      <button id="cloudRemove" type="button" class="secondary">Xóa API key đã lưu</button>
+    </div>
+    <p id="cloudMessage" role="status" aria-live="polite"></p>
+    <p class="robot-muted">Khóa chỉ gửi về API backend localhost. Nội dung câu hỏi và trích đoạn cần thiết có thể được gửi đến nhà cung cấp AI khi bật tính năng tương ứng. Không gửi toàn bộ sách hay sao chép khóa vào GitHub.</p>
+  </form>
+  <form id="llmForm" class="robot-panel">
+    <h2>Ollama local (tùy chọn)</h2>
+    <p class="robot-muted">Chỉ cần phần này nếu muốn chạy model trên máy. Cloud AI có thể sử dụng khi Ollama chưa cài đặt.</p>
+    <div class="robot-row"><label for="llmModel">Model Chat / NLP / QA</label><select id="llmModel" required></select></div>
+    <div class="robot-row"><label for="llmRobot">Model lời nói Robot</label><select id="llmRobot"><option value="">Dùng chung model Chat</option></select></div>
+    <div class="robot-row"><label for="llmSpeech">Chế độ lời nói Robot</label>
+      <select id="llmSpeech">
+        <option value="hybrid">Hybrid – luật + lựa chọn trích đoạn từ nguồn</option>
+        <option value="rule">Rule-based – chỉ dùng luật</option>
+      </select>
+    </div>
+    <button id="llmSave" type="submit" disabled>Kiểm tra và áp dụng Ollama</button>
+    <p id="llmMessage" role="status"></p>
+  </form>
+  <div class="robot-panel">
+    <h2>Quy tắc an toàn dữ liệu</h2>
+    <p>LLM chỉ hiểu ý định, hỗ trợ diễn đạt, dịch hoặc đề xuất câu luyện tập có ghi nhãn riêng. Sự thật về sách vẫn do KB/RAG kiểm chứng. Nếu API lỗi, không có bằng chứng hoặc hết hạn mức, hệ thống trở về câu trả lời xác định thay vì tự bịa.</p>
+  </div>
+</section>
+<script src="/static/js/llm-manager.js?v=20261209-cloud-v1" defer></script>

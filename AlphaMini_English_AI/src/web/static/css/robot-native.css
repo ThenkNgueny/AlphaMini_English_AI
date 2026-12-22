@@ -1,0 +1,147 @@
+/* Studio styles are scoped to the robot workspace only. */
+.native-robot{--rb-bg:#f5f7fb;--rb-card:#fff;--rb-sub:#f1f5fa;--rb-text:#25344b;--rb-muted:#64748b;--rb-border:#dce4ef;--rb-primary:#315fce;--rb-on-primary:#fff;--rb-ready:#176947;--rb-ready-bg:#e8f5ee;--rb-warn:#926012;--rb-warn-bg:#fff4dd;--rb-error:#b52f3c;--rb-error-bg:#fcebef;--rb-shadow:0 3px 16px rgba(35,61,99,.045);display:grid;gap:18px;min-width:0;color:var(--rb-text);font-size:14px;line-height:1.55;container-type:inline-size}
+html[data-theme="dark"] .native-robot{--rb-bg:#101a2a;--rb-card:#172236;--rb-sub:#202e45;--rb-text:#e8effc;--rb-muted:#acb9cf;--rb-border:#36465f;--rb-primary:#83a5ff;--rb-on-primary:#142342;--rb-ready:#a5e9bf;--rb-ready-bg:#1b392e;--rb-warn:#f5cf86;--rb-warn-bg:#3c3121;--rb-error:#ffb3b9;--rb-error-bg:#482830;--rb-shadow:none}
+.native-robot *{box-sizing:border-box}
+.native-robot h1{font-size:clamp(21px,2.5cqw,29px);font-weight:730;letter-spacing:-.025em;margin:0;color:var(--rb-text)}
+.native-robot h2{font-size:16px;font-weight:700;margin:0;color:var(--rb-text)}
+.native-robot h3{font-size:14px;margin:0;color:var(--rb-text)}
+.native-robot p{margin:0;overflow-wrap:anywhere}
+.native-robot .robot-muted,.native-robot .muted{color:var(--rb-muted);font-size:12px;line-height:1.6}
+.native-robot .rb-eyebrow{display:block;color:var(--rb-muted);font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.13em;margin-bottom:4px}
+.native-robot .rb-page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.native-robot .rb-page-head p{margin-top:6px;font-size:13px}
+.native-robot .rb-link{color:var(--rb-primary);font-weight:650;text-decoration:none;border:1px solid var(--rb-border);background:var(--rb-card);padding:8px 13px;border-radius:9px}
+.native-robot .robot-content{display:grid;gap:16px;min-width:0}
+.native-robot [hidden],.native-robot .hidden,.native-robot .robot-auth:empty,.native-robot .robot-error:empty,.native-robot .err:empty,.native-robot .rb-spoken:empty,.native-robot .rb-detail:empty{display:none!important}
+.native-robot .robot-panel,.native-robot .panel,.native-robot .robot-auth:not(:empty){border:1px solid var(--rb-border);border-radius:15px;padding:18px;min-width:0;background:var(--rb-card);box-shadow:var(--rb-shadow)}
+.native-robot .rb-panel-head{display:flex;align-items:center;gap:11px;margin-bottom:15px;min-width:0}
+.native-robot .rb-panel-head>div{min-width:0}
+.native-robot .rb-panel-head p{margin-top:4px}
+.native-robot .rb-between{justify-content:space-between;flex-wrap:wrap}
+.native-robot .rb-symbol,.native-robot .rb-avatar{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:11px;background:var(--rb-sub);color:var(--rb-primary);font-weight:700;font-size:20px}
+.native-robot .rb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.native-robot .rb-control-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.native-robot .rb-form{display:grid;gap:12px;min-width:0}
+.native-robot label{font-size:12px;font-weight:650;min-width:0;color:var(--rb-text)}
+.native-robot .rb-form label{display:grid;gap:6px}
+.native-robot .robot-row,.native-robot .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.native-robot input:not([type=checkbox]):not([type=range]),.native-robot select,.native-robot textarea{border:1px solid var(--rb-border);border-radius:9px;min-height:40px;padding:9px 11px;background:var(--rb-sub);color:var(--rb-text);font:inherit;max-width:100%;min-width:0}
+.native-robot .rb-form :is(select,input:not([type=checkbox]),textarea){width:100%}
+.native-robot input[type=checkbox],.native-robot input[type=range]{accent-color:var(--rb-primary)}
+.native-robot input[type=checkbox]{width:16px;height:16px;flex:none;margin:0}
+.native-robot textarea{resize:vertical;line-height:1.6}
+.native-robot button{border:1px solid var(--rb-primary);background:var(--rb-primary);color:var(--rb-on-primary);padding:9px 13px;min-height:39px;border-radius:9px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.native-robot button:not(:disabled):hover{filter:brightness(.96)}
+.native-robot button:disabled{opacity:.46;cursor:not-allowed}
+.native-robot :is(button,input,select,textarea,a,summary):focus-visible{outline:3px solid var(--rb-primary);outline-offset:3px}
+.native-robot button.secondary{background:var(--rb-card);color:var(--rb-text);border-color:var(--rb-border)}
+.native-robot button.danger{background:var(--rb-error-bg);color:var(--rb-error);border-color:var(--rb-error)}
+.native-robot button.rb-small{min-height:32px;font-size:12px;padding:5px 9px}
+.native-robot .rb-separator{border-top:1px solid var(--rb-border);margin:5px 0}
+.native-robot .rb-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
+.native-robot .rb-stat{background:var(--rb-card);border:1px solid var(--rb-border);border-radius:12px;padding:13px 15px;min-width:0}
+.native-robot .rb-stat span{display:block;font-size:12px;color:var(--rb-muted)}
+.native-robot .rb-stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.native-robot .rb-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font-weight:650;font-size:11px;background:var(--rb-sub);color:var(--rb-muted);max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+.native-robot .rb-chip::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
+.native-robot .rb-chip[data-state="ready"]{background:var(--rb-ready-bg);color:var(--rb-ready)}
+.native-robot .rb-chip[data-state="degraded"],.native-robot .rb-chip[data-state="busy"]{background:var(--rb-warn-bg);color:var(--rb-warn)}
+.native-robot .rb-chip[data-state="error"]{background:var(--rb-error-bg);color:var(--rb-error)}
+.native-robot .rb-list,.native-robot .rb-targets{display:grid;gap:9px}
+.native-robot .rb-targets{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.native-robot .robot-item{border:1px solid var(--rb-border);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;background:var(--rb-card)}
+.native-robot .robot-item .rb-item-info{flex:1;min-width:100px;display:grid;gap:3px;overflow-wrap:anywhere}
+.native-robot .rb-item-info strong{font-size:13px}
+.native-robot .rb-target{cursor:pointer}
+.native-robot .rb-target:has(input:checked){border-color:var(--rb-primary);background:var(--rb-sub)}
+.native-robot .rb-target:has(input:disabled){cursor:not-allowed;opacity:.65}
+.native-robot .rb-detail,.native-robot .rb-empty{background:var(--rb-sub);border-radius:9px;padding:12px;color:var(--rb-muted);font-size:12px;overflow-wrap:anywhere}
+.native-robot .rb-detail p+p{margin-top:5px}
+.native-robot .rb-dpad{display:grid;grid-template-columns:repeat(3,minmax(58px,1fr));grid-template-rows:repeat(3,64px);gap:7px;max-width:265px;margin:10px auto}
+.native-robot .rb-dpad button{font-size:23px;display:grid;place-content:center;padding:5px;line-height:1.1}
+.native-robot .rb-dpad small{font-size:11px;margin-top:3px}.native-robot .rb-dpad .rb-center{grid-area:2/2;font-size:13px}
+.native-robot .rb-up{grid-area:1/2}.native-robot .rb-left{grid-area:2/1}.native-robot .rb-right{grid-area:2/3}.native-robot .rb-down{grid-area:3/2}
+.native-robot .rb-volume{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.native-robot .rb-volume input{flex:1;width:auto;min-width:80px}.native-robot .rb-volume output{font-variant-numeric:tabular-nums;min-width:40px}
+.native-robot .rb-track-grid,.native-robot .rb-health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.native-robot .rb-track,.native-robot .rb-health-card{display:grid;gap:10px;align-content:start;padding:14px;border:1px solid var(--rb-border);border-radius:12px;min-width:0}
+.native-robot .rb-track audio{width:100%;max-width:100%}.native-robot .rb-inline-label{display:flex;gap:7px;align-items:center}
+.native-robot .rb-track-grid{margin-top:12px}
+.native-robot .rb-health-card .robot-muted{font-size:12px}.native-robot .rb-health-card .rb-chip{justify-self:start}
+.native-robot .robot-error,.native-robot .err{color:var(--rb-error);white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
+.native-robot [data-state="success"].err,.native-robot [data-state="success"].robot-error{color:var(--rb-ready)}
+.native-robot [data-state="busy"].err,.native-robot [data-state="busy"].robot-error{color:var(--rb-muted)}
+.native-robot .robot-error:not(:empty){border:1px solid var(--rb-border);border-radius:9px;padding:11px 14px;background:var(--rb-card)}
+.native-robot pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:400px;overflow:auto;background:var(--rb-sub);padding:12px;border-radius:8px}
+.native-robot summary{cursor:pointer;font-size:13px;font-weight:650}
+.robot-chat-native #app{display:grid;grid-template-columns:minmax(215px,270px) minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.robot-chat-native #login{max-width:400px}
+.robot-chat-native .side{display:grid;gap:12px;padding:15px}
+.robot-chat-native .side .rb-panel-head{margin:0}
+.robot-chat-native .side .rb-panel-head button{font-size:11px;padding:5px 8px;min-height:32px}
+.robot-chat-native .side .rb-form{gap:9px}
+.robot-chat-native .rb-device-state{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.robot-chat-native .rb-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.robot-chat-native .rb-options label,.robot-chat-native .rb-form .rb-check{display:flex;align-items:center;gap:6px;background:var(--rb-sub);border-radius:8px;padding:7px;font-size:12px}
+.robot-chat-native .chat{display:flex;flex-direction:column;min-width:0;min-height:520px;height:calc(100dvh - 145px);padding:0;overflow:hidden}
+.robot-chat-native .rb-chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid var(--rb-border);gap:10px;flex:none}
+.robot-chat-native .rb-chat-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.robot-chat-native .rb-chat-identity h1{font-size:18px;letter-spacing:0}
+.robot-chat-native .rb-chat-identity .status{color:var(--rb-muted);font-size:12px;overflow-wrap:anywhere}
+.robot-chat-native .rb-session{font-size:10px;white-space:nowrap}
+.robot-chat-native .messages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:15px;padding:18px clamp(12px,3cqw,32px);background:var(--rb-bg)}
+.robot-chat-native .msg{border:1px solid var(--rb-border);background:var(--rb-card);border-radius:13px 13px 13px 4px;padding:12px 15px;align-self:flex-start;max-width:min(90%,780px);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px;flex:none}
+.robot-chat-native .msg.user{align-self:flex-end;background:var(--rb-sub);border-radius:13px 13px 4px 13px}
+.robot-chat-native .msg strong{display:block;font-size:11px;color:var(--rb-muted);margin-bottom:5px}
+.robot-chat-native .rb-welcome{margin:auto;max-width:420px;text-align:center;display:grid;gap:12px;padding:10px}
+.robot-chat-native .rb-welcome .rb-avatar{margin:auto;width:48px;height:48px}
+.robot-chat-native .rb-welcome h2{font-size:21px}
+.robot-chat-native .rb-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;text-align:left}
+.robot-chat-native .rb-suggestions button{text-align:left;font-size:12px}
+.robot-chat-native .rb-spoken{flex:none;background:var(--rb-sub);color:var(--rb-text);font-size:12px;line-height:1.55;padding:10px 16px;max-height:100px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--rb-border)}
+.robot-chat-native .compose{flex:none;padding:12px 16px;border-top:1px solid var(--rb-border);display:grid;gap:7px}
+.robot-chat-native .compose textarea{width:100%;min-height:54px;max-height:135px;font-size:14px}
+.robot-chat-native .rb-compose-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.robot-chat-native .rb-compose-actions .robot-row{margin:0}
+.robot-chat-native .rb-compose-foot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.robot-chat-native .rb-compose-foot .muted{font-size:10px}
+@container (max-width:760px){.native-robot .rb-grid{grid-template-columns:1fr}.robot-chat-native #app{grid-template-columns:1fr}.robot-chat-native .side{grid-template-columns:1fr 1fr;align-items:start}.robot-chat-native .side>.rb-panel-head,.robot-chat-native .side>#sideError{grid-column:1/-1}.robot-chat-native .side>.rb-separator{display:none}.robot-chat-native .chat{height:72dvh;min-height:440px}}
+@container (max-width:420px){.native-robot .robot-panel{padding:13px}.robot-chat-native .side{grid-template-columns:1fr}.robot-chat-native .rb-chat-head{padding:12px}.robot-chat-native .rb-session{display:none}.robot-chat-native .msg{max-width:97%}.robot-chat-native .rb-suggestions{grid-template-columns:1fr}.robot-chat-native .compose{padding:10px}.native-robot .rb-volume button{flex:1}}
+@media(prefers-reduced-motion:reduce){.native-robot *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Chat-only viewport shell: composer and progress stay in view. */
+body[data-page="robot_chat"]{overflow:hidden}
+body[data-page="robot_chat"] .workbench-main{height:100dvh;min-height:0;overflow:hidden}
+body[data-page="robot_chat"] .workbench-content.container{display:flex;flex-direction:column;flex:1;min-height:0;max-width:none;width:100%;padding:12px;overflow:hidden}
+body[data-page="robot_chat"] .robot-chat-native{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;gap:0}
+.robot-chat-native #app{height:100%;min-height:0;flex:1;align-items:stretch;grid-template-columns:minmax(210px,255px) minmax(0,1fr);gap:10px}
+.robot-chat-native .side{min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start;padding:12px;gap:9px;scrollbar-width:thin}
+.robot-chat-native .side .rb-form{gap:6px}
+.robot-chat-native .side :is(select,button){min-height:33px;padding:6px 8px;font-size:12px}
+.robot-chat-native .side .rb-check{padding:5px;font-size:11px}
+.robot-chat-native .chat{height:100%;min-height:0}
+.robot-chat-native .rb-chat-head{padding:9px 12px}
+.robot-chat-native .rb-head-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.robot-chat-native .messages{min-height:0;padding:12px clamp(10px,2cqw,25px)}
+.robot-chat-native .rb-spoken{max-height:70px;padding:7px 12px}
+.robot-chat-native .compose{padding:8px 12px;gap:4px}
+.robot-chat-native .compose textarea{min-height:42px;max-height:78px;resize:none}
+.robot-chat-native .rb-voice-progress{flex:none;border-bottom:1px solid var(--rb-border);padding:8px 12px;display:grid;gap:5px}
+.robot-chat-native .rb-progress-head{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.robot-chat-native .rb-clock{font-variant-numeric:tabular-nums;color:var(--rb-muted)}
+.robot-chat-native .rb-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;list-style:none;margin:0;padding:0}
+.robot-chat-native .rb-steps li{min-width:0;text-align:center;font-size:11px;font-weight:600;border:1px solid var(--rb-border);border-radius:6px;padding:5px 2px;overflow-wrap:anywhere;color:var(--rb-muted)}
+.robot-chat-native .rb-steps li[data-state="active"]{background:var(--rb-sub);border-color:var(--rb-primary);color:var(--rb-primary)}
+.robot-chat-native .rb-steps li[data-state="done"]{background:var(--rb-ready-bg);border-color:transparent;color:var(--rb-ready)}
+.robot-chat-native .rb-steps li[data-state="skipped"]{opacity:.55}
+.robot-chat-native progress{width:100%;height:5px;accent-color:var(--rb-primary)}
+.robot-chat-native #progressDetail{font-size:11px;line-height:1.4}
+.robot-chat-native #app.settings-collapsed{grid-template-columns:minmax(0,1fr)}
+.robot-chat-native #app.settings-collapsed .side{display:none}
+@container (max-width:680px){
+ .robot-chat-native #app{position:relative;grid-template-columns:minmax(0,1fr)}
+ .robot-chat-native .side{position:absolute;z-index:5;top:0;bottom:0;left:0;width:min(300px,92%);grid-template-columns:1fr;box-shadow:0 8px 25px #0003}
+ .robot-chat-native .side>.rb-panel-head,.robot-chat-native .side>#sideError{grid-column:auto}
+ .robot-chat-native .chat{height:100%;min-height:0}
+ .robot-chat-native .rb-steps li{font-size:10px}
+}
+@media(max-height:650px){.robot-chat-native .rb-chat-head{padding:6px 10px}.robot-chat-native .rb-voice-progress{padding:5px 8px;gap:3px}.robot-chat-native .rb-spoken{max-height:44px}.robot-chat-native .compose{padding:5px 8px}.robot-chat-native .rb-compose-foot>.muted{display:none}}

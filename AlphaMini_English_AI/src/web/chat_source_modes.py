@@ -29,6 +29,8 @@ class SourceResult:
 def _rag_evidence(result: Any) -> list[dict[str, Any]]:
     if result is None or result.status != "answered":
         return []
+    from src.rag.kb_adapter import validate_rag_citations
+    validate_rag_citations(result.sources)
     evidence = []
     for item in result.sources:
         if (item.get("source_type") != "kb_canonical_source_block"
@@ -50,6 +52,80 @@ def _rag_evidence(result: Any) -> list[dict[str, Any]]:
             "raw": {**item, "source": "rag_kb_source"},
         })
     return evidence
+
+
+def _rag_unit_vocabulary_evidence(rag: Any) -> list[dict[str, Any]]:
+    """Project typed Unit word rows only from validated physical citations.
+
+    The scoped Dataset reader selects the exact word and primary anchor.
+    Multiple words can share one physical block, so keep their proofs even
+    when the visible RAG citation cards are deduplicated by SourceBlock.
+    """
+    if (rag is None or rag.status != "answered" or rag.intent != "GET_VOCAB"
+            or rag.retrieval_trace.get("route") != "scoped_learning_exact_source"):
+        return []
+    proofs = []
+    for item in rag.sources:
+        row = item.get("unit_vocab_row")
+        if not isinstance(row, dict):
+            continue
+        block = row.get("block")
+        word = row.get("word")
+        if (row.get("source_type") != "exact_unit_learning_block"
+                or row.get("kind") != "vocabulary"
+                or not isinstance(word, str) or not word.strip()
+                or row.get("display_label") != word
+                or not isinstance(block, str) or not block
+                or row.get("source_blocks") != [block]
+                or item.get("source_block_ids") != [block]
+                or row.get("graph") != item.get("source_graph")
+                or row.get("unit_number") != item.get("unit_number")
+                or str(row.get("grade")) != str(item.get("grade"))
+                or str(row.get("volume")) != str(item.get("volume"))
+                or str(row.get("page")) != str(item.get("pdf_page"))
+                or str(row.get("label") or "")[:720] != item.get("excerpt")):
+            # Never accept a partially inconsistent list of typed proofs.
+            return []
+        proofs.append({
+            "subject": block, "predicate": "vocabulary",
+            "object": item["excerpt"],
+            "raw": {**row, "source": "rag_kb_source"},
+        })
+    return proofs
+
+
+def _unique_source_evidence(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One citation per graph + physical SourceBlock across KB and RAG.
+
+    Preserve KB-first order and any RAG citation containing an additional
+    genuinely distinct SourceBlock. A page/title/string alone is NOT identity.
+    Legacy/unknown citation shapes are passed through unchanged.
+    """
+    seen: set[tuple[str, str]] = set()
+    unique: list[dict[str, Any]] = []
+    for item in items:
+        raw = item.get("raw") if isinstance(item, dict) else None
+        if not isinstance(raw, dict):
+            unique.append(item)
+            continue
+        graph = raw.get("graph") or raw.get("source_graph")
+        if not isinstance(graph, str) or not graph.startswith("urn:alphamini:kb-v3:source:"):
+            unique.append(item)
+            continue
+        block_ids = raw.get("source_block_ids")
+        if (raw.get("source_type") == "verified_source_block"
+                and isinstance(raw.get("block"), str)):
+            block_ids = [raw["block"]]
+        if (not isinstance(block_ids, (tuple, list)) or not block_ids
+                or not all(isinstance(b, str) and b for b in block_ids)):
+            unique.append(item)
+            continue
+        keys = {(graph, block) for block in block_ids}
+        if keys.issubset(seen):
+            continue
+        unique.append(item)
+        seen.update(keys)
+    return unique
 
 
 def run_sources(
@@ -149,21 +225,39 @@ def run_sources(
             result.status["rag"]["status"] = "unavailable"
         else:
             rag = outcomes["rag"]
+            # Validate before composition. A malformed RAG response must not
+            # crash a healthy KB branch or expose unverified RAG excerpts.
+            rag_evidence = []
+            try:
+                rag_evidence = _rag_evidence(rag)
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                result.rag_error = "citation_validation_failed"
+                result.status["rag"].update({
+                    "status":"evidence_rejected", "reason":str(exc)[:160],
+                    "validation":"failed_closed",
+                })
+                rag = None
             result.rag = rag
-            result.status["rag"].update({
-                "status": rag.status,
-                "intent": rag.intent,
-                "retrieval": "kb_dataset_index",
-                "hits": len(rag.sources),
-                "model": rag.retrieval_trace.get("embedding_model"),
-                "lexical_coverage": getattr(rag, "lexical_coverage", {}),
-            })
-            if rag.status == "answered" and rag.sources:
-                result.evidence.extend(_rag_evidence(rag))
+            if rag is None:
                 if not kb_enabled:
+                    paragraphs.append("RAG chưa xác minh được trích dẫn nguồn. Không sử dụng nội dung chưa kiểm chứng.")
+            else:
+                result.status["rag"].update({
+                    "status": rag.status,
+                    "intent": rag.intent,
+                    "retrieval": "kb_dataset_index",
+                    "hits": len(rag.sources),
+                    "model": rag.retrieval_trace.get("embedding_model"),
+                    "route": rag.retrieval_trace.get("route"),
+                    "validation": "physical_source_anchors_valid" if rag_evidence else "no_evidence",
+                    "lexical_coverage": getattr(rag, "lexical_coverage", {}),
+                })
+                if rag.status == "answered" and rag.sources:
+                    result.evidence.extend(rag_evidence)
+                    if not kb_enabled:
+                        paragraphs.append(compose_rag_only(rag))
+                elif not kb_enabled:
                     paragraphs.append(compose_rag_only(rag))
-            elif not kb_enabled:
-                paragraphs.append(compose_rag_only(rag))
 
     if not paragraphs:
         reason = "Cả hai nguồn hiện không truy xuất được." if kb_enabled and rag_enabled else (
@@ -172,7 +266,23 @@ def run_sources(
         )
         paragraphs.append(reason + " Vui lòng kiểm tra trạng thái nguồn dữ liệu.")
     if kb_enabled and rag_enabled:
-        if result.kb is not None and not result.kb_error:
+        if (result.rag is not None
+                and result.rag.status == "answered"
+                and result.rag.intent == "CURATED_TENSE_FORMULAS"
+                and result.rag.retrieval_trace.get("route")
+                    == "fuseki_curated_grammar_tenses_v1"
+                and result.rag.generation_trace.get("textbook_evidence") is False
+                and not result.rag.sources):
+            # This is already a successful Fuseki query to our separate
+            # editor-reviewed tense graph, not an unverified Dataset/PDF
+            # fallback. The response itself labels the provenance clearly.
+            paragraphs = [compose_rag_only(result.rag)]
+            result.status["composition"] = {
+                "status": "curated_fuseki_grammar_reference",
+                "source": "fuseki_curated_grammar_tenses_v1",
+                "textbook_verified": False,
+            }
+        elif result.kb is not None and not result.kb_error:
             combined_answer, composition = compose_answer(
                 question=question, kb=result.kb, rag=result.rag,
                 kb_evidence=[e for e in result.evidence
@@ -194,4 +304,9 @@ def run_sources(
         else:
             result.status["composition"] = {"status": "sources_unavailable"}
     result.answer_text = "\n\n".join(paragraphs)
+    result.evidence = _unique_source_evidence(result.evidence)
+    # Use RAG's exact word proofs only when RAG supplied the visible list.
+    # A healthy KB list already has its own ordered evidence, never double it.
+    if result.kb is None or result.kb_error:
+        result.evidence.extend(_rag_unit_vocabulary_evidence(result.rag))
     return result

@@ -32,6 +32,7 @@ _LOCATION = re.compile(
     r"được\s+trích|trích\s+(?:từ|ở|đâu)|nguồn\s+(?:gốc|của|ở|từ)|"
     r"xuất\s+hiện|tìm\s+nguồn|tra\s+ngược|truy\s+vấn\s+ngược|"
     r"which\s+(?:book|page|unit|lesson)|where\s+(?:is|does|did|can)|"
+    r"pdf\s+page|source\s*block|khối\s+nguồn|khoi\s+nguon|"
     r"source\s+(?:of|for)|come\s+from|taken\s+from|found\s+in|appear\s+in)",
     re.I,
 )
@@ -169,7 +170,7 @@ def _literal(s: str) -> str:
 
 def _anchors(text: str) -> list[str]:
     """Distinctive natural substrings; SPARQL search is only a candidate stage."""
-    tokens = re.findall(r"[A-Za-z]{2,}|[0-9]+", text.casefold())
+    tokens = re.findall(r"[A-Za-z]+|[0-9]+", text.casefold())
     grams: list[str] = []
     if len(tokens) >= 4:
         sizes = (3, 2)
@@ -193,7 +194,10 @@ def _anchors(text: str) -> list[str]:
             chosen.append(gram)
         if len(chosen) >= 3:
             break
-    return chosen or grams[:1]
+    # Keep the complete literal too: punctuation and one-letter words can
+    # separate all distinctive grams, but must not hide an exact match.
+    exact=" ".join(text.strip().casefold().split())
+    return list(dict.fromkeys(([exact] if exact else []) + (chosen or grams[:1])))
 
 
 def _query_candidates(text: str, graph_uris: list[str],
@@ -453,6 +457,7 @@ def answer_reverse_source(service: QAService, question: str,
                 f"\n**Vị trí {i} — Lớp {row['grade']}, tập {row['volume']}, "
                 f"trang PDF {row['page']}**",
                 f"Nguyên văn trong sách: {row['text']}",
+                f"SourceBlock: {row['block']}.",
             ]
             if row.get("section"):
                 answer_lines.append(f"**Phần trong sách:** {row['section']}.")

@@ -27,6 +27,24 @@ if TYPE_CHECKING:
     from .service import ConversationContext
 
 _HEAD = re.compile(r"^[a-z][a-z' -]{1,49}$", re.I)
+
+
+def _checked_sample_headword(row: GlossaryRow) -> str:
+    """Keep OCR source identity unchanged; display only the image-checked spelling.
+
+    Some actual Wordlist cells print `active (adj)` or `bug (n)`. The
+    parenthetical is POS, not part of the word. Strip it ONLY where a
+    SHA/page/SourceBlock/raw-cell locked visual review independently records
+    the normalized headword. Never normalize arbitrary OCR candidates.
+    """
+    from .unit_lexical_facets_v1 import _verified_extra
+    _, _, corrected, rejected = _verified_extra(row)
+    if rejected:
+        return ""
+    if corrected:
+        return corrected.strip()
+    return row.word.strip()
+
 _ITEM = re.compile(r"(?<!\w)(\d{1,2})\s*\\?[.)]\s*(?=[A-Za-z])")
 _NUMBER = re.compile(r"(?<!\w)(\d{1,2})\s*(?:từ|từ vựng|words?|vocab)", re.I)
 _SAMPLE = re.compile(r"\b(?:lấy|cho|liệt\s*kê|danh\s*sách|tìm|chọn|list|give|show)\b", re.I)
@@ -394,7 +412,7 @@ def _selected_vocab_sources(service: QAService) -> list[tuple[str,int,int]]:
 def _word_row(row: GlossaryRow) -> dict[str, Any]:
     meaning_fix, ipa_fix, _ = _visually_checked_overrides(row)
     return {
-        "word": _normal(row.word),
+        "word": _normal(_checked_sample_headword(row)),
         "kind": "vocabulary",
         "label": row.word,
         "grade": str(row.grade), "volume": str(row.volume),
@@ -513,10 +531,18 @@ def _choose_glossary_sample(
     groups: dict[tuple[int,int],list[GlossaryRow]] = defaultdict(list)
     valid = {(grade,volume) for _,grade,volume in sources}
     for row in glossary:
-        term = _normal(row.word)
+        term = _normal(_checked_sample_headword(row))
+        # Source OCR can produce strings such as /eav./ and unaccented
+        # Vietnamese fragments. A populated field is NOT verified content.
+        # Sampling must use both PDF/cross-source reviewed corrections;
+        # individual lookup routes may still show explicitly labeled drafts.
+        checked_meaning, checked_ipa, _ = _visually_checked_overrides(row)
+        from .unit_vocab_display_v1 import valid_ipa
+        from .unit_student_presentation_v5 import meaningful_gloss
         if ((row.grade,row.volume) not in valid
                 or not _HEAD.fullmatch(term)
-                or not row.meaning_ocr or not row.ipa_ocr
+                or not meaningful_gloss(checked_meaning)
+                or not valid_ipa(checked_ipa)
                 or term in seen
                 or (request.initial is not None and
                     not term.startswith(request.initial))):
@@ -529,7 +555,7 @@ def _choose_glossary_sample(
     for key in list(groups):
         distinct={}
         for row in groups[key]:
-            distinct.setdefault(_normal(row.word),row)
+            distinct.setdefault(_normal(_checked_sample_headword(row)),row)
         groups[key]=list(distinct.values())
         rng.shuffle(groups[key])
     if request.initial and not request.by_grade and request.books_count is None:
@@ -562,7 +588,7 @@ def _choose_glossary_sample(
             if len(selected)>=request.count:break
             if groups[book]:
                 candidate=groups[book].pop()
-                if _normal(candidate.word) not in {_normal(w.word) for w in selected}:
+                if _normal(_checked_sample_headword(candidate)) not in {_normal(_checked_sample_headword(w)) for w in selected}:
                     selected.append(candidate)
                     progress=True
         if not progress:break
@@ -832,7 +858,9 @@ def answer_vocabulary_sequence(service: QAService, question: str,
                       if (_normal(row.word),row.grade,row.volume) in ver]
     if not rows:
         return QAResult(question,intent,entities,None,None,[],
-                        "Không truy xuất được mục từ có nguồn RDF hợp lệ trong phạm vi yêu cầu.",
+                        ("Chưa có đủ mục từ đã đối chiếu nghĩa tiếng Việt và IPA "
+                         "trong phạm vi yêu cầu. Không sử dụng OCR chưa duyệt "
+                         "hay tự lấy từ lớp/sách khác để thay thế."),
                         error="vocabulary_verified_entries_not_found",context=ctx)
     lines=[(f"{len(rows)} từ vựng bắt đầu bằng chữ {request.initial.upper()}:"
             if request.initial else f"{len(rows)} từ vựng:")]

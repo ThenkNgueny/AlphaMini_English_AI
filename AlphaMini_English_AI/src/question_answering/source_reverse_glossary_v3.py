@@ -6,6 +6,7 @@ headword/IPA verification. A shared IPA or translation is NOT owl:sameAs,
 and unreviewed OCR is never promoted to an approved Word Sense.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 import re
 import unicodedata
@@ -120,7 +121,7 @@ def _scoped_rows(service: QAService, entities: EntityLinkingResult) -> tuple[
     found: list[GlossaryRow] = []
     for graph in selected:
         sha = graph.removeprefix(SOURCE_GRAPH_PREFIX)
-        path = Path("data/datasets") / ("ds-" + sha[:16]) / "dataset.json"
+        path = source_dataset_path(sha)
         # A stale Fuseki index, isolated test graph, or concurrently removed
         # Dataset is not a readable glossary. Fail closed for this source;
         # never crash QA or silently substitute another book's headwords.

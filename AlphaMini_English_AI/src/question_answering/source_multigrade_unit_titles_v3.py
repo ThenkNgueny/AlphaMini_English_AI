@@ -57,101 +57,110 @@ class MultiGradeUnitTitleRequest:
     declared_groups: int | None = None
     all_grades: bool = False
     volume: int | None = None
+    unit_numbers: tuple[int, ...] = ()
+    scope_error: str | None = None
+
+    @property
+    def ordinals(self):
+        return self.unit_numbers or (self.unit_number,)
+
+
+def _number_scope(text, noun, maximum):
+    """Extract lists/ranges following a typed noun, not unrelated numerals."""
+    pattern = re.compile(
+        rf"\b(?:{noun})\s*(\d{{1,3}}(?:\s*(?:,|;|va\b|and\b|&|den\b|toi\b|to\b|through\b|[-–])\s*(?:(?:{noun})\s*)?\d{{1,3}})*)\b"
+    )
+    values, spans, invalid = [], [], False
+    for m in pattern.finditer(text):
+        spans.append(m.span())
+        nums = list(re.finditer(r"\d+", m.group(1)))
+        previous = None
+        for n in nums:
+            value = int(n.group())
+            if not 1 <= value <= maximum:
+                invalid = True
+            if previous is not None:
+                sep = m.group(1)[previous.end():n.start()]
+                if re.search(r"[-–]|\b(?:den|toi|to|through)\b", sep):
+                    lo = int(previous.group())
+                    if not 1 <= lo <= value <= maximum:
+                        invalid = True
+                    else:
+                        values.extend(range(lo, value + 1))
+            values.append(value)
+            previous = n
+    return tuple(dict.fromkeys(values)), spans, invalid
 
 
 def parse_multigrade_unit_titles(question: str) -> MultiGradeUnitTitleRequest | None:
-    """Disambiguate 'Unit 7 của 12 lớp' from 'Unit 7 lớp 12'."""
+    """Resolve explicit set scope independently of listing/title verbs."""
     normalized = fold(question or "")
     if not normalized or len(normalized) > 500:
         return None
-    unit_matches = list(_UNIT_NUMBER.finditer(normalized))
-    if len(unit_matches) != 1:
+    if (_BAD_ORDINAL.search(normalized) or _NON_TITLE_SUBJECT.search(normalized)
+            or re.search(r"\b(?:compare|so sanh|translate|dich|khac nhau|giong nhau)\b", normalized)):
         return None
-    unit_match = unit_matches[0]
-    unit_number = int(unit_match.group(1))
-    if not 1 <= unit_number <= 20:
+    raw = unicodedata.normalize("NFKD", str(question).casefold().replace("đ","d"))
+    raw = "".join(ch for ch in raw if not unicodedata.combining(ch))
+    # Quoted text may be a specific title, not a numeric scope.
+    if re.search(r'["“”]', raw):
         return None
-    # A printed title may itself contain "name"/"title"; those English
-    # tokens are NOT evidence that the user requests a multi-grade title list.
-    # Single-Unit learning-content questions take precedence unless an actual
-    # plural/ranged group of grades is explicitly requested.
-    from .source_unit_title_v3 import parse_unit_title_request
-    single_unit_topic = parse_unit_title_request(question)
-    group_scopes = [
-        m for m in _GROUP_COUNT.finditer(normalized)
-        if not (unit_match.start() <= m.start() < unit_match.end())
-    ]
-    explicitly_multi = (
-        bool(_ALL.search(normalized) or _GRADE_SPAN.search(normalized)
-             or group_scopes)
-        or len(set(_GRADE.findall(normalized))) > 1
-    )
-    if (single_unit_topic is not None
-            and single_unit_topic.topic_question
-            and single_unit_topic.unit_number == unit_number
-            and not explicitly_multi):
+    units, unit_spans, bad_unit = _number_scope(raw, r"units?|bai\s+hoc", 30)
+    if not units:
         return None
-    # A listing verb is not a request for Unit *titles* by itself:
-    # 'List the vocabulary in Unit 1 Grade 6' must stay vocabulary QA.
-    # A cross-grade Unit-number listing may omit 'names', but only when
-    # its grade scope is explicitly plural/ranged and the requested item
-    # is not vocabulary/grammar/page/examples or other lesson content.
-    if _BAD_ORDINAL.search(normalized) or _NON_TITLE_SUBJECT.search(normalized):
-        return None
-    has_title_word = bool(_TITLE_INTENT.search(normalized))
-    has_list_scope = bool(_LIST_REQUEST.search(normalized) and (
-        _ALL.search(normalized) or _GRADE_SPAN.search(normalized)
-        or _GROUP_COUNT.search(normalized)
-        or len(set(_GRADE.findall(normalized))) > 1
-    ))
-    if not has_title_word and not has_list_scope:
-        return None
-
-    # 'Unit 7 lớp 12' is an ordinal followed by a grade selector.
-    # Regex '7 lớp' overlaps the Unit ordinal and is NOT 'seven grades'.
-    group = next((m for m in _GROUP_COUNT.finditer(normalized)
-                  if not (unit_match.start() <= m.start() < unit_match.end())
-                  and not re.search(
-                      r"\b(?:lop|khoi|grade|class)\s*$", normalized[:m.start()])),
-                 None)
-    # fold() removes punctuation, including '-' in 'lớp 3 - lớp 6'.
-    # Keep punctuation only for scope-range recognition.
-    with_punctuation = unicodedata.normalize("NFKD", str(question).casefold())
-    with_punctuation = "".join(
-        ch for ch in with_punctuation.replace("đ", "d")
-        if not unicodedata.combining(ch)
-    )
-    grade_range = (_GRADE_SPAN.search(with_punctuation)
-                   or _GRADE_SPAN.search(normalized))
-    explicitly_all = bool(_ALL.search(normalized))
-    volume_match = _VOLUME.search(normalized)
-    volume = int(volume_match.group(1)) if volume_match else None
-    if grade_range is not None:
-        first, last = map(int, grade_range.groups())
-        if first >= last:
+    grades, grade_spans, bad_grade = _number_scope(raw, r"lop|khoi|grades?|class(?:es)?", 12)
+    volumes, volume_spans, bad_volume = _number_scope(raw, r"tap|quyen|volume|vol\.?", 2)
+    group = next((m for m in _GROUP_COUNT.finditer(raw)
+                  if not any(a <= m.start() < b for a,b in unit_spans+grade_spans+volume_spans)), None)
+    explicitly_all = bool(_ALL.search(normalized) or re.search(
+        r"\b(?:all|every|each)\s+(?:the\s+)?classes\b|\b(?:tat ca|toan bo)\s+(?:chuong trinh|12 lop)\b",
+        normalized))
+    multi = explicitly_all or group is not None or len(grades)>1 or len(units)>1
+    has_title = bool(_TITLE_INTENT.search(normalized))
+    if not multi:
+        from .source_unit_title_v3 import parse_unit_title_request
+        single = parse_unit_title_request(question)
+        if single is not None or not has_title:
             return None
-        return MultiGradeUnitTitleRequest(
-            unit_number, grades=tuple(range(first, last + 1)), volume=volume)
-    if group:
-        # "12 lớp" counts the groups; don't turn 12 into grade 12.
-        return MultiGradeUnitTitleRequest(
-            unit_number, declared_groups=int(group.group(1)),
-            all_grades=True, volume=volume)
+    error = None
+    if bad_unit or bad_grade or bad_volume or len(volumes)>1:
+        error = "invalid_unit_set_scope"
+    elif group is not None and grades and int(group.group(1)) != len(grades):
+        error = "conflicting_grade_group_scope"
+    return MultiGradeUnitTitleRequest(
+        units[0], grades=grades, declared_groups=int(group.group(1)) if group else None,
+        all_grades=explicitly_all or group is not None,
+        volume=volumes[0] if len(volumes)==1 else None, unit_numbers=units, scope_error=error)
 
-    explicit_grades = tuple(dict.fromkeys(map(int, _GRADE.findall(normalized))))
-    # An explicit list of two or more grades beats the vague 'các lớp'.
-    # Do not widen 'các lớp 3 và lớp 4' to the whole corpus.
-    if len(explicit_grades) > 1:
-        return MultiGradeUnitTitleRequest(
-            unit_number, grades=explicit_grades, volume=volume)
-    if explicitly_all:
-        return MultiGradeUnitTitleRequest(unit_number, all_grades=True, volume=volume)
-    if explicit_grades:
-        return MultiGradeUnitTitleRequest(
-            unit_number, grades=explicit_grades, volume=volume)
-    # A title without an explicit grade is ambiguous: ask instead of
-    # hallucinating one answer or falsely reporting the Unit is absent.
-    return MultiGradeUnitTitleRequest(unit_number, volume=volume)
+
+def resolve_unit_set_grades(request):
+    from src.ingestion.grade_collections import ALL_VOLUMES
+    if request.scope_error:
+        return (), request.scope_error
+    if request.grades:
+        return tuple(sorted(set(request.grades))), None
+    if request.declared_groups is not None and request.declared_groups != len(ALL_VOLUMES):
+        return (), "ambiguous_grade_group_scope"
+    if request.all_grades:
+        return tuple(sorted(ALL_VOLUMES)), None
+    return (), "missing_multigrade_scope"
+
+
+def format_unit_set(rows, request, grades, *, incomplete=False):
+    ordinals=", ".join(map(str,request.ordinals))
+    lines=[f"**Danh sách Unit {ordinals} theo lớp và tập sách Global Success**",
+           f"Tìm thấy {len(rows)} bài thuộc {len({int(r['grade']) for r in rows})}/{len(grades)} lớp được yêu cầu."]
+    for row in sorted(rows,key=lambda r:(int(r["grade"]),int(r["volume"]),int(r["unit_number"]))):
+        lines.append(f"- **Lớp {row['grade']} – Tập {row['volume']}:** Unit {row['unit_number']} – {row['unit_title']} (trang PDF {row['page']}).")
+    missing=[(g,u) for g in grades for u in request.ordinals
+             if not any(int(r["grade"])==g and int(r["unit_number"])==u for r in rows)]
+    if missing:
+        lines.append("**Chưa tìm thấy hoặc chưa xác minh trong phạm vi nguồn:** "+
+                     "; ".join(f"lớp {g}, Unit {u}" for g,u in missing)+".")
+    if incomplete:
+        lines.append("Một số nguồn sách chưa xác minh được; không khẳng định danh sách đầy đủ.")
+    lines.append("Tên bài theo nguồn sách; những tiêu đề bị dính chữ do OCR có thể cần đối chiếu PDF.")
+    return "\n".join(lines)
 
 
 def answer_multigrade_unit_titles(service, question: str,
@@ -182,31 +191,9 @@ def answer_multigrade_unit_titles(service, question: str,
             context=service.context,
         )
 
-    if request.declared_groups is not None:
-        if request.declared_groups != 12:
-            # 5 grades is ambiguous without naming *which* 5.
-            return result(
-                f"Bạn yêu cầu tên Unit {request.unit_number} của "
-                f"{request.declared_groups} lớp nhưng chưa xác định là "
-                "những lớp nào. Hãy ghi rõ phạm vi, ví dụ lớp 1 đến lớp 5.",
-                error="ambiguous_grade_group_scope",
-            )
-        selected = tuple(range(1, 13))
-    elif request.grades:
-        selected = request.grades
-    elif request.all_grades:
-        selected = tuple(available)
-    else:
-        return result(
-            f"Unit {request.unit_number} có tên khác nhau ở từng lớp. "
-            "Bạn muốn xem lớp nào? Ví dụ: “Tên Unit 7 lớp 3” "
-            "hoặc “Tên Unit 7 của 12 lớp”.",
-            error="missing_multigrade_scope",
-        )
-
-    if not selected:
-        return result("Chưa có nguồn sách nào được công bố trong KB.",
-                      error="source_scope_not_found")
+    selected, scope_error = resolve_unit_set_grades(request)
+    if scope_error:
+        return result("Chưa xác định được phạm vi lớp/tập/Unit hợp lệ. Hãy nêu rõ lớp, khoảng lớp hoặc toàn bộ chương trình.", error=scope_error)
 
     # The source catalogue itself validates PDF heading, graph and block
     # before presenting a title. Do not substitute local JSON on error.
@@ -233,9 +220,9 @@ def answer_multigrade_unit_titles(service, question: str,
             title = str(row.get("unit_title", "")).strip()
         except (TypeError, ValueError):
             continue
-        if unit_no != request.unit_number or grade not in selected_set:
+        if unit_no not in request.ordinals or grade not in selected_set:
             continue
-        if not (graph in idx.dataset_graphs and block and page > 0):
+        if not (graph in idx.dataset_graphs and block and page > 0 and title):
             continue
         books = idx.dataset_books.get(graph, [])
         if (len(books) != 1 or books[0].grade != grade
@@ -255,43 +242,15 @@ def answer_multigrade_unit_titles(service, question: str,
         })
 
     found = sorted(ordered.values(), key=lambda r: (
-        int(r["grade"]), int(r["volume"])))
-    found_grades = {int(row["grade"]) for row in found}
-    missing = sorted(selected_set - found_grades)
+        int(r["grade"]), int(r["volume"]), int(r["unit_number"])))
     if not found:
-        return result(
-            f"Chưa xác minh được Unit {request.unit_number} trong "
-            f"các lớp {', '.join(map(str, selected))}. "
-            "Cần kiểm tra SourceBlock/graph nguồn, không tự tạo tên bài.",
-            error="source_unit_titles_not_verified",
-            sparql=catalogue.sparql_query,
-        )
-    heading = (
-        f"**Tên Unit {request.unit_number} của lớp {selected[0]} "
-        "trong sách Global Success:**"
-        if len(selected) == 1 else
-        f"**Tên Unit {request.unit_number} trong {len(found_grades)} "
-        "lớp Global Success có nguồn PDF:**"
-    )
-    lines = [heading]
-    for row in found:
-        title = row["unit_title"] or "(chưa xác minh được tiêu đề)"
-        lines.append(
-            f"- **Lớp {row['grade']} – Tập {row['volume']}:** "
-            f"Unit {request.unit_number} – {title} "
-            f"(trang PDF {row['page']})."
-        )
-    if missing:
-        lines.append(
-            "**Chưa xác minh nguồn ở lớp:** " + ", ".join(map(str, missing))
-            + ". Không suy đoán tiêu đề còn thiếu."
-        )
-    if any(
-        len(part) >= 22 and part.isupper()
-        for row in found for part in row["unit_title"].split()
-    ):
-        lines.append(
-            "Lưu ý: một số tên bài viết hoa liền chữ do OCR; đây là "
-            "nguyên văn từ danh mục nguồn, cần đối chiếu lại PDF."
-        )
-    return result("\n".join(lines), found, sparql=catalogue.sparql_query)
+        return result("Chưa xác minh được Unit trong phạm vi nguồn đã chọn.",
+                      error="source_unit_titles_not_verified",sparql=catalogue.sparql_query)
+    from src.ingestion.grade_collections import ALL_VOLUMES
+    expected_slots={(g,v) for g in selected for v in ALL_VOLUMES.get(g,())
+                    if request.volume is None or v==request.volume}
+    available_slots={(book.grade,book.volume) for graph in idx.dataset_graphs
+                     for book in idx.dataset_books.get(graph,[])}
+    return result(format_unit_set(found,request,selected,
+                                  incomplete=not expected_slots.issubset(available_slots)),
+                  found,sparql=catalogue.sparql_query)

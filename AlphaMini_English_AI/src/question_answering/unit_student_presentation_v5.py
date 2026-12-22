@@ -114,9 +114,13 @@ def is_name_in_source(profile: dict, word: str) -> bool:
 
 def meaningful_gloss(value: str | None) -> str | None:
     result = str(value or "").strip(" ,;.")
+    # The standalone OCR-letter guard must not reject normal Vietnamese
+    # medical terms with the valid one-letter syllable “y”.
+    letter_check = re.sub(r"\by\s+(?=(?:tá|tế|học|khoa)\b)", "", result.casefold())
+    letter_check = re.sub(r"\bbò\s+u\b", "bò", letter_check)
     if (not _VI_TEXT.fullmatch(result)
             or any(term in result.casefold() for term in _SOURCE_MARKERS)
-            or re.search(r"(?:^|[ ,;])(?:[a-zđ])(?:$|[ ,;])", result.casefold())):
+            or re.search(r"(?:^|[ ,;])(?:[a-zđ])(?:$|[ ,;])", letter_check)):
         return None
     return result
 

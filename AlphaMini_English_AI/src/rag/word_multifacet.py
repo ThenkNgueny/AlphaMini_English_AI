@@ -69,6 +69,38 @@ def _citation(source: KBSource, page: int, block: str,
     }
 
 
+def run_dataset_word_meaning(question, term, *, grade=None, volume=None, reader=None, selected_graph=None):
+    """Exact headword lookup in registered Dataset only, with original provenance."""
+    from .pipeline_adapter import KBRagResult
+    reader=reader or KBDataReader()
+    citations=[];lines=[f"Từ “{term}” — nghĩa theo bảng từ vựng Global Success (RAG)."]
+    seen=set();truncated=False
+    for source,data in _sources(reader,selected_graph=selected_graph,grade=grade,volume=volume):
+        for row in glossary_rows_for_term(data,term,grade=source.grade,volume=source.volume):
+            fields={field:(block,text) for field,block,text in row.parts}
+            head=fields.get("headword")
+            if not head or not _BLOCK.fullmatch(head[0]):continue
+            corrected,_,_= _visually_checked_overrides(row)
+            gloss=corrected or row.meaning_ocr
+            cell=fields.get("meaning")
+            if not gloss or not cell or not _BLOCK.fullmatch(cell[0]):continue
+            key=(source.source_sha256,cell[0])
+            if key in seen:continue
+            if len(citations)>=180:
+                truncated=True;break
+            seen.add(key)
+            for role,part in (("wordlist_headword",head),("wordlist_meaning",cell)):
+                cite=_citation(source,row.page,part[0],part[1],unit=None,role=role,number=len(citations)+1)
+                if role=="wordlist_meaning":
+                    cite["word_meaning"]={"word":row.word,"meaning":gloss,"image_checked":bool(corrected)}
+                citations.append(cite)
+            label="đối chiếu ảnh PDF" if corrected else "OCR chưa đối chiếu ảnh PDF"
+            lines.append(f"• Lớp {source.grade}, tập {source.volume}, trang PDF {row.page}: {gloss} ({label}).")
+    if not citations:lines.append("Chưa tìm thấy nghĩa có nguồn trong phạm vi đã chọn; không tự sinh nghĩa.")
+    if truncated:lines.append("Kết quả đã giới hạn; cần thu hẹp phạm vi.")
+    return KBRagResult(question=question,status="answered" if citations else "insufficient_evidence",intent="GET_WORD_MEANING",answer="\n".join(lines),sources=citations,retrieved_chunks=[],query_analysis={},retrieval_trace={"route":"exact_dataset_word_meaning"},warnings=["wordlist_ocr_not_teacher_approved"],speech_text="",format_mode="rag_exact_source",generation_trace={})
+
+
 def run_dataset_word_multifacet(
     question: str, request: WordMultifacetRequest, *,
     reader: KBDataReader | None = None,
@@ -251,4 +283,249 @@ def run_dataset_word_multifacet(
                           "validation_status": "source_bound_not_teacher_reviewed",
                           "remote_api_used": False},
         lexical_coverage={"requested": request.count, "found": len(chosen)},
+    )
+
+
+def run_dataset_named_sentences(question, request, *, reader=None,
+                                selected_graph=None, grade=None, volume=None, unit_number=None):
+    from .pipeline_adapter import KBRagResult
+    from src.question_answering.entity_linker import link_entities
+    reader = reader or KBDataReader()
+    e = link_entities(question)
+    term = request.target_word or ""
+    sources, sentences, warnings = [], [], []
+    def result():
+        quantity = f"{len(sentences)}/{request.count}" if request.count_explicit else str(len(sentences))
+        lines = [f"Tìm thấy {quantity} câu có từ “{term}” trong Global Success:"]
+        for i, (sentence, src) in enumerate(sentences, 1):
+            lines.extend([f"{i}. **{sentence}**",
+                          f"   Nguồn: Lớp {src['grade']}, tập {src['volume']}, trang PDF {src['pdf_page']}. [{src['citation']}]"])
+        if not sentences: lines.append("Chưa tìm được câu hoàn chỉnh có nguồn đúng phạm vi.")
+        elif request.count_explicit and len(sentences)<request.count: lines.append("Không tự tạo câu để bù số lượng còn thiếu.")
+        elif not request.count_explicit and len(sentences)==request.count: lines.append(f"Hiển thị tối đa {request.count} câu có nguồn mỗi lượt.")
+        if warnings: lines.append("Phạm vi truy vấn chưa được xác định đầy đủ.")
+        answer = "\n".join(lines)
+        return KBRagResult(question=question,status="answered" if sentences else "insufficient_evidence",
+            intent="GET_ENGLISH_SENTENCES",answer=answer,sources=sources,retrieved_chunks=[],
+            query_analysis={},retrieval_trace={"route":"exact_named_source_sentences","embedding_executed":False},
+            warnings=warnings,speech_text=answer,format_mode="rag_exact_source",
+            generation_trace={"validation_status":"source_bound_no_generation"})
+    if not re.fullmatch(r"[a-z][a-z -]{0,39}",term) or not 1<=request.count<=20:
+        return result()
+    if e.lessons: # Never guess Lesson page ranges.
+        warnings.append("lesson_scope_requires_exact_bounds");return result()
+    for value,vals in ((grade,e.grades),(volume,e.volumes),(unit_number,e.units)):
+        if value is not None and vals and value not in vals:
+            warnings.append("conflicting_scope");return result()
+    matcher=re.compile(r"(?<![A-Za-z])"+re.escape(term)+r"(?![A-Za-z])",re.I)
+    seen=set()
+    for source,data in _sources(reader,selected_graph=selected_graph,grade=grade,volume=volume):
+        if e.grades and source.grade not in e.grades:continue
+        if e.volumes and source.volume not in e.volumes:continue
+        owner=reader._unit_pages(source)
+        for page in data.get("pages",[]):
+            n=int(page["page_number"]);u=owner.get(n)
+            if e.pages and n not in e.pages:continue
+            if e.units and u not in e.units:continue
+            if unit_number is not None and u!=unit_number:continue
+            for block in page.get("blocks",[]):
+                bid=block.get("block_id","")
+                if block.get("content_type") not in _ALLOWED_SENTENCE_TYPES or not _BLOCK.fullmatch(bid):continue
+                original=str(block.get("normalized_text") or block.get("text") or "").strip()
+                if not matcher.search(original) or len(original)>720:continue
+                for sentence in verified_sentence_spans(original,matcher):
+                    key = " ".join(sentence.casefold().replace("’", "'").replace("‘", "'").split())
+                    if key in seen or sentence_term_usage_score(sentence,term) is None:continue
+                    seen.add(key)
+                    src=_citation(source,n,bid,original,unit=u,role="exact_named_sentence",number=len(sources)+1)
+                    src.update(word=term,sentence=sentence)
+                    sources.append(src);sentences.append((sentence,src))
+                    if len(sentences)>=request.count:return result()
+    # Fallback for fragmented OCR only: the same original Dataset, exact
+    # registered scope, and physical page geometry. Not a generated sentence.
+    if len(sentences)<request.count:
+        from src.question_answering.source_sentence_recovery_v2 import (
+            recover_registered_sentences,
+        )
+        for evidence in recover_registered_sentences(
+            reader=reader, word=term,
+            grade=grade if grade is not None else (
+                e.grades[0] if len(e.grades)==1 else None),
+            volume=volume if volume is not None else (
+                e.volumes[0] if len(e.volumes)==1 else None),
+            graphs=[selected_graph] if selected_graph else None,
+            pages=e.pages or None, units=e.units or (
+                [unit_number] if unit_number is not None else None),
+            max_sentences=request.count,
+        ):
+            if e.grades and evidence.grade not in e.grades:continue
+            if e.volumes and evidence.volume not in e.volumes:continue
+            text_key=" ".join(evidence.text.casefold().split())
+            if text_key in seen:continue
+            seen.add(text_key)
+            source=reader.registered_source(evidence.grade,evidence.volume)
+            role="geometry_joined_source_sentence" if len(evidence.block_ids)>1 else "exact_named_sentence"
+            src=_citation(
+                source,evidence.page,evidence.block_ids[0],
+                evidence.originals[0],unit=evidence.unit_number,
+                role=role,number=len(sources)+1,
+            )
+            src.update(
+                word=term,sentence=evidence.text,
+                source_block_ids=list(evidence.block_ids),
+                source_block_originals=list(evidence.originals),
+                sentence_recovery_method=evidence.method,
+            )
+            sources.append(src);sentences.append((evidence.text,src))
+            if len(sentences)>=request.count:return result()
+    return result()
+
+
+def run_dataset_lexical_entry(
+    question: str, term: str, intent: str, *,
+    grade: int | None = None, volume: int | None = None,
+    reader: KBDataReader | None = None, selected_graph: str | None = None,
+):
+    """Read-only RAG lexical meaning/IPA from the same official Wordlist rows.
+
+    Mirrors the KB glossary's source-checked interpretations without calling
+    Fuseki. RAG-only is deliberately independent. Unreviewed OCR is shown as
+    unverified evidence rather than passed off as a correct dictionary sense.
+    """
+    from .pipeline_adapter import KBRagResult
+    from src.question_answering.source_glossary_v3 import normalize_headword
+    from src.question_answering.unit_wordlist_fuseki_reader_v1 import fetch_word_entries
+    from src.kb.fuseki_client import FusekiError
+    requested_unit_match=re.search(r"(?i)\bunit\s*(\d{1,2})\b",question)
+    requested_unit=int(requested_unit_match.group(1)) if requested_unit_match else None
+    lexical_cache={}
+    reader = reader or KBDataReader()
+    matching = []
+    for source, dataset in _sources(
+        reader, selected_graph=selected_graph, grade=grade, volume=volume
+    ):
+        for row in glossary_rows_for_term(
+            dataset, term, grade=source.grade, volume=source.volume
+        ):
+            if normalize_headword(row.word) != normalize_headword(term):
+                continue
+            fields = {field: (block, raw) for field, block, raw in row.parts}
+            head = fields.get("headword")
+            if not head or not _BLOCK.fullmatch(head[0]):
+                continue
+            key=(source.source_sha256,source.grade,source.volume)
+            if key not in lexical_cache:
+                try:
+                    lexical_cache[key]=fetch_word_entries(
+                        source_graph="urn:alphamini:kb-v3:source:"+source.source_sha256,
+                        grade=source.grade,volume=source.volume,
+                        word=term,unit=requested_unit)
+                except (FusekiError,OSError,ValueError,TypeError):
+                    lexical_cache[key]=[]
+            same_page=[x for x in lexical_cache[key]
+                       if x['source']['page']==row.page]
+            matching_items=(same_page if same_page else lexical_cache[key]
+                            if requested_unit is not None and len(lexical_cache[key])==1
+                            else [])
+            canonical=matching_items[0] if len(matching_items)==1 else None
+            if requested_unit is not None and canonical is None:
+                continue
+            meaning=canonical.get('meaning_vi') if canonical else None
+            ipa=canonical.get('ipa') if canonical else None
+            # Do not claim another Unit's dictionary reading was visual-checked
+            # on this raw OCR row; keep linked-source provenance explicit.
+            image_checked=False
+            matching.append((source,row,fields,meaning,ipa,image_checked))
+    matching.sort(key=lambda entry: (entry[0].grade, entry[0].volume,
+                                     entry[1].page, entry[1].word))
+    sources = []
+    seen = set()
+    lines = []
+    ask_ipa = intent in ("GET_WORD_ENTRY", "GET_WORD_PRONUNCIATION")
+    if matching:
+        checks = {(meaning, ipa) for _, _, _, meaning, ipa, checked in matching
+                  if checked and meaning and ipa}
+        all_consistent = (len(checks) == 1 and
+                          len(checks) == len(matching) // max(1, len(matching))
+                          and all(bool(checked and meaning and ipa)
+                                  for _, _, _, meaning, ipa, checked in matching))
+        if all_consistent:
+            meaning, ipa = next(iter(checks))
+            lines = [f"**{term}** — **{meaning}**."]
+            if ask_ipa:
+                lines.append(f"**Phiên âm IPA (đã đối chiếu ảnh PDF):** {ipa}")
+            lines.append("**Nguồn sách Global Success:**")
+        else:
+            lines = [f"**Từ {term}** — các mục Wordlist có dẫn chứng:"]
+    else:
+        all_consistent = False
+        lines = [
+            f"Chưa tìm thấy mục từ “{term}” trong bảng Glossary của "
+            "các PDF đã đăng ký thuộc phạm vi này; không tự sinh nghĩa/IPA."
+        ]
+
+    for source, row, fields, meaning, ipa, checked in matching[:90]:
+        label = f"Lớp {source.grade}, tập {source.volume}, trang PDF {row.page}"
+        if row.unit_text:
+            label += f" ({row.unit_text})"
+        if all_consistent:
+            lines.append("- " + label)
+        else:
+            lines.append("- " + label + ":")
+            if meaning:
+                lines.append(f"  Nghĩa tiếng Việt từ kho tri thức: {meaning}")
+            elif row.meaning_ocr:
+                lines.append("  Nghĩa tiếng Việt: chưa có dữ liệu xác minh trong kho tri thức.")
+            else:
+                lines.append("  Chưa có nghĩa được đối chiếu.")
+            if ask_ipa:
+                if ipa:
+                    lines.append(f"  Phiên âm IPA từ kho tri thức đã liên kết nguồn: {ipa}")
+                elif row.ipa_ocr:
+                    lines.append("  IPA: chưa có nguồn phát âm được xác minh trong kho tri thức.")
+                else:
+                    lines.append("  Chưa có IPA được đối chiếu.")
+        # Cite the source of each displayed facet, retaining the unmodified
+        # original OCR cell and never faking a row in the named RDF graph.
+        for facet in ("headword", "meaning", "pronunciation"):
+            if facet == "pronunciation" and not ask_ipa:
+                continue
+            record = fields.get(facet)
+            if record is None:
+                if facet == "meaning" and meaning or facet == "pronunciation" and ipa:
+                    record = fields["headword"]
+                else:
+                    continue
+            block, raw = record
+            if not _BLOCK.fullmatch(block):
+                continue
+            key = (source.source_sha256, block)
+            if key in seen:
+                continue
+            seen.add(key)
+            cite = _citation(
+                source, row.page, block, raw, unit=None,
+                role="glossary_" + facet, number=len(sources) + 1
+            )
+            cite["source_image_checked"] = bool(checked)
+            sources.append(cite)
+    if all_consistent:
+        lines.append(
+            "*IPA và nghĩa được chuẩn hóa từ ảnh nguồn; OCR nguyên gốc "
+            "được giữ nguyên. Đây không phải chứng nhận Gold độc lập.*"
+        )
+    if len(matching) > 90:
+        lines.append("Kết quả vượt giới hạn 90 mục; cần thu hẹp phạm vi.")
+    return KBRagResult(
+        question=question, status="answered" if sources else "insufficient_evidence",
+        intent=intent, answer="\n".join(lines), sources=sources,
+        retrieved_chunks=[], query_analysis={},
+        retrieval_trace={"route":"exact_dataset_glossary",
+                         "matching_rows":len(matching),
+                         "source_backend":"registered_dataset_no_fuseki"},
+        warnings=[] if all_consistent else ["unreviewed_ocr_facets_possible"],
+        speech_text="", format_mode="rag_source_glossary",
+        generation_trace={},
+        lexical_coverage={"entries": len(matching), "image_checked":
+                          sum(int(c[-1]) for c in matching)},
     )

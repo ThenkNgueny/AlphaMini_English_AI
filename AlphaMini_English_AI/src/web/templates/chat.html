@@ -1,26 +1,32 @@
 <section class="ai-chat-shell" aria-label="Trợ lý hỏi đáp AlphaMini">
   <header class="ai-chat-header">
     <div class="ai-chat-identity">
-      <span class="ai-chat-mark" aria-hidden="true">✦</span>
+      <span class="ai-chat-mark" aria-hidden="true"><img src="/static/alphamini-robot-64.png" width="36" height="36" alt=""></span>
       <div>
         <h1>AlphaMini <span>English AI</span></h1>
-        <p>Truy vấn tri thức có dẫn nguồn · <span id="qaUnderstandingMode" role="status" aria-live="polite">Đang kiểm tra bộ hiểu ngôn ngữ…</span></p>
+        <p>Người bạn đồng hành học tiếng Anh · <span id="qaUnderstandingMode" class="ai-visually-hidden" role="status" aria-live="polite">Đang chuẩn bị</span></p>
       </div>
     </div>
     <div class="ai-chat-header-actions">
-      <button type="button" class="ai-chat-new" id="newSessionBtn" title="Tạo cuộc trò chuyện mới">
+      <a class="ai-chat-new ai-chat-robot-link" href="/robot/chat" title="Học cùng Alpha Mini qua robot"><span aria-hidden="true">🤖</span> <span>Học với Robot</span></a>
+      <button type="button" class="ai-chat-new" id="newSessionBtn" aria-label="Tạo cuộc trò chuyện mới" title="Tạo cuộc trò chuyện mới">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>Chat mới</span>
       </button>
+      <details class="ai-chat-settings" id="qaAdvancedSettings">
+        <summary aria-label="Mở các cài đặt nâng cao" title="Chọn nguồn học và xem trạng thái"><span aria-hidden="true">⚙</span> <span>Cài đặt</span></summary>
+        <div class="ai-chat-settings-panel">
+          <h3>Tùy chỉnh nguồn học</h3>
+          <p>Các thông số này dành cho người hướng dẫn.</p>
       <span class="ai-ollama-status" id="qaOllamaStatus" data-state="checking"
-            role="status" aria-live="polite" title="Đang kiểm tra Ollama tại 127.0.0.1:11434">
+            role="status" aria-live="polite" title="Đang kiểm tra nhà cung cấp AI đã chọn">
         <span class="ai-ollama-dot" aria-hidden="true">
           <svg class="status-svg status-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
           <svg class="status-svg status-warning" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
           <svg class="status-svg status-offline" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
           <svg class="status-svg status-pending" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
         </span>
-        <span id="qaOllamaLabel">Ollama</span>
+        <span id="qaOllamaLabel">AI</span>
       </span>
       <details class="ai-source-menu" id="qaSourceMenu">
         <summary class="ai-chat-source" id="qaSourceStatus" data-state="unknown"
@@ -57,31 +63,65 @@
           <p class="ai-source-help">Đổi kho sẽ tách hội thoại theo nguồn. Không chỉnh sửa RDF trên Fuseki.</p>
         </div>
       </details>
+        </div>
+      </details>
     </div>
   </header>
 
   <div class="ai-chat-thread" id="chatHistory" role="log" aria-live="polite" aria-label="Cuộc trò chuyện">
     <div id="chatWelcome" class="ai-chat-welcome">
-      <div class="ai-welcome-logo" aria-hidden="true">✦</div>
-      <h2>Hôm nay bạn muốn tìm hiểu gì?</h2>
-      <p>Hỏi bằng tiếng Việt hoặc tiếng Anh. Bạn có thể đổi kho tri thức ở góc phải để tra cứu đúng Dataset hoặc Named Graph trên Fuseki.</p>
+      <div class="ai-welcome-logo" aria-hidden="true"><img src="/static/alphamini-robot-64.png" width="55" height="55" alt=""></div>
+      <h2>Cùng AlphaMini khám phá tiếng Anh nhé!</h2>
+      <p>Bạn cứ hỏi bằng tiếng Việt hoặc tiếng Anh. AlphaMini sẽ giúp bạn học từ vựng, ngữ pháp và luyện đọc thật dễ hiểu.</p>
       <div class="ai-suggestion-list">
-        <button type="button" data-prompt="Lấy 10 từ ngẫu nhiên trong 5 cuốn sách">10 từ vựng ngẫu nhiên từ 5 sách <span aria-hidden="true">↗</span></button>
-        <button type="button" data-prompt="Lấy 5 bài tập ngẫu nhiên từ trong 5 lớp">5 bài tập từ lớp 1 đến lớp 5 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-prompt="Unit 5 của sách lớp 5 gồm những nội dung gì?">Khám phá Unit 5 · Lớp 5 <span aria-hidden="true">↗</span></button>
-        <button type="button" data-prompt="Câu tiếng Anh &quot;How faris it from Ho Chi Minh City to Phu Quoc?&quot; được lấy ở đâu?">Tìm nguồn một câu trong sách <span aria-hidden="true">↗</span></button>
+        <button type="button" data-prompt="Unit 1 lớp 7 học về những gì?"><span aria-hidden="true" class="ai-suggestion-icon">📚</span><span>Khám phá Unit 1 lớp 7<small>Xem nội dung bài học</small></span></button>
+        <button type="button" data-prompt="Từ &quot;making models&quot; có nghĩa và phát âm là gì?"><span aria-hidden="true" class="ai-suggestion-icon">🔤</span><span>Học một từ tiếng Anh<small>Nghĩa và cách đọc</small></span></button>
+        <button type="button" data-prompt="Cho tôi 3 câu tiếng Anh đơn giản về sở thích kèm nghĩa tiếng Việt."><span aria-hidden="true" class="ai-suggestion-icon">💬</span><span>Luyện nói mỗi ngày<small>Câu mẫu dễ nhớ</small></span></button>
+        <button type="button" data-prompt="Cho tôi 5 bài tập tiếng Anh lớp 5 để luyện tập."><span aria-hidden="true" class="ai-suggestion-icon">✏️</span><span>Thử sức cùng bài tập<small>Luyện tập vui vẻ</small></span></button>
       </div>
     </div>
   </div>
 
   <div class="ai-chat-bottom">
+        <div id="amTurnStatus" class="am-turn-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <form id="chatForm" class="ai-chat-composer" autocomplete="off">
       <label class="ai-visually-hidden" for="chatInput">Câu hỏi của bạn</label>
       <textarea id="chatInput" name="question" rows="1" maxlength="3000"
-                placeholder="Nhập câu hỏi về kho tri thức đang chọn…"
+                placeholder="Ví dụ: Từ hobby có nghĩa là gì?"
                 aria-label="Nhập câu hỏi" required></textarea>
       <div class="ai-composer-actions">
         <div class="ai-composer-preferences" role="group" aria-label="Chọn nguồn trả lời">
+
+          <label class="ai-grade-scope" title="Giới hạn kiến thức theo lớp">
+            <span class="ai-visually-hidden">Phạm vi kiến thức</span>
+            <span id="qaLearningUnit" class="muted" role="status" aria-live="polite" hidden></span>
+            <select id="qaGradeScope" aria-label="Chọn lớp học">
+              <option value="">Tất cả các lớp</option>
+              <option value="1">Lớp 1</option>
+              <option value="2">Lớp 2</option>
+              <option value="3">Lớp 3</option>
+              <option value="4">Lớp 4</option>
+              <option value="5">Lớp 5</option>
+              <option value="6">Lớp 6</option>
+              <option value="7">Lớp 7</option>
+              <option value="8">Lớp 8</option>
+              <option value="9">Lớp 9</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+          </label>
+          <details class="ai-learning-advanced" id="qaLearningSettings">
+            <summary>⚙ Tùy chọn trả lời</summary>
+            <div class="ai-learning-advanced-content">
+              <span>Chọn sách học</span>
+          <label class="ai-grade-scope" title="Kho mở rộng đã được người dùng duyệt">
+            <span class="ai-visually-hidden">Nguồn sách</span>
+            <select id="qaLibrarySource" aria-label="Chọn nguồn sách">
+              <option value="">Tiếng Anh · Global Success</option>
+            </select>
+          </label>
+              <span>Chọn nguồn xử lý:</span>
           <label class="ai-toggle-chip" title="KB: dữ liệu có cấu trúc từ Fuseki">
             <input id="qaKbEnabled" type="checkbox" checked aria-label="Bật KB">
             <span class="ai-toggle-track" aria-hidden="true"></span><span>KB</span>
@@ -90,16 +130,19 @@
             <input id="qaRagEnabled" type="checkbox" checked aria-label="Bật RAG">
             <span class="ai-toggle-track" aria-hidden="true"></span><span>RAG</span>
           </label>
-          <label class="ai-toggle-chip ai-toggle-chip--ollama" title="Ollama hỗ trợ ngôn ngữ, không thêm dữ kiện">
-            <input id="qaOllamaEnabled" type="checkbox" aria-label="Bật Ollama hỗ trợ ngôn ngữ">
-            <span class="ai-toggle-track" aria-hidden="true"></span><span>Ollama</span>
+          <label class="ai-toggle-chip ai-toggle-chip--ollama" title="Ollama hỗ trợ hội thoại, diễn đạt và luyện tập; không thêm dữ kiện vào sách">
+            <input id="qaOllamaEnabled" type="checkbox" checked aria-label="Bật AI đã cấu hình hỗ trợ diễn đạt và tạo câu luyện tập">
+            <span class="ai-toggle-track" aria-hidden="true"></span><span>AI</span>
           </label>
+            </div>
+          </details>
         </div>
         <button id="chatBtn" type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
         </button>
       </div>
     </form>
+    <p class="ai-composer-hint">Nhấn Enter để gửi câu hỏi · Shift + Enter để xuống dòng</p>
   </div>
 </section>
 <dialog id="confirmNewChatDialog" class="ai-chat-confirm" aria-labelledby="confirmNewChatTitle" aria-describedby="confirmNewChatDescription">
@@ -112,5 +155,8 @@
     </div>
   </div>
 </dialog>
-<script src="/static/js/qa-markdown.js?v=qa-source-renderer-20261124" defer></script>
-<script src="/static/js/chat.js?v=qa-source-renderer-20261124" defer></script>
+<link rel="stylesheet" href="/static/css/chat-turn-feedback.css?v=20261218">
+<script src="/static/js/chat-turn-feedback.js?v=20261218" defer></script>
+<script src="/static/js/qa-markdown.js?v=coursework-visual-20261201-2" defer></script>
+<script src="/static/js/chat.js?v=student-rework-20261209&plain=20261212&turn-feedback=20261218" defer></script>
+<script src="/static/js/chat-popover-dismiss.js?v=outside-click-20261212-1" defer></script>

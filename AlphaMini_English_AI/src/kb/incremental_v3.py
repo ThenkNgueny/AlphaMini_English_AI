@@ -52,7 +52,9 @@ def mapping_build_sha256() -> str:
         "src/mapping/source_zones_v3.py",
         "src/mapping/unplaced_entities_v3.py",
         "src/mapping/upper_grade_unit_sections_v3.py",
-        "src/mapping/triple_builder.py",
+        "src/mapping/triple_builder.py", "src/mapping/link_builder.py",
+        "src/ontology/constraints.py", "src/ontology/class_expressions.py",
+        "src/ontology/loader.py",
     )
     digest = hashlib.sha256()
     for filename in components:
@@ -86,6 +88,9 @@ def build_source_rdf(
     grade, volume=scope
     shape_file=Path(shapes_path)
     shapes_hash=file_sha256(shape_file)
+    from src.ontology import loader
+    tbox_file=Path(loader.DEFAULT_BASE)/"education.ttl"
+    tbox_hash=file_sha256(tbox_file)
     builder_hash=mapping_build_sha256()
     graph_dir=Path(output_root)/keys.sha256
     graph_file=graph_dir/"source.ttl"
@@ -95,6 +100,7 @@ def build_source_rdf(
             prior=json.loads(state_file.read_text(encoding="utf-8"))
             if (prior.get("dataset_sha256") == source_hash_before and
                     prior.get("shapes_sha256") == shapes_hash and
+                    prior.get("tbox_sha256") == tbox_hash and
                     prior.get("mapping_builder_sha256") == builder_hash and
                     prior.get("shacl_conforms") is True and
                     prior.get("rdf_sha256") == file_sha256(graph_file) and
@@ -188,6 +194,7 @@ def build_source_rdf(
         "source_sha256":keys.sha256,
         "dataset_sha256":source_hash_before,
         "shapes_sha256":shapes_hash,
+        "tbox_sha256":tbox_hash,
         "mapping_builder_sha256":builder_hash,
         "identity_collision_report_sha256":file_sha256(identity_tmp),
         "rdf_sha256":candidate_content_hash,
@@ -214,11 +221,12 @@ def build_source_rdf(
     }
     state_tmp=graph_dir/"state.json.pending"
     state_tmp.write_text(json.dumps(prior_state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if mapping_build_sha256()!=builder_hash:
+    if (mapping_build_sha256()!=builder_hash or
+            file_sha256(tbox_file)!=tbox_hash or file_sha256(shape_file)!=shapes_hash):
         graph_tmp.unlink(missing_ok=True)
         state_tmp.unlink(missing_ok=True)
         identity_tmp.unlink(missing_ok=True)
-        raise RdfBuildError("RDF mapping code changed during build; retry")
+        raise RdfBuildError("RDF mapping code or OWL/SHACL contract changed during build; retry")
     if file_sha256(source_path)!=source_hash_before:
         graph_tmp.unlink(missing_ok=True)
         state_tmp.unlink(missing_ok=True)

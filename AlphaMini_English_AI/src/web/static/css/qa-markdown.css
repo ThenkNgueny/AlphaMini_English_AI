@@ -1,13 +1,13 @@
 /* QA-only structured answer layout; no global Markdown or unrelated UI changes. */
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown {
   white-space: normal;
-  line-height: 1.55;
+  line-height: 1.7;
   overflow-wrap: anywhere;
   min-width: 0;
 }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown > :first-child { margin-top: 0; }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown > :last-child { margin-bottom: 0; }
-.ai-chat-thread .msg-assistant .msg-body .qa-markdown p { margin: 0 0 .55em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown p { margin: 0 0 .85em; }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown h1,
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown h2,
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown h3,
@@ -15,14 +15,15 @@
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown h5 {
   font-size: 1em;
   font-weight: 700;
-  margin: .75em 0 .35em;
+  margin: 1.15em 0 .45em;
+  line-height: 1.4;
 }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown ul,
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown ol {
   padding-left: 1.4em;
-  margin: .35em 0 .65em;
+  margin: .45em 0 .85em;
 }
-.ai-chat-thread .msg-assistant .msg-body .qa-markdown li { margin-bottom: .18em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown li { margin-bottom: .3em; }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown .qa-table-wrap {
   max-width: 100%;
   overflow-x: auto;
@@ -32,12 +33,12 @@
   border-collapse: collapse;
   width: 100%;
   min-width: 280px;
-  font-size: .93em;
+  font-size: .94em;
 }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown th,
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown td {
   border: 1px solid var(--border, #d4dfef);
-  padding: 6px 9px;
+  padding: 9px 12px;
   text-align: left;
   vertical-align: top;
 }
@@ -49,3 +50,84 @@
   border-radius: 8px;
 }
 .ai-chat-thread .msg-assistant .msg-body .qa-markdown code { font-family: Consolas, monospace; }
+
+/* Hierarchy for longer answers; inherited in both light and dark themes. */
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h1 { font-size: 1.4em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h2 { font-size: 1.25em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown h3 { font-size: 1.12em; }
+.ai-chat-thread .msg-assistant .msg-body .qa-markdown strong { font-weight: 650; }
+
+/* Coursework only: clear hierarchy, breathing room, no nested scroll. */
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework h2 {
+  font-size: 1.32em;
+  margin: .8em 0 .65em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework h3 {
+  font-size: 1.15em;
+  border-top: 1px solid var(--border, #d4dfef);
+  padding-top: .85em;
+  margin: 1.3em 0 .55em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework h4 {
+  font-size: 1.03em;
+  margin: 1.1em 0 .45em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework p {
+  margin-bottom: .8em;
+  line-height: 1.65;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework li {
+  margin-bottom: .45em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework p > em:only-child {
+  font-size: .9em;
+  opacity: .86;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-md-table {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px; margin:.6em 0 1em; align-items:start;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-column {
+  border:1px solid var(--border,#d4dfef); border-radius:12px;
+  padding:12px 14px; min-width:0;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-column h4 {
+  margin:0 0 .65em; padding-bottom:.5em; border-bottom:1px solid var(--border,#d4dfef);
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-column ul {
+  list-style:none; margin:0; padding:0;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-column li {
+  margin:0; padding:8px 0; border-bottom:1px solid var(--border,#d4dfef);
+  overflow-wrap:anywhere;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-column li:last-child { border-bottom:0; }
+@media(max-width:540px){
+  .ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-match-grid {
+    grid-template-columns:1fr; gap:10px;
+  }
+}
+
+
+/* Shared coursework grid: visible hierarchy and usable blank response cells. */
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-table-wrap {
+  border: 1px solid var(--border, #d4dfef);
+  border-radius: 10px;
+  margin: .75em 0 1em;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-md-table th {
+  background: var(--surface-2, rgba(127,127,127,.10));
+  font-weight: 700;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework .qa-md-table td:empty {
+  min-width: 3.5rem;
+  height: 2.25rem;
+}
+.ai-chat-thread .msg-assistant .msg-body .qa-coursework h4 {
+  padding: .45em 0;
+  border-bottom: 1px solid var(--border, #d4dfef);
+}

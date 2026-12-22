@@ -1,7 +1,7 @@
 """Small local Ollama language planner for Knowledge Base (NO RAG).
 
 Architecture
-  User utterance -> Qwen3-0.6B (typed JSON intent/slots/graph plan only)
+  User utterance -> local Qwen (typed JSON intent/slots/graph plan only)
   -> semantic_turn_v3 -> ontology schema validator / source verifier
   -> SELECT SPARQL -> existing local Apache Jena Fuseki.
 
@@ -18,7 +18,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-_DEFAULT_MODEL = "qwen3:0.6b"
+_DEFAULT_MODEL = "qwen3:1.7b"
 _DEFAULT_URL = "http://127.0.0.1:11434"
 _MAX_RESPONSE_BYTES = 128 * 1024
 _MODEL_NAME = re.compile(r"^[a-zA-Z0-9_.:/-]{1,100}$")
@@ -70,16 +70,8 @@ def _local_endpoint(base_url: str) -> str:
 
 
 def _config() -> tuple[str, str, int, int, int]:
-    name = os.getenv("ALPHAMINI_NL2SPARQL_MODEL", _DEFAULT_MODEL).strip()
-    if not _MODEL_NAME.fullmatch(name):
-        raise ValueError("Invalid local model identifier")
-    url = os.getenv("ALPHAMINI_NL2SPARQL_BASE_URL",
-                    _DEFAULT_URL + "/v1").strip()
-    endpoint = _local_endpoint(url)
-    ctx = _number("ALPHAMINI_LLM_CONTEXT", 4096, 1024, 8192)
-    tokens = _number("ALPHAMINI_LLM_MAX_TOKENS", 480, 120, 1024)
-    timeout = _number("ALPHAMINI_LLM_TIMEOUT", 95, 10, 180)
-    return name, endpoint, ctx, tokens, timeout
+    from src.llm.manager import config
+    return config("qa")
 
 
 def _number(key: str, default: int, low: int, high: int) -> int:
@@ -128,7 +120,10 @@ def semantic_payload(question: str, schema: Any, context: Any) -> dict[str, Any]
                          ("status", "operation", "nodes", "edges",
                           "filters", "fields", "select", "limit")}
     return {
-        "question": question[:1200],
+        # Preserve every clause of long requests; intent planning must not
+        # silently discard final 'vocabulary + grammar + culture' constraints.
+        # The 7k safety bound is paired with a larger dynamic context below.
+        "question": question[:7000],
         "previous": {
             "vocabulary": {
                 "count": getattr(context, "lexical_count", None) or
@@ -155,7 +150,10 @@ def query_local_planner(question: str, schema: Any, context: Any) -> dict[str, A
         "keep_alive": "5m",
         "options": {
             "temperature": 0,
-            "num_ctx": context_tokens,
+            "num_ctx": max(
+                context_tokens,
+                8192 if len(question)>1200 else context_tokens,
+            ),
             "num_predict": output_tokens,
             # Let Ollama automatically place as many layers as fit on GPU.
         },
@@ -193,6 +191,14 @@ def query_local_planner(question: str, schema: Any, context: Any) -> dict[str, A
     return parsed
 
 
+def _configured_model_name():
+    try:
+        from src.llm.manager import model_for
+        return model_for("qa")
+    except (ValueError, OSError, TypeError):
+        return _DEFAULT_MODEL
+
+
 def local_model_status() -> dict[str, Any]:
     """Bounded model availability probe. Does not trigger costly generation."""
     try:
@@ -213,7 +219,7 @@ def local_model_status() -> dict[str, Any]:
         }
     except Exception:
         return {
-            "model": os.getenv("ALPHAMINI_NL2SPARQL_MODEL", _DEFAULT_MODEL),
+            "model": _configured_model_name(),
             "model_connected": False,
             "ollama_running": False,
             "provider": "ollama",

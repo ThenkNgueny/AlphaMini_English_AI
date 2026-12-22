@@ -22,6 +22,7 @@ from . import _path  # noqa: F401
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 # UTF-8 stdout for Windows cp1258 / cp1252 issue when uvicorn runs the file directly
@@ -117,9 +118,79 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    from fastapi import Request
+    from fastapi.responses import JSONResponse
+    from src.robot import study_policy_v1 as study
+
+    @app.middleware("http")
+    async def robot_study_capability(request: Request, call_next):
+        token=request.cookies.get(study.COOKIE)
+        path=request.url.path
+        # A learner request must never fall through to the older local
+        # control interface just because its cookie expired or was cleared.
+        learner_transport=request.headers.get("x-alphamini-study")=="1"
+        if token is not None or learner_transport:
+            if path in study.LOGIN_PATHS:
+                response=await call_next(request)
+                response.headers["Cache-Control"]="no-store"
+                return response
+            if path == "/robot/chat" or path == "/favicon.ico" or path.startswith("/static/"):
+                return await call_next(request)
+            if not study.session_ok(token):
+                # The learner session is kept in process memory, while its
+                # HttpOnly cookie survives uvicorn --reload. After a reload an
+                # expired/stale cookie must not lock the owner out of the
+                # ordinary browser UI. Recover ONLY top-level HTML navigation
+                # with no explicit learner-transport header; API calls still
+                # fail closed and live learner sessions stay isolated.
+                normal_pages = {
+                    "/", "/upload", "/chat", "/mapping", "/status",
+                    "/library", "/llm", "/review", "/review/quiz",
+                    "/review/game", "/robot", "/robot/control",
+                    "/robot/listening", "/robot/system",
+                }
+                if (token is not None and not learner_transport
+                        and request.method in ("GET", "HEAD")
+                        and path in normal_pages):
+                    response = await call_next(request)
+                    response.delete_cookie(study.COOKIE, path="/")
+                    response.headers["Cache-Control"] = "no-store"
+                    return response
+                # Mark only the denial that occurs BEFORE the route executes.
+                # A client can re-establish learner access and safely retry this request once.
+                return JSONResponse({"error":"Cần kết nối lại Chat với Robot."},status_code=401,
+                                    headers={"Cache-Control":"no-store","X-AlphaMini-Chat-Reconnect":"1"})
+            if not study.allowed_api(request.method,path):
+                return JSONResponse({"error":study.NOTICE},status_code=403,headers={"Cache-Control":"no-store"})
+            request.state.robot_study=True
+            response=await call_next(request)
+            if response.status_code>=400:
+                messages={
+                    400:"Lựa chọn chưa phù hợp. Kiểm tra lại lớp hoặc bài học.",
+                    401:"Kiểm tra lại quyền truy cập Robot Chat.",
+                    403:study.NOTICE, 404:"Không tìm thấy nội dung trong phiên học này.",
+                    409:"Chưa thực hiện được. Kiểm tra robot đã kết nối và dừng nghe trước khi đổi bài.",
+                    413:"Đoạn ghi âm chưa đúng thời lượng. Hãy thử nói lại.",
+                    415:"Chưa đọc được loại nội dung này.",
+                    422:"Yêu cầu chưa hợp lệ cho phiên học.",
+                }
+                return JSONResponse({"error":messages.get(response.status_code,study.TRY_AGAIN)},
+                                    status_code=response.status_code,headers={"Cache-Control":"no-store"})
+            response.headers["Cache-Control"]="no-store"
+            return response
+        return await call_next(request)
+
     # --- static ---
     if STATIC_DIR.is_dir():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    def favicon() -> FileResponse:
+        """Serve the browser's requested icon from the local static assets."""
+        return FileResponse(
+            STATIC_DIR / "favicon.ico", media_type="image/x-icon",
+            headers={"Cache-Control": "no-store, must-revalidate"},
+        )
 
     # --- HTML pages ---
     from .routes_pages import router as pages_router
@@ -140,6 +211,16 @@ def create_app() -> FastAPI:
     # --- Mapping search REST ---
     from .routes_mapping import router as mapping_router
     app.include_router(mapping_router)
+
+    # Review/Quiz runs on the same registered KB source and FastAPI process.
+    from .routes_review import router as review_router
+    app.include_router(review_router)
+
+    # Robot control and learning are native modules of this application.
+    from .routes_robot import router as robot_router
+    app.include_router(robot_router)
+    from .routes_llm import router as llm_router
+    app.include_router(llm_router)
 
     # --- /health ---
     @app.get("/health", response_model=HealthOut)

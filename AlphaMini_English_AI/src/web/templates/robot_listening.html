@@ -1,0 +1,39 @@
+<section class="native-robot" data-robot-page="listening">
+  <header class="rb-page-head"><div><span class="rb-eyebrow">AlphaMini Studio</span><h1>Luyện nghe</h1><p class="robot-muted">Chọn bài nghe Global Success và phát trên máy tính hoặc robot.</p></div><a class="rb-link" href="/robot">Quản lý kết nối →</a></header>
+  <div class="robot-auth"></div><div class="robot-content" hidden>
+    <section class="robot-panel"><header class="rb-panel-head rb-between"><div><h2>Thiết bị phát</h2><p class="robot-muted">Nghe thử trên máy tính không cần robot. Phát trên robot cần kết nối LAN.</p></div><button class="secondary" id="refreshRobots">Làm mới</button></header><div id="robotTargets" class="rb-targets"></div></section>
+    <section class="robot-panel" id="transcriptLibrary">
+      <header class="rb-panel-head">
+        <div><h2>Thư viện 1.419 bản TXT — Global Success lớp 1–12</h2>
+        <p class="robot-muted">Từ commit nguồn: tra lớp → Unit/Review → Track → đọc bản TXT đã đối chiếu SHA-256.
+        TXT không phải bản ghi âm gốc; máy/robot sử dụng giọng đọc TTS.</p></div>
+      </header>
+      <div class="robot-row rb-track-filters" aria-label="Bộ lọc bản TXT">
+        <label>Khối lớp<select id="txtGrade"><option value="">Tất cả</option></select></label>
+        <label>Tập (chỉ Track đã đối chiếu PDF)<select id="txtVolume"><option value="">Tất cả</option><option value="1">Tập 1</option><option value="2">Tập 2</option></select></label>
+        <label>Loại bài<select id="txtKind"><option value="">Tất cả</option><option value="unit">Unit</option><option value="review">Review</option><option value="starter">Starter</option></select></label>
+        <label>Số Unit/Review<input id="txtSection" inputmode="numeric" type="number" min="1" max="30" placeholder="Ví dụ: 1"/></label>
+        <label>Số Track<input id="txtTrack" inputmode="numeric" type="number" min="1" max="299" placeholder="Ví dụ: 55"/></label>
+      </div>
+      <div id="txtSummary" class="rb-detail" role="status" aria-live="polite"></div>
+      <div id="txtRows" class="rb-track-grid"></div>
+      <div class="robot-row">
+        <button id="txtPrev" class="secondary" type="button">Trang trước</button>
+        <span id="txtPage" class="robot-muted"></span>
+        <button id="txtNext" class="secondary" type="button">Trang sau</button>
+      </div>
+      <article class="rb-track" id="txtPreview" hidden>
+        <h3 id="txtPreviewTitle">Bản TXT bài nghe</h3>
+        <p id="txtSource" class="robot-muted"></p>
+        <pre id="txtText" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto"></pre>
+        <div class="robot-row">
+          <button id="txtBrowserSpeak" type="button" class="secondary" disabled>▶ Máy tính đọc tiếng Anh</button>
+          <button id="txtStopSpeak" type="button" class="secondary">■ Dừng đọc</button>
+          <button id="txtRobotSpeak" type="button" class="secondary" disabled>▶ Robot đọc TXT</button>
+        </div>
+        <p class="robot-muted">Phiên âm TXT từ commit chưa phải bản chép đã duyệt Gold; loa máy/robot đọc bằng TTS chứ không phát MP3 gốc.</p>
+      </article>
+    </section>
+    <section class="robot-panel"><header class="rb-panel-head rb-between"><div><h2>Thư viện MP3 mẫu (nếu có)</h2><p class="robot-muted">Chỉ hiển thị các bản ghi âm đã được đóng gói riêng. Thư viện TXT ở trên không cung cấp MP3.</p></div><label class="rb-inline-label">Khối lớp<select id="trackGrade"><option value="">Tất cả</option></select></label></header><div id="trackSummary" class="rb-detail" aria-live="polite"></div><div id="trackRows" class="rb-track-grid"></div></section>
+  </div><p class="robot-error" role="status" aria-live="polite"></p>
+</section><script src="/static/js/robot-native.js?v=studio-audio-txt-20261215" defer></script><script src="/static/js/robot-listening-transcripts.js?v=transcript-20261215" defer></script>

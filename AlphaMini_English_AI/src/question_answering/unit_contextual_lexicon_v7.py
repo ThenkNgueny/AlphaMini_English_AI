@@ -6,6 +6,7 @@ meaning is explicitly model-generated and NOT a publisher-printed Wordlist
 meaning or independently approved Gold. Metadata never changes Canonical/RDF.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import hashlib
@@ -58,7 +59,7 @@ def contextual_source_meanings(profile:dict,selected:list[dict],
     if not rows:
         return {}
     from .unit_lexical_corroboration_v5 import _digest
-    ds=ROOT/"data/datasets"/("ds-"+sha[:16])/"dataset.json"
+    ds=source_dataset_path(sha)
     if not ds.is_file():
         return {}
     ds_stat=ds.stat()

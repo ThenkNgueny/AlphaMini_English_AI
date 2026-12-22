@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Optional
 
 from rdflib import Graph
+from rdflib.namespace import RDF, SH
 
 from src.ontology.loader import load_shapes
 
@@ -90,12 +91,9 @@ def validate_graph(
         )
 
     # pyshacl returns (conforms, results_graph, results_text)
-    conforms, _results_graph, results_text = result
-
-    n_violations = results_text.count("sh:ViolationResult") if results_text else 0
-    if not conforms and n_violations == 0 and results_text:
-        # Fallback count: any "Violation" string occurrences.
-        n_violations = results_text.count("Violation")
+    conforms, results_graph, results_text = result
+    # Count structured SHACL results, not incidental words in a text report.
+    n_violations = sum(1 for _ in results_graph.subjects(RDF.type, SH.ValidationResult))
 
     return ShaclReport(
         conforms=bool(conforms),

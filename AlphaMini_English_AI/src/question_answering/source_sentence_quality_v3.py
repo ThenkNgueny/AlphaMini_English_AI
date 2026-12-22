@@ -83,7 +83,7 @@ _JOINED_FUNCTION_WORD = re.compile(
 )
 
 _LIST_MARKER = re.compile(
-    r"\s[/|]\s|[_□]{2,}|\u2026|\.{2,}|"
+    r"[/|]|[_□]{2,}|\u2026|\.{2,}|"
     r"\s+\(\s*(?:[a-d]|\d{1,2})\s*\)", re.I
 )
 
@@ -101,9 +101,22 @@ def sentence_quality_score(text: str) -> int | None:
         return None
     if _LIST_MARKER.search(s) or _JOINED_FUNCTION_WORD.search(s):
         return None
+    # Caught in source exercise fragments: "I like best." may be the
+    # tail of a longer instruction where the object is on another line.
+    # A standalone learner example cannot recover that missing object.
+    if re.fullmatch(
+        r"(?:i|you|he|she|we|they)\s+(?:like[sd]?|love[sd]?|prefer(?:s|red)?)"
+        r"\s+(?:(?:the )?(?:best|most|least))[.!?]",
+        s, re.I,
+    ):
+        return None
     if re.search(r"[.!?].+\S", s[:-1]):
         return None  # multiple sentences or embedded fragment delimiters
     if s.count(",") >= 3 or re.search(r"[,;:]\s*[,;:]", s):
+        return None
+    # Two speech bubbles can be merged without punctuation (e.g. an
+    # unfinished time phrase directly followed by a capitalized follow-up).
+    if re.search(r"\b(?:at|in|on|to|with|from)\s+(?:What|How)\s+about\s+you\?$", s):
         return None
     tokens = [w.lower().replace("’", "'") for w in _WORDS.findall(s)]
     if len(tokens) < 3 or len(set(tokens)) <= 2:
@@ -179,8 +192,11 @@ def sentence_term_usage_score(text: str, term: str) -> int | None:
     pattern = re.compile(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", re.I)
     for match in pattern.finditer(text):
         matched = match.group(0)
-        if (match.start() > 0 and matched[:1].isupper()
-                and re.match(r"\s+[A-Z][a-zA-Z]+", text[match.end():])):
-            continue
+        if match.start() > 0 and matched[:1].isupper() and term.islower():
+            # A common headword inside a capitalized multiword name is not
+            # automatically a pedagogical example of that headword.
+            if (re.match(r"\s+[A-Z][a-zA-Z]+", text[match.end():])
+                    or re.search(r"\b[A-Z][a-zA-Z]+\s+$",text[:match.start()])):
+                continue
         return score
     return None

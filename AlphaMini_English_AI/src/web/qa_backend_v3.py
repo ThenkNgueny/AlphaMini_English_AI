@@ -17,7 +17,7 @@ import os
 from urllib.parse import urlsplit
 from dataclasses import dataclass
 
-from src.ingestion.grade_collections import build_collections
+from src.ingestion.grade_collections import runtime_collections
 from src.kb.fuseki_client import FusekiClient
 from src.kb.publication_guard import PRODUCTION_DATASET
 from src.question_answering.grade_collection_scope import build_v3_graph_index
@@ -59,7 +59,7 @@ def create_web_qa(
             "Dataset /AlphaminiEnglishAi; no 3033 or alternate server allowed."
         )
 
-    catalogue = build_collections()
+    catalogue = runtime_collections()
     # Retain strict checks for the historical eight PDF baselines, while
     # optional Grade 6 sources can be uploaded one volume at a time.
     baseline_children = [

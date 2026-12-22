@@ -19,12 +19,12 @@ from .source_sentence_quality_v3 import sentence_quality_score, sentence_term_us
 from .vocabulary_sequence_v3 import parse_vocabulary_request, answer_vocabulary_sequence
 
 _SENTENCE = re.compile(
-    r"(?:\b\d{1,2}\s*câu\b|\bcâu\s+(?:tiếng\s+anh|ví\s+dụ|có|chứa|dùng|với)\b|"
-    r"\b(?:english\s+sentences?|sentences?\s+(?:with|using|containing)|"
+    r"(?:\b\d{1,3}\s*(?:câu|cau)\b|\b(?:câu|cau)\s+(?:tiếng\s+anh|ví\s+dụ|có|chứa|dùng|với|về|ve|từ|tu)\b|"
+    r"\b(?:english\s+sentences?|sentences?\s+(?:with|using|containing|about|for)|"
     r"\d{1,2}\s+sentences?|example\s+sentences?)\b)", re.I)
 _ACTION = re.compile(r"\b(?:đặt|viết|tạo|lấy|tìm|cho|liệt\s+kê|give|find|write|create|list|show)\b", re.I)
 _EXCLUDE = re.compile(r"\bcâu\s+hỏi\b|\bmẫu\s+câu\b", re.I)
-_COUNT = re.compile(r"(?<!\w)(\d{1,2})\s*(?:câu|(?:English\s+)?sentences?)\b", re.I)
+_COUNT = re.compile(r"(?<!\w)(\d{1,3})\s*(?:câu|cau|(?:(?:English|example|sourced|source-backed)\s+){0,3}sentences?)\b", re.I)
 _COUNT_WORD = re.compile(
     r"(?<!\w)(?P<number>một|hai|ba|bốn|năm|one|two|three|four|five)"
     r"\s+(?:(?:sourced|source-backed|english|example|tiếng\s+anh|ví\s+dụ)\s+){0,3}"
@@ -90,6 +90,7 @@ class SentenceRequest:
     grade: int | None = None
     volume: int | None = None
     unit: int | None = None
+    count_explicit: bool = True
 
 
 def _explicit_batch_targets(text: str, context) -> list[str]:
@@ -147,8 +148,101 @@ def primary_request_clause(question: str) -> str:
     return text
 
 
+
+# A lexical relation does not require an imperative verb or quotation marks.
+_NAMED_RELATION = re.compile(
+    r"\b(?:câu|cau)(?:\s+(?:mẫu|mau|ví\s+dụ|vi\s+du|tiếng\s+anh|tieng\s+anh)){0,2}"
+    r"\s+(?:có|co|chứa|chua|dùng|dung|sử\s+dụng|su\s+dung|với|voi|về|ve|cho)"
+    r"\s+(?:(?:(?:cụm|cum)\s+)?(?:từ|tu)(?:\s+(?:vựng|vung))?\s+)?"
+    r"|\b(?:câu|cau)\s+(?:từ|tu)\s+"
+    r"|\bsentences?\s+(?:with|using|containing|about|for)\s+(?:(?:the\s+)?word\s+)?", re.I)
+_NAMED_SUFFIX = re.compile(
+    r"\s+(?:(?:(?:trong|thuộc|thuoc|ở|của|cua|of|from|in)\s+)?"
+    r"(?:(?:sách|sach|sgk|book)\s+)?"
+    r"(?=(?:lớp|lop|khối|khoi|grade|class|unit|lesson|tập|tap|quyển|quyen|volume|trang|page|global\s+success)\s*\d)"
+    r"|(?=(?:nhé|nhe|nha|đi|please|với\s+ạ|voi\s+a)\s*[.!?]*$))", re.I)
+
+
+def _named_relation_target(text: str) -> tuple[bool, str | None]:
+    """Resolve the entire target; never silently take the first word."""
+    match = _NAMED_RELATION.search(text)
+    if not match:
+        # Fronted lexical target: "cross đặt 1 câu", "từ cross viết một câu".
+        # Match only a short English phrase before a sentence-writing verb.
+        front = re.fullmatch(
+            r"(?:(?:từ|tu|word)\s+)?[\"']?([A-Za-z][A-Za-z -]{0,39}?)[\"']?\s+"
+            r"(?:đặt|dat|viết|viet|lấy|lay|tạo|tao)\s+"
+            r"(?:(?:\d+|một|mot|hai|ba)\s+)?(?:câu|cau)(?:\s+(?:nhé|nhe|đi))?[.!?]*",
+            text, re.I)
+        if front:
+            value=" ".join(front.group(1).casefold().split())
+            if value not in {"hay","cho","toi","tui","minh","ban"}:
+                return True, value
+        # Explicit word/quote in a sentence request is a constraint even
+        # if its connector is unsupported. Fail closed rather than sample.
+        if _SENTENCE.search(text) and re.search(r"\b(?:từ|tu|word)\s+[\"']",text,re.I):
+            return True, None
+        return False, None
+    tail = text[match.end():].strip()
+    # "câu có nguồn" specifies provenance, not an English headword.
+    if re.match(r"^(?:nguồn|nguon|source|sources|citations?|bằng\s+chứng)\b",tail,re.I):
+        return False, None
+    quote = re.match(r"^([\"'])\s*(.*?)\s*\1(?=\s|[.!?,;:]|$)", tail)
+    if quote:
+        value = quote.group(2).strip()
+        suffix = tail[quote.end():].strip()
+        if suffix and not re.fullmatch(r"[.!?,;:]+", suffix) and not _NAMED_SUFFIX.match(" "+suffix):
+            return True, None
+    else:
+        value = _NAMED_SUFFIX.split(tail, maxsplit=1)[0].strip(" \t.!?,;:")
+    value = " ".join(value.casefold().split())
+    if not re.fullmatch(r"[a-z][a-z -]{0,39}", value):
+        return True, None
+    if value in {"nay","do","tren","these","those","this word","that word","it"} and not quote:
+        return True, None
+    if not quote and re.search(r"\b(?:va|and|or|hoac|hay)\b",value):
+        return True, None
+    return True, value
+
+
+def explicitly_creative(question: str) -> bool:
+    """Creation must be requested in the original utterance, not inferred by LLM."""
+    from .lexical_intent_v3 import normalize_question
+    text = normalize_question(primary_request_clause(question))
+    verb = r"(?:đặt|dat|viết|viet|tạo|tao|sáng\s+tác|sang\s+tac|write|create|compose|generate)"
+    # Quoted vocabulary must not authorize generation.
+    text = re.sub(r"""["'][^"']*["']""", "", text)
+    if re.search(r"\b(?:không|khong|đừng|dung|chưa|chua|khỏi|khoi|not|never|no|don't|do not)\s+(?:(?:cần|can|tự|tu|phải|phai)\s+)*"+verb+r"\b",text,re.I):
+        return False
+    # A word such as "write" or "create" after the lexical relation is
+    # the target, not an instruction. Only verbs before that relation
+    # authorize creation (fronted targets are handled by the parser).
+    relation = _NAMED_RELATION.search(text)
+    if relation:
+        text = text[:relation.start()]
+    return bool(re.search(r"\b"+verb+r"\b",text,re.I))
+
+
+def explicit_sentence_term(text: str) -> str | None:
+    """Resolve quoted and unquoted lexical constraints consistently."""
+    from .lexical_intent_v3 import normalize_question, parse_lexical_question
+    text = normalize_question(primary_request_clause(text))
+    matched, term = _named_relation_target(text)
+    if matched:
+        return term
+    if not _SENTENCE.search(text):
+        return None
+    if not (_ACTION.search(text) or _COUNT.search(text) or _COUNT_WORD.search(text)):
+        return None
+    lex = parse_lexical_question(text)
+    if lex and lex.intent == "GET_WORD_USAGE" and lex.term and not _REFERENT.search(text):
+        return lex.term
+    return None
+
+
 def parse_sentence_request(question, context):
-    text = " ".join((question or "").split())
+    from .lexical_intent_v3 import normalize_question
+    text = normalize_question(question)
     if not text or len(text) > 5000:
         return None
     # The main requested output takes precedence over a secondary quantity
@@ -195,35 +289,49 @@ def parse_sentence_request(question, context):
         desired = _CORRECT_TO.search(text)
         count = int(desired.group(1) if desired else words.group(1))
         return SentenceRequest("correct" if 1 <= count <= 20 else "invalid", count)
-    if not sentences or not (_ACTION.search(text) or _REFERENT.search(text)):
+    relation, relation_term = _named_relation_target(text)
+    if not (sentences or relation) or not (_ACTION.search(text) or _REFERENT.search(text)
+                              or relation):
         return None
     # A compound request is 'N words ... [and/with] ... sentences',
     # regardless of whether the speaker says 'từ' or 'từ vựng'.
     # A reversed phrase ('10 sentences with these 10 words') is a referent,
     # NOT a fresh vocabulary request.
     compound = bool(
-        words and words.end() <= sentences.start()
+        words and sentences and words.end() <= sentences.start()
         and _JOIN.search(text[words.end():sentences.start()])
     )
     from .lexical_intent_v3 import parse_lexical_question
     lex = parse_lexical_question(text)
-    if (lex and lex.intent == "GET_WORD_USAGE" and lex.term
-            and not _REFERENT.search(text) and not compound
-            and not _explicit_batch_targets(text, context)):
+    if lex and lex.intent == "GET_WORD_ENTRY" and not compound:
         return None
+    named = explicit_sentence_term(text) if not compound else None
     sentence_amount = _COUNT.search(text)
     written_amount = _COUNT_WORD.search(text) if not sentence_amount else None
     count = (int(words.group(1)) if compound else
              int(sentence_amount.group(1)) if sentence_amount else
              _COUNT_VALUES[written_amount.group('number').casefold()] if written_amount else
-             len(context.lexical_batch) if context and context.lexical_batch else 10)
+             1 if named else len(context.lexical_batch) if context and context.lexical_batch else 10)
     if not 1 <= count <= 20:
-        return SentenceRequest("invalid", count)
+        return SentenceRequest("invalid", count, target_word=named)
     if (compound and sentence_amount
             and int(sentence_amount.group(1)) != count):
         return SentenceRequest("conflicting", count)
     if compound:
         return SentenceRequest("combined", count)
+    if named:
+        explicit_count = bool(sentence_amount or written_amount)
+        # A bare lexical lookup has no requested quota. Use a bounded
+        # retrieval limit, not a requirement to produce that many sentences.
+        creative = explicitly_creative(text)
+        if not explicit_count and not creative:
+            count = 20
+        return SentenceRequest("named", count, target_word=named,
+                               count_explicit=explicit_count)
+    # Reject unresolved lexical constraints, except genuine anaphora.
+    if (relation or (re.search(r"""["'][A-Za-z][^"']*["']""",text)
+                         and re.search(r"\b(?:từ|tu|word)\b",text,re.I))) and not _REFERENT.search(text):
+        return SentenceRequest("missing_term",count)
     # A named headword takes precedence over the plural/anaphoric batch.
     # E.g. 'teacher lấy 2 câu có từ này' targets teacher, not the first
     # two entries of the preceding five-word list.
@@ -333,22 +441,77 @@ def _lookup_source_sentences(service, requested_words, count, *, per_word=1,
     translations = {}  # Sentence translations are permanently disabled.
     first_query = None
     if requested_words is None:
-        # One query, not N duplicate full-book scans, for an unscoped list.
+        # Scope the RDF query to the requested Unit's physical PDF pages.
         query = _examples_sparql(
             "", graphs, max_candidates=500, page_ranges=page_ranges,
             include_other_sentence_sources=(scope is not None and scope.unit is not None),
         )
         raw = service.fuseki.query(query)
         candidates = service._bindings_to_rows(raw.get("results", {}).get("bindings", []))
-        for candidate in candidates:
+        ranks = {}
+        explicitly_scoped = scope is not None and scope.unit is not None and len(graphs) == 1
+        if explicitly_scoped:
+            graph = graphs[0]
+            book = books[graph]
+            path = (Path(__file__).resolve().parents[2] / "data/working/unit_profiles_v1"
+                    / graph.rsplit(":", 1)[-1] / f"unit-{scope.unit:02d}.json")
+            try:
+                profile = json.loads(path.read_text(encoding="utf8"))
+                if (profile.get("source_graph") == graph
+                        and profile.get("grade") == book.grade
+                        and profile.get("volume") == book.volume
+                        and profile.get("unit") == scope.unit):
+                    for rank, ex in enumerate(profile.get("language_examples", [])):
+                        if ex.get("status") != "source_verbatim":
+                            continue
+                        for ref in ex.get("evidence", []):
+                            if ref.get("graph") == graph:
+                                key = (graph, str(ref.get("page")), ref.get("block"),
+                                       str(ex.get("text") or "").strip())
+                                ranks.setdefault(key, rank)
+            except (OSError, ValueError, KeyError, TypeError):
+                pass  # No inferred answer if a ranked profile is unavailable.
+        ranked_rows = []
+        # A source paragraph can contain a complete printed sentence plus
+        # other dialogue. Extract only exact verbatim spans from its SAME
+        # verified SourceBlock; never join blocks, correct OCR or invent text.
+        if explicitly_scoped:
+            from .source_sentence_fallback_v3 import verified_sentence_spans
+        for index, candidate in enumerate(candidates):
             graph = candidate.get("g", "")
             if graph not in books:
                 continue
+            original = str(candidate.get("label") or "")
+            source_rows = []
             row = _sentence_row(candidate, books[graph], "", _ANY, seen, translations)
             if row:
-                rows.append(row)
-                seen.add(row['display_label'].casefold())
-            if len(rows) == count:
+                source_rows.append(row)
+            if explicitly_scoped:
+                for span in verified_sentence_spans(original, _ANY):
+                    if row and span == row.get("display_label"):
+                        continue
+                    fragment = _sentence_row(
+                        dict(candidate, label=span), books[graph], "", _ANY, seen, translations)
+                    if fragment is None or span not in original:
+                        continue
+                    fragment["label"] = original
+                    fragment["source_fragment_of_block"] = True
+                    source_rows.append(fragment)
+            for item in source_rows:
+                # Profile preference is only a rank, not new evidence: the
+                # answer and its provenance still come from this RDF query.
+                key = (graph, str(candidate.get("pageNum")), candidate.get("blockId"),
+                       item["display_label"].strip())
+                ranked_rows.append((ranks.get(key, len(ranks) + 1), index, item))
+        if explicitly_scoped:
+            ranked_rows.sort(key=lambda item: (item[0], item[1]))
+        for _, _, row in ranked_rows:
+            key = row["display_label"].casefold()
+            if key in seen:
+                continue
+            rows.append(row)
+            seen.add(key)
+            if len(rows) >= count:
                 break
         return rows, [], query
     words = requested_words
@@ -488,6 +651,23 @@ def answer_sentence_request(service, question, request):
     ctx = service.context
     if _NO_TRANSLATE.search(question):
         ctx.sentence_include_translation = False
+    if request.mode == "named":
+        from .source_usage_examples_v3 import answer_word_usage
+        entities = link_entities(question)
+        entities.requested_count = request.count
+        result = answer_word_usage(service, question, term=request.target_word,
+            intent=IntentDecision("GET_ENGLISH_SENTENCES", .99, "explicit lexical constraint",
+                                  action="list", content_type="example_sentence"),
+            entities=entities, ignore_context=True,
+            count_explicit=request.count_explicit)
+        if result.rows:
+            ctx.sentence_last_mode = "named"
+            ctx.sentence_last_rows = [dict(r) for r in result.rows[:20]]
+        return result
+    if request.mode == "missing_term":
+        return _answer(service, question, request, [],
+                       "Hãy nêu rõ từ hoặc cụm từ tiếng Anh cần tìm trong câu.",
+                       error="sentence_target_missing")
     if request.mode == "invalid":
         return _answer(service, question, request, [], "Tối đa 20 câu có nguồn mỗi lượt.",
                        error="sentence_count_limit")

@@ -12,6 +12,9 @@ import re
 import unicodedata
 
 WORDS = {
+    "better": "tốt đẹp hơn", "community": "cộng đồng",
+    "music": "âm nhạc", "life": "cuộc sống",
+    "local": "địa phương", "leisure": "giải trí",
     "school": "trường học", "playground": "sân chơi",
     "dining": "ăn", "room": "phòng", "rooms": "phòng",
     "street": "đường phố", "market": "chợ", "bedroom": "phòng ngủ",
@@ -70,7 +73,8 @@ _ADP = {"at": "ở", "in": "trong", "on": "ở"}
 _POSSESSIVES = {"my": "của em", "our": "của chúng em", "family's": "của gia đình"}
 # Generic adjectives: word-order composition, not Unit title lookup.
 _ADJECTIVES = {
-    "favourite", "favorite", "future", "foreign", "daily", "outdoor",
+    "better", "favourite", "favorite", "future", "foreign", "daily", "outdoor",
+    "local",
     "special", "summer", "free", "healthy", "shopping", "school",
     "dining", "birthday", "grocery", "street", "maths", "animal",
 }
@@ -116,6 +120,12 @@ def _compose(tokens: list[str]) -> str:
                 return head + " " + " và ".join(
                     _compose(x) for x in (tokens[:pos], tokens[pos+1:-1]))
             return _compose(tokens[:pos]) + " và " + _compose(tokens[pos+1:])
+    # Prepositions accepted by the outer validator (e.g. "in" in a
+    # nested title) are not necessarily stand-alone noun translations.
+    # If a subphrase cannot be composed, return no candidate rather than
+    # crash with KeyError or present an invented partial translation.
+    if any(word not in WORDS for word in tokens):
+        return ""
     if len(tokens) == 1:
         return WORDS[tokens[0]]
     for length in (3, 2):
@@ -163,6 +173,12 @@ def translate_topic_title(title: str) -> dict | None:
             possessive.append(_POSSESSIVES[token])
         else:
             remaining.append(token)
+    # A purpose-led heading "For a/an [adjective] [noun]" translates to
+    # "Vì một ..."; do not treat "for" as an English noun.
+    purpose_prefix = ""
+    if len(remaining) >= 3 and remaining[0] == "for" and remaining[1] in {"a", "an"}:
+        purpose_prefix = "Vì một "
+        remaining = remaining[2:]
     # "of" and "for" connect noun complements; preserve rather than erase.
     connective = None
     for marker in ("of", "for"):
@@ -185,7 +201,7 @@ def translate_topic_title(title: str) -> dict | None:
             expression += " " + " ".join(dict.fromkeys(possessive))
     if prefix:
         expression = " ".join(prefix + [expression])
-    expression = re.sub(r"\s+", " ", expression).strip()
+    expression = re.sub(r"\s+", " ", purpose_prefix + expression).strip()
     if not expression:
         return None
     return {

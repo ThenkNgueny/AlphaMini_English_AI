@@ -1,52 +1,93 @@
-<header class="workbench-page-heading">
-  <div>
-    <span class="eyebrow">01 / INGESTION WORKSPACE</span>
-    <h1>Nhập tài liệu vào kho tri thức</h1>
-    <p>Tải PDF, chọn phạm vi trang và theo dõi quá trình xử lý. Dữ liệu được định danh theo SHA-256 để tránh tạo bản trùng lặp.</p>
-  </div>
-  <span class="workbench-heading-badge">PDF · Trích xuất văn bản</span>
+<div class="upload-workspace">
+<header class="upload-heading">
+  <div><div class="upload-kicker">KHO TRI THỨC / NHẬP LIỆU</div><h1>Nhập tài liệu</h1><p>Chuyển sách PDF thành dữ liệu tri thức có thể truy vấn.</p></div>
+  <span class="upload-local"><i></i> Xử lý cục bộ</span>
 </header>
-<div class="workbench-grid">
-  <section class="card span-8" aria-labelledby="uploadSectionTitle">
-    <div class="workbench-section-title"><h2 id="uploadSectionTitle">Tài liệu & cấu hình xử lý</h2><small>BƯỚC 1 / 2</small></div>
+<section class="card upload-progress" aria-labelledby="jobTitle">
+  <div class="upload-progress-head"><h2 id="jobTitle">Quy trình xử lý <span id="jobId" class="muted mono"></span></h2><span id="jobStatus" class="badge muted">Chưa bắt đầu</span></div>
+  <ol id="uploadSteps" class="upload-steps" aria-label="Các bước xử lý">
+    <li data-state="pending"><span class="upload-step-number">1</span><span>Nhận PDF</span></li>
+    <li data-state="pending"><span class="upload-step-number">2</span><span>Trích xuất / OCR</span></li>
+    <li data-state="pending"><span class="upload-step-number">3</span><span>Dataset JSON</span></li>
+    <li data-state="pending"><span class="upload-step-number">4</span><span>Ontology / RDF</span></li>
+    <li data-state="pending"><span class="upload-step-number">5</span><span>Kiểm định</span></li>
+    <li data-state="pending"><span class="upload-step-number">6</span><span>Kết quả</span></li>
+  </ol>
+  <progress id="uploadProgressBar" max="6" value="0" aria-label="Số mốc quy trình đã hoàn tất"></progress>
+  <div class="upload-progress-foot"><span id="uploadProgressText" role="status" aria-live="polite">Chờ chọn tài liệu.</span><span id="jobDuration" class="muted"></span></div>
+</section>
+<div class="upload-body">
+  <div class="upload-main">
+  <section class="card upload-form-card" aria-labelledby="uploadSectionTitle">
+    <div class="upload-section-head"><div><h2 id="uploadSectionTitle">Tài liệu nguồn</h2><p>Chọn sách và phạm vi trang muốn xử lý.</p></div><span class="upload-tag">PDF</span></div>
     <form id="uploadForm" enctype="multipart/form-data">
       <label class="workbench-upload-drop" id="uploadDropZone" for="pdfFile">
-        <span class="workbench-upload-drop-icon" aria-hidden="true">⇧</span>
-        <strong>Chọn một tệp PDF từ máy tính</strong>
-        <small id="uploadFileHint">Có thể kéo thả vào đây · PDF tối đa 200 MB</small>
+        <span class="workbench-upload-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H6V3zM14 3v5h4M12 17v-6m-3 3 3-3 3 3"/></svg></span>
+        <span class="upload-file-copy"><strong>Kéo thả sách PDF vào đây</strong><small id="uploadFileHint">Chưa chọn tệp · Tối đa 200 MB</small></span>
+        <span class="upload-pick-file">Chọn tệp <span aria-hidden="true">+</span></span>
         <input type="file" id="pdfFile" name="file" accept=".pdf,application/pdf" aria-describedby="uploadFileHint" required>
       </label>
-      <div class="workbench-section-title" style="margin-top:24px;margin-bottom:8px">
-        <h2 style="font-size:14px">Phạm vi & cách đọc</h2><small>THIẾT LẬP</small>
+      <div class="upload-domain-row">
+        <div><label for="domainSelect">Lĩnh vực kiến thức</label><small id="domainHint">Sách đã đăng ký tự nhận diện theo PDF.</small></div>
+        <div class="upload-domain-control">
+          <select id="domainSelect" aria-describedby="domainHint"><option value="">Tự nhận diện / Chưa phân loại</option><option value="__new__">+ Tạo lĩnh vực mới</option></select>
+          <input id="domainName" name="domain_name" type="hidden" value="">
+          <input id="newDomainName" maxlength="80" placeholder="Nhập tên lĩnh vực mới" autocomplete="off" aria-label="Tên lĩnh vực mới" hidden>
+        </div>
       </div>
+      <div class="upload-config-title"><h3>Phạm vi &amp; phương thức đọc</h3></div>
       <div class="workbench-upload-grid">
         <div><label for="pagesFrom">Trang bắt đầu</label><input type="number" id="pagesFrom" name="pages_from" min="1" value="1" required></div>
         <div><label for="pagesTo">Trang kết thúc</label><input type="number" id="pagesTo" name="pages_to" min="0" value="0" required><small>Đặt 0 để xử lý đến trang cuối</small></div>
         <div><label for="ocrBackend">Chế độ trích xuất</label><select id="ocrBackend" name="ocr_backend"><option value="auto" selected>Tự động</option><option value="text">Text có sẵn</option><option value="paddle">OCR Paddle</option><option value="none">Không chạy OCR</option></select><small>Khuyến nghị: Tự động</small></div>
       </div>
-      <div class="workbench-upload-submit"><span class="muted small">Kiểm tra dữ liệu trước khi đồng bộ RDF production.</span><button type="submit" id="uploadBtn">Bắt đầu nhập dữ liệu ↗</button></div>
+      <div class="upload-learning-option">
+        <label class="upload-switch-row"><span class="upload-switch-copy"><strong>Học lại Ontology</strong><small>Tạo kho riêng bằng Qwen + E5 (tối đa 8 batch/lượt).</small></span><span class="upload-switch"><input type="checkbox" name="learn_ontology" id="learnOntology" value="true" aria-label="Buộc học lại Ontology"><span class="upload-switch-track"></span></span></label>
+        <p>Sách mới tự học Ontology và chờ duyệt. Sách đã đăng ký giữ quy trình hiện hành.</p>
+      </div>
+      <div class="workbench-upload-submit"><span class="upload-safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Kiểm định trước khi đồng bộ</span><button type="submit" id="uploadBtn">Bắt đầu nhập dữ liệu ↗</button></div>
       <p class="workbench-form-feedback" id="uploadFeedback" role="status" aria-live="polite" hidden></p>
     </form>
   </section>
-  <aside class="card span-4" aria-label="Quy trình nhập tài liệu">
-    <div class="workbench-section-title"><h2>Quy trình xử lý</h2><small>AUTO · REVIEW</small></div>
-    <ol class="workbench-flow-list">
-      <li><span class="num">01</span><div><strong>Nhận và kiểm tra PDF</strong>Định danh tài liệu, kiểm tra định dạng và các trang cần xử lý.</div></li>
-      <li><span class="num">02</span><div><strong>Trích xuất văn bản</strong>Đọc text, làm sạch và nhận dạng trang ảnh bằng OCR nếu cần.</div></li>
-      <li><span class="num">03</span><div><strong>Chuẩn hóa dữ liệu</strong>Gắn nguồn, phân loại đoạn, câu và các thực thể học tập.</div></li>
-      <li><span class="num">04</span><div><strong>Kiểm chứng tri thức</strong>Kiểm tra RDF/SHACL. Đồng bộ kho chính chỉ khi được cho phép.</div></li>
-    </ol>
-    <div class="workbench-side-note" style="margin-top:23px"><strong>Giữ an toàn kho production</strong>Upload thành công không có nghĩa dữ liệu đã được phê duyệt để ghi vào Fuseki. Theo dõi trạng thái thực tế ở timeline.</div>
+
+    <details class="card upload-log" id="jobCard" hidden>
+      <summary><strong>Nhật ký xử lý</strong><span class="muted small">Xem chi tiết</span></summary>
+      <ul class="timeline" id="timeline" aria-label="Nhật ký tiến trình"></ul>
+    </details>
+  </div>
+  <aside class="card upload-ontology-side" aria-label="Quản lý Ontology">
+    <div class="upload-side-heading"><div><h2>Ontology</h2><p>Quản lý kho sách</p></div><button class="upload-small-btn" type="button" id="refreshOntologyCandidates" title="Làm mới" aria-label="Làm mới Ontology">↻</button></div>
+    <details class="upload-side-group upload-official-group" open>
+      <summary>Tiếng Anh <span id="officialBookCount" class="upload-count">—</span></summary>
+      <p class="upload-series-name">Global Success · Kho hiện hành</p>
+      <input id="officialBookSearch" type="search" placeholder="Tìm lớp, tập hoặc tên sách" aria-label="Tìm sách tiếng Anh">
+      <div id="officialBookList" class="upload-side-list" aria-live="polite"></div>
+      <div class="upload-official-links"><a href="/chat">Hỏi đáp</a><a href="/mapping">Tra cứu sách ↗</a></div>
+    </details>
+    <details class="upload-side-group">
+      <summary>Ứng viên <span id="ontologyCandidateCount" class="upload-count">—</span></summary>
+      <div id="ontologyCandidateList" class="upload-side-list" aria-live="polite"></div>
+    </details>
+    <details class="upload-side-group">
+      <summary>Kho mở rộng <span id="ontologyLibraryCount" class="upload-count">—</span></summary>
+      <div id="ontologyLibraryList" class="upload-side-list" aria-live="polite"></div>
+      <a class="upload-side-link" href="/chat">Mở Chat ↗</a>
+    </details>
+    <div class="upload-side-help"><span class="upload-side-dot"></span><span>Kho chính được bảo toàn.<br>Chỉ dùng sách đã kiểm định và duyệt.</span></div>
   </aside>
 </div>
-<section class="card" id="jobCard" style="display:none" aria-labelledby="jobTitle">
-  <div class="workbench-section-title"><h2 id="jobTitle">Tiến trình xử lý <span id="jobId" class="muted mono"></span></h2><span id="jobStatus" class="badge muted">Đang chờ…</span></div>
-  <div class="workbench-status-row"><span class="muted small">Sự kiện được cập nhật theo tiến trình thực tế</span><span id="jobDuration" class="muted small"></span></div>
-  <ul class="timeline" id="timeline" aria-live="polite" aria-label="Nhật ký tiến trình"></ul>
-</section>
-<section class="card" aria-labelledby="recentUploadsTitle">
-  <div class="workbench-section-title"><h2 id="recentUploadsTitle">Tài liệu gần đây</h2><small>20 BẢN GHI MỚI NHẤT</small></div>
-  <div class="table-wrap"><table class="data" id="recentUploads"><thead><tr><th>ID</th><th>Tên file</th><th>Trạng thái</th><th>Số trang</th><th>Dung lượng</th><th>Thời điểm</th></tr></thead><tbody></tbody></table></div>
-  <p class="muted small" id="uploadsEmpty" style="display:none">Chưa có tài liệu nào được tải lên.</p>
-</section>
-<script src="/static/js/upload.js?v=workbench-v4-20261113" defer></script>
+<dialog id="ontologyDetailDialog" class="upload-detail-dialog" aria-labelledby="ontologyCandidateTitle">
+  <div class="upload-dialog-head"><h2 id="ontologyCandidateTitle">Chi tiết Ontology</h2><button type="button" class="upload-small-btn" id="closeOntologyDetail" aria-label="Đóng chi tiết">×</button></div>
+  <pre id="ontologyCandidateDetail" hidden></pre>
+  <div id="ontologyReview" hidden style="margin:12px 0">
+    <label for="ontologyReviewer">Người kiểm duyệt</label>
+    <input id="ontologyReviewer" type="text" maxlength="100" autocomplete="off">
+    <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="ontologyReviewAck" type="checkbox" style="width:auto"> Tôi đã đối chiếu nội dung nguồn, các lớp và quan hệ được đề xuất, chấp nhận dùng trong kho mở rộng riêng.</label>
+    <button type="button" id="ontologyActivate">Duyệt &amp; xây dựng kho KB + RAG</button>
+    <p id="ontologyReviewFeedback" role="status" aria-live="polite"></p>
+  </div>
+
+
+</dialog>
+</div>
+<script src="/static/js/upload.js?v=upload-one-screen-20261201" defer></script>

@@ -272,7 +272,7 @@ def _class_local(class_uri: str) -> str:
 _ALLOWED_PARENTS_CACHE: frozenset[str] | None = None
 
 
-def _allowed_parent_classes() -> frozenset[str]:
+def _allowed_parent_classes() -> frozenset[str] | None:
     """The classes a node may point at through ``ex:belongsTo``.
 
     The parent of a node is published as ``ex:belongsTo``, and the TBox
@@ -298,7 +298,7 @@ def _allowed_parent_classes() -> frozenset[str]:
             exc,
         )
         return frozenset()
-    _ALLOWED_PARENTS_CACHE = frozenset(allowed) if allowed else frozenset()
+    _ALLOWED_PARENTS_CACHE = None if allowed is None else frozenset(allowed)
     return _ALLOWED_PARENTS_CACHE
 
 
@@ -336,7 +336,7 @@ def _nearest_container(
     for candidate in reversed(container_stack):
         if _class_depth(candidate.class_uri) >= own_depth:
             continue
-        if allowed and _class_local(candidate.class_uri) not in allowed:
+        if allowed is not None and _class_local(candidate.class_uri) not in allowed:
             continue
         return candidate
     return None

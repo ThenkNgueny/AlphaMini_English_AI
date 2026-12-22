@@ -65,6 +65,7 @@ from rdflib import RDF, RDFS, OWL, URIRef
 from rdflib.namespace import SKOS, XSD
 
 from src.ontology.loader import DEFAULT_BASE, load_bundle
+from src.ontology.class_expressions import expression, named_leaves
 
 #: The two Turtle files that make up the ontology contract.
 TBOX_FILE = "education.ttl"
@@ -188,13 +189,18 @@ def _xsd_datatype(uri: object) -> bool:
 def _runtime_predicates(
     datasets_root: Path,
 ) -> tuple[set[str], dict[str, int]]:
-    """Thu thập predicate mà runtime thực sự ghi ra.
+    """Check the predicates of materialized source RDF from official books.
 
-    Chạy pipeline thật trên các Dataset có sẵn (read-only) — không đoán
-    theo code, vì một property được khai báo trong TBox mà không ai ghi
-    ra thì không phải "được dùng".
+    The original implementation rebuilt 17 entire RDF graphs from 17 Dataset
+    JSON documents on *each* call. This took minutes and silently included
+    an unregistered historical sample book. The fast path checks persisted
+    official, SHACL-staged source TTL instead; a full pipeline rebuild is
+    available by ALPHAMINI_TTL_CONTRACT_FULL_RUNTIME=1 for integration QA.
     """
-    from src.kb.dataset_loader import load_dataset  # local import: tránh vòng import
+    import json
+    import os
+    import re
+    from src.kb.dataset_loader import load_dataset
     from src.kb.pipeline import run_pipeline
     import contextlib
     import io
@@ -202,26 +208,65 @@ def _runtime_predicates(
     counts: dict[str, int] = {}
     if not datasets_root.is_dir():
         return set(), counts
+    repo = datasets_root.parent.parent
+    registry_file = repo / "data/collections/official_sources.json"
+    official = None
+    if registry_file.is_file():
+        official = {
+            (item["source_sha256"], item["dataset_id"])
+            for item in json.loads(registry_file.read_text("utf8"))["sources"]
+        }
 
+    full = os.getenv("ALPHAMINI_TTL_CONTRACT_FULL_RUNTIME") == "1"
+    # This namespace prefix is verified against the header of every TTL.
+    prefix = re.compile(
+        r"^@prefix\s+(\w+):\s+<https://alphamini\.edu\.vn/ontology#>\s*\."
+    )
+    # rdflib Turtle writer indents predicates by exactly four spaces;
+    # a continued rdf:type object is indented eight spaces and is NOT a
+    # predicate (e.g. ns1:UnplacedHeading in the type enumeration).
+    term = re.compile(r"^ {4}([A-Za-z][\w-]*):([A-Za-z][A-Za-z0-9_]*)\s+")
     for d in sorted(datasets_root.iterdir()):
-        if not (d / "dataset.json").is_file():
+        dataset_path = d / "dataset.json"
+        if not dataset_path.is_file():
             continue
-        dj, blocks, _ = load_dataset(d)
-        buf = io.StringIO()
-        with contextlib.redirect_stderr(buf), contextlib.redirect_stdout(buf):
+        # Validate identity against registered immutable PDF SHA; the 17th
+        # historical upload must not contaminate production contract checks.
+        dj = json.loads(dataset_path.read_text("utf8"))
+        sha = dj.get("source_sha256")
+        if official is not None and (sha, dj.get("dataset_id")) not in official:
+            continue
+        ttl = repo / "data/rdf/v3/sources" / str(sha) / "source.ttl"
+        if not full and ttl.is_file():
+            ns = None
+            with ttl.open("r", encoding="utf8") as stream:
+                for line in stream:
+                    if ns is None:
+                        found = prefix.match(line)
+                        if found:
+                            ns = found.group(1)
+                    if ns:
+                        hit = term.match(line)
+                        if hit and hit.group(1) == ns:
+                            prop = hit.group(2)
+                            counts[prop] = counts.get(prop, 0) + 1
+            if ns is None:
+                raise ValueError(f"RDF ontology prefix missing: {ttl}")
+            continue
+
+        # No materialized source graph, or operator explicitly requested the
+        # slow comprehensive regeneration. Still read-only, never publish.
+        _, blocks, _ = load_dataset(d)
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             result = run_pipeline(
-                blocks,
-                pdf_filename=dj.get("source_filename"),
+                blocks, pdf_filename=dj.get("source_filename"),
                 total_pages=int(dj.get("total_pages") or 0) or None,
             )
-        for _, p, _ in result["graph"]:
-            uri = str(p)
-            if not uri.startswith("https://alphamini.edu.vn/ontology#"):
-                # rdf:type / rdfs:label / skos:prefLabel là vocabulary
-                # chuẩn — không cần khai báo trong TBox của dự án.
-                continue
-            name = _local(uri)
-            counts[name] = counts.get(name, 0) + 1
+        for _, predicate, _ in result["graph"]:
+            uri = str(predicate)
+            if uri.startswith("https://alphamini.edu.vn/ontology#"):
+                name = _local(uri)
+                counts[name] = counts.get(name, 0) + 1
     return set(counts), counts
 
 
@@ -289,10 +334,12 @@ def check_graphs(
     sh_target = URIRef(SH + "targetClass")
     sh_closed = URIRef(SH + "closed")
 
-    classes = {s for s in tbox.subjects(RDF.type, OWL.Class)}
+    classes = {s for s in tbox.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}
     obj_props = {s for s in tbox.subjects(RDF.type, OWL.ObjectProperty)}
     data_props = {s for s in tbox.subjects(RDF.type, OWL.DatatypeProperty)}
-    props = obj_props | data_props
+    external_prov = {URIRef("http://www.w3.org/ns/prov#wasDerivedFrom"), URIRef("http://www.w3.org/ns/prov#wasGeneratedBy")}
+    # External vocabulary declarations are not AlphaMini shape obligations.
+    props = (obj_props | data_props) - external_prov
 
     report.stats["classes"] = len(classes)
     report.stats["object_properties"] = len(obj_props)
@@ -329,14 +376,14 @@ def check_graphs(
             report.advise(
                 "C3",
                 name,
-                f"union domain ({len(domains)} class): "
+                f"multiple domains (OWL intersection, not union; legacy mapping alternatives) ({len(domains)} class): "
                 + ", ".join(sorted(_local(d) for d in domains)),
             )
         if len(ranges) > 1:
             report.advise(
                 "C3",
                 name,
-                f"union range ({len(ranges)}): "
+                f"multiple ranges (OWL intersection, not union; legacy mapping alternatives) ({len(ranges)}): "
                 + ", ".join(sorted(_local(r) for r in ranges)),
             )
 
@@ -344,12 +391,18 @@ def check_graphs(
     owl_thing = URIRef(str(OWL.Thing))
     for p in sorted(props, key=str):
         name = _local(p)
-        for d in tbox.objects(p, RDFS.domain):
-            if d not in classes and d != owl_thing:
-                report.add("C4", name, f"rdfs:domain -> {_local(d)} không phải class")
-        for r in tbox.objects(p, RDFS.range):
-            if r not in classes and r != owl_thing and not _xsd_datatype(r):
-                report.add("C4", name, f"rdfs:range -> {_local(r)} không phải class/XSD")
+        for predicate in (RDFS.domain, RDFS.range):
+            for root in tbox.objects(p, predicate):
+                try:
+                    leaves = named_leaves(expression(tbox, root))
+                    for member in leaves:
+                        valid = member in classes or member == owl_thing
+                        if predicate == RDFS.range and p in data_props:
+                            valid = _xsd_datatype(member) or member in (RDFS.Literal, RDF.langString, RDF.PlainLiteral)
+                        if not valid:
+                            report.add("C4", name, f"{_local(predicate)} -> {_local(member)} invalid class/datatype")
+                except ValueError as exc:
+                    report.add("C4", name, str(exc))
 
     # --- C5: class <-> NodeShape 1:1 ------------------------------------
     shape_targets = {t for t in shapes.objects(None, sh_target)}

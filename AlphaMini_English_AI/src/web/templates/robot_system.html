@@ -1,0 +1,8 @@
+<section class="native-robot" data-robot-page="system">
+  <header class="rb-page-head"><div><span class="rb-eyebrow">AlphaMini Studio</span><h1>Trạng thái Robot</h1><p class="robot-muted">Theo dõi các dịch vụ kết nối, âm thanh và thiết bị.</p></div><button id="healthRefresh" class="secondary">Làm mới trạng thái</button></header>
+  <div class="robot-auth"></div><div class="robot-content" hidden>
+    <div id="healthSummary" class="rb-summary" aria-live="polite"></div>
+    <section class="robot-panel"><header class="rb-panel-head"><div><h2>Dịch vụ hệ thống</h2><p class="robot-muted">Kiểm tra trạng thái hiện tại, không tự kết nối hay bật microphone.</p></div></header><div id="healthRows" class="rb-health-grid"></div></section>
+    <section class="robot-panel"><details><summary>Chẩn đoán kỹ thuật</summary><p class="robot-muted">Dữ liệu phục vụ kiểm tra lỗi.</p><pre id="healthJson"></pre></details></section>
+  </div><p class="robot-error" role="status" aria-live="polite"></p>
+</section><script src="/static/js/robot-native.js?v=studio-autostart-20261215" defer></script>

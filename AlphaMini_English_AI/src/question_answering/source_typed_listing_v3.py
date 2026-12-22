@@ -25,7 +25,7 @@ _TYPES = {
 }
 _NAMES = {
     "GET_VOCAB": "từ vựng",
-    "GET_GRAMMAR": "cấu trúc ngữ pháp / mẫu câu",
+    "GET_GRAMMAR": "đoạn/câu được phân loại ngữ pháp (chưa xác minh là quy tắc)",
     "GET_SENTENCE": "mẫu câu",
 }
 _DEFAULT_COUNT = 5

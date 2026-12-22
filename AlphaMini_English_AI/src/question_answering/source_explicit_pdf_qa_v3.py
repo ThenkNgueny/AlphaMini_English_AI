@@ -60,7 +60,7 @@ def parse_exact_pdf_request(question: str) -> ExactRequest | None:
         from .semantic_facets_v3 import interpret
         facets = interpret(text)
         if facets is not None and any(
-            name in facets.facets for name in ("vocabulary","grammar","sentence")
+            name in facets.facets for name in ("vocabulary","grammar","sentence","exercise","activity","review","test")
         ):
             return None
         return ExactRequest("page", g, v, page=int(p.group(1)))

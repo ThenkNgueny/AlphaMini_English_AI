@@ -1,0 +1,89 @@
+/* AlphaMini's global navigation only. The robot settings panel is unaffected. */
+.workbench-sidebar,
+body.page-focus .workbench-sidebar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+}
+.workbench-sidebar::-webkit-scrollbar { display: none; }
+.workbench-sidebar .workbench-brand { padding-bottom: 19px; flex-shrink: 0; }
+.workbench-sidebar .workbench-sidebar-accordion {
+  display: block;
+  margin: 0 0 9px;
+  padding: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(164,188,227,.17);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+  overflow: clip;
+}
+.workbench-sidebar .workbench-nav-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  color: #bdccea;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .025em;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.workbench-sidebar .workbench-nav-summary::-webkit-details-marker { display: none; }
+.workbench-sidebar .workbench-nav-summary::marker { content: ''; }
+.workbench-sidebar .workbench-nav-summary svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #8ba5d1;
+  transform: rotate(0deg);
+  transition: none;
+}
+.workbench-sidebar .workbench-sidebar-accordion[open] > .workbench-nav-summary svg {
+  transform: rotate(90deg);
+  color: #d2e2ff;
+}
+.workbench-sidebar .workbench-nav-summary:focus-visible {
+  outline: 2px solid #94b9ff;
+  outline-offset: -2px;
+}
+.workbench-sidebar .workbench-sidebar-accordion[open] {
+  border-color: rgba(117,155,233,.34);
+  background: rgba(91,131,204,.07);
+}
+.workbench-sidebar .workbench-sidebar-accordion[open] > .workbench-nav-summary {
+  color: #f1f6ff;
+}
+.workbench-sidebar .workbench-sidebar-accordion .workbench-nav {
+  display: grid;
+  gap: 2px;
+  padding: 3px 0 4px 3px;
+}
+.workbench-sidebar .workbench-sidebar-accordion .workbench-nav-item {
+  min-height: 39px;
+  padding: 8px 9px;
+  font-size: 12px;
+  gap: 9px;
+}
+.workbench-sidebar .workbench-sidebar-accordion .workbench-nav-icon {
+  width: 19px;
+  font-size: 17px;
+}
+.workbench-sidebar .workbench-sidebar-bottom { margin-top: auto; padding-top: 11px; }
+.workbench-sidebar .workbench-sidebar-health { padding: 11px 12px; gap: 5px; }
+.workbench-sidebar .workbench-sidebar-footnote { padding: 8px 9px 0; }
+@media (max-height: 700px) {
+  .workbench-sidebar .workbench-brand { padding-bottom: 12px; }
+  .workbench-sidebar .workbench-sidebar-accordion { margin-bottom: 5px; }
+  .workbench-sidebar .workbench-sidebar-health small,
+  .workbench-sidebar .workbench-sidebar-footnote { display: none; }
+  .workbench-sidebar .workbench-sidebar-health { padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench-sidebar .workbench-nav-summary svg { transition: none; }
+}

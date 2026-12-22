@@ -284,16 +284,13 @@ def _example_candidates(profile: dict) -> list[dict]:
 
 
 def _local_endpoint() -> str:
-    """Local-only Ollama; never send textbook blocks to remote endpoints."""
-    base = os.environ.get(
-        "ALPHAMINI_NL2SPARQL_BASE_URL",
-        "http://127.0.0.1:11435/v1",
-    )
-    parsed = urlsplit(base)
-    if (parsed.scheme != "http" or parsed.hostname not in
-            {"localhost", "127.0.0.1"} or parsed.username or parsed.password):
-        raise ValueError("Unit semantic model must use local Ollama")
-    return f"http://{parsed.hostname}:{parsed.port or 11435}/api/chat"
+    from src.llm.manager import endpoint
+    return endpoint()
+
+
+def _runtime_model():
+    from src.llm.manager import model_for
+    return model_for("qa")
 
 
 def _model_proposal(profile: dict, candidates: list[dict]) -> dict:
@@ -329,13 +326,21 @@ def _model_proposal(profile: dict, candidates: list[dict]) -> dict:
         "Không tạo câu tiếng Anh mới hoặc nguồn mới."
     )
     body = {
-        "model": os.environ.get("ALPHAMINI_NL2SPARQL_MODEL", "qwen3:0.6b"),
+        "model": _runtime_model(),
         "stream": False, "think": False, "format": "json",
         "options": {"temperature": 0, "num_ctx": 2560, "num_predict": 256},
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": json.dumps(
                          source, ensure_ascii=False)}],
     }
+    from src.llm import cloud_provider
+    if cloud_provider.is_active():
+        schema={"type":"object","additionalProperties":False,
+                "properties":{"topic_vi":{"type":"string"},"summary_vi":{"type":"string"},
+                              "evidence_ids":{"type":"array","items":{"type":"integer"},"maxItems":12},
+                              "focus_codes":{"type":"array","items":{"type":"string"},"maxItems":12}},
+                "required":["topic_vi","summary_vi","evidence_ids","focus_codes"]}
+        return cloud_provider.generate_json(body["messages"],schema,task="unit_language",timeout=12,tokens=350)
     request = Request(_local_endpoint(),
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
                       headers={"Content-Type": "application/json"},

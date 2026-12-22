@@ -5,6 +5,7 @@ both as a vocabulary SourceBlock INSIDE the verified Unit page range and as
 an OCR Wordlist headword. A book-level Wordlist alone cannot prove a Unit.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import json
@@ -134,14 +135,14 @@ def _verified_extra(row, *, path: Path = Path("data/reviewed/unit_wordlist_image
     return None, None, None, False
 
 
-def unit_wordlist_terms(profile: dict, *, root: Path = Path("data/datasets"),
+def unit_wordlist_terms(profile: dict, *, root: Path | None = None,
                         maximum: int = 8) -> list[dict]:
     """Return actual Unit's printed Wordlist terms, no cross-grade contamination."""
     match = _SOURCE_SHA.fullmatch(str(profile.get("source_graph") or ""))
     if not match:
         return []
     sha = match.group(1)
-    path = root / ("ds-"+sha[:16]) / "dataset.json"
+    path = (root if root is not None else datasets_root()) / ("ds-"+sha[:16]) / "dataset.json"
     if not path.is_file():
         return []
     stat = path.stat()
@@ -165,12 +166,14 @@ def unit_wordlist_terms(profile: dict, *, root: Path = Path("data/datasets"),
     matched = []
     for row in rows:
         bid = next((bid for field, bid, _ in row.parts if field == "headword"), "")
-        if assignments.get((row.page, bid)) != int(profile["unit"]):
+        explicit = re.fullmatch(r"(?:Unit|U|∪|Ｕ)\s*(\d{1,2})", row.unit_text or "", re.I)
+        owner = int(explicit.group(1)) if explicit else assignments.get((row.page, bid))
+        if owner != int(profile["unit"]):
             continue
         name = normalize_headword(row.word).strip()
         if not name or len(name) > 36:
             continue
-        if name.casefold() in {"water", "book", "watch", "light", "play", "work", "close"} \
+        if not row.geometry_recovered and name.casefold() in {"water", "book", "watch", "light", "play", "work", "close"} \
                 and _POS.search(row.word) and name.casefold() in vocab:
             # A bare source word cannot establish the Wordlist's POS/sense.
             continue
@@ -193,6 +196,7 @@ def unit_wordlist_terms(profile: dict, *, root: Path = Path("data/datasets"),
             "source_block_ids": [part_bid for _, part_bid, _ in row.parts],
             "wordlist_page": row.page,
             "source_status": "pdf_image_checked" if extra_meaning or extra_ipa or checked else "printed_unit_wordlist_ocr",
+            "geometry_recovered": row.geometry_recovered,
         }))
     # Wrapped Wordlist headword rows can be lost by generic OCR column
     # pairing (for example 'environment' and its '(n)' on separate lines).
@@ -264,7 +268,7 @@ def unit_wordlist_terms(profile: dict, *, root: Path = Path("data/datasets"),
     matched = [(score + 2 if any(term in row["word"].casefold().split()
                                   for term in title_terms) else score, row)
                for score, row in matched]
-    matched.sort(key=lambda item: -item[0])
+    matched.sort(key=lambda item: (item[1].get("source_status") != "pdf_image_checked", -item[0]))
     seen: set[str] = set()
     result = []
     for _, item in matched:
@@ -274,6 +278,9 @@ def unit_wordlist_terms(profile: dict, *, root: Path = Path("data/datasets"),
             seen.add(name)
         if len(result) >= maximum:
             break
+    if not result:
+        from .primary_bookmap_v1 import bookmap_terms
+        return bookmap_terms(profile, data, rows)[:maximum]
     return result
 
 

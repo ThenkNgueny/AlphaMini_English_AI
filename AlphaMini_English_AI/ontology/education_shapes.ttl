@@ -213,7 +213,11 @@ ex:VerifiedUnitContentShapeV4 a sh:NodeShape ;
                 [ sh:path ex:unitTitleSourceBlock ;
                   sh:class ex:SourceBlock ; sh:maxCount 1 ],
                 [ sh:path ex:unitIndexSourceBlock ;
-                  sh:class ex:SourceBlock ; sh:maxCount 1 ] .
+                  sh:class ex:SourceBlock ; sh:maxCount 1 ],
+                [ sh:path ex:hasUnitSection ;
+                  sh:class ex:UnitSection ],
+                [ sh:path ex:labelViTranslationStatus ;
+                  sh:datatype xsd:string ; sh:maxCount 1 ] .
 
 ex:UnitSectionShapeV4 a sh:NodeShape ;
     rdfs:comment "UnitSection requires an exact printed source heading and a verified Unit. No fabricated numbered Lesson or WordSense."@en ;

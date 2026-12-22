@@ -26,7 +26,7 @@ TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 
 @lru_cache(maxsize=32)
-def _read(name: str) -> Template:
+def _read(name: str, mtime_ns: int) -> Template:
     p = TEMPLATES_DIR / name
     return Template(p.read_text(encoding="utf-8"))
 
@@ -40,7 +40,7 @@ def render(name: str, **ctx: object) -> str:
     - String $vars are substituted and HTML-escaped (safe by default).
     - {{ block_name }} placeholders are filled from ctx['block_name'] (raw HTML).
     """
-    tmpl = _read(name)
+    tmpl = _read(name, (TEMPLATES_DIR / name).stat().st_mtime_ns)
     safe: dict[str, object] = {}
 
     # Pre-substitute {{ block }} placeholders with $BLOCK_xxx sentinels

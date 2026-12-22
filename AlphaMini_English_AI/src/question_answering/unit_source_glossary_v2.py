@@ -7,6 +7,7 @@ labelled as book-level lexical support. Only source SHA and exact page/block
 matching may enable model-assisted visual OCR corrections. No KB writes.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import hashlib
@@ -39,7 +40,7 @@ def _cached_verified_pdf(path: str, byte_size: int, mtime_ns: int) -> str:
 @lru_cache(maxsize=32)
 def _book_rows(source_sha: str, grade: int, volume: int,
                size: int, modified_ns: int):
-    filename = ROOT / "data/datasets" / ("ds-" + source_sha[:16]) / "dataset.json"
+    filename = source_dataset_path(source_sha)
     data = json.loads(filename.read_text(encoding="utf8"))
     if data.get("source_sha256") != source_sha:
         return ()
@@ -75,7 +76,7 @@ def book_wordlist_meanings(profile: dict, terms: list[dict]) -> dict[str, dict]:
         last = int(page_scope["exclusive_end"])
     except (ValueError, KeyError, TypeError):
         return {}
-    dataset = ROOT / "data/datasets" / ("ds-" + sha[:16]) / "dataset.json"
+    dataset = source_dataset_path(sha)
     original = (ROOT / "data/canonical" / ("s-" + sha[:32])
                 / "sources/original.pdf")
     if not dataset.is_file() or not original.is_file():

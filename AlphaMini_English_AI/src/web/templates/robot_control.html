@@ -1,0 +1,18 @@
+<section class="native-robot" data-robot-page="control">
+  <header class="rb-page-head"><div><span class="rb-eyebrow">AlphaMini Studio</span><h1>Điều khiển Robot</h1><p class="robot-muted">Điều khiển di chuyển, giọng nói và hành động của thiết bị đã chọn.</p></div><a class="rb-link" href="/robot">Quản lý kết nối →</a></header>
+  <div class="robot-auth"></div>
+  <div class="robot-content" hidden>
+    <section class="robot-panel"><header class="rb-panel-head rb-between"><div><h2>Thiết bị điều khiển</h2><p class="robot-muted">Chọn robot trước khi thực hiện lệnh. Dừng chế độ nghe trước khi điều khiển.</p></div><button class="secondary" id="refreshRobots">Làm mới</button></header><div id="robotTargets" class="rb-targets"></div></section>
+    <div class="rb-grid rb-control-grid">
+      <section class="robot-panel"><header class="rb-panel-head"><span class="rb-symbol" aria-hidden="true">✥</span><div><h2>Di chuyển</h2><p class="robot-muted">Một bước cho mỗi lần bấm.</p></div></header>
+        <div class="rb-dpad"><button class="secondary rb-up" data-direction="FORWARD" aria-label="Tiến">↑<small>Tiến</small></button><button class="secondary rb-left" data-direction="LEFTWARD" aria-label="Trái">←<small>Trái</small></button><button id="stopMove" class="danger rb-center">Dừng</button><button class="secondary rb-right" data-direction="RIGHTWARD" aria-label="Phải">→<small>Phải</small></button><button class="secondary rb-down" data-direction="BACKWARD" aria-label="Lùi">↓<small>Lùi</small></button></div>
+      </section>
+      <section class="robot-panel"><header class="rb-panel-head"><span class="rb-symbol" aria-hidden="true">♫</span><div><h2>Giọng nói và âm lượng</h2><p class="robot-muted">Phát văn bản trực tiếp qua SDK.</p></div></header>
+        <form id="ttsForm" class="rb-form"><label>Nội dung đọc<textarea id="ttsText" maxlength="1000" required rows="3" placeholder="Nhập nội dung để robot đọc"></textarea></label><div class="robot-row"><button>Đọc nội dung</button><button type="button" class="danger" id="stopTts">Dừng đọc</button></div></form>
+        <div class="rb-separator"></div><form id="volumeForm" class="rb-form"><label for="volumeValue">Âm lượng (%)</label><div class="rb-volume"><input id="volumeValue" type="range" min="0" max="100" value="60"><output id="volumeOutput" for="volumeValue">60%</output><button>Áp dụng</button></div></form>
+      </section>
+      <section class="robot-panel"><header class="rb-panel-head"><span class="rb-symbol" aria-hidden="true">⌘</span><div><h2>Hành động</h2><p class="robot-muted">Chọn động tác có sẵn từ SDK.</p></div></header><form id="actionForm" class="rb-form"><label>Động tác<select id="actionName" required><option value="">Chọn hành động SDK</option></select></label><button>Thực hiện</button></form></section>
+      <section class="robot-panel"><header class="rb-panel-head rb-between"><div><h2>Hàng đợi hành động</h2><p class="robot-muted">Theo dõi các lệnh đang thực thi hoặc đang chờ.</p></div><button class="secondary" id="queueRefresh">Làm mới</button></header><div class="robot-row"><button class="secondary" id="queuePause">Tạm dừng</button><button class="secondary" id="queueResume">Tiếp tục</button></div><div id="queueRows" class="rb-list"></div></section>
+    </div>
+  </div><p class="robot-error" role="status" aria-live="polite"></p>
+</section><script src="/static/js/robot-native.js?v=studio-autostart-20261215" defer></script>

@@ -217,6 +217,19 @@ def compose_answer(
         info["status"] = "rag_no_evidence"
         return original, info
     intent = getattr(getattr(kb, "intent", None), "intent", None)
+    if getattr(rag, "format_mode", None) == "rag_exact_source":
+        # KB remains primary for structural questions; exact Dataset retrieval
+        # is a cross-check, not a second graph assertion or a synonym proof.
+        kb_refs = {(str(r.get("graph")), str(r.get("page")), str(r.get("block") or r.get("block_id")))
+                   for r in (getattr(kb, "rows", None) or []) if isinstance(r, dict)}
+        rag_refs = {(str(s.get("source_graph")), str(s.get("pdf_page")), str(b))
+                    for s in rag.sources for b in s.get("source_block_ids", [])}
+        info.update({"status":"exact_source_crosscheck",
+                     "shared_sourceblocks":len(kb_refs & rag_refs),
+                     "rag_only_sourceblocks":len(rag_refs-kb_refs),
+                     "kb_only_sourceblocks":len(kb_refs-rag_refs),
+                     "semantic_equivalence_asserted":False})
+        return original, info
     if intent == "GET_WORD_MEANING_IPA_EXAMPLES":
         # KB SPARQL facts take priority; RAG cannot supply missing word senses,
         # IPA, or sentences from outside the explicitly requested grade.
@@ -249,6 +262,16 @@ def compose_rag_only(rag: Any) -> str:
     # and exact-token sentence source fragments. Never replace a partial
     # result with generic Unit-nearest-neighbour prose; missing facets must
     # remain explicitly missing instead of being filled from RAG similarity.
+    if (getattr(rag, 'format_mode', None) == 'rag_source_glossary'
+            and (getattr(rag, 'retrieval_trace', {}) or {}).get('route')
+            == 'exact_dataset_glossary'):
+        # Verified physical source block citations from the registered
+        # Dataset already passed run_sources() citation validation. Preserve
+        # exact OCR/checked meaning and IPA rather than replacing them with
+        # the generic vector-excerpt fallback.
+        return rag.answer
+    if getattr(rag, 'format_mode', None) in ('rag_exact_source','rag_exact_wordlist'):
+        return rag.answer
     if getattr(rag, 'intent', None) == 'GET_WORD_MEANING_IPA_EXAMPLES':
         return rag.answer
     # Typed KB Wordlist data has already passed its image-linked provenance

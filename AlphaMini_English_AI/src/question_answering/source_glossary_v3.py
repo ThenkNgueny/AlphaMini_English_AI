@@ -11,6 +11,7 @@ No new WordSense/sameAs assertion, no source Dataset/RDF writes, no ad-hoc
 dictionary definitions. Unreviewed OCR is explicitly labelled as such.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 import json
 import re
@@ -33,11 +34,11 @@ _GLOSSARY_HEADING = re.compile(
 _PHONETIC = re.compile(r"^/[^/\n]{1,85}/?$")
 _UNIT = re.compile(r"^[\sＵ∪Uu]*[UuＵ∪]\s*\d{1,2}$")
 _LEXICAL = re.compile(r"^[a-z][a-z\- '(),.]{0,70}$", re.I)
-_POS = re.compile(r"\s*\((?:n|v|adj|adv|prep|pron|det|conj|pl)\)\s*$", re.I)
+_POS = re.compile(r"\s*\((?:n|v|adj|adi|ad|adv|prep|pre|pron|pro|det|conj|con|pl|np|vp)(?:\s*[,/]\s*(?:n|v|adj|adi|ad|adv|prep|pre|pron|pro|det|conj|con|pl|np|vp))*\)\s*$", re.I)
 
 
 def normalize_headword(value: str) -> str:
-    return re.sub(r"\s+", " ", _POS.sub("", unicodedata.normalize("NFKC", value))
+    return re.sub(r"\s+", " ", _POS.sub("", unicodedata.normalize("NFKC", value.translate(str.maketrans({"’": "'", "‘": "'"}))))
                   .strip().casefold()).strip(" ,.;")
 
 
@@ -73,6 +74,9 @@ class GlossaryRow:
     source_sha256: str
     parts: tuple[tuple[str, str, str], ...]  # (field, block ID, OCR text)
     pdf: str
+    geometry_recovered: bool = False
+    visual_meaning: str | None = None
+    visual_ipa: str | None = None
 
     @property
     def graph_uri(self) -> str:
@@ -97,7 +101,59 @@ def glossary_rows_for_term(dataset: dict, term: str | None, *, grade: int, volum
         if any(_GLOSSARY_HEADING.fullmatch(str(b.get("normalized_text", "")).strip())
                for b in p.get("blocks") or [])
     })
+    # Dense two-column continuation tables may omit a repeated glossary title.
+    # Prefer their column-order reconstruction only when it recovers pages
+    # beyond the old explicit heading coverage.
+    from .wordlist_geometry_v1 import table_rows
+    geometric = table_rows(dataset)
+    geometric_pages = {r["page"] for r in geometric}
+    # Roll out the new extraction by source identity, not a hardcoded grade or
+    # Unit. A source-reviewed ledger enables the parser for that book; other
+    # editions retain the established behavior until visually audited.
+    review_path = Path("data/reviewed/wordlist_geometry") / (str(dataset["source_sha256"]) + ".json")
+    review_enabled = False
+    if re.fullmatch(r"[0-9a-f]{64}", str(dataset["source_sha256"])):
+        try:
+            review_enabled = (json.loads(review_path.read_text(encoding="utf8")).get("source_sha256")
+                              == dataset["source_sha256"])
+        except (OSError, ValueError, TypeError):
+            pass
+    if review_enabled and geometric_pages - set(glossary_pages):
+        for r in geometric:
+            if canonical_term is not None and r["word"] != canonical_term:
+                continue
+            result.append(GlossaryRow(
+                word=r["word"], ipa_ocr=r["ipa_ocr"], meaning_ocr=r["meaning_ocr"],
+                unit_text=f"Unit {r['unit']}", page=r["page"], grade=grade,
+                volume=volume, source_sha256=str(dataset["source_sha256"]),
+                parts=tuple(r["parts"]), pdf=str(dataset.get("source_filename") or ""),
+                geometry_recovered=True))
+    else:
+        tail_pages = geometric_pages - set(glossary_pages)
+        # Only contiguous table continuation after the final explicit heading,
+        # with the geometry parser's positive two-column/IPA/Unit evidence.
+        # Do not replace older recognized rows or source-image corrections.
+        last_explicit = max(glossary_pages, default=0)
+        allowed_tail = set()
+        cursor = last_explicit + 1
+        while cursor in tail_pages:
+            allowed_tail.add(cursor)
+            cursor += 1
+        for r in geometric:
+            if r["page"] not in allowed_tail:
+                continue
+            if canonical_term is not None and normalize_headword(r["word"]) != canonical_term:
+                continue
+            result.append(GlossaryRow(
+                word=r["word"], ipa_ocr=r["ipa_ocr"], meaning_ocr=r["meaning_ocr"],
+                unit_text=f"Unit {r['unit']}", page=r["page"], grade=grade,
+                volume=volume, source_sha256=str(dataset["source_sha256"]),
+                parts=tuple(r["parts"]), pdf=str(dataset.get("source_filename") or ""),
+                geometry_recovered=True))
+        geometric_pages = allowed_tail
     for page in dataset.get("pages", []):
+        if int(page.get("page_number") or 0) in geometric_pages:
+            continue
         blocks = page.get("blocks") or []
         page_no = int(page.get("page_number") or 0)
         explicit = page_no in glossary_pages
@@ -202,7 +258,85 @@ def glossary_rows_for_term(dataset: dict, term: str | None, *, grade: int, volum
                 parts=tuple(parts),
                 pdf=str(dataset.get("source_filename") or ""),
             ))
-    return result
+    # A visual transcription can restore a missing or merged OCR table row.
+    # The original dataset and every participating cell are immutable.
+    # Never use a lexical dictionary to manufacture a printed Unit row.
+    sha = str(dataset.get("source_sha256") or "")
+    if re.fullmatch(r"[0-9a-f]{64}", sha):
+        ledger = Path("data/reviewed/wordlist_visual_rows") / (sha + ".json")
+        try:
+            review = json.loads(ledger.read_text(encoding="utf8"))
+            if (review.get("source_sha256"), review.get("grade"), review.get("volume")) == (sha, grade, volume):
+                cells = {(int(p["page_number"]), b["block_id"]): str(b.get("normalized_text") or "").strip()
+                         for p in dataset.get("pages", []) for b in p.get("blocks", [])}
+                restored = []
+                anchors = set()
+                valid_pages = {}
+                expected_pages = {}
+                for item in review.get("items", []):
+                    expected_pages[int(item["page"])] = expected_pages.get(int(item["page"]), 0) + 1
+                for item in review.get("items", []):
+                    page = int(item["page"])
+                    unit = int(item["unit"])
+                    word = str(item["word"])
+                    parts = tuple(tuple(part) for part in item["parts"])
+                    head = [part for part in parts if part[0] == "headword"]
+                    if (not 1 <= unit <= 30 or not re.fullmatch(r"[A-Za-z][A-Za-z ’'-]{0,55}", word)
+                        or len(head) != 1 or not all(cells.get((page, bid)) == value for _, bid, value in parts)
+                        or not re.fullmatch(r"/[^/\r\n]+/", item.get("ipa") or "")
+                        or not item.get("meaning_vi")):
+                        continue
+                    anchors.add((page, head[0][1]))
+                    valid_pages[page] = valid_pages.get(page, 0) + 1
+                    if canonical_term is not None and normalize_headword(word) != canonical_term:
+                        continue
+                    restored.append(GlossaryRow(
+                        word=word, ipa_ocr=" ".join(x[2] for x in parts if x[0]=="pronunciation") or None,
+                        meaning_ocr=" ".join(x[2] for x in parts if x[0]=="meaning") or None,
+                        unit_text=f"Unit {unit}", page=page, grade=grade, volume=volume,
+                        source_sha256=sha, parts=parts, pdf=str(dataset.get("source_filename") or ""),
+                        geometry_recovered=True, visual_meaning=item["meaning_vi"], visual_ipa=item["ipa"]))
+                complete_pages = {int(page) for page in review.get("complete_pages", [])
+                                  if expected_pages.get(int(page),0)>0
+                                  and valid_pages.get(int(page)) == expected_pages.get(int(page))}
+                result = [r for r in result if r.page not in complete_pages
+                          and (r.page, next((b for k,b,_ in r.parts if k=="headword"),"")) not in anchors]
+                result.extend(restored)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return [row for row in result if not _reviewed_multiword_fragment(row)]
+
+
+@lru_cache(maxsize=4)
+def _fragment_review_entries(path: str, mtime_ns: int, size: int) -> tuple[dict, ...]:
+    payload = json.loads(Path(path).read_text(encoding="utf8"))
+    return tuple(
+        item for item in payload.get("source_image_checks", [])
+        if item.get("row_status") == "FRAGMENT_OF_MULTIWORD_HEADWORD"
+    )
+
+
+def _reviewed_multiword_fragment(
+    row: GlossaryRow,
+    review_path: Path = Path("data/reviewed/v3_glossary_source_checks.json"),
+) -> bool:
+    """Exclude an OCR fragment only with exact SHA/page/SourceBlock review anchors."""
+    if not review_path.is_file():
+        return False
+    stat = review_path.stat()
+    items = _fragment_review_entries(str(review_path.resolve()), stat.st_mtime_ns, stat.st_size)
+    for item in items:
+        if (
+            item.get("source_sha256") == row.source_sha256
+            and item.get("grade") == row.grade
+            and item.get("volume") == row.volume
+            and item.get("page") == row.page
+            and item.get("headword") == normalize_headword(row.word)
+            and item.get("review_kind") == "MODEL_VISUAL_TRANSCRIPTION_FROM_EXACT_SHA_PDF"
+            and item.get("raw_source_cells") == [list(part) for part in row.parts]
+        ):
+            return True
+    return False
 
 
 def _sparql_for_source_cells(rows: list[GlossaryRow]) -> str:
@@ -268,6 +402,29 @@ def _visually_checked_overrides(
     This is NOT an independently human-reviewed Word Sense decision.
     If SHA, book/volume/page, *or raw OCR* changes, ignore the overlay.
     """
+    if row.visual_meaning and row.visual_ipa:
+        return row.visual_meaning, row.visual_ipa, True
+    # Shared source-bound image-review data used by the KB Unit vocabulary:
+    # no SHA, page, SourceBlock or raw OCR mismatch is tolerated.
+    from .unit_lexical_facets_v1 import _verified_extra
+    reviewed_meaning, reviewed_ipa, _, rejected = _verified_extra(row)
+    if rejected:
+        return None, None, False
+    if reviewed_meaning or reviewed_ipa:
+        return reviewed_meaning, reviewed_ipa, True
+    if row.geometry_recovered and re.fullmatch(r"[0-9a-f]{64}",row.source_sha256):
+        path = Path("data/reviewed/wordlist_geometry") / (row.source_sha256 + ".json")
+        try:
+            data = json.loads(path.read_text(encoding="utf8"))
+            head = next((p for p in row.parts if p[0] == "headword"),None)
+            if data.get("source_sha256") == row.source_sha256 and head:
+                for item in data.get("items",[]):
+                    if (item.get("page"),item.get("block"),item.get("raw_word"),
+                        item.get("word"),f"Unit {item.get('unit')}") == (
+                        row.page,head[1],head[2],row.word,row.unit_text):
+                        return item.get("meaning_vi"),item.get("ipa"),True
+        except (OSError,ValueError,TypeError):
+            pass
     if not review_path.is_file():
         return None, None, False
     payload = json.loads(review_path.read_text(encoding="utf-8"))
@@ -380,6 +537,79 @@ def answer_word_entry(
     """Resolve requested facets from source-backed, checked glossary rows."""
     if entities is None:
         entities = link_entities(question)
+    # An explicit Unit headword MUST use the same single RDF fact as the full
+    # Unit Wordlist. Glossary OCR is evidence, not a second pronunciation KB.
+    from .unit_wordlist_answer_v1 import answer_exact_unit_word
+    canonical=answer_exact_unit_word(
+        service,question,term=term,intent=intent,entities=entities)
+    if canonical is not None:
+        return canonical
+    # Short headwords and multiword phrases now share the SAME source-bound
+    # published Wordlist + PDF overlay as full Unit vocabulary. No hand-built
+    # mapping of English words or IPA is used, even with no Unit scope.
+    from .source_wordlist_phrase_v1 import (
+        is_registered_wordlist_headword, find_source_wordlist_entry, phrase_answer_lines,
+    )
+    if (is_registered_wordlist_headword(term) and len(entities.grades) <= 1
+            and len(entities.volumes) <= 1 and len(entities.units) <= 1
+            and not entities.pages and not entities.lessons):
+        from .source_lexical_unified_v1 import _qa_reader
+        matches = find_source_wordlist_entry(
+            term,
+            grade=(entities.grades[0] if entities.grades else None),
+            volume=(entities.volumes[0] if entities.volumes else None),
+            unit=(entities.units[0] if entities.units else None),
+            reader=_qa_reader(), client=service.fuseki,
+        )
+        if matches:
+            rows = [dict(
+                word=h.word, meaning_vi=h.meaning_vi, ipa=h.ipa,
+                grade=str(h.grade), volume=str(h.volume),
+                unit_number=str(h.unit), unit_title=h.title,
+                page=str(h.page), block=h.block, graph=h.graph,
+                kind=h.kind, label=h.label,
+                source_type="verified_source_block",
+                evidence_kind="pdf_wordlist_visual_source" if h.provenance
+                              else "published_wordlist_source",
+            ) for h in matches]
+            # Preserve BOTH source identities: the published Unit headword
+            # and the same-book visually reviewed Glossary cells. The latter
+            # proves IPA/meaning without borrowing from an unrelated book.
+            for h in matches:
+                proof=h.glossary_proof
+                if not proof:
+                    continue
+                for field in ("headword","pronunciation","meaning"):
+                    block_id=proof.get(field)
+                    if block_id:
+                        rows.append(dict(
+                            word=h.word,meaning_vi=h.meaning_vi,ipa=h.ipa,
+                            grade=str(h.grade),volume=str(h.volume),
+                            unit_number=str(h.unit),unit_title=h.title,
+                            page=str(proof["page"]),block=block_id,graph=h.graph,
+                            kind="glossary_"+field+"_image_reviewed",
+                            label=proof["raw_fields"][field],
+                            source_type="verified_source_block",
+                            evidence_kind="pdf_visual_checked_not_teacher_gold",
+                        ))
+            # Present both pronunciation and Vietnamese meaning for a
+            # source-verified phrase, matching single-word glossary replies.
+            answer = "\n".join(phrase_answer_lines(term,matches,ask_ipa=True))
+            return QAResult(
+                question=question, intent=intent, entities=entities,
+                planned=None, sparql_query=None, rows=rows,
+                answer_text=answer, error=None,
+                graphs=sorted({h.graph for h in matches}), context=service.context,
+            )
+    # Reuse exactly the image/PDF/SourceBlock evidence gate of the full
+    # Unit Wordlist when legacy OCR row reconstruction misses a headword.
+    # No individual vocabulary word, Unit or grade is hardcoded.
+    from .source_lexical_unified_v1 import answer_reviewed_word
+    reviewed = answer_reviewed_word(
+        service, question, term=term, intent=intent, entities=entities,
+    )
+    if reviewed is not None:
+        return reviewed
     idx = service._graph_index()
     grade_filter, volume_filter = set(entities.grades), set(entities.volumes)
     scope_graphs = [
@@ -396,7 +626,7 @@ def answer_word_entry(
         if not re.fullmatch(r"[0-9a-f]{64}", sha) or graph != SOURCE_GRAPH_PREFIX + sha:
             raise RuntimeError("Invalid source graph identity in QA index")
         ds_id = "ds-" + sha[:16]
-        dataset_path = Path("data/datasets") / ds_id / "dataset.json"
+        dataset_path = resolve_dataset_path(ds_id)
         stat = dataset_path.stat()
         data = _load_physical_dataset_cached(
             str(dataset_path.resolve()), sha, stat.st_mtime_ns, stat.st_size,
@@ -423,6 +653,16 @@ def answer_word_entry(
     else:
         verified = []
     if not verified:
+        # Legacy OCR geometry may miss a term even though a source-pinned
+        # published Wordlist entry exists in the very same Fuseki Dataset.
+        # Query ALL registered books in one SPARQL request; verify every
+        # result against the original physical SourceBlock before display.
+        from .source_lexical_unified_v1 import answer_published_word
+        published = answer_published_word(
+            service, question, term=term, intent=intent, entities=entities,
+        )
+        if published is not None:
+            return published
         note = (
             f"Không tìm thấy mục từ “{term}” với đủ bằng chứng hàng Wordlist/Glossary "
             f"trong {len(scope_graphs)} tập sách thuộc phạm vi yêu cầu. "
@@ -441,12 +681,59 @@ def answer_word_entry(
     # The IPA must come from the same Wordlist row and an SHA+block-bound
     # source-image correction overlay (if present). Never synthesize IPA.
     lines = [f"Từ “{term}” — nghĩa và cách đọc theo bảng từ vựng Global Success."]
-    want_ipa = intent.intent in ("GET_WORD_ENTRY", "GET_WORD_PRONUNCIATION")
+    want_ipa = intent.intent in ("GET_WORD_ENTRY", "GET_WORD_PRONUNCIATION", "GET_WORD_MEANING")
+    from .unit_wordlist_fuseki_reader_v1 import fetch_word_entries
+    from src.kb.fuseki_client import FusekiError
+    requested_unit=(int(entities.units[0]) if len(entities.units)==1 else None)
+    published_by_book={}
+    matched_sources=0
     for row in sorted(verified, key=lambda r: (r.grade, r.volume, r.page, r.word)):
-        meaning_fix, ipa_fix, image_checked = _visually_checked_overrides(row)
-        meaning = meaning_fix or row.meaning_ocr
-        ipa = ipa_fix or row.ipa_ocr
-        heading = f"• Lớp {row.grade}, tập {row.volume}, trang PDF {row.page}"
+        if requested_unit is not None and row.unit_text:
+            annotated=re.search(r"(?i)\b(?:unit|u)\s*(\d{1,2})\b",row.unit_text)
+            if annotated and int(annotated.group(1)) != requested_unit:
+                continue
+        source_key=(row.graph_uri,row.grade,row.volume)
+        if source_key not in published_by_book:
+            try:
+                published_by_book[source_key]=fetch_word_entries(
+                    source_graph=row.graph_uri, grade=row.grade,
+                    volume=row.volume, unit=requested_unit, word=term)
+            except (FusekiError,OSError,ValueError,TypeError):
+                published_by_book[source_key]=[]
+        # Never mix Wordlist rows from adjacent Units or a different book.
+        choices=[x for x in published_by_book[source_key]
+                 if int(x['source']['page'])==int(row.page)
+                 and normalize_headword(x['word'])==normalize_headword(row.word)]
+        headword_blocks={b for role,b,_ in row.parts if role=='headword'}
+        if headword_blocks:
+            narrowed=[x for x in choices if x['source']['block'] in headword_blocks]
+            if narrowed:choices=narrowed
+        if requested_unit is not None and not choices:
+            # Printed book Glossary may live at page 79 while the RDF item
+            # is anchored to an earlier Unit teaching-page SourceBlock.
+            # Reuse the unique exact-word, exact-Unit assertion, never an
+            # adjacent Unit or a cross-book pronunciation.
+            unit_entries=published_by_book[source_key]
+            if len(unit_entries)==1:
+                choices=unit_entries
+            else:
+                continue
+        canonical=choices[0] if len(choices)==1 else None
+        if canonical:
+            matched_sources+=1
+            meaning=canonical.get('meaning_vi')
+            ipa=canonical.get('ipa')
+            ipa_fix=ipa
+            meaning_fix=meaning
+        else:
+            # The legacy OCR text may prove the occurrence, but it does not
+            # establish a dependable dictionary IPA or verified translation.
+            meaning_fix,_,_= _visually_checked_overrides(row)
+            meaning=meaning_fix or row.meaning_ocr
+            ipa=None
+            ipa_fix=None
+        shown_page=(canonical['source']['page'] if canonical else row.page)
+        heading = f"• Lớp {row.grade}, tập {row.volume}, trang PDF {shown_page}"
         if row.unit_text:
             heading += f" ({row.unit_text})"
         lines.append(heading + ":")
@@ -460,9 +747,9 @@ def answer_word_entry(
             if ipa_fix:
                 lines.append(f"  Phiên âm IPA: {ipa_fix}")
             elif ipa:
-                lines.append(f"  Phiên âm OCR (chưa đối chiếu PDF): {ipa}")
+                lines.append(f"  Phiên âm IPA: {ipa}")
             else:
-                lines.append("  Phiên âm: chưa tìm thấy trong dữ liệu sách đã scan.")
+                lines.append("  Phiên âm IPA: chưa có dữ liệu được xác minh trong kho tri thức.")
         # Only surface grammatical constructions attached to an exact source
         # row as structured evidence. No POS or structure is inferred.
         for field, block_id, note in row.parts:
@@ -478,9 +765,11 @@ def answer_word_entry(
         if meaning_fix:
             meaning_block = next((bid for field, bid, _ in row.parts
                                   if field == 'meaning'), None)
+            if not meaning_block and row.visual_meaning:
+                meaning_block = next((bid for field,bid,_ in row.parts if field=='headword'),None)
             if meaning_block:
                 rows.append({
-                    'kind': 'glossary_meaning_pdf_checked',
+                    'kind': 'glossary_meaning_source_linked',
                     'label': meaning_fix,
                     'block': meaning_block, 'grade': str(row.grade),
                     'volume': str(row.volume), 'page': str(row.page),
@@ -491,15 +780,20 @@ def answer_word_entry(
         if ipa_fix and want_ipa:
             ipa_block = next((block_id for field,block_id,_ in row.parts
                               if field=="pronunciation"), None)
+            if not ipa_block and row.visual_ipa:
+                ipa_block = next((bid for field,bid,_ in row.parts if field=="headword"),None)
             if ipa_block:
                 rows.append({
-                    "kind":"glossary_pronunciation_pdf_checked",
+                    "kind":"glossary_pronunciation_source_linked",
                     "label":ipa_fix,
                     "block":ipa_block,"grade":str(row.grade),
                     "volume":str(row.volume),"page":str(row.page),
                     "pdf":row.pdf,"graph":row.graph_uri,
                 })
 
+    if requested_unit is not None and matched_sources==0:
+        lines=[f"Từ {term} chưa có mục Wordlist được xác nhận cho Unit {requested_unit} "
+               "trong sách đã chọn; không sử dụng phiên âm OCR chưa kiểm tra."]
     from .lexical_intent_v3 import _USAGE_REQUEST
     if (intent.intent == "GET_WORD_USAGE" or
             (intent.intent == "GET_WORD_ENTRY" and _USAGE_REQUEST.search(question))):

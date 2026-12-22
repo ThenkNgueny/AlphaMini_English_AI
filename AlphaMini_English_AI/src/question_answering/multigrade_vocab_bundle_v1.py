@@ -8,6 +8,7 @@ The output never fills missing evidence from a different grade/book, never
 invents textbook sentences, meanings, IPA or Vietnamese translations.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from collections import defaultdict
 from dataclasses import dataclass
@@ -66,6 +67,9 @@ class MultiGradeVocabRequest:
     include_vi_example_translation: bool
     include_source: bool
     quota_valid: bool = True
+    compact_examples: bool = False
+    volume: int | None = None
+    include_technical_source: bool = False
 
     @property
     def expected_words(self) -> int:
@@ -182,17 +186,39 @@ def parse_multigrade_vocab_request(question: str) -> MultiGradeVocabRequest | No
         # per-word quota: default one per word, not 'number of words'.
         per_word = 1
 
+    compose = re.search(
+        rf"\b(?:dat|viet|tao|make|write|give)\s+(?:(?P<n>{_QUANTITY})\s+)?"
+        r"(?:cau(?:\s+vi\s+du)?|example\s+sentences?|sentences?)"
+        r"(?:\s+(?:tieng\s+anh|mau))?"
+        r"(?=\s+(?:voi|cho|dung|su\s+dung|co|chua|with|for|using|containing)\b|[.?!,;]*$)",
+        text,
+    )
+    volume = None
+    single_grade_examples = len(grades) == 1 and bool(compose or per_word)
+    if single_grade_examples:
+        entity_scope = link_entities(raw)
+        # Do not turn a Unit/page/lesson-locked request into grade-wide
+        # retrieval, even if the phrase "đặt câu" also matches.
+        if entity_scope.units or entity_scope.pages or entity_scope.lessons or len(entity_scope.volumes) > 1:
+            return None
+        volume = entity_scope.volumes[0] if entity_scope.volumes else None
+        if not per_word and compose:
+            per_word = _number(compose["n"]) if compose["n"] else 1
     return MultiGradeVocabRequest(
         grades=grades,
         words_per_grade=words_per_grade,
         examples_per_word=per_word,
+        compact_examples=single_grade_examples,
+        volume=volume,
         include_meaning=bool(re.search(r"\b(?:nghia|meaning|dich\s+nghia)\b",text)),
         include_ipa=bool(re.search(r"\b(?:ipa|phien\s+am|phat\s+am|pronunciations?|pronounciation)\b",text)),
         include_vi_example_translation=bool(re.search(
             r"\b(?:ban\s+dich|dich\s+tieng\s+viet|dich\s+nghia\s+cua\s+(?:tung\s+)?cau|"
             r"dich\s+cua\s+(?:tung\s+)?cau|translate\s+(?:each|every)\s+sentence|"
             r"kem\s+(?:ban\s+)?dich\s+tieng\s+viet)\b",text)),
-        include_source=bool(re.search(r"\b(?:nguon|pdf|trang|source|sourceblock|unit)\b",text)),
+        include_source=bool(re.search(r"\b(?:nguon|pdf|trang|source|source\s*blocks?|unit|graph)\b",text)),
+        include_technical_source=bool(re.search(
+            r"\b(?:source\s*blocks?|block\s*id|id\s+khoi\s+nguon|ma\s+khoi\s+nguon|graph(?:\s+iri)?|sha(?:-?256)?)\b",text)),
         quota_valid=bool(
             1 <= len(grades) <= MAX_GRADES
             and 1 <= words_per_grade <= MAX_WORDS_PER_GRADE
@@ -245,14 +271,28 @@ def _corpus_book_cached(dataset_path: str, source_sha: str, mtime_ns: int,
     return tuple(rows),tuple(examples)
 
 
-def _books_by_grade(service, wanted_grades: tuple[int,...]):
-    sources = _selected_vocab_sources(service)
+def _books_by_grade(service, wanted_grades: tuple[int,...], *, reader=None, selected_graph=None):
+    if reader is None:
+        sources = _selected_vocab_sources(service)
+    else:
+        from src.ingestion.grade_collections import ALL_VOLUMES
+        sources=[]
+        for grade in wanted_grades:
+            for volume in ALL_VOLUMES[grade]:
+                try:
+                    registered=reader.registered_source(grade,volume)
+                except (OSError, ValueError, LookupError):
+                    continue
+                graph="urn:alphamini:kb-v3:source:"+registered.source_sha256
+                if selected_graph and graph!=selected_graph:
+                    continue
+                sources.append((graph,grade,volume))
     grouped = defaultdict(list)
     for graph,grade,volume in sources:
         if grade not in wanted_grades or not GRAPH_RE.fullmatch(graph):
             continue
         sha = graph.rsplit(":",1)[-1]
-        path = Path("data/datasets")/("ds-"+sha[:16])/"dataset.json"
+        path = source_dataset_path(sha)
         if not path.is_file():
             continue
         stat=path.stat()
@@ -261,7 +301,7 @@ def _books_by_grade(service, wanted_grades: tuple[int,...]):
     return grouped
 
 
-def _ranked_examples(word: str, source_books: list, max_needed: int):
+def _ranked_examples(word: str, source_books: list, max_needed: int, *, learner_examples=False):
     """Only exact word-boundary, complete English source sentences."""
     reg = re.compile(r"(?<![A-Za-z])"+re.escape(word)+r"(?![A-Za-z])",re.I)
     found = []
@@ -273,6 +313,13 @@ def _ranked_examples(word: str, source_books: list, max_needed: int):
             if word.casefold() not in raw.casefold():
                 continue
             for sentence in verified_sentence_spans(raw,reg):
+                # Reject OCR syllable markers such as "be'side" rather
+                # than teach them as spelling in a ready-to-copy example.
+                if learner_examples and (
+                    not unit or re.search(r"\b[A-Za-z]+['’](?!(?:s|t|re|ve|ll|d|m)\b)[A-Za-z]+\b",sentence,re.I)
+                    or re.search(r"[|_=~]",sentence) or len(sentence.split())>18
+                ):
+                    continue
                 score=sentence_term_usage_score(sentence,word)
                 if score is None or sentence.casefold() in seen:
                     continue
@@ -405,7 +452,8 @@ def _word_answer(row: GlossaryRow) -> dict:
 
 
 def answer_multigrade_vocab_request(service, question: str,
-                                    request: MultiGradeVocabRequest) -> QAResult:
+                                    request: MultiGradeVocabRequest, *,
+                                    reader=None, selected_graph=None) -> QAResult:
     ctx = service.context
     intent = IntentDecision(
         "GET_MULTIGRADE_VOCAB_DETAILS",0.995,
@@ -429,13 +477,16 @@ def answer_multigrade_vocab_request(service, question: str,
         return output([],"Hãy nêu rõ trường cần tra (nghĩa, IPA hoặc câu ví dụ).",
                       "multi_requirement_fields_missing")
 
-    grouped=_books_by_grade(service,request.grades)
+    grouped=(_books_by_grade(service,request.grades,reader=reader,selected_graph=selected_graph)
+             if reader is not None else _books_by_grade(service,request.grades))
     translations=_source_example_translations() if request.include_vi_example_translation else {}
     selected_words=[];selected_sentences=[]
     brief=[]; missing=[]
     chosen_by_grade={}
     for grade in request.grades:
         sources=grouped.get(grade,[])
+        if request.volume is not None:
+            sources=[book for book in sources if book[2]==request.volume]
         if not sources:
             brief.append(f"### Lớp {grade}: Không có PDF nguồn được xác minh.")
             missing.append({"grade":str(grade),"kind":"grade","missing":"source"})
@@ -448,8 +499,9 @@ def answer_multigrade_vocab_request(service, question: str,
                 if not _eligible_headword(row) or term in seen_terms:
                     continue
                 seen_terms.add(term)
-                usage=_ranked_examples(term,sources,
-                    max(request.examples_per_word,1))
+                usage=(_ranked_examples(term,sources,max(request.examples_per_word,1), learner_examples=True)
+                       if request.compact_examples else
+                       _ranked_examples(term,sources,max(request.examples_per_word,1)))
                 # choose words with usable source examples where possible;
                 # prefer reviewed IPA/meaning, then complete OCR Wordlist.
                 meaning,ipa,checked=_visually_checked_overrides(row)
@@ -501,7 +553,8 @@ def answer_multigrade_vocab_request(service, question: str,
     # Integrity: every displayed SourceBlock MUST still be readable from
     # the original named RDF source graph with its original full English text.
     all_rows=selected_words+selected_sentences
-    checked=_exact_source_validation(service,all_rows)
+    checked=(_exact_dataset_readback(reader,all_rows) if reader is not None
+             else _exact_source_validation(service,all_rows))
     matched=checked["matched"]
     verified_words=[]; verified_examples=[]
     for row in selected_words:
@@ -545,10 +598,12 @@ def answer_multigrade_vocab_request(service, question: str,
             continue
         for i,row in enumerate(words,1):
             word=row["word"]
-            meaning=row["meaning"] if request.include_meaning else "(không yêu cầu)"
-            ipa=row["pronunciation"] if request.include_ipa else "(không yêu cầu)"
-            lines.append(f"{i}. **{word}** — Nghĩa: {meaning or 'chưa xác thực'}; "
-                         f"IPA: {ipa or 'chưa xác thực'}.")
+            facets=[]
+            if request.include_meaning:
+                facets.append(f"Nghĩa: {row['meaning'] or 'chưa xác thực'}")
+            if request.include_ipa:
+                facets.append(f"IPA: {row['pronunciation'] or 'chưa xác thực'}")
+            lines.append(f"{i}. **{word}**" + (" — " + "; ".join(facets) + "." if facets else ""))
             if request.include_ipa and row["pronunciation_status"]!="source_image_checked":
                 lines.append("   IPA từ OCR nguồn, chưa đối chiếu hình ảnh sách.")
             if request.include_meaning and row["meaning_status"]!="source_image_checked":
@@ -556,9 +611,10 @@ def answer_multigrade_vocab_request(service, question: str,
             if request.include_source:
                 line=(
                     f"   Wordlist: Tập {row['volume']}, "
-                    f"trang PDF {row['page']}, SourceBlock {row['block']}, "
-                    f"graph {row['graph']}."
+                    f"trang PDF {row['page']}."
                 )
+                if request.include_technical_source:
+                    line += f" SourceBlock {row['block']}; graph {row['graph']}."
                 if row.get("unit_basis")=="printed_wordlist_unit_sourceblock":
                     line+=f" Unit {row['unit']} ghi ngay trong Wordlist."
                 elif row.get("related_units"):
@@ -584,10 +640,11 @@ def answer_multigrade_vocab_request(service, question: str,
                             "   Bản dịch gắn SHA/SourceBlock từ dữ liệu bổ sung; "
                             "không phải văn bản sách và chưa xác minh độc lập.")
                     if request.include_source:
-                        lines.append(f"   Nguồn câu: Tập {ex['volume']}, "
-                            f"Unit {ex['unit'] or '(chưa xác minh)'}, "
-                            f"PDF trang {ex['page']}, SourceBlock {ex['block']}, "
-                            f"graph {ex['graph']}.")
+                        line = (f"   Nguồn câu: Tập {ex['volume']}, "
+                                f"Unit {ex['unit'] or '(chưa xác minh)'}, PDF trang {ex['page']}.")
+                        if request.include_technical_source:
+                            line += f" SourceBlock {ex['block']}; graph {ex['graph']}."
+                        lines.append(line)
                 if len(examples)<request.examples_per_word:
                     shortage=request.examples_per_word-len(examples)
                     missing.append({"grade":str(grade),"word":word,
@@ -606,6 +663,22 @@ def answer_multigrade_vocab_request(service, question: str,
         lines.append(
             f"\n**Thông tin còn thiếu/chưa xác thực:** {len(missing)} trường "
             "được ghi trong các hàng dữ liệu; không thay bằng nguồn khác.")
+    if (request.compact_examples and not request.include_meaning and not request.include_ipa
+            and not request.include_vi_example_translation and not request.include_technical_source):
+        grade=request.grades[0]
+        lines=[f"**{len(verified_words)}/{request.expected_words} từ vựng lớp {grade}**",
+               f"{len(verified_examples)}/{request.expected_sentences} câu ví dụ trích từ sách."]
+        for i,row in enumerate(verified_words,1):
+            word=row["word"]
+            lines.append(f"{i}. **{word}**")
+            examples=per_word_examples[(row["grade"],word)]
+            for ex in examples:
+                unit=f", Unit {ex['unit']}" if ex.get("unit") else ""
+                lines.append(f"   - {ex['display_label']} (tập {ex['volume']}{unit}, PDF trang {ex['page']})")
+            if len(examples)<request.examples_per_word:
+                lines.append(f"   - Còn thiếu {request.examples_per_word-len(examples)} câu có nguồn phù hợp.")
+        if len(verified_words)<request.expected_words:
+            lines.append("Chưa tìm đủ số từ có nguồn thuộc phạm vi đã chọn.")
     # Never pretend 36/72 was attained unless it actually was. A response
     # with partial provenance is a successful, honest structured retrieval.
     visible=[]
@@ -628,3 +701,46 @@ def answer_multigrade_vocab_request(service, question: str,
         ctx.sentence_last_rows=[r for r in visible if r.get("kind")=="usage_example"]
         ctx.sentence_last_mode="multi_grade"
     return output(visible,"\n".join(lines),query=checked["query"])
+
+def _exact_dataset_readback(reader, rows):
+    """RAG-only: validate graph, page, block and original text without Fuseki."""
+    blocks_by_graph={}
+    matched=set()
+    for row in rows:
+        graph=row.get("graph")
+        if graph not in blocks_by_graph:
+            book=reader.registered_source(int(row["grade"]),int(row["volume"]))
+            if graph!="urn:alphamini:kb-v3:source:"+book.source_sha256:
+                return {"matched":set(),"query":None}
+            blocks_by_graph[graph]={
+                (int(p["page_number"]),str(b.get("block_id"))):str(b.get("normalized_text") or "").strip()
+                for p in reader._dataset(book)["pages"] for b in p.get("blocks",[])
+            }
+        pairs=row.get("_source_pairs") or ((row["block"],row["page"],row["label"]),)
+        for block,page,label in pairs:
+            if blocks_by_graph[graph].get((int(page),str(block)))==label:
+                matched.add((graph,block,int(page),label))
+    return {"matched":matched,"query":None}
+
+
+def answer_compact_grade_examples_rag(question, request, reader, context, selected_graph=None):
+    from types import SimpleNamespace
+    from src.rag.pipeline_adapter import KBRagResult
+    from src.rag.word_multifacet import _citation
+    answer=answer_multigrade_vocab_request(SimpleNamespace(context=context),question,request,
+                                          reader=reader,selected_graph=selected_graph)
+    citations=[]
+    for row in answer.rows:
+        if row.get("kind") not in {"vocabulary","usage_example"}:
+            continue
+        source=reader.registered_source(int(row["grade"]),int(row["volume"]))
+        unit=int(row["unit"]) if str(row.get("unit","")).isdigit() else None
+        citation=_citation(source,int(row["page"]),row["block"],row["label"],
+                           unit=unit,role=row["kind"],number=len(citations)+1)
+        citation["word"]=row["word"]
+        citations.append(citation)
+    return KBRagResult(question,"answered" if citations else "insufficient_evidence",
+        "GET_MULTIGRADE_VOCAB_DETAILS",answer.answer_text,citations,[],{},
+        {"route":"grade_vocab_examples_physical_dataset","embedding_executed":False},
+        [],answer.answer_text if citations else "","rag_exact_source",
+        {"validation_status":"source_bound_no_generation"})

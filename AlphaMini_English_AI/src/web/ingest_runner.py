@@ -59,6 +59,7 @@ def schedule(
     dataset_id: str | None = None,
     working_root: Path | None = None,
     canonical_root: Path | None = None,
+    learn_ontology: bool = False,
 ) -> bool:
     """Spawn a background thread to run ingest. Returns False nếu job đã chạy."""
     # A job left RUNNING by a process that died would otherwise look
@@ -78,7 +79,7 @@ def schedule(
             args=(job_id, source_pdf, pages_from, pages_to, ocr_backend,
                   page_selection, page_selection_fingerprint,
                   pipeline_fingerprint, source_sha256, dataset_id,
-                  working_root, canonical_root),
+                  working_root, canonical_root, learn_ontology),
             name=f"ingest-{job_id[:8]}",
             daemon=True,
         )
@@ -160,6 +161,7 @@ def _run_job(
     dataset_id: str | None = None,
     working_root: Path | None = None,
     canonical_root: Path | None = None,
+    learn_ontology: bool = False,
 ) -> None:
     """Chạy trong thread riêng. Ghi mọi event vào DB + log."""
     from . import db as webdb
@@ -234,6 +236,7 @@ def _run_job(
                 DatasetState, DatasetStatus,
             )
             try:
+                webdb.append_job_event(job_id, {"stage": "DATASET_WRITING", "message": "Đang chuẩn hóa và ghi Dataset JSON"})
                 # canonical_path is the canonical DIRECTORY (contains canonical.json),
                 # not a file path. See IngestResult contract.
                 canon_path = Path(result.canonical_path)
@@ -378,7 +381,7 @@ def _run_job(
         duration_ms = int((time.monotonic() - t0) * 1000)
         webdb.update_job(
             job_id,
-            status=web_status,
+            status="KB_PROCESSING" if learn_ontology and web_status=="SUCCESS" and dataset_written else web_status,
             duration_ms=duration_ms,
             error=err,
         )
@@ -394,7 +397,29 @@ def _run_job(
                 is_global_success_source, ingest_global_success_into_primary,
             )
             original = _original_filename_for_job(job_id) or ""
-            if is_global_success_source(original):
+            webdb.append_job_event(job_id, {"stage": "KB_PROCESSING", "message": "Bắt đầu xây dựng tri thức từ Dataset"})
+            if learn_ontology:
+                # Explicit experimental mode never enters either production
+                # publishing route, even for an already registered book.
+                from src.ontology.learning_v1 import run as learn_schema
+                webdb.update_job(job_id,status="KB_PROCESSING")
+                def _learning_event(stage,message):
+                    webdb.append_job_event(job_id,{"stage":stage,"message":message})
+                report=learn_schema(dataset_path,pages=sorted(requested_set & set(processed_pages)),
+                                    max_batches=8,on_progress=_learning_event)
+                web_status="NEEDS_REVIEW"
+                webdb.update_job(job_id,
+                                 kb_dataset_id=dataset_path.name,
+                                 kb_version="ontology-learning-v1-candidate",
+                                 kb_triple_count=report["abox_triples"],
+                                 kb_shacl_conforms=report["shacl_conforms"])
+                _learning_event("CANDIDATE_READY" if report["status"] == "CANDIDATE_REVIEW_REQUIRED" else "NEEDS_REVIEW",
+                    f'{report["status"]}; classes={report["new_classes"]}; '
+                    f'coverage={report["examined_blocks"]}/{report["eligible_blocks"]}; '
+                    f'production={report["production_integration_gate"]}; '
+                    f'published=false; {report["output_directory"]}')
+                webdb.update_job(job_id,status=web_status)
+            elif is_global_success_source(original):
                 webdb.update_job(job_id, status="KB_PROCESSING")
 
                 def _grade6_event(stage: str, message: str) -> None:
@@ -429,8 +454,6 @@ def _run_job(
         # dies mid-publish look "finished", and the orphan reaper (which
         # only reaps rows with ``finished_at IS NULL``) would never clean
         # the row up: the job would stay ``KB_PROCESSING`` forever.
-        webdb.update_job(job_id, finished=True)
-
         webdb.update_upload_status(
             _upload_id_for_job(job_id),
             status="SUCCESS" if web_status == "SUCCESS" else web_status,
@@ -443,9 +466,14 @@ def _run_job(
                 f"cache_hit={result.cache_hit}"
             ),
         })
+        webdb.update_job(job_id, finished=True, duration_ms=int((time.monotonic() - t0) * 1000))
 
     except Exception as exc:  # noqa: BLE001
         duration_ms = int((time.monotonic() - t0) * 1000)
+        webdb.append_job_event(job_id, {
+            "stage": "ERROR",
+            "message": str(exc),
+        })
         webdb.update_job(
             job_id,
             status="FAILED",
@@ -453,10 +481,6 @@ def _run_job(
             duration_ms=duration_ms,
             error=f"{type(exc).__name__}: {exc}",
         )
-        webdb.append_job_event(job_id, {
-            "stage": "ERROR",
-            "message": str(exc),
-        })
         try:
             webdb.update_upload_status(
                 _upload_id_for_job(job_id),

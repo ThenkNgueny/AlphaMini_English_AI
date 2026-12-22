@@ -22,6 +22,12 @@
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let currentSearch = null;
+  const initial=new URLSearchParams(location.search);
+  for(const [el,key] of [[grade,"grade"],[volume,"volume"]]){
+    const value=initial.get(key);
+    if(value&&[...el.options].some(o=>o.value===value))el.value=value;
+  }
+
 
   function setStatus(message, state = "") {
     if (status) {

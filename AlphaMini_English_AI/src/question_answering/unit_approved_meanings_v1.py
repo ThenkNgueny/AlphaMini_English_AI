@@ -5,6 +5,7 @@ shadow results NEVER enter this path. A term must match Unit, content
 fingerprint, original PDF SHA, and original SourceBlock ID and page.
 """
 from __future__ import annotations
+from src.data_source import source_dataset_path, dataset_path as resolve_dataset_path, datasets_root
 
 from functools import lru_cache
 import json
@@ -34,7 +35,7 @@ def approved_unit_word_meanings(profile: dict, selected: list[dict]) -> dict[str
     sha = graph[len(_SOURCE):]
     if not _SHA.fullmatch(sha):
         return {}
-    dataset = ROOT / "data/datasets" / ("ds-" + sha[:16]) / "dataset.json"
+    dataset = source_dataset_path(sha)
     pdf = ROOT / "data/canonical" / ("s-" + sha[:32]) / "sources/original.pdf"
     if not dataset.is_file() or not pdf.is_file():
         return {}

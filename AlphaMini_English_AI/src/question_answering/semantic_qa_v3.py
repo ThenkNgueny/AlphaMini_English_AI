@@ -53,13 +53,91 @@ class SourceBackedV3QA(QAService):
     """Adds a conservative, multi-book Word Sense question to ordinary QA."""
 
     def ask(self, question: str) -> QAResult:
+        from .grade_guard_v1 import unsupported_explicit_grade, grade_scope_message
+        unsupported_grade = unsupported_explicit_grade(question)
+        if unsupported_grade is not None:
+            return QAResult(
+                question=question,
+                intent=IntentDecision("CLARIFICATION_NEEDED", 1.0,
+                                      "explicit_grade_out_of_scope", action="clarify"),
+                entities=link_entities(question), planned=None, sparql_query=None,
+                rows=[], graphs=[], answer_text=grade_scope_message(unsupported_grade),
+                error="grade_out_of_scope", context=self.context,
+            )
         # An ambiguity is a pending typed multi-facet question. Resolve the
         # user's source selection before classifying a short '1'/'cả hai'
         # as an unrelated query; the chosen Unit is rechecked in Fuseki.
+        from .lexical_review_status_v1 import lexical_review_status_answer
+        status_answer = lexical_review_status_answer(question)
+        if status_answer is not None:
+            return QAResult(
+                question=question, intent=IntentDecision("LEXICAL_REVIEW_STATUS", 1.0, "independent_attestation_query"),
+                entities=link_entities(question), planned=None, sparql_query=None, rows=[], graphs=[],
+                answer_text=status_answer, error=None, context=self.context,
+            )
         from .source_unit_reverse_title_v3 import resume_pending_unit_title
         resumed = resume_pending_unit_title(self, question)
         if resumed is not None:
             return resumed
+        # An English headword asked as 'X nằm trong lớp nào?' is NOT a Unit
+        # title. Read the registered Wordlist membership before reverse-title
+        # detection. This route never treats a word as a source Unit heading.
+        from .source_wordlist_locations_v1 import (
+            parse_wordlist_location, answer_wordlist_location,
+        )
+        word_location=parse_wordlist_location(question)
+        if word_location is not None:
+            return answer_wordlist_location(self,question,word_location)
+        # A long Unit question may request several pedagogical facets together.
+        # Parse its full text BEFORE a word like "grammar" or "vocabulary"
+        # triggers a narrow, single-section route and loses the other asks.
+        from .source_unit_study_summary_v2 import parse_study_intent
+        study_request = parse_study_intent(question)
+        if study_request is not None:
+            from .source_unit_title_v3 import (
+                answer_unit_by_title, UnitTitleRequest,
+            )
+            return answer_unit_by_title(
+                self, question, UnitTitleRequest(study_request.unit_number,True)
+            )
+        # Grade-wide curriculum overview is a roster of source-verified
+        # Units; do not collapse a request about an entire class to Unit 1
+        # or a Wordlist. Unit N still takes the more specific study route.
+        from .source_grade_study_summary_v1 import (
+            parse_grade_study_intent,answer_grade_study,
+        )
+        grade_study=parse_grade_study_intent(question)
+        if grade_study is not None:
+            return answer_grade_study(self,question,grade_study)
+        # Named curriculum sections take precedence over generic Unit and word routes.
+        from .curriculum_sections_v1 import parse_section
+        section_request = parse_section(question)
+        if section_request is not None:
+            from .curriculum_answer_v1 import answer_section
+            return answer_section(self, question, section_request)
+        # Multi-fact request needs independent, same-PDF Unit-title and
+        # English-sentence proofs. Handle before provenance/anaphora parsers.
+        from .source_unit_multifact_v1 import (
+            parse_unit_title_plus_sentence, answer_unit_title_plus_sentence,
+        )
+        multifact = parse_unit_title_plus_sentence(question)
+        if multifact is not None:
+            return answer_unit_title_plus_sentence(self, question, multifact)
+        # A bare quoted Unit title may refer to several verified books.
+        # Resolve candidate titles from Fuseki and ask which grade/volume,
+        # rather than returning all 170 Units or guessing from chat context.
+        from .source_unit_clarification_v1 import (
+            parse_unit_clarification, answer_unit_clarification,
+        )
+        clarification_title = parse_unit_clarification(question)
+        if clarification_title is not None:
+            return answer_unit_clarification(self, question, clarification_title)
+        from .source_unit_clarification_v1 import (
+            parse_unit_title_locations, answer_unit_title_locations,
+        )
+        title_locations = parse_unit_title_locations(question)
+        if title_locations is not None:
+            return answer_unit_title_locations(self, question, title_locations)
         # An exhaustive Wordlist request has independent grade, ALL, 1
         # sentence/word and source requirements; a plain '1 câu' route
         # must not steal it as one unrelated sentence from the corpus.
@@ -74,6 +152,18 @@ class SourceBackedV3QA(QAService):
         grade_vocab = parse_grade_vocabulary_all_examples(question)
         if grade_vocab is not None:
             return answer_grade_vocabulary_all_examples(self, question, grade_vocab)
+        # A quoted *Unit title* plus a request for examples/translation is
+        # not a quoted WordSense. The generic multifacet parser otherwise
+        # treats "For a better community" as one dictionary headword.
+        # Only activate for an explicit Unit+quoted-name+topic question; keep
+        # actual word meaning/IPA/multi-example requests on their original path.
+        if re.search(r'(?i)\bunit\s*["“][A-Za-z]', question):
+            from .source_unit_title_v3 import (
+                parse_unit_title_request, answer_unit_by_title,
+            )
+            named_topic = parse_unit_title_request(question)
+            if named_topic is not None and named_topic.topic_question:
+                return answer_unit_by_title(self, question, named_topic)
         # A fresh, explicitly named word can request several independent
         # facts (meaning, IPA and N sentences in a chosen grade). Handle all
         # facets together before the legacy sentence-anaphora path and the
@@ -178,6 +268,13 @@ class SourceBackedV3QA(QAService):
             sourced = answer_exact_pdf_request(self, question, exact)
             if sourced is not None:
                 return sourced
+        # A named sentence target must outrank bare quoted Unit-title
+        # resolution and the model planner. Specific multi-facet/provenance
+        # routes above still take precedence.
+        from .source_sentence_batch_v3 import parse_sentence_request, answer_sentence_request
+        explicit_sentence = parse_sentence_request(question, self.context)
+        if explicit_sentence is not None and (explicit_sentence.mode in ("named", "missing_term") or (explicit_sentence.mode == "invalid" and explicit_sentence.target_word)):
+            return answer_sentence_request(self, question, explicit_sentence)
         # Reverse Unit lookup is distinct from explaining a Unit: users may
         # know its printed title but ask which Unit/grade/volume it belongs to.
         # Resolve every matching title from verified Fuseki headings, never
@@ -198,7 +295,7 @@ class SourceBackedV3QA(QAService):
         named_unit = parse_unit_title_request(question)
         if named_unit is not None:
             resolved = answer_unit_by_title(self, question, named_unit)
-            if resolved.error != "unit_title_not_found":
+            if resolved.error != "unit_title_not_found" or named_unit.unit_number is not None:
                 return resolved
             # The user may be asking about a different, unrelated topic:
             # retain normal NLU if no source title or number was matched.
@@ -207,7 +304,7 @@ class SourceBackedV3QA(QAService):
         if hybrid_answer is not None:
             return hybrid_answer
         # Full-size configured planners retain the model-first semantic path.
-        # For Qwen3-0.6B local, prefer validated deterministic source routes
+        # For local Qwen3, prefer validated deterministic source routes
         # first: the tiny model cannot safely plan an arbitrary multi-hop
         # ontology query and should only assist when source NLU cannot decide.
         # This prevents the new model from degrading established KB answers.
@@ -405,8 +502,8 @@ class SourceBackedV3QA(QAService):
                     self, question, entities=entities, intent=intent,
                 )
             if understanding.route == "source_page_exercises":
-                from .source_exercise_v3 import source_page_exercises
-                return source_page_exercises(
+                from .source_coursework_v3 import answer_source_coursework
+                return answer_source_coursework(
                     self, question, entities=entities, intent=intent,
                 )
             if (understanding.route == "page_content" and
@@ -415,6 +512,11 @@ class SourceBackedV3QA(QAService):
                 return source_typed_page_content(
                     self, question, entities=entities, intent=intent,
                 )
+            if intent.intent == "GET_UNIT_INFO":
+                from .source_unit_title_v3 import _error_result
+                return _error_result(self,question,entities,
+                    "Chưa xác định được một Unit cụ thể để truy xuất. Hãy nêu số Unit, lớp và tập sách nếu cần.",
+                    "unit_scope_clarification_required")
             return super().ask(question)
 
         if understanding.route == "source_reverse_glossary":

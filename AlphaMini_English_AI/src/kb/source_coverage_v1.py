@@ -183,6 +183,11 @@ def coverage_scope(report: dict, *, grade: int | None = None,
         "complete": not bad,
         "registered_books": sum(s["registered"] for s in slots),
         "configured_slots": len(slots),
+        **({"registered_books_by_volume": {
+            str(s["volume"]): {
+                "source_sha256": s["source_sha256"], "total_pages": s["total_pages"],
+            } for s in slots if s["registered"]
+        }} if grade is not None else {}),
         "unregistered_volumes": [
             {"grade": s["grade"], "volume": s["volume"]}
             for s in slots if not s["registered"]
