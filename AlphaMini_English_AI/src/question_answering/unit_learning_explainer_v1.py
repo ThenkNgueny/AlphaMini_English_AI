@@ -406,6 +406,19 @@ def render_primary_learning(
     pages=_verified_pages(profile,source_rows,reader)
     if not pages:
         return None
+    from .source_grammar_printed_enrichment_v1 import is_broad_grammar_question
+    from .source_grammar_structured_reader_v1 import _fold, render_verified_structured_grammar
+    from .source_primary_pedagogy_v1 import render_primary_pedagogy
+    if is_broad_grammar_question(_fold(question)):
+        grammar=render_verified_structured_grammar(profile,pages,question)
+        if grammar is not None:
+            body,refs=grammar
+            heading=f"**Unit {unit} – {profile['title']}** — Lớp {grade}, tập {volume}"
+            return heading+"\n\n"+body,refs
+    learning_lines,learning_proofs,representative=render_primary_pedagogy(profile,_fold(question),force_scope=True)
+    verified={(int(row["page"]),str(row["block"]),row["label"]) for entries in pages.values() for _,row in entries}
+    if any((int(row["page"]),str(row["block"]),row["label"]) not in verified for row in learning_proofs):
+        learning_lines,learning_proofs,representative=[],[],[]
     words,word_proofs,glosses=_vocabulary(profile,pages,reader)
     patterns,pattern_proofs=_patterns(pages,glosses)
     passages,passage_proofs=_reading_samples(pages,glosses,maximum=2)
@@ -431,7 +444,11 @@ def render_primary_learning(
         activity.append("nhận biết và gọi tên các từ "+", ".join(w for w,_,_,_ in words[:5]))
     if phonics:
         activity.append("luyện phát âm chữ "+", ".join(dict.fromkeys(phonics)))
-    if patterns:
+    if learning_lines:
+        objective=next((line.strip()[2:] for line in learning_lines[1:] if line.strip().startswith("- ")),None)
+        if objective:
+            activity.append(objective.rstrip(".").lower())
+    elif patterns:
         focus={
             "Gọi tên hoặc giới thiệu":"gọi tên đồ vật và địa điểm",
             "Hỏi và trả lời về khả năng":"hỏi và trả lời xem ai đó có thể làm việc gì",
@@ -482,6 +499,18 @@ def render_primary_learning(
             for en,ref in examples[:3]:
                 translation=_line_translation(en,glosses)
                 lines.append("- "+en+(" — "+translation if translation else ""))
+        if learning_lines:
+            # Full-Unit overview keeps the existing verified teaching functions;
+            # the curated pedagogy explains the central pattern without repeating quotes.
+            lines.extend(learning_lines)
+            pattern_proofs.extend(learning_proofs)
+    elif representative and learning_lines:
+        section_number+=1
+        lines.extend(["",f"### {section_number}. Mẫu câu giao tiếp trong sách"])
+        for sample,page in representative[:6]:
+            lines.append(f"- {sample} (PDF trang {page})")
+        lines.extend(learning_lines)
+        pattern_proofs.extend(learning_proofs)
     else:
         # The younger course often teaches through real questions and short
         # dialogues rather than a named Grammar section. When specialised
@@ -537,7 +566,7 @@ def render_primary_learning(
         extras=("; Wordlist PDF trang "+", ".join(map(str,extra_pages))
                 if extra_pages else "")
         lines+=["","**Nguồn:** Global Success, Unit trang PDF "+pages_label+
-                extras+". Các câu tiếng Anh đều từ sách gốc."]
+                extras+". Mẫu câu được lấy từ sách; phần giải thích luyện tập được biên soạn từ nguồn."]
     return "\n".join(lines),list(used.values())
 
 def render_unit_learning(profile:dict,source_rows:list[dict],question:str,*,

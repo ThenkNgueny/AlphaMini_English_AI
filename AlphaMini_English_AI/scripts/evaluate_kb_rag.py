@@ -45,7 +45,7 @@ def run_benchmark(
     *,
     embedder_name: str | None = None,
     sync: bool = True,
-    rag_root: Path = Path("data/rag/kb"),
+    rag_root: Path | None = None,
 ) -> dict:
     embedder_name = embedder_name or active_embedder_name()
     reader = KBDataReader()
@@ -107,6 +107,7 @@ def run_benchmark(
         "source": "physical_kb_dataset",
         "gold_status": "silver_manual_anchor_based_not_human_approved",
         "retriever": "sqlite_fts5_bm25_plus_cosine_rrf_k50",
+        "reranker": "query_token_coverage_ordered_bigrams_v1",
         "embedder": embedder_name,
         "metrics": metrics,
         "cases": observations,

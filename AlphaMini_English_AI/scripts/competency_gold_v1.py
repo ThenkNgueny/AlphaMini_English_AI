@@ -715,8 +715,11 @@ def select_bilingual_cases(cases: list[dict], limit: int) -> list[dict]:
 
 def evaluate(path: Path, *, gold: bool, limit: int = 0,
              mode: str = "kb", report_out: Path | None = None,
-             sample_strategy: str = "stratified_balanced") -> dict:
+             sample_strategy: str = "stratified_balanced", source_aware: bool = False) -> dict:
     """Read-only primary Fuseki test; no scores are called human semantic Gold."""
+    if gold and source_aware:
+        raise ValueError("Separate machine source contract is not Gold")
+    from scripts.competency_source_alternatives_v1 import evaluate_source_contract
     from fastapi.testclient import TestClient
     from src.web.app import app
     from src.web import db as webdb
@@ -758,6 +761,7 @@ def evaluate(path: Path, *, gold: bool, limit: int = 0,
                             "id": case["id"], "cq_id": case["cq_id"],
                             "evidence_signature": case["evidence_signature"],
                             "source_ok": False,
+                            **({"source_contract":{"passed":False,"status":"REJECT","reason":"INVALID_SOURCE"}} if source_aware else {}),
                             "error": "SOURCE_EVIDENCE_INVALID", "issues": issues,
                             "rubric_version": RUBRIC_VERSION, "expected_kind": case["expected"]["kind"],
                             "verdict": "FAIL", "measure": "SILVER_SOURCE_CONTRACT",
@@ -808,6 +812,7 @@ def evaluate(path: Path, *, gold: bool, limit: int = 0,
                         "evidence_signature": case["evidence_signature"],
                         "language": case["language"],
                         "grade": case["grade"], "source_ok": True,
+                        **({"source_contract":evaluate_source_contract(case,result,http_status,True,scoring["verdict"])} if source_aware else {}),
                         "http_or_query_ok": not result.get("error"),
                         "answer_text_coverage_proxy": scoring["answer_text_coverage_proxy"],
                         "rubric_version": RUBRIC_VERSION,

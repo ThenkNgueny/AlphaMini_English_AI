@@ -21,7 +21,7 @@ PREFIX = "/api/robot/education/"
     (6, 1, 1, "favourite"),
 ])
 def test_robot_simulator_reads_exact_unit_vocabulary_and_replays(
-    kb, rag, mode, grade, unit, volume, headword, tmp_path
+    kb, rag, mode, grade, unit, volume, headword, tmp_path, monkeypatch
 ):
     session = Session("web", state_root=tmp_path / "sessions", require_lesson_scope=True)
     with (
@@ -31,8 +31,15 @@ def test_robot_simulator_reads_exact_unit_vocabulary_and_replays(
         patch.object(robot.s, "_education_busy", return_value=False),
         patch.object(robot.s, "_education_session", return_value=session),
         patch.object(robot, "_perform_education_tts") as tts,
-        TestClient(app) as client,
+        patch.object(robot.s,"start_runtime"),
+        TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",51092)) as client,
     ):
+        from src.robot import education_client as edu
+        def core(path,body=None,timeout=90):
+            result=client.post(path,json=body) if body is not None else client.get(path)
+            assert result.is_success,result.text
+            return result.json()
+        monkeypatch.setattr(edu,"request",core)
         def post(path, **body):
             return client.post(PREFIX + path, json={"robot_id": "web", **body})
 

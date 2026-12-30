@@ -1,0 +1,489 @@
+{
+  "schema": "wordlist-grades6-12-display-drafts-v1",
+  "status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED",
+  "note": "User-facing display fallback only; not source truth, not reviewed approval, no RDF mutation. Explicit grade/unit/headword identities prevent cross-book collisions.",
+  "meanings": [
+    {
+      "grade": 6,
+      "unit": 2,
+      "word": "wardrobe",
+      "meaning_vi": "tủ quần áo"
+    },
+    {
+      "grade": 6,
+      "unit": 3,
+      "word": "caring",
+      "meaning_vi": "biết quan tâm, chu đáo"
+    },
+    {
+      "grade": 6,
+      "unit": 3,
+      "word": "clever",
+      "meaning_vi": "thông minh, lanh lợi"
+    },
+    {
+      "grade": 6,
+      "unit": 3,
+      "word": "funny",
+      "meaning_vi": "vui tính, hài hước"
+    },
+    {
+      "grade": 6,
+      "unit": 3,
+      "word": "loving",
+      "meaning_vi": "giàu tình yêu thương"
+    },
+    {
+      "grade": 6,
+      "unit": 3,
+      "word": "slim",
+      "meaning_vi": "mảnh mai, thon gọn"
+    },
+    {
+      "grade": 6,
+      "unit": 7,
+      "word": "funny",
+      "meaning_vi": "hài hước, vui nhộn"
+    },
+    {
+      "grade": 6,
+      "unit": 7,
+      "word": "programme",
+      "meaning_vi": "chương trình"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "karate",
+      "meaning_vi": "môn võ karate"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "racket",
+      "meaning_vi": "vợt (thể thao)"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "score",
+      "meaning_vi": "ghi bàn; điểm số"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "shoot",
+      "meaning_vi": "sút bóng; bắn"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "sporty",
+      "meaning_vi": "yêu thích thể thao; khỏe khoắn"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "take place",
+      "meaning_vi": "diễn ra"
+    },
+    {
+      "grade": 6,
+      "unit": 8,
+      "word": "career",
+      "meaning_vi": "sự nghiệp"
+    },
+    {
+      "grade": 6,
+      "unit": 9,
+      "word": "helpful",
+      "meaning_vi": "hay giúp đỡ, hữu ích"
+    },
+    {
+      "grade": 6,
+      "unit": 9,
+      "word": "city map",
+      "meaning_vi": "bản đồ thành phố"
+    },
+    {
+      "grade": 6,
+      "unit": 9,
+      "word": "times square",
+      "meaning_vi": "Quảng trường Thời Đại (New York)"
+    },
+    {
+      "grade": 6,
+      "unit": 10,
+      "word": "electric",
+      "meaning_vi": "dùng điện; thuộc về điện"
+    },
+    {
+      "grade": 6,
+      "unit": 10,
+      "word": "look after",
+      "meaning_vi": "chăm sóc, trông nom"
+    },
+    {
+      "grade": 6,
+      "unit": 10,
+      "word": "machine",
+      "meaning_vi": "máy móc, máy"
+    },
+    {
+      "grade": 6,
+      "unit": 12,
+      "word": "feelings",
+      "meaning_vi": "cảm xúc"
+    },
+    {
+      "grade": 6,
+      "unit": 12,
+      "word": "pick",
+      "meaning_vi": "chọn; hái, nhặt"
+    },
+    {
+      "grade": 6,
+      "unit": 12,
+      "word": "price",
+      "meaning_vi": "giá cả"
+    },
+    {
+      "grade": 7,
+      "unit": 1,
+      "word": "glue",
+      "meaning_vi": "keo dán"
+    },
+    {
+      "grade": 7,
+      "unit": 1,
+      "word": "jogging",
+      "meaning_vi": "chạy bộ chậm"
+    },
+    {
+      "grade": 7,
+      "unit": 1,
+      "word": "yoga",
+      "meaning_vi": "yoga, môn tập yoga"
+    },
+    {
+      "grade": 7,
+      "unit": 2,
+      "word": "vitamin",
+      "meaning_vi": "vitamin"
+    },
+    {
+      "grade": 7,
+      "unit": 5,
+      "word": "fried",
+      "meaning_vi": "được chiên, rán"
+    },
+    {
+      "grade": 7,
+      "unit": 9,
+      "word": "folk dance",
+      "meaning_vi": "điệu múa dân gian"
+    },
+    {
+      "grade": 9,
+      "unit": 1,
+      "word": "potery",
+      "meaning_vi": "đồ gốm (tên từ có thể bị OCR sai: pottery)"
+    },
+    {
+      "grade": 9,
+      "unit": 2,
+      "word": "pricey",
+      "meaning_vi": "đắt đỏ"
+    },
+    {
+      "grade": 9,
+      "unit": 10,
+      "word": "pole",
+      "meaning_vi": "cột; cực (Trái Đất)"
+    },
+    {
+      "grade": 9,
+      "unit": 11,
+      "word": "virtual",
+      "meaning_vi": "ảo, không hiện hữu vật lý"
+    },
+    {
+      "grade": 10,
+      "unit": 3,
+      "word": "judge",
+      "meaning_vi": "giám khảo; đánh giá"
+    },
+    {
+      "grade": 10,
+      "unit": 3,
+      "word": "location",
+      "meaning_vi": "địa điểm, vị trí"
+    },
+    {
+      "grade": 10,
+      "unit": 3,
+      "word": "social media",
+      "meaning_vi": "mạng xã hội"
+    },
+    {
+      "grade": 10,
+      "unit": 6,
+      "word": "domestic violence",
+      "meaning_vi": "bạo lực gia đình"
+    },
+    {
+      "grade": 10,
+      "unit": 6,
+      "word": "firefighter",
+      "meaning_vi": "lính cứu hỏa"
+    },
+    {
+      "grade": 10,
+      "unit": 6,
+      "word": "officer",
+      "meaning_vi": "sĩ quan; nhân viên"
+    },
+    {
+      "grade": 10,
+      "unit": 6,
+      "word": "operation",
+      "meaning_vi": "hoạt động; chiến dịch; ca phẫu thuật"
+    },
+    {
+      "grade": 11,
+      "unit": 2,
+      "word": "nuclearfamily",
+      "meaning_vi": "gia đình hạt nhân (OCR dính chữ: nuclear family)"
+    },
+    {
+      "grade": 11,
+      "unit": 2,
+      "word": "digital native",
+      "meaning_vi": "người sinh ra trong thời đại kỹ thuật số"
+    },
+    {
+      "grade": 11,
+      "unit": 3,
+      "word": "infrastructure",
+      "meaning_vi": "cơ sở hạ tầng"
+    },
+    {
+      "grade": 11,
+      "unit": 4,
+      "word": "proposal",
+      "meaning_vi": "đề xuất, kiến nghị"
+    },
+    {
+      "grade": 11,
+      "unit": 5,
+      "word": "farmland",
+      "meaning_vi": "đất nông nghiệp"
+    },
+    {
+      "grade": 11,
+      "unit": 5,
+      "word": "soot",
+      "meaning_vi": "muội than, bồ hóng"
+    },
+    {
+      "grade": 11,
+      "unit": 6,
+      "word": "complex",
+      "meaning_vi": "phức tạp; khu phức hợp"
+    },
+    {
+      "grade": 11,
+      "unit": 7,
+      "word": "degree",
+      "meaning_vi": "bằng cấp; mức độ"
+    },
+    {
+      "grade": 11,
+      "unit": 7,
+      "word": "entranceexam",
+      "meaning_vi": "kỳ thi đầu vào (OCR dính chữ: entrance exam)"
+    },
+    {
+      "grade": 11,
+      "unit": 7,
+      "word": "sixth-form college",
+      "meaning_vi": "trường dự bị đại học cho học sinh khoảng 16–19 tuổi"
+    },
+    {
+      "grade": 11,
+      "unit": 8,
+      "word": "measure",
+      "meaning_vi": "đo lường; biện pháp"
+    },
+    {
+      "grade": 11,
+      "unit": 8,
+      "word": "self-study",
+      "meaning_vi": "tự học"
+    },
+    {
+      "grade": 11,
+      "unit": 9,
+      "word": "alcohol",
+      "meaning_vi": "rượu, đồ uống có cồn"
+    },
+    {
+      "grade": 11,
+      "unit": 9,
+      "word": "poverty",
+      "meaning_vi": "sự nghèo đói"
+    },
+    {
+      "grade": 11,
+      "unit": 9,
+      "word": "self-confidence",
+      "meaning_vi": "sự tự tin"
+    },
+    {
+      "grade": 11,
+      "unit": 9,
+      "word": "the odd one",
+      "meaning_vi": "người hoặc vật khác biệt với số còn lại"
+    },
+    {
+      "grade": 12,
+      "unit": 2,
+      "word": "extracurricular",
+      "meaning_vi": "ngoại khóa"
+    },
+    {
+      "grade": 12,
+      "unit": 3,
+      "word": "eco-friendly",
+      "meaning_vi": "thân thiện với môi trường"
+    },
+    {
+      "grade": 12,
+      "unit": 3,
+      "word": "in the long",
+      "meaning_vi": "về lâu dài (có thể là 'in the long run' bị cắt do OCR)"
+    },
+    {
+      "grade": 12,
+      "unit": 3,
+      "word": "medium",
+      "meaning_vi": "trung bình; phương tiện"
+    },
+    {
+      "grade": 12,
+      "unit": 5,
+      "word": "nine-to-five",
+      "meaning_vi": "công việc giờ hành chính (9 giờ đến 5 giờ)"
+    },
+    {
+      "grade": 12,
+      "unit": 5,
+      "word": "application letter",
+      "meaning_vi": "thư xin việc"
+    },
+    {
+      "grade": 12,
+      "unit": 7,
+      "word": "audio",
+      "meaning_vi": "âm thanh; thuộc về âm thanh"
+    },
+    {
+      "grade": 12,
+      "unit": 7,
+      "word": "visual",
+      "meaning_vi": "thuộc về hình ảnh, thị giác"
+    },
+    {
+      "grade": 12,
+      "unit": 9,
+      "word": "passionate",
+      "meaning_vi": "đam mê, nhiệt huyết"
+    }
+  ],
+  "pronunciations": [
+    {
+      "grade": 10,
+      "unit": 2,
+      "word": "material",
+      "ipa": "/məˈtɪəriəl/"
+    },
+    {
+      "grade": 10,
+      "unit": 4,
+      "word": "generous",
+      "ipa": "/ˈdʒenərəs/"
+    },
+    {
+      "grade": 10,
+      "unit": 5,
+      "word": "driverless",
+      "ipa": "/ˈdraɪvələs/"
+    },
+    {
+      "grade": 11,
+      "unit": 3,
+      "word": "city dweller",
+      "ipa": "/ˈsɪti ˌdwelə/"
+    },
+    {
+      "grade": 11,
+      "unit": 5,
+      "word": "temperature",
+      "ipa": "/ˈtemprətʃə/"
+    },
+    {
+      "grade": 11,
+      "unit": 7,
+      "word": "doctorate",
+      "ipa": "/ˈdɒktərət/"
+    },
+    {
+      "grade": 11,
+      "unit": 7,
+      "word": "sixth-form college",
+      "ipa": "/ˌsɪksθ ˈfɔːm ˌkɒlɪdʒ/"
+    },
+    {
+      "grade": 11,
+      "unit": 9,
+      "word": "violent",
+      "ipa": "/ˈvaɪələnt/"
+    },
+    {
+      "grade": 12,
+      "unit": 2,
+      "word": "traditional",
+      "ipa": "/trəˈdɪʃənəl/"
+    },
+    {
+      "grade": 12,
+      "unit": 2,
+      "word": "culture shock",
+      "ipa": "/ˈkʌltʃə ʃɒk/"
+    },
+    {
+      "grade": 12,
+      "unit": 7,
+      "word": "source",
+      "ipa": "/sɔːs/"
+    },
+    {
+      "grade": 12,
+      "unit": 8,
+      "word": "monitor",
+      "ipa": "/ˈmɒnɪtə/"
+    },
+    {
+      "grade": 12,
+      "unit": 8,
+      "word": "vulnerable",
+      "ipa": "/ˈvʌlnərəbl/"
+    },
+    {
+      "grade": 12,
+      "unit": 9,
+      "word": "tutor",
+      "ipa": "/ˈtjuːtə/"
+    }
+  ]
+}

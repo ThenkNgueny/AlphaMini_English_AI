@@ -46,14 +46,18 @@ def test_spelled_other_unit_is_blocked_without_calling_core(tmp_path, monkeypatc
     "replay_without_verified_answer", "verified_followup_scope_clarification",
     "unit_typo_clarification", "deictic_without_verified_word",
 ])
-def test_known_clarification_is_visible_but_silent_in_locked_unit(route):
+def test_known_clarification_is_visible_and_only_safe_notices_are_spoken(route):
     session = robot_session()
     msg = "Em muốn hỏi từ nào?"
     with patch.object(ed, "request", return_value=core_result(session.sid, msg, route=route)):
         result = session.ask("Từ đó nghĩa là gì?")
     assert result["answer_text"] == msg
     assert result["intent"] == "CLARIFICATION_NEEDED"
-    assert not result["evidence"] and not result["spoken_text"]
+    assert not result["evidence"]
+    if route in {"verified_followup_scope_clarification","deictic_without_verified_word"}:
+        assert result["spoken_text"]==msg
+    else:
+        assert not result["spoken_text"]
 
 
 @pytest.mark.parametrize("route,intent,rows", [

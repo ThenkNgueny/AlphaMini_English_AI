@@ -87,6 +87,12 @@ def sync_corpus(*, grade: int | None = None, volume: int | None = None,
                 raise ValueError("E5 canonical index manifest does not match KB")
             indexed_units: set[int] = set()
             chunk_count = 0
+            unscoped_chunks = 0
+            # Outside the registered Unit range, actual PDF book-maps,
+            # review pages and glossaries are indexed as unit=0 by
+            # KBDataReader.chunks(). This is legitimate book-level evidence,
+            # not a fabricated Unit. Check EACH physical page to avoid leaks.
+            registered_unit_pages = reader._unit_pages(source)
             with chunks_path.open(encoding="utf-8") as fh:
                 for line in fh:
                     if not line.strip():
@@ -96,16 +102,27 @@ def sync_corpus(*, grade: int | None = None, volume: int | None = None,
                             or row["source_sha256"] != source.source_sha256
                             or not row.get("source_block_ids")):
                         raise ValueError("Missing or mismatched SourceBlock provenance")
-                    indexed_units.add(int(row["unit"]))
+                    row_unit = int(row["unit"])
+                    row_page = int(row["page"])
+                    expected_unit = registered_unit_pages.get(row_page, 0)
+                    if row_unit != expected_unit:
+                        raise ValueError(
+                            f"RAG Unit/page mismatch: grade={g} volume={v} "
+                            f"page={row_page} index_unit={row_unit} expected={expected_unit}"
+                        )
+                    indexed_units.add(row_unit)
+                    unscoped_chunks += int(row_unit == 0)
                     chunk_count += 1
             missing = sorted(expected - indexed_units)
-            extra = sorted(indexed_units - expected)
+            # unit=0 is allowed only after the per-page source check above.
+            extra = sorted(indexed_units - expected - {0})
             if chunk_count != manifest["chunk_count"] or missing or extra:
                 raise ValueError(
                     f"Unit coverage mismatch: missing={missing}, extra={extra}; chunks={chunk_count}"
                 )
             entry.update(status="PASS", units=len(expected), chunks=index.chunks,
                          embedded=index.embedded, reused=index.reused,
+                         unscoped_source_chunks=unscoped_chunks,
                          index_dir=str(index.index_dir))
         except Exception as exc:
             entry.update(status="FAIL", error=f"{type(exc).__name__}: {exc}")

@@ -8,6 +8,7 @@ import secrets
 import threading
 import ipaddress
 import time
+import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 from pathlib import Path
@@ -47,6 +48,9 @@ VOICE_VAD_THRESHOLD = float(os.getenv("ALPHA_ASR_VAD_THRESHOLD", "0.50"))
 VOICE_VAD_NEG_THRESHOLD = float(os.getenv("ALPHA_ASR_VAD_NEG_THRESHOLD", "0.32"))
 VOICE_MIN_SPEECH_MS = int(os.getenv("ALPHA_ASR_MIN_SPEECH_MS", "180"))
 VOICE_MIN_SPEECH_RATIO = float(os.getenv("ALPHA_ASR_MIN_SPEECH_RATIO", "0.045"))
+# Silero spans are measured without synthetic padding. Add context once, after acceptance.
+VOICE_VAD_PAD_MS = max(200, min(700, int(os.getenv("ALPHA_ASR_VAD_PAD_MS", "500"))))
+VOICE_VAD_SILENCE_MS = max(200, min(600, int(os.getenv("ALPHA_ASR_VAD_SILENCE_MS", "320"))))
 VOICE_NOISE_GATE_MULT = float(os.getenv("ALPHA_ASR_NOISE_GATE_MULT", "1.8"))
 VOICE_NOISE_GATE_FLOOR = float(os.getenv("ALPHA_ASR_NOISE_GATE_FLOOR", "0.0035"))
 # Preserve weak consonants by default. Frame-wise gating can erase quiet syllables
@@ -65,6 +69,7 @@ ASR_LANGUAGE = str(ASR_PROFILE.get("language") or "auto")
 if ASR_LANGUAGE not in {"auto", "vi", "en"}:
     raise ValueError("invalid ASR profile language")
 PREVIEW_ONLY = os.getenv("ALPHA_ASR_PREVIEW_ONLY") == "1"
+ASR_REVIEW_POLICY_VERSION = "speech_boundary_and_lexical_confidence_v2"
 _preview_slot = threading.BoundedSemaphore(1)
 
 logging.basicConfig(level="INFO", format="%(asctime)s %(levelname)s %(message)s")
@@ -211,8 +216,8 @@ def _speech_only_preprocess(audio: np.ndarray, lesson_mode: str = "general") -> 
         neg_threshold=VOICE_VAD_NEG_THRESHOLD,
         min_speech_duration_ms=min_speech_ms,
         max_speech_duration_s=15.0,
-        min_silence_duration_ms=320,
-        speech_pad_ms=600,
+        min_silence_duration_ms=VOICE_VAD_SILENCE_MS,
+        speech_pad_ms=0,
     )
     timestamps = get_speech_timestamps(audio, vad_options=vad_options, sampling_rate=16000)
     # Quiet pupils and distant Alpha Mini microphones can miss Silero's
@@ -226,14 +231,14 @@ def _speech_only_preprocess(audio: np.ndarray, lesson_mode: str = "general") -> 
             neg_threshold=min(0.25, retry_threshold * 0.65),
             min_speech_duration_ms=max(240, min_speech_ms),
             max_speech_duration_s=15.0,
-            min_silence_duration_ms=320,
-            speech_pad_ms=600,
+            min_silence_duration_ms=VOICE_VAD_SILENCE_MS,
+            speech_pad_ms=0,
         )
         retry = get_speech_timestamps(audio, vad_options=retry_options,
                                       sampling_rate=16000)
         retry_samples = sum(max(0, int(v.get("end", 0)) - int(v.get("start", 0)))
                             for v in retry)
-        if retry_samples >= 16000 * 0.30 and retry_samples / audio.size >= 0.075:
+        if retry_samples >= 16000 * 0.30 and retry_samples / audio.size >= min(0.075, 4800 / audio.size):
             timestamps = retry
             stats["vad_retry_used"] = True
             stats["vad_retry_threshold"] = round(retry_threshold, 3)
@@ -248,6 +253,11 @@ def _speech_only_preprocess(audio: np.ndarray, lesson_mode: str = "general") -> 
     applied_min_ratio = min(min_speech_ratio, min_speech_ms / 1000.0 / duration_seconds)
     stats["min_speech_ratio_applied"] = round(applied_min_ratio, 5)
     stats["speech_segments"] = len(timestamps)
+    stats["vad_pad_ms"] = VOICE_VAD_PAD_MS
+    stats["vad_silence_ms"] = VOICE_VAD_SILENCE_MS
+    if timestamps:
+        stats["vad_start_gap_ms"] = round(int(timestamps[0]["start"]) / 16, 1)
+        stats["vad_end_gap_ms"] = round(max(0, audio.size - int(timestamps[-1]["end"])) / 16, 1)
     stats["speech_ms"] = round(speech_ms, 1)
     stats["speech_ratio"] = round(float(speech_ratio), 4)
     stats["vad_threshold"] = VOICE_VAD_THRESHOLD
@@ -263,10 +273,11 @@ def _speech_only_preprocess(audio: np.ndarray, lesson_mode: str = "general") -> 
 
     # Preserve the real pauses between sentences/words: replacing each gap with
     # an artificial 80-ms separator damages phrase boundaries and punctuation.
-    # Trim only the leading/trailing silence indicated by padded Silero spans.
+    # Trim once around the unpadded Silero spans. Count only detected speech above.
+    pad = int(VOICE_VAD_PAD_MS * 16)
     if ASR_PRESERVE_PAUSES:
-        start = max(0, int(timestamps[0].get("start", 0)) - 8000)
-        end = min(audio.size, int(timestamps[-1].get("end", 0)) + 8000)
+        start = max(0, int(timestamps[0].get("start", 0)) - pad)
+        end = min(audio.size, int(timestamps[-1].get("end", 0)) + pad)
         if end <= start:
             return audio, stats, "no usable VAD speech chunks"
         speech_audio = audio[start:end]
@@ -274,9 +285,14 @@ def _speech_only_preprocess(audio: np.ndarray, lesson_mode: str = "general") -> 
         # Backwards-compatible option for noisy classrooms with long pauses.
         speech_chunks = []
         separator = np.zeros(1280, dtype=np.float32)
-        for item in timestamps:
-            start = max(0, int(item.get("start", 0)))
-            end = min(audio.size, int(item.get("end", 0)))
+        for i, item in enumerate(timestamps):
+            start = max(0, int(item.get("start", 0)) - pad)
+            end = min(audio.size, int(item.get("end", 0)) + pad)
+            # Do not duplicate overlapping context from adjacent spans.
+            if i:
+                start = max(start, (int(timestamps[i-1]["end"]) + int(item["start"])) // 2)
+            if i + 1 < len(timestamps):
+                end = min(end, (int(item["end"]) + int(timestamps[i+1]["start"])) // 2)
             if end > start:
                 if speech_chunks:
                     speech_chunks.append(separator)
@@ -329,6 +345,8 @@ def _transcript_quality_reason(text: str, lesson_mode: str = "general") -> str:
     value = str(text or "").strip()
     if not value:
         return ""
+    if "\ufffd" in value or any(c.isalpha() and not unicodedata.name(c, "").startswith("LATIN ") for c in value):
+        return "unsupported script in Vietnamese/English transcript"
     alnum = re.findall(r"[^\W_]+", value, flags=re.UNICODE)
     if len(alnum) == 1 and len(alnum[0]) == 1:
         # Only trust single spoken characters in explicit alphabet practice,
@@ -414,6 +432,68 @@ def _implausible_speech_rate_reason(text: str, voice_stats: dict) -> str:
     return ""
 
 
+def _partial_auto_frame_gap_ms(decoded, info, stats) -> int:
+    """Flag possible omitted speech, never infer what the omitted words were.
+
+    Whisper's timestamp envelope and Silero's unpadded speech bounds are
+    independent evidence. Compare them only when real pauses were preserved.
+    Ordinary brief silence, single-span commands and high-confidence complete
+    speech must not be downgraded.
+    """
+    if (not stats.get("pauses_preserved")
+            or int(stats.get("speech_segments", 0) or 0) < 2
+            or float(stats.get("speech_ms", 0) or 0) < 450):
+        return 0
+    words = [w for seg in decoded for w in (getattr(seg, "words", None) or ())]
+    if not words:
+        return 0
+    try:
+        language_probability = float(getattr(info, "language_probability", 1.0))
+        logprobs = [float(getattr(seg, "avg_logprob", 0.0)) for seg in decoded]
+        # Do not flag strong-language, strong-word-confidence utterances
+        # merely for pausing. An uncertain boundary word is additional proof.
+        weakest = min(float(getattr(w, "probability", 1.0)) for w in words)
+        uncertain = (language_probability < .85 or
+                     (bool(logprobs) and min(logprobs) < -.65) or weakest < .35)
+        if not uncertain:
+            return 0
+        duration = float(stats["filtered_seconds"]) * 1000.0
+        pad = float(stats["vad_pad_ms"])
+        start = min(float(stats["vad_start_gap_ms"]), pad)
+        end = duration - min(float(stats["vad_end_gap_ms"]), pad)
+        first = float(words[0].start) * 1000.0
+        last = float(words[-1].end) * 1000.0
+        if (not all(np.isfinite(x) for x in (duration, pad, start, end, first, last))
+                or not 0 <= start < end <= duration
+                or not 0 <= first < last <= duration + 100.0):
+            return 0
+        gap = max(0.0, first - start, end - last)
+    except (AttributeError, KeyError, TypeError, ValueError, OverflowError):
+        return 0
+    return int(round(gap)) if gap >= 450.0 else 0
+
+
+def _unconfirmed_lexical_head(decoded, text: str) -> bool:
+    """Never trust a weak English slot just because its alternate retries failed."""
+    try:
+        from . import mixed_asr_raw_retry as raw_retry
+    except ImportError:
+        import mixed_asr_raw_retry as raw_retry
+    cue = raw_retry.question_tail(text)
+    if not cue:
+        return False
+    # Require actual recognized lexical framing. A normal EN sentence
+    # and a well-heard VI statement are not interpreted as a lexical slot.
+    try:
+        weak = raw_retry.heard_head(decoded, text, probability_floor=0.0)
+        if weak is not None:
+            return (weak.score < .57 or
+                    raw_retry.heard_head(decoded, text, probability_floor=.35) is None)
+    except (AttributeError, TypeError, ValueError):
+        return False
+    return bool(cue[1] == 0 or mixed.missing_lexical_target(text))
+
+
 def _transcribe_pcm(
     data: bytes,
     prompt: str,
@@ -450,7 +530,9 @@ def _transcribe_pcm(
     # language, wake word and the rejected-VAD path are not changed.
     raw_preview = (audio if PREVIEW_ONLY and VOICE_FILTER_ENABLED and selected_language == "auto"
                    and not wake_only and raw_seconds <= 6 else None)
+    vad_started = time.perf_counter()
     audio, voice_stats, reject_reason = _speech_only_preprocess(audio, selected_lesson)
+    voice_stats["preprocess_seconds"] = round(time.perf_counter() - vad_started, 3)
     voice_stats["raw_seconds"] = round(raw_seconds, 3)
     voice_stats["requested_language"] = selected_language
     voice_stats["wake_only"] = bool(wake_only)
@@ -637,6 +719,18 @@ def _transcribe_pcm(
                         voice_stats["mixed_original"]=text[:380]
                         voice_stats["mixed_candidate"]="corroborated_acoustic_views"
                         decoded,info,text=raw_rows,raw_info,raw_text
+        # Neither browser nor native audio should auto-send a plausibly
+        # clipped language frame or a weak lexical head without confirmation.
+        # These are review flags only: never invent/replace a heard word,
+        # never run another model pass just to satisfy the detector.
+        voice_stats["review_policy"] = ASR_REVIEW_POLICY_VERSION
+        if mixed_retry and text and not voice_stats.get("mixed_candidate"):
+            gap_ms = _partial_auto_frame_gap_ms(decoded, info, voice_stats)
+            if gap_ms:
+                voice_stats["uncovered_speech_boundary_ms"] = gap_ms
+                voice_stats["mixed_candidate"] = "partial_frame_needs_review"
+            elif mixed.vietnamese_evidence(text) and _unconfirmed_lexical_head(decoded, text):
+                voice_stats["mixed_candidate"] = "lexical_slot_needs_review"
         # Observability only: decoder confidence is not a proof of what was
         # actually spoken, so never fabricate or auto-correct heard words.
         if decoded:
@@ -758,6 +852,7 @@ class Handler(BaseHTTPRequestHandler):
                     "offline": True,
                     "preview_only": PREVIEW_ONLY,
                     "compute_type": COMPUTE_TYPE,
+                    "cpu_threads": CPU_THREADS,
                     "sample_rate": SAMPLE_RATE,
                     "beam_size": ASR_BEAM_SIZE,
                     "wake_beam_size": 1,
@@ -765,10 +860,14 @@ class Handler(BaseHTTPRequestHandler):
                     "audio_source_policy": "registered_robot_pcm_only",
                     "language_mode": ASR_LANGUAGE,
                     "mixed_lexical_review": "timed-english-slot-v5",
+                    "review_policy": ASR_REVIEW_POLICY_VERSION,
                     "english_word_preview": PREVIEW_ONLY,
                     "acoustic_views_preview": PREVIEW_ONLY,
                     "voice_filter": VOICE_FILTER_ENABLED,
                     "vad_threshold": VOICE_VAD_THRESHOLD,
+                    "vad_pad_ms": VOICE_VAD_PAD_MS,
+                    "vad_silence_ms": VOICE_VAD_SILENCE_MS,
+                    "vad_span_policy": "unpadded_duration_single_context_v2",
                     "min_speech_ms": VOICE_MIN_SPEECH_MS,
                     "hotwords_enabled": ASR_HOTWORDS_ENABLED,
                     "noise_gate_enabled": VOICE_NOISE_GATE_ENABLED,
@@ -841,7 +940,7 @@ class Handler(BaseHTTPRequestHandler):
                 word_only = preview_mode == "english-word"
                 if word_only and (hints or size > 6 * SAMPLE_RATE * 2):
                     return _json(self, 400, {"ok": False, "error": "invalid English word preview"})
-                text, language, _, elapsed, stats, rejected = _transcribe_pcm(
+                text, language, language_probability, elapsed, stats, rejected = _transcribe_pcm(
                     data, "", language="en" if word_only else "auto",
                     lesson_mode="vocabulary" if hints else "general", hotwords=hints,
                 )
@@ -859,6 +958,9 @@ class Handler(BaseHTTPRequestHandler):
                     "ok": True, "text": text, "language": language,
                     "transcribe_seconds": round(elapsed, 3),
                     "rejected": bool(rejected or not text),
+                    "language_probability": round(language_probability, 4),
+                    "mean_segment_logprob": stats.get("mean_segment_logprob"),
+                    "max_no_speech_probability": stats.get("max_no_speech_probability"),
                     "mixed_candidate": str(stats.get("mixed_candidate") or "") if text else "",
                     "mixed_original": str(stats.get("mixed_original") or "") if text else "",
                 })

@@ -83,6 +83,8 @@ def parse_study_intent(question: str) -> StudyIntent | None:
     if len(numbered) != 1:
         return None
     normalized = _fold(raw)
+    # Route verified Unit pattern questions before grade-wide sentence samplers.
+    asks_unit_patterns = bool(re.search(r"\b(?:mau cau|cau truc|sentence patterns?|grammar patterns?)\b", normalized))
     from .entity_linker import link_entities
     slots = link_entities(raw)
     if len(slots.grades)>1 or len(slots.volumes)>1 or slots.pages:
@@ -93,7 +95,7 @@ def parse_study_intent(question: str) -> StudyIntent | None:
         return None
     # "Lấy 10 câu ví dụ", "liệt kê 20 từ" and quiz tasks must continue
     # using their dedicated count-sensitive source retrieval routes.
-    if re.search(
+    if not asks_unit_patterns and re.search(
         r"\b(?:lay|cho|dat|tao|viet|tim|liet ke)\s+\d+\s+"
         r"(?:cau|tu|vi du|bai tap)\b", normalized,
     ):
@@ -104,7 +106,7 @@ def parse_study_intent(question: str) -> StudyIntent | None:
     if (re.search(r"\b(?:liet ke|danh sach|trich xuat)\b",normalized)
             and re.search(r"\b(?:tu vung|tu moi|wordlist|vocabulary)\b",normalized)):
         return None
-    if not re.search(
+    if not asks_unit_patterns and not re.search(
         r"\b(?:day\s+(?:hoc\s+)?(?:ve|nhung|gi|cai)|"
         r"hoc\s+(?:ve|nhung|duoc|gi|cai)|"
         r"tom\s+tat|tong\s+quan|noi\s+dung|chu\s+de|giai\s+thich|"
@@ -112,7 +114,7 @@ def parse_study_intent(question: str) -> StudyIntent | None:
         r"explain|summari[sz]e|overview)\b", normalized,
     ):
         return None
-    facets = []
+    facets = ["grammar"] if asks_unit_patterns else []
     for facet, pattern in (
         ("pronunciation",r"\b(?:phat am|trong am|pronunciation|stress|ipa)\b"),
         ("vocabulary",r"\b(?:tu vung|tu moi|vocabulary|words)\b"),
@@ -128,11 +130,15 @@ def parse_study_intent(question: str) -> StudyIntent | None:
             facets.append(facet)
     # An overview asks about ALL areas; explicitly named facets are NEVER
     # omitted by a single-label intent classifier.
-    requested_all=bool(re.search(
-        r"\b(?:toan bo|day du|chi tiet|tat ca|nhung noi dung|"
-        r"cac phan|giai thich|day hoc ve cai gi|hoc ve cai gi)\b",
+    # "Giải thích ngữ pháp" means explain that facet, not all Unit data.
+    # Quantifiers or detail words also apply to the named facet unless the
+    # learner explicitly asks for the entire Unit/all areas.
+    general_overview=bool(re.search(r"\b(?:day (?:hoc )?ve cai gi|hoc ve cai gi|unit\s*\d+[^?.]{0,60}hoc gi|what does (?:the )?unit\s*\d+ (?:teach|cover))\b", normalized))
+    requested_all=not facets or general_overview or bool(re.search(
+        r"\b(?:toan bo|day du|tat ca|tron bo|entire|whole|full|all)\s+"
+        r"(?:noi dung|cac phan|cac ky nang|all aspects|unit(?:\s*\d+)?|the unit|sections|skills|content)\b",
         normalized,
-    )) or not facets
+    ))
     return StudyIntent(int(numbered[0]),tuple(facets),requested_all,raw)
 
 

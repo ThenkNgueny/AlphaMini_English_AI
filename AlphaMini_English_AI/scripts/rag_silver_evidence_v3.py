@@ -23,7 +23,9 @@ def _dataset_index(root: str, sha: str, dataset_id: str, size: int, mtime_ns: in
     data=json.loads((Path(root)/"data/datasets"/dataset_id/"dataset.json").read_text("utf8"))
     if data.get("source_sha256") != sha or data.get("dataset_id") != dataset_id:
         raise ValueError("DATASET_SOURCE_IDENTITY_MISMATCH")
-    return {(int(page["page_number"]), block["block_id"]) for page in data.get("pages",[])
+    return {(int(page["page_number"]), block["block_id"]):
+            str(block.get("normalized_text") or block.get("text") or "").strip()
+            for page in data.get("pages",[])
             for block in page.get("blocks",[]) if isinstance(block,dict) and block.get("block_id")}
 
 def verified_rag_rows(response: dict, *, root: Path = ROOT) -> tuple[list[dict],dict]:
@@ -66,6 +68,15 @@ def verified_rag_rows(response: dict, *, root: Path = ROOT) -> tuple[list[dict],
         if any((page,bid) not in valid for bid in ids):
             rejected.append({"index":idx,"reason":"BLOCK_NOT_PRESENT_ON_PAGE"})
             continue
+        word = None
+        if raw.get("evidence_role") == "exact_vocabulary_occurrence":
+            # Score a named lexical occurrence only if the physical block
+            # itself equals the claimed word. Never infer word from question.
+            if (len(ids)!=1 or raw.get("word")!=valid[(page,ids[0])]
+                    or raw.get("excerpt")!=valid[(page,ids[0])][:720]):
+                rejected.append({"index":idx,"reason":"WORD_SOURCE_TEXT_MISMATCH"})
+                continue
+            word=valid[(page,ids[0])]
         for bid in ids:
             key=(sha,page,bid)
             if key in seen:
@@ -75,6 +86,31 @@ def verified_rag_rows(response: dict, *, root: Path = ROOT) -> tuple[list[dict],
                         "grade":book["grade"],"volume":book["volume"],
                         "unit_number":raw.get("unit_number"),
                         "unit_title":raw.get("unit_title"),
-                        "source_type":"verified_rag_sourceblock_for_silver"})
-    return out,{"verified_rag_anchor_count":len(out),"rejected_rag_citations":rejected,
+                        "source_type":"verified_rag_sourceblock_for_silver",
+                        **({"word":word} if word is not None else {})})
+    # Counts are actual emitted aggregates, not inferred from the fixture.
+    # Recompute completeness from the registered physical source/profile
+    # scope and validate every constituent citation independently.
+    count_items=[e["raw"] for e in response.get("evidence",[])
+                 if isinstance(e,dict) and isinstance(e.get("raw"),dict)
+                 and e["raw"].get("source")=="rag_kb_source"
+                 and e["raw"].get("evidence_role")=="unit_count_anchor"]
+    if count_items:
+        try:
+            from src.rag.kb_adapter import KBDataReader, validate_rag_citations
+            from src.ingestion.grade_collections import ALL_VOLUMES
+            # Default runner is rooted in the real project; injected roots
+            # require their own runtime catalogue and must not use ours.
+            if root != ROOT:raise ValueError("COUNT_ROOT_NOT_RUNTIME_ROOT")
+            if rejected:raise ValueError("COUNT_SOURCE_REJECTED")
+            validate_rag_citations(count_items,reader=KBDataReader())
+            fact=next(e for e in count_items if "unit_count" in e)
+            out.append({"source_type":"validated_rag_unit_profile_count",
+                        "grade":fact["count_scope_grade"],
+                        "volume":fact["count_scope_volume"],
+                        "unit_count":fact["unit_count"],
+                        "graph":fact["count_scope_graph"]})
+        except (ValueError,KeyError,TypeError,OSError,StopIteration) as exc:
+            rejected.append({"reason":"COUNT_AGGREGATE_INVALID","detail":str(exc)})
+    return out,{"verified_rag_anchor_count":len(seen),"rejected_rag_citations":rejected,
                 "status":"MACHINE_DATASET_ANCHOR_VALIDATED_NOT_GOLD"}

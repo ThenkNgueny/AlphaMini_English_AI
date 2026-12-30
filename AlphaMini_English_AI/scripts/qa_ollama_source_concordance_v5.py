@@ -29,7 +29,7 @@ ROOT=Path(__file__).resolve().parents[1]
 INPUT=ROOT/"data/working/vi_vocab_enrichment_v4/finalized_results.json"
 MANIFEST=ROOT/"data/collections/official_sources.json"
 OUT=ROOT/"data/working/qa_ollama_source_concordance_v5.json"
-MODEL="qwen3:0.6b"
+MODEL="qwen3:1.7b"
 PDF_GRAPH="urn:alphamini:kb-v3:source:"
 
 

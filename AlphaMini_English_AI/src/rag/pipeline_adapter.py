@@ -297,7 +297,7 @@ def _exact_request(question: str):
     if a.pdf_page is not None and a.page_kind == "pdf" and a.grade is not None and not quotes and not a.requires_lesson_evidence:
         return ("pdf_page", a.pdf_page)
     if (a.grade is not None and a.unit_number is None
-            and re.search(r"\b(?:bao nhieu|how many|so luong)\s+units?\b",q)):
+            and re.search(r"\b(?:bao nhieu|how many|so luong|dem(?: so)?|count(?: the)?)\s+units?\b",q)):
         return ("unit_count", a.grade)
     if (len(quotes)==1 and re.search(r"\bunits?\b",q)
             and a.grade is None and re.search(r"\b(?:clarification|lam ro|muon hoc|want)\b",q)

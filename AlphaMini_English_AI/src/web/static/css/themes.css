@@ -444,7 +444,7 @@ html[data-theme="light"] .workbench-content .workbench-side-note strong {
    are full-width workspaces; only a small hamburger stays visible while a
    full navigation drawer is available on demand. */
 .workbench-drawer-close{display:none}
-.workbench-sidebar-theme{display:none}
+.workbench-sidebar-theme{display:grid}
 body.page-focus .workbench-layout{
   display:block;
   min-height:100dvh;
@@ -566,42 +566,61 @@ body.page-overview.nav-open .workbench-drawer-close{
 }
 body.page-overview:not(.nav-open) .workbench-drawer-close{display:none}
 body.page-focus .workbench-brand{padding-right:42px}
-body.page-focus .workbench-sidebar-theme{
+/* Compact sidebar footer, aligned with navigation. It stays at the bottom
+   when the menu is short and scrolls naturally with expanded navigation. */
+.workbench-sidebar .workbench-sidebar-bottom{
+  flex:0 0 auto;min-width:0;
+}
+.workbench-sidebar .workbench-sidebar-theme{
   display:grid;
-  gap:8px;
-  margin:4px 5px 13px;
-}
-body.page-focus .workbench-sidebar-theme .workbench-side-caption{
-  margin:0 8px 0;
-}
-body.page-focus .sidebar-theme-options{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:5px;
-  border:1px solid #344962;
-  padding:5px;
-  border-radius:11px;
-  background:#1c2d45;
-}
-body.page-focus .sidebar-theme-options button{
+  gap:9px;
+  margin:10px 2px 0;
+  padding:12px 5px 0;
+  border-top:1px solid rgba(157,177,208,.15);
   min-width:0;
-  padding:9px 3px;
-  border:0;
-  border-radius:8px;
-  background:transparent;
-  color:#b9cbe2;
-  font-family:inherit;
-  font-size:11px;
-  font-weight:650;
+}
+.workbench-sidebar .workbench-theme-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;
+}
+.workbench-sidebar .workbench-theme-label{
+  color:#c9d7eb;font-size:12px;font-weight:550;line-height:1.3;white-space:nowrap;
+}
+html[data-theme] .workbench-sidebar .workbench-theme-control{
+  display:inline-grid;
+  grid-template-columns:repeat(3,32px);
+  gap:2px;
+  min-height:0;min-width:0;padding:3px;
+  border:0;border-radius:9px;
+  background:rgba(9,17,32,.38);
+  color:#92a7c8;
+  box-shadow:none;
+}
+.workbench-sidebar .workbench-theme-control .workbench-theme-choice{
+  display:grid;place-items:center;width:32px;height:32px;min-width:0;
+  padding:0;border:0;border-radius:6px;
+  color:#9eafca;background:transparent;box-shadow:none;
   cursor:pointer;
 }
-body.page-focus .sidebar-theme-options button[aria-pressed="true"]{
-  background:#355587;
-  color:#f5f9ff;
+.workbench-sidebar .workbench-theme-control .workbench-theme-choice:hover{
+  color:#eaf1ff;background:rgba(135,163,218,.13);
 }
-body.page-focus .sidebar-theme-options button:hover{
-  background:#2b4367;
-  color:#fff;
+.workbench-sidebar .workbench-theme-control .workbench-theme-choice[aria-pressed="true"]{
+  color:#eff5ff;background:#344e76;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.workbench-sidebar .workbench-theme-control .workbench-theme-choice:focus-visible{
+  outline:2px solid #a9c4ff;outline-offset:1px;
+}
+.workbench-sidebar .workbench-sidebar-mode{
+  display:flex;align-items:center;gap:7px;padding:0;
+  color:#a5b6cd;font-size:10px;font-weight:500;line-height:1.4;
+}
+.workbench-sidebar .workbench-mode-dot{
+  flex:0 0 6px;width:6px;height:6px;box-shadow:none;
+  background:#54c9a0;
+}
+@media(max-height:700px){
+  .workbench-sidebar .workbench-sidebar-theme{gap:5px;margin-top:7px;padding-top:8px}
 }
 @media(max-width:800px){
   /* Retain the usual mobile drawer on Overview. On focus pages the same

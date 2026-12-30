@@ -20,7 +20,8 @@ from src.web import routes_robot
 def test_real_api_scope_flow_and_saved_speech_preview():
     with TemporaryDirectory(prefix="robot_p1_ui_e2e_") as folder:
         with patch.object(db,"DEFAULT_DB_PATH",Path(folder)/"ui.sqlite"):
-            with TestClient(app) as client:
+            with TestClient(app, base_url="http://127.0.0.1:8000",
+                            client=("127.0.0.1", 50000)) as client:
                 session=education.Session(require_lesson_scope=True)
                 def local_core(path,body=None,timeout=60):
                     if path.startswith("/api/chat/history?"):
@@ -32,7 +33,8 @@ def test_real_api_scope_flow_and_saved_speech_preview():
                     assert r.status_code==200,r.text
                     return r.json()
 
-                with patch.object(routes_robot,"require_auth"), \
+                with patch.object(routes_robot.s,"start_runtime"), \
+                     patch.object(routes_robot.s,"_auth_required",return_value=False), \
                      patch.object(routes_robot.s,"_education_session",
                                   return_value=session), \
                      patch.object(routes_robot.s,"_education_busy",return_value=False), \
@@ -49,7 +51,11 @@ def test_real_api_scope_flow_and_saved_speech_preview():
                     no_scope=client.post("/api/robot/education/chat",json={
                         "robot_id":"web","question":"lấy unit 1 lớp 4","speak":False,
                     })
-                    assert no_scope.status_code in (400,409,422),no_scope.text
+                    assert no_scope.status_code == 200, no_scope.text
+                    assert no_scope.json()["route"] == "learning_scope_prompt"
+                    assert no_scope.json()["intent"] == "CLARIFICATION_NEEDED"
+                    assert no_scope.json()["error"] is None
+                    assert no_scope.json()["evidence"] == []
                     scope=client.post("/api/robot/education/configure",json={
                         "robot_id":"web","grade_scope":4,"unit_scope":1,
                         "kb_enabled":True,"rag_enabled":True,

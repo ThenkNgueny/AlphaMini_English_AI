@@ -441,7 +441,7 @@ def main() -> None:
     parser.add_argument("--batch-size",type=int,default=7)
     parser.add_argument("--max-batches",type=int,default=0)
     parser.add_argument("--timeout",type=int,default=95)
-    parser.add_argument("--model",default=os.environ.get("ALPHAMINI_UNIT_LANGUAGE_MODEL","qwen3:0.6b"))
+    parser.add_argument("--model",default=os.environ.get("ALPHAMINI_UNIT_LANGUAGE_MODEL","qwen3:1.7b"))
     args=parser.parse_args()
     if args.inventory:
         inv=build_inventory()

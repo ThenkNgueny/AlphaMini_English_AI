@@ -22,17 +22,22 @@ def _page(page_template: str, *, nav_active: str, title: str, **ctx: object) -> 
     asset_v = "cloud-ai-manager-20261209"
     nav_map = dict.fromkeys(("home","upload","chat","mapping","status","llm","library","robot","robot_chat","robot_control","robot_listening","robot_system","review_quiz","review_game"), "")
     nav_map[nav_active] = "active"
+    nav = {f"nav_{key}": value for key, value in nav_map.items()}
+    learner = nav_active == "robot_chat"
+    # Every application page must use the same full navigation menu.
+    # The former robot_chat_sidebar_navigation.html isolated Robot Chat and
+    # hid other workspace functions when a user opened /robot/chat.
+    sidebar_navigation = templates.render("workspace_sidebar_navigation.html", **nav)
     html = templates.render(
         "base.html",
         title=title,
         page_layout="page-overview" if nav_active in {"home","library","llm"} or nav_active.startswith("robot") or nav_active.startswith("review") else "page-focus",
         page_key=nav_active,
-        nav_home=nav_map["home"],
-        nav_upload=nav_map["upload"],
-        nav_chat=nav_map["chat"],
-        nav_mapping=nav_map["mapping"],
-        nav_status=nav_map["status"],
-        **{f"nav_{key}": nav_map[key] for key in ("llm","library","robot","robot_chat","robot_control","robot_listening","robot_system","review_quiz","review_game")},
+        sidebar_home="/",
+        sidebar_home_label="AlphaMini English AI — Trang chủ",
+        sidebar_navigation=sidebar_navigation,
+        sidebar_health=templates.render("workspace_sidebar_health.html"),
+        topbar_shortcut=templates.render("workspace_topbar_shortcut.html"),
         app_version="0.11.0",
         asset_v=asset_v,
         content=content,

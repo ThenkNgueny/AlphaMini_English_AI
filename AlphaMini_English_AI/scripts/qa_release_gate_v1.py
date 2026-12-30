@@ -12,10 +12,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 REPORT=ROOT/"data/reports/qa/integrated_release_gate_v1.json"
 OCR=ROOT/"data/reports/ocr_acceptance_v1/acceptance_gate.json"
-BENCH=ROOT/"data/reports/qa/competency_three_arm_source_corrected_v4.json"
+BENCH=ROOT/"data/reports/qa/competency_three_arm_source_corrected_v7.json"
 ONTO=ROOT/"data/reports/qa/evidence_reasoner_isolated_smoke_v1.json"
 FIXTURE=ROOT/"data/qa_eval/competency_gold_candidates_v1.json"
 ABLATION=ROOT/"data/reports/qa/ontology_ablation_readiness_v2.json"
+from scripts.release_gold_evidence_v1 import inspect_live
+from scripts.score_ocr_gold_review_v1 import evaluate as evaluate_live_ocr
 
 
 def _read(path:Path) -> dict:
@@ -24,11 +26,14 @@ def _read(path:Path) -> dict:
     return json.loads(path.read_text("utf8"))
 
 
-def assess(ocr:dict, bench:dict, ontology:dict, fixture_sha:str, ablation:dict|None=None) ->dict:
+def assess(ocr:dict, bench:dict, ontology:dict, fixture_sha:str, ablation:dict|None=None,
+           gold_evidence:dict|None=None) ->dict:
     b=bench.get("metrics") or {}
     rows=bench.get("cases") or {}
     ids=bench.get("selected_case_ids") or []
     source=ontology.get("sources") or []
+    certified_gold=(gold_evidence or {}).get("gold") or {}
+    completed_gold_ablation=(gold_evidence or {}).get("ablation") or {}
     qa_matched=(bench.get("fixture_sha256")==fixture_sha and
         bench.get("same_cases_all_modes") is True and
         len(ids)==28 and len(set(ids))==28 and
@@ -42,16 +47,15 @@ def assess(ocr:dict, bench:dict, ontology:dict, fixture_sha:str, ablation:dict|N
       "ocr_CER_target_met":ocr.get("checks",{}).get("p4_CER_at_most_1_percent") is True,
       "ocr_WER_target_met":ocr.get("checks",{}).get("p4_WER_at_most_2_percent") is True,
       "qa_three_arm_fair_source_contract_run":qa_matched,
-      "qa_gold_reference_approved":bench.get("status")=="HUMAN_REVIEWED_GOLD_EVALUATION",
+      "qa_gold_reference_approved":certified_gold.get("approved") is True,
       "ontology_16_sources_machine_proof_valid":(
         len(source)==16 and all(s.get("status")=="READ_ONLY_PROOFS_VERIFIED"
         and s.get("proofs_verified")==s.get("shadow_inferred_triples")
         for s in source)
       ),
-      "ontology_isolated_gold_ablation_approved":bool(
-          ablation and ablation.get("status")=="READY_FOR_CONTROLLED_ABLATION"
-          and ablation.get("checks")
-          and all(ablation["checks"].values())
+      "ontology_isolated_gold_ablation_approved":(
+          certified_gold.get("approved") is True
+          and completed_gold_ablation.get("approved") is True
       ),
     }
     accepted=all(checks.values())
@@ -69,8 +73,13 @@ def main():
     parser.add_argument("--strict",action="store_true",help="exit 1 if not release-ready")
     args=parser.parse_args()
     ablation=_read(ABLATION) if ABLATION.is_file() else None
-    report=assess(_read(OCR),_read(BENCH),_read(ONTO),
-                  hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),ablation)
+    verified_gold=inspect_live()
+    report=assess(evaluate_live_ocr(),_read(BENCH),_read(ONTO),
+                  hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),ablation,
+                  gold_evidence=verified_gold)
+    report["gold_reference_evidence"]={k:v for k,v in verified_gold["gold"].items()
+                                       if k!="case_ids"}
+    report["ontology_gold_ablation_evidence"]=verified_gold["ablation"]
     args.out.parent.mkdir(parents=True,exist_ok=True)
     pending=args.out.with_suffix(".pending")
     pending.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n","utf8")

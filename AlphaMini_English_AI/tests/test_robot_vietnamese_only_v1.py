@@ -125,11 +125,11 @@ def test_voice_ui_defaults_to_auto_and_keeps_single_language_choices():
     js = (root / "src/web/static/js/robot-chat.js").read_text(encoding="utf-8")
     assert '<select id="asrLanguage">' in html
     assert all(f'<option value="{code}">' in html for code in ("auto", "vi", "en"))
-    assert "◉ Bật Hello Mini" in html
+    assert "Bật Hello Mini" in html and 'id="start"' in html
     assert 'language:$("asrLanguage").value' in js
     assert '$("asrLanguage").value="auto"' in js
     assert "Hello Mini" in js
-    assert "robot-chat.js?v=student-rework-20261209" in html
+    assert "/static/js/robot-chat.js?v=" in html  # cache revision changes with UI releases
 
 
 def test_robot_wake_ack_text_is_vietnamese_not_english():

@@ -60,9 +60,22 @@ def verify_assertion_rows(
             counters["INVALID_ROW_FORMAT"] += 1
             issues.append({"row_index": index, "reason": "INVALID_ROW_FORMAT"})
             continue
-        graph = str(row.get("graph") or row.get("g") or row.get("source_graph") or "")
+        graph_values = {str(row[key]) for key in
+                        ("graph", "g", "source_graph", "sourceGraph", "kg")
+                        if row.get(key)}
+        physical = {value for value in graph_values
+                    if value.startswith("urn:alphamini:kb-v3:source:")}
+        if len(physical) > 1:
+            counters["INVALID_SOURCE_IDENTITY"] += 1
+            issues.append({"row_index": index, "reason": "CONFLICTING_SOURCE_GRAPHS"})
+            continue
+        graph = next(iter(physical), "")
         found = _SOURCE.fullmatch(graph)
         content_reviews[str(row.get("content_review") or "not_independently_reviewed")] += 1
+        if not found and physical:
+            counters["INVALID_SOURCE_IDENTITY"] += 1
+            issues.append({"row_index": index, "reason": "MALFORMED_SOURCE_GRAPH"})
+            continue
         if not found:
             # Valid aggregate/ontology rows can cite a derived graph without
             # carrying one physical SourceBlock. Never assert physical proof.
@@ -74,7 +87,15 @@ def verify_assertion_rows(
             counters["INVALID_SOURCE_IDENTITY"] += 1
             issues.append({"row_index": index, "reason": "UNREGISTERED_SOURCE_GRAPH"})
             continue
-        for field, source_name in (("grade", "grade"), ("volume", "volume")):
+        if registered.get("status") in {"SOURCE_DATASET_INVALID", "SOURCE_DATASET_MISSING"}:
+            counters["INVALID_SOURCE_IDENTITY"] += 1
+            issues.append({"row_index": index, "reason": "INVALID_REGISTERED_DATASET"})
+            continue
+        for field, source_name in (
+            ("grade", "grade"), ("gradeNum", "grade"), ("grade_number", "grade"),
+            ("gradeNumber", "grade"), ("volume", "volume"),
+            ("volumeNum", "volume"), ("volume_number", "volume"),
+        ):
             supplied = row.get(field)
             if supplied not in (None, ""):
                 try:
@@ -90,7 +111,7 @@ def verify_assertion_rows(
             block = str(row.get("block") or row.get("blockId") or
                         row.get("source_block_id") or "")
             page = str(row.get("page") or row.get("pageNum") or
-                       row.get("page_number") or "")
+                       row.get("page_number") or row.get("pdf_page") or "")
             if not block or not page:
                 counters["DERIVED_OR_UNANCHORED"] += 1
                 continue

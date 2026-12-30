@@ -126,5 +126,6 @@ def test_tampered_spoken_text_fails_integrity_check():
 def test_web_ui_consumes_backend_ui_state_and_never_promises_audible_tts():
     js = (Path(__file__).resolve().parents[1] / "src/web/static/js/robot-chat.js").read_text(encoding="utf8")
     assert "a.ui_state||{}" in js
-    assert "SDK đã xác nhận lệnh phát" in js
-    assert "Hãy kiểm tra âm thanh tiếng Việt trên robot" in js
+    assert "Robot đã nhận yêu cầu đọc" in js
+    assert "Chưa xác nhận loa đã phát thành tiếng" in js
+    assert "SDK đã xác nhận lệnh phát" not in js

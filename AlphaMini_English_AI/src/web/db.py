@@ -872,6 +872,19 @@ def append_chat_turn(session_id: str, question: str, answer: str, meta: dict[str
         return int(cur.lastrowid)
 
 
+def set_robot_speech_status(session_id: str, message_id: int, status: str) -> None:
+    """Update only this assistant message, preserving its evidence and turn order."""
+    with connect() as con:
+        con.execute(
+            """
+            UPDATE chat_message
+            SET meta = json_set(COALESCE(meta, '{}'), '$.robot_speech_status', ?)
+            WHERE session_id = ? AND id = ? AND role = 'assistant'
+            """,
+            (status, session_id, message_id),
+        )
+
+
 def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]]:
     with connect() as con:
         rows = con.execute(
@@ -894,6 +907,23 @@ def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]
                 "created_at": r["created_at"],
             })
         return out
+
+
+def list_personal_recall_messages(session_id: str) -> list[dict[str, Any]]:
+    """Bounded 256 complete pairs for explicit personal fact recall only.
+
+    This is not the model's prompt window. Callers must apply the same
+    session, grade, Unit and source-mode boundary before extracting facts.
+    """
+    with connect() as con:
+        rows = con.execute(
+            "SELECT id, role, content, meta, created_at FROM chat_message "
+            "WHERE session_id = ? ORDER BY id DESC LIMIT 512",
+            (session_id,),
+        ).fetchall()
+    return [{"id": row["id"], "role": row["role"], "content": row["content"],
+             "meta": json.loads(row["meta"]) if row["meta"] else None,
+             "created_at": row["created_at"]} for row in reversed(rows)]
 
 
 def list_recent_chat_messages(

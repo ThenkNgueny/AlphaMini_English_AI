@@ -104,6 +104,10 @@ async def lifespan(app: FastAPI):
             )
     except Exception as exc:  # noqa: BLE001
         log.error("orphan reaper failed: %s", exc)
+    # Real project launch only: automatically warm SDK/BLE/Whisper without
+    # connecting a robot or blocking Web startup. TestClient remains isolated.
+    from src.robot.runtime_startup import start_in_background
+    start_in_background()
     yield
 
 
@@ -120,65 +124,22 @@ def create_app() -> FastAPI:
 
     from fastapi import Request
     from fastapi.responses import JSONResponse
-    from src.robot import study_policy_v1 as study
-
     @app.middleware("http")
-    async def robot_study_capability(request: Request, call_next):
-        token=request.cookies.get(study.COOKIE)
-        path=request.url.path
-        # A learner request must never fall through to the older local
-        # control interface just because its cookie expired or was cleared.
-        learner_transport=request.headers.get("x-alphamini-study")=="1"
-        if token is not None or learner_transport:
-            if path in study.LOGIN_PATHS:
-                response=await call_next(request)
-                response.headers["Cache-Control"]="no-store"
-                return response
-            if path == "/robot/chat" or path == "/favicon.ico" or path.startswith("/static/"):
-                return await call_next(request)
-            if not study.session_ok(token):
-                # The learner session is kept in process memory, while its
-                # HttpOnly cookie survives uvicorn --reload. After a reload an
-                # expired/stale cookie must not lock the owner out of the
-                # ordinary browser UI. Recover ONLY top-level HTML navigation
-                # with no explicit learner-transport header; API calls still
-                # fail closed and live learner sessions stay isolated.
-                normal_pages = {
-                    "/", "/upload", "/chat", "/mapping", "/status",
-                    "/library", "/llm", "/review", "/review/quiz",
-                    "/review/game", "/robot", "/robot/control",
-                    "/robot/listening", "/robot/system",
-                }
-                if (token is not None and not learner_transport
-                        and request.method in ("GET", "HEAD")
-                        and path in normal_pages):
-                    response = await call_next(request)
-                    response.delete_cookie(study.COOKIE, path="/")
-                    response.headers["Cache-Control"] = "no-store"
-                    return response
-                # Mark only the denial that occurs BEFORE the route executes.
-                # A client can re-establish learner access and safely retry this request once.
-                return JSONResponse({"error":"Cần kết nối lại Chat với Robot."},status_code=401,
-                                    headers={"Cache-Control":"no-store","X-AlphaMini-Chat-Reconnect":"1"})
-            if not study.allowed_api(request.method,path):
-                return JSONResponse({"error":study.NOTICE},status_code=403,headers={"Cache-Control":"no-store"})
-            request.state.robot_study=True
-            response=await call_next(request)
-            if response.status_code>=400:
-                messages={
-                    400:"Lựa chọn chưa phù hợp. Kiểm tra lại lớp hoặc bài học.",
-                    401:"Kiểm tra lại quyền truy cập Robot Chat.",
-                    403:study.NOTICE, 404:"Không tìm thấy nội dung trong phiên học này.",
-                    409:"Chưa thực hiện được. Kiểm tra robot đã kết nối và dừng nghe trước khi đổi bài.",
-                    413:"Đoạn ghi âm chưa đúng thời lượng. Hãy thử nói lại.",
-                    415:"Chưa đọc được loại nội dung này.",
-                    422:"Yêu cầu chưa hợp lệ cho phiên học.",
-                }
-                return JSONResponse({"error":messages.get(response.status_code,study.TRY_AGAIN)},
-                                    status_code=response.status_code,headers={"Cache-Control":"no-store"})
-            response.headers["Cache-Control"]="no-store"
-            return response
-        return await call_next(request)
+    async def retire_obsolete_robot_study_cookie(request: Request, call_next):
+        """Never gate the entire website behind a robot learning session.
+
+        A legacy HttpOnly cookie may survive code reloads or browser restarts.
+        Browser navigation, regular Chat and the web-only AlphaMini simulator
+        are normal application features. Robot hardware security remains in
+        the existing require_local/require_auth endpoint checks.
+        """
+        # Retire the legacy study-token/header privilege path completely.
+        # The normal website and Chat have no expiring access session.
+        response = await call_next(request)
+        if request.cookies.get("alpha_mini_study_session") is not None:
+            response.delete_cookie("alpha_mini_study_session", path="/")
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
     # --- static ---
     if STATIC_DIR.is_dir():

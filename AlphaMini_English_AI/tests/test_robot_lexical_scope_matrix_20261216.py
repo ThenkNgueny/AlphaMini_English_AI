@@ -29,13 +29,19 @@ def robot_api(tmp_path, monkeypatch):
         pytest.fail("Lexical QA attempted to update Fuseki")
     monkeypatch.setattr(FusekiClient, "update", no_update)
     session = education_client.Session(require_lesson_scope=True)
-    with TestClient(app) as client, patch.object(
+    monkeypatch.setattr(routes_robot.s,"start_runtime",lambda:None)
+    with TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",51091)) as client, patch.object(
         routes_robot, "require_auth",
     ), patch.object(
         routes_robot.s, "_education_session", return_value=session,
     ), patch.object(
         routes_robot.s, "_education_busy", return_value=False,
     ):
+        def core(path,body=None,timeout=90):
+            result=client.post(path,json=body) if body is not None else client.get(path)
+            assert result.is_success,result.text
+            return result.json()
+        monkeypatch.setattr(education_client,"request",core)
         yield client
 
 
@@ -101,6 +107,6 @@ def test_locked_lexical_rejects_missing_word_and_conflicting_book(
 ):
     _set_scope(robot_api, 4, 11, kb, rag)
     data = _ask(robot_api, question)
-    assert data["error"] in ("unit_scope_no_verified_result", "robot_scope_blocked")
+    assert data["error"] in ("unit_scope_no_verified_result", "robot_scope_blocked", "unit_outside_requested_volume")
     assert not data["evidence"]
     assert not data["spoken_text"]

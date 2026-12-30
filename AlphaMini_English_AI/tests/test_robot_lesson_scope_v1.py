@@ -27,8 +27,14 @@ def test_source_catalogue_comes_from_registered_profile_not_static_list():
 
 def test_strict_scope_rejects_unselected_and_invalid_unit():
     session=Session(require_lesson_scope=True)
-    with pytest.raises(EducationError,match="Cần chọn"):
-        session.ask("Unit 1 lớp 4 học gì")
+    # Local simulator preserves normal conversation before a lesson is
+    # chosen; the Core receives tutor_only and no textbook evidence.
+    from src.robot import education_client as ed
+    notice={"session_id":session.sid,"answer_text":"Em muốn học lớp mấy?","intent":"CLARIFICATION_NEEDED","route":"learning_scope_prompt","evidence":[],"rows":[]}
+    with patch.object(ed,"request",return_value=notice) as core:
+        result=session.ask("Unit 1 lớp 4 học gì")
+    assert core.call_args.args[1]["tutor_only"] is True
+    assert not result["evidence"]
     with pytest.raises(ValueError,match="Hãy chọn"):
         session.configure({})
     with pytest.raises(ValueError,match="Chọn một lớp"):
@@ -112,7 +118,7 @@ def test_scope_model_and_route_are_explicit():
     body=Scope(robot_id="web",grade_scope=4,unit_scope=1)
     assert body.unit_scope==1
     from src.web.routes_robot import available_units
-    with patch("src.web.routes_robot.require_auth"):
+    with patch("src.web.routes_robot.require_local"):
         listing=available_units(request=None,grade=4)
     assert listing["grade"]==4
     assert listing["units"][0]["title"]=="My friends"

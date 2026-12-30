@@ -1,0 +1,388 @@
+{
+  "schema": "wordlist-primary-pdf-verified-splits-v1",
+  "status": "HEADWORD_SPLITS_VERIFIED_IN_ORIGINAL_PDF_BOOKMAP",
+  "notes": "16 headword splits visually verified from scanned original PDF Book map pages. Glosses and phonetics independently AI-drafted; no review certification or RDF mutation. Source SHA is required to prevent overlay use on a different PDF edition.",
+  "entries": [
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 11,
+      "pdf_page": 4,
+      "merged": "sure numbers from eleven to twenty",
+      "segments": [
+        {
+          "word": "sure",
+          "meaning_vi": "chắc chắn; tất nhiên",
+          "ipa": "/ʃʊə/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "numbers from eleven to twenty",
+          "meaning_vi": "các số từ mười một đến hai mươi",
+          "ipa": "/ˈnʌmbəz frəm ɪˈlevən tə ˈtwenti/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+      "source_block": "d8181c9225c20091dd681725f-p0004-b0013"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "pdf_page": 6,
+      "merged": "swim but",
+      "segments": [
+        {
+          "word": "swim",
+          "meaning_vi": "bơi",
+          "ipa": "/swɪm/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "but",
+          "meaning_vi": "nhưng",
+          "ipa": "/bʌt/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0091"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 7,
+      "pdf_page": 7,
+      "merged": "vietnamese days of the week",
+      "segments": [
+        {
+          "word": "vietnamese",
+          "meaning_vi": "môn Tiếng Việt; tiếng Việt",
+          "ipa": "/ˌvjetnəˈmiːz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "days of the week",
+          "meaning_vi": "các ngày trong tuần",
+          "ipa": "/deɪz əv ðə wiːk/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0029"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 8,
+      "pdf_page": 7,
+      "merged": "maths teacher because",
+      "segments": [
+        {
+          "word": "maths teacher",
+          "meaning_vi": "giáo viên Toán",
+          "ipa": "/mæθs ˈtiːtʃə/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "because",
+          "meaning_vi": "bởi vì",
+          "ipa": "/bɪˈkɒz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0052"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 9,
+      "pdf_page": 7,
+      "merged": "september sports day",
+      "segments": [
+        {
+          "word": "september",
+          "meaning_vi": "tháng Chín",
+          "ipa": "/sepˈtembə/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "sports day",
+          "meaning_vi": "ngày hội thể thao",
+          "ipa": "/spɔːts deɪ/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0066"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 15,
+      "pdf_page": 6,
+      "merged": "swimming pool cook meals",
+      "segments": [
+        {
+          "word": "swimming pool",
+          "meaning_vi": "hồ bơi",
+          "ipa": "/ˈswɪmɪŋ puːl/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "cook meals",
+          "meaning_vi": "nấu các bữa ăn",
+          "ipa": "/kʊk miːlz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0084"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "pdf_page": 7,
+      "merged": "lions dance beautifully",
+      "segments": [
+        {
+          "word": "lions",
+          "meaning_vi": "những con sư tử",
+          "ipa": "/ˈlaɪənz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "dance beautifully",
+          "meaning_vi": "múa đẹp",
+          "ipa": "/dɑːns ˈbjuːtɪfli/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+      "source_block": "d4c25ec1073b6ef91d48c274a-p0007-b0062"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 1,
+      "pdf_page": 6,
+      "merged": "countryside dolphin",
+      "segments": [
+        {
+          "word": "countryside",
+          "meaning_vi": "vùng nông thôn",
+          "ipa": "/ˈkʌntrisaɪd/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "dolphin",
+          "meaning_vi": "cá heo",
+          "ipa": "/ˈdɒlfɪn/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0006-b0018"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 3,
+      "pdf_page": 6,
+      "merged": "malaysian active",
+      "segments": [
+        {
+          "word": "malaysian",
+          "meaning_vi": "người Malaysia; thuộc Malaysia",
+          "ipa": "/məˈleɪziən/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "active",
+          "meaning_vi": "năng động",
+          "ipa": "/ˈæktɪv/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0006-b0052"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 4,
+      "pdf_page": 6,
+      "merged": "water the flowers always",
+      "segments": [
+        {
+          "word": "water the flowers",
+          "meaning_vi": "tưới hoa",
+          "ipa": "/ˈwɔːtə ðə ˈflaʊəz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "always",
+          "meaning_vi": "luôn luôn",
+          "ipa": "/ˈɔːlweɪz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0006-b0070"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "pdf_page": 7,
+      "merged": "third floor go along",
+      "segments": [
+        {
+          "word": "third floor",
+          "meaning_vi": "tầng ba",
+          "ipa": "/ˌθɜːd ˈflɔː/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "go along",
+          "meaning_vi": "đi dọc theo",
+          "ipa": "/ɡəʊ əˈlɒŋ/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0010"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 9,
+      "pdf_page": 7,
+      "merged": "theatre dance around the campfire",
+      "segments": [
+        {
+          "word": "theatre",
+          "meaning_vi": "nhà hát",
+          "ipa": "/ˈθɪətə/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "dance around the campfire",
+          "meaning_vi": "múa quanh lửa trại",
+          "ipa": "/dɑːns əˈraʊnd ðə ˈkæmpfaɪə/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0069"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "pdf_page": 7,
+      "merged": "suoi tien theme park plant trees",
+      "segments": [
+        {
+          "word": "suoi tien theme park",
+          "meaning_vi": "khu du lịch Suối Tiên",
+          "ipa": null,
+          "lexical_status": "PROPER_NOUN_IPA_NOT_VERIFIED"
+        },
+        {
+          "word": "plant trees",
+          "meaning_vi": "trồng cây",
+          "ipa": "/plɑːnt triːz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0092"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "pdf_page": 5,
+      "merged": "make spring rolls fireworks show",
+      "segments": [
+        {
+          "word": "make spring rolls",
+          "meaning_vi": "làm nem cuốn",
+          "ipa": "/meɪk sprɪŋ rəʊlz/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "fireworks show",
+          "meaning_vi": "màn bắn pháo hoa",
+          "ipa": "/ˈfaɪəwɜːks ʃəʊ/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0035"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "pdf_page": 5,
+      "merged": "on teachers' day apple juice",
+      "segments": [
+        {
+          "word": "on teachers' day",
+          "meaning_vi": "vào Ngày Nhà giáo",
+          "ipa": "/ɒn ˈtiːtʃəz deɪ/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        },
+        {
+          "word": "apple juice",
+          "meaning_vi": "nước ép táo",
+          "ipa": "/ˈæpl dʒuːs/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0062"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "pdf_page": 6,
+      "merged": "ngo mon square by bicycle",
+      "segments": [
+        {
+          "word": "ngo mon square",
+          "meaning_vi": "Quảng trường Ngọ Môn",
+          "ipa": null,
+          "lexical_status": "PROPER_NOUN_IPA_NOT_VERIFIED"
+        },
+        {
+          "word": "by bicycle",
+          "meaning_vi": "bằng xe đạp",
+          "ipa": "/baɪ ˈbaɪsɪkl/",
+          "lexical_status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED"
+        }
+      ],
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059"
+    }
+  ],
+  "contextual_sense_corrections": [
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "word": "can",
+      "meaning_vi": "có thể (nói về khả năng)",
+      "reason": "PDF Book map Unit 5: Can you ...? -- Yes, I can. OCR-linked noun sense (lon đồ uống) is incorrect in this Unit.",
+      "status": "SOURCE_PDF_CONTEXT_CHECKED_NOT_HUMAN_APPROVED"
+    }
+  ]
+}

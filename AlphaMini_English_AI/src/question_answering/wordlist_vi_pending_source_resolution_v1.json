@@ -1,0 +1,2924 @@
+{
+  "schema": "alphamini-wordlist-pending-source-recovery-v1",
+  "status": "SOURCE_PAGE_MODEL_TRANSCRIPTION_NOT_HUMAN_GOLD",
+  "entry_count": 108,
+  "all_pending_count": 136,
+  "entries": [
+    {
+      "target": {
+        "grade": "1",
+        "volume": "1",
+        "unit": "9",
+        "word": "three",
+        "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "source_pdf_page": "75",
+        "source_block": "d16c56ba97ee9c2a2602a50f7-p0075-b0109"
+      },
+      "observed_meaning_vi": "ba (3)",
+      "printed_headword": "three",
+      "restored_meaning_vi": "ba (3)",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "original_unit_context_pdf_page": 75,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "original_unit_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "printed_glossary_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_word_exact_on_image": "three",
+        "printed_meaning_exact_on_image": "ba (3)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "1",
+        "volume": "1",
+        "unit": "9",
+        "word": "two",
+        "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "source_pdf_page": "75",
+        "source_block": "d16c56ba97ee9c2a2602a50f7-p0075-b0129"
+      },
+      "observed_meaning_vi": "hai (2)",
+      "printed_headword": "two",
+      "restored_meaning_vi": "hai (2)",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "original_unit_context_pdf_page": 75,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "original_unit_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "printed_glossary_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_word_exact_on_image": "two",
+        "printed_meaning_exact_on_image": "hai (2)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "1",
+        "volume": "1",
+        "unit": "14",
+        "word": "top",
+        "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "source_pdf_page": "75",
+        "source_block": "d16c56ba97ee9c2a2602a50f7-p0075-b0117"
+      },
+      "observed_meaning_vi": "con quay",
+      "printed_headword": "top",
+      "restored_meaning_vi": "con quay",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "original_unit_context_pdf_page": 75,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "original_unit_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "printed_glossary_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_word_exact_on_image": "top",
+        "printed_meaning_exact_on_image": "con quay",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "1",
+        "volume": "1",
+        "unit": "16",
+        "word": "wash",
+        "source_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "source_pdf_page": "75",
+        "source_block": "d16c56ba97ee9c2a2602a50f7-p0075-b0133"
+      },
+      "observed_meaning_vi": "lau",
+      "printed_headword": "wash",
+      "restored_meaning_vi": "lau",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "16c56ba97ee9c2a2602a50f793865a0ea3a5eda8d0fb991b840efc6cb0ba0a4c",
+        "original_unit_context_pdf_page": 75,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "original_unit_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g01v1_p075.jpg",
+        "printed_glossary_image_sha256": "baf3194e098d7de794d5c41c6834514a616fd92f7affb3f769d5b588249157df",
+        "printed_word_exact_on_image": "wash",
+        "printed_meaning_exact_on_image": "lau",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "2",
+        "volume": "1",
+        "unit": "14",
+        "word": "brother",
+        "source_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "source_pdf_page": "75",
+        "source_block": "d2d8172cdcebfc5597b2e0e9f-p0075-b0014"
+      },
+      "observed_meaning_vi": "anh, em trai",
+      "printed_headword": "brother",
+      "restored_meaning_vi": "anh, em trai",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "2d8172cdcebfc5597b2e0e9fb89a9c4afb384e313fc928ff761b94ac53c00d33",
+        "original_unit_context_pdf_page": 75,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g02v1_p075.jpg",
+        "original_unit_image_sha256": "b9f009793c59a41317f7c116bce1579da4e76c5766e0e8d4318d0df7008db1ef",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g02v1_p075.jpg",
+        "printed_glossary_image_sha256": "b9f009793c59a41317f7c116bce1579da4e76c5766e0e8d4318d0df7008db1ef",
+        "printed_word_exact_on_image": "brother",
+        "printed_meaning_exact_on_image": "anh, em trai",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "4",
+        "word": "ear",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "4",
+        "source_block": "d0d20233d637d6d93be110392-p0004-b0069"
+      },
+      "observed_meaning_vi": "tai",
+      "printed_headword": "ear",
+      "restored_meaning_vi": "tai",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p004.jpg",
+        "original_unit_image_sha256": "b0cb203909ce1fb8f9dc7b5e361971a29265ad4934f228fc4d9384e81f43d118",
+        "printed_glossary_pdf_page": 78,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p078.jpg",
+        "printed_glossary_image_sha256": "27d1cc1b0fdedf4c62e17152f4c9449b09bb051cd477aca350882bfb1d6c84e1",
+        "printed_word_exact_on_image": "ear",
+        "printed_meaning_exact_on_image": "tai",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "4",
+        "word": "face",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "4",
+        "source_block": "d0d20233d637d6d93be110392-p0004-b0069"
+      },
+      "observed_meaning_vi": "mt",
+      "printed_headword": "face",
+      "restored_meaning_vi": "mặt",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p004.jpg",
+        "original_unit_image_sha256": "b0cb203909ce1fb8f9dc7b5e361971a29265ad4934f228fc4d9384e81f43d118",
+        "printed_glossary_pdf_page": 78,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p078.jpg",
+        "printed_glossary_image_sha256": "27d1cc1b0fdedf4c62e17152f4c9449b09bb051cd477aca350882bfb1d6c84e1",
+        "printed_word_exact_on_image": "face",
+        "printed_meaning_exact_on_image": "mặt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "4",
+        "word": "touch",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "4",
+        "source_block": "d0d20233d637d6d93be110392-p0004-b0069"
+      },
+      "observed_meaning_vi": "chm",
+      "printed_headword": "touch",
+      "restored_meaning_vi": "chạm",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p004.jpg",
+        "original_unit_image_sha256": "b0cb203909ce1fb8f9dc7b5e361971a29265ad4934f228fc4d9384e81f43d118",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p080.jpg",
+        "printed_glossary_image_sha256": "e15fa799e86bfceaddef6c144b7f83aa1c8ea432573cc24818e54905d813566a",
+        "printed_word_exact_on_image": "touch",
+        "printed_meaning_exact_on_image": "chạm",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "8",
+        "word": "eraser",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "5",
+        "source_block": "d0d20233d637d6d93be110392-p0005-b0043"
+      },
+      "observed_meaning_vi": "cc ty",
+      "printed_headword": "eraser",
+      "restored_meaning_vi": "cục tẩy",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p005.jpg",
+        "original_unit_image_sha256": "090525e1a5287b8a5cc25099005f08b21f9741d373b09ec967c88b0ef3b189b8",
+        "printed_glossary_pdf_page": 78,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p078.jpg",
+        "printed_glossary_image_sha256": "27d1cc1b0fdedf4c62e17152f4c9449b09bb051cd477aca350882bfb1d6c84e1",
+        "printed_word_exact_on_image": "eraser",
+        "printed_meaning_exact_on_image": "cục tẩy",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "8",
+        "word": "notebook",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "5",
+        "source_block": "d0d20233d637d6d93be110392-p0005-b0043"
+      },
+      "observed_meaning_vi": "v vit",
+      "printed_headword": "notebook",
+      "restored_meaning_vi": "vở viết",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p005.jpg",
+        "original_unit_image_sha256": "090525e1a5287b8a5cc25099005f08b21f9741d373b09ec967c88b0ef3b189b8",
+        "printed_glossary_pdf_page": 79,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p079.jpg",
+        "printed_glossary_image_sha256": "72dd843cef0e3e067a98136a84dd2ebead7f0fcfe89f78607cee6510eb35edba",
+        "printed_word_exact_on_image": "notebook",
+        "printed_meaning_exact_on_image": "vở viết",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "1",
+        "unit": "10",
+        "word": "play",
+        "source_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "source_pdf_page": "5",
+        "source_block": "d0d20233d637d6d93be110392-p0005-b0076"
+      },
+      "observed_meaning_vi": "choi",
+      "printed_headword": "play",
+      "restored_meaning_vi": "chơi",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "0d20233d637d6d93be1103922ee5d6918746681c430af7e5f00d02d7707ab9a4",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v1_p005.jpg",
+        "original_unit_image_sha256": "090525e1a5287b8a5cc25099005f08b21f9741d373b09ec967c88b0ef3b189b8",
+        "printed_glossary_pdf_page": 79,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v1_p079.jpg",
+        "printed_glossary_image_sha256": "72dd843cef0e3e067a98136a84dd2ebead7f0fcfe89f78607cee6510eb35edba",
+        "printed_word_exact_on_image": "play",
+        "printed_meaning_exact_on_image": "chơi",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "11",
+        "word": "brother",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0013"
+      },
+      "observed_meaning_vi": "anh trai, em trai",
+      "printed_headword": "brother",
+      "restored_meaning_vi": "anh trai, em trai",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "brother",
+        "printed_meaning_exact_on_image": "anh trai, em trai",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "11",
+        "word": "sure",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0013"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "sure",
+      "restored_meaning_vi": "chắc chắn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "sure",
+        "printed_meaning_exact_on_image": "chắc chắn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "13",
+        "word": "there",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0057"
+      },
+      "observed_meaning_vi": "kia",
+      "printed_headword": "there",
+      "restored_meaning_vi": "ở kia",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "there",
+        "printed_meaning_exact_on_image": "ở kia",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "14",
+        "word": "big",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0068"
+      },
+      "observed_meaning_vi": "to, ln",
+      "printed_headword": "big",
+      "restored_meaning_vi": "to, lớn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "big",
+        "printed_meaning_exact_on_image": "to, lớn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "14",
+        "word": "small",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0068"
+      },
+      "observed_meaning_vi": "nh",
+      "printed_headword": "small",
+      "restored_meaning_vi": "nhỏ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "small",
+        "printed_meaning_exact_on_image": "nhỏ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "14",
+        "word": "window",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0068"
+      },
+      "observed_meaning_vi": "ca s",
+      "printed_headword": "window",
+      "restored_meaning_vi": "cửa sổ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "window",
+        "printed_meaning_exact_on_image": "cửa sổ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "15",
+        "word": "meat",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "4",
+        "source_block": "d8181c9225c20091dd681725f-p0004-b0083"
+      },
+      "observed_meaning_vi": "tht",
+      "printed_headword": "meat",
+      "restored_meaning_vi": "thịt",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 4,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p004.jpg",
+        "original_unit_image_sha256": "7f4f26ca227a65f34100aec422cfc59e720147d8a9cd76ce5c2cb0aceeb1bc43",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "meat",
+        "printed_meaning_exact_on_image": "thịt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "16",
+        "word": "bird",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0011"
+      },
+      "observed_meaning_vi": "con chim",
+      "printed_headword": "bird",
+      "restored_meaning_vi": "con chim",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "bird",
+        "printed_meaning_exact_on_image": "con chim",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "16",
+        "word": "many",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0019"
+      },
+      "observed_meaning_vi": "nhiu",
+      "printed_headword": "many",
+      "restored_meaning_vi": "nhiều",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "many",
+        "printed_meaning_exact_on_image": "nhiều",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "16",
+        "word": "parrot",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0011"
+      },
+      "observed_meaning_vi": "con vt",
+      "printed_headword": "parrot",
+      "restored_meaning_vi": "con vẹt",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "parrot",
+        "printed_meaning_exact_on_image": "con vẹt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "16",
+        "word": "rabbit",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0011"
+      },
+      "observed_meaning_vi": "con th",
+      "printed_headword": "rabbit",
+      "restored_meaning_vi": "con thỏ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "rabbit",
+        "printed_meaning_exact_on_image": "con thỏ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "17",
+        "word": "truck",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0030"
+      },
+      "observed_meaning_vi": "xe ti",
+      "printed_headword": "truck",
+      "restored_meaning_vi": "xe tải",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "truck",
+        "printed_meaning_exact_on_image": "xe tải",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "18",
+        "word": "watching tv",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0041"
+      },
+      "observed_meaning_vi": "xem tivi",
+      "printed_headword": "watch TV",
+      "restored_meaning_vi": "xem TV",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "watch TV",
+        "printed_meaning_exact_on_image": "xem TV",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "20",
+        "word": "elephant",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0075"
+      },
+      "observed_meaning_vi": "con voi",
+      "printed_headword": "elephant",
+      "restored_meaning_vi": "con voi",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "elephant",
+        "printed_meaning_exact_on_image": "con voi",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "20",
+        "word": "horse",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0075"
+      },
+      "observed_meaning_vi": "con nga",
+      "printed_headword": "horse",
+      "restored_meaning_vi": "con ngựa",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 74,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p074.jpg",
+        "printed_glossary_image_sha256": "d08db0ad05139d66d397c6d29962817c9903afeef642c4cd980d391115318b4b",
+        "printed_word_exact_on_image": "horse",
+        "printed_meaning_exact_on_image": "con ngựa",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "3",
+        "volume": "2",
+        "unit": "20",
+        "word": "tiger",
+        "source_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "source_pdf_page": "5",
+        "source_block": "d8181c9225c20091dd681725f-p0005-b0075"
+      },
+      "observed_meaning_vi": "con h",
+      "printed_headword": "tiger",
+      "restored_meaning_vi": "con hổ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "8181c9225c20091dd681725f9da3779cf20ff2fa4d8e3793498b44d597973086",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g03v2_p005.jpg",
+        "original_unit_image_sha256": "308cda8bd0c9f7c776eb6454c3176f3c64c49a8e134eb023e65f0f49f65235a9",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g03v2_p075.jpg",
+        "printed_glossary_image_sha256": "e55b80abc3f1dc5b730e94bd23f1b0c96d286f32c3684284e2c4f359a173661f",
+        "printed_word_exact_on_image": "tiger",
+        "printed_meaning_exact_on_image": "con hổ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "1",
+        "word": "malaysia",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "6",
+        "source_block": "d363b9c046091818d1b37cb20-p0006-b0018"
+      },
+      "observed_meaning_vi": "Ma-lai-xi-a",
+      "printed_headword": "Malaysia",
+      "restored_meaning_vi": "nước Ma-lay-xi-a",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p006.jpg",
+        "original_unit_image_sha256": "a7ac7e1969251408ecd5c0a31d3abd38821c70aa623ddd8d9370ddbd23c20df7",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p081.jpg",
+        "printed_glossary_image_sha256": "36d81c5858915ce0bec7c567c16aa87323d484b662c96497c077fa0ee52a698d",
+        "printed_word_exact_on_image": "Malaysia",
+        "printed_meaning_exact_on_image": "nước Ma-lay-xi-a",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "3",
+        "word": "sunday",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "6",
+        "source_block": "d363b9c046091818d1b37cb20-p0006-b0051"
+      },
+      "observed_meaning_vi": "Ch Nht",
+      "printed_headword": "Sunday",
+      "restored_meaning_vi": "Chủ Nhật",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p006.jpg",
+        "original_unit_image_sha256": "a7ac7e1969251408ecd5c0a31d3abd38821c70aa623ddd8d9370ddbd23c20df7",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "Sunday",
+        "printed_meaning_exact_on_image": "Chủ Nhật",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "4",
+        "word": "party",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "6",
+        "source_block": "d363b9c046091818d1b37cb20-p0006-b0079"
+      },
+      "observed_meaning_vi": "bui tic",
+      "printed_headword": "party",
+      "restored_meaning_vi": "buổi tiệc",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p006.jpg",
+        "original_unit_image_sha256": "a7ac7e1969251408ecd5c0a31d3abd38821c70aa623ddd8d9370ddbd23c20df7",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p081.jpg",
+        "printed_glossary_image_sha256": "36d81c5858915ce0bec7c567c16aa87323d484b662c96497c077fa0ee52a698d",
+        "printed_word_exact_on_image": "party",
+        "printed_meaning_exact_on_image": "buổi tiệc",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "5",
+        "word": "roller skate",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "6",
+        "source_block": "d363b9c046091818d1b37cb20-p0006-b0091"
+      },
+      "observed_meaning_vi": "trut patanh",
+      "printed_headword": "roller skate",
+      "restored_meaning_vi": "trượt patanh",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p006.jpg",
+        "original_unit_image_sha256": "a7ac7e1969251408ecd5c0a31d3abd38821c70aa623ddd8d9370ddbd23c20df7",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p081.jpg",
+        "printed_glossary_image_sha256": "36d81c5858915ce0bec7c567c16aa87323d484b662c96497c077fa0ee52a698d",
+        "printed_word_exact_on_image": "roller skate",
+        "printed_meaning_exact_on_image": "trượt patanh",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "6",
+        "word": "town",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0010"
+      },
+      "observed_meaning_vi": "thi trn",
+      "printed_headword": "town",
+      "restored_meaning_vi": "thị trấn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "town",
+        "printed_meaning_exact_on_image": "thị trấn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "7",
+        "word": "vietnamese",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0029"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "Vietnamese",
+      "restored_meaning_vi": "môn Tiếng Việt",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "Vietnamese",
+        "printed_meaning_exact_on_image": "môn Tiếng Việt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "8",
+        "word": "because",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0052"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "because",
+      "restored_meaning_vi": "bởi vì",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p080.jpg",
+        "printed_glossary_image_sha256": "96232e451d80b63149eb870b65bd797bc7c99abbed050da152a6951aa67eec77",
+        "printed_word_exact_on_image": "because",
+        "printed_meaning_exact_on_image": "bởi vì",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "8",
+        "word": "maths teacher",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0052"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "(maths) teacher",
+      "restored_meaning_vi": "giáo viên (dạy Toán)",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p081.jpg",
+        "printed_glossary_image_sha256": "36d81c5858915ce0bec7c567c16aa87323d484b662c96497c077fa0ee52a698d",
+        "printed_word_exact_on_image": "(maths) teacher",
+        "printed_meaning_exact_on_image": "giáo viên (dạy Toán)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "8",
+        "word": "why",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0052"
+      },
+      "observed_meaning_vi": "ti sao",
+      "printed_headword": "why",
+      "restored_meaning_vi": "tại sao",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "why",
+        "printed_meaning_exact_on_image": "tại sao",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "9",
+        "word": "september",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0066"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "September",
+      "restored_meaning_vi": "tháng Chín",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "September",
+        "printed_meaning_exact_on_image": "tháng Chín",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "1",
+        "unit": "9",
+        "word": "sports day",
+        "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "source_pdf_page": "7",
+        "source_block": "d363b9c046091818d1b37cb20-p0007-b0066"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "sports day",
+      "restored_meaning_vi": "ngày hội thể thao",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v1_p007.jpg",
+        "original_unit_image_sha256": "2e5c243c98cadf0b73a5395264060530cbb78db1261120a5f5b3310d69200de9",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v1_p082.jpg",
+        "printed_glossary_image_sha256": "cf9ea0dddf094e90ba8d43ed8ce2a120b8c475b64f2a7ea0d730b6019dd90f89",
+        "printed_word_exact_on_image": "sports day",
+        "printed_meaning_exact_on_image": "ngày hội thể thao",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "11",
+        "word": "busy",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0015"
+      },
+      "observed_meaning_vi": "bn rn, nhn nhp",
+      "printed_headword": "busy",
+      "restored_meaning_vi": "bận rộn, nhộn nhịp",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p076.jpg",
+        "printed_glossary_image_sha256": "0b2543202014e0801510984b16266fa5e508c2e70813543e608fb08d6d32ab02",
+        "printed_word_exact_on_image": "busy",
+        "printed_meaning_exact_on_image": "bận rộn, nhộn nhịp",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "12",
+        "word": "farm",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0037"
+      },
+      "observed_meaning_vi": "trang tri",
+      "printed_headword": "farm",
+      "restored_meaning_vi": "trang trại",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p076.jpg",
+        "printed_glossary_image_sha256": "0b2543202014e0801510984b16266fa5e508c2e70813543e608fb08d6d32ab02",
+        "printed_word_exact_on_image": "farm",
+        "printed_meaning_exact_on_image": "trang trại",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "12",
+        "word": "hospital",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0037"
+      },
+      "observed_meaning_vi": "bnh vin",
+      "printed_headword": "hospital",
+      "restored_meaning_vi": "bệnh viện",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p076.jpg",
+        "printed_glossary_image_sha256": "0b2543202014e0801510984b16266fa5e508c2e70813543e608fb08d6d32ab02",
+        "printed_word_exact_on_image": "hospital",
+        "printed_meaning_exact_on_image": "bệnh viện",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "13",
+        "word": "short",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0047"
+      },
+      "observed_meaning_vi": "thp, ngn",
+      "printed_headword": "short",
+      "restored_meaning_vi": "thấp, ngắn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "short",
+        "printed_meaning_exact_on_image": "thấp, ngắn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "13",
+        "word": "tall",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0047"
+      },
+      "observed_meaning_vi": "cao",
+      "printed_headword": "tall",
+      "restored_meaning_vi": "cao",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "tall",
+        "printed_meaning_exact_on_image": "cao",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "15",
+        "word": "do yoga",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0084"
+      },
+      "observed_meaning_vi": "tp yoga",
+      "printed_headword": "do yoga",
+      "restored_meaning_vi": "tập yoga",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p076.jpg",
+        "printed_glossary_image_sha256": "0b2543202014e0801510984b16266fa5e508c2e70813543e608fb08d6d32ab02",
+        "printed_word_exact_on_image": "do yoga",
+        "printed_meaning_exact_on_image": "tập yoga",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "15",
+        "word": "swimming pool",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "6",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0006-b0084"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "swimming pool",
+      "restored_meaning_vi": "bể bơi",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p006.jpg",
+        "original_unit_image_sha256": "69b2c5a938a9fd763c231b7ac91540f06075573279de90666112b9cb05325f10",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "swimming pool",
+        "printed_meaning_exact_on_image": "bể bơi",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "16",
+        "word": "weather",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "7",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0007-b0011"
+      },
+      "observed_meaning_vi": "thi tit",
+      "printed_headword": "weather",
+      "restored_meaning_vi": "thời tiết",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p007.jpg",
+        "original_unit_image_sha256": "25161853402f0189313449c3f2ce587b36e3138c8494d2abd905ccfd417b680b",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "weather",
+        "printed_meaning_exact_on_image": "thời tiết",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "17",
+        "word": "stop",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "7",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0007-b0032"
+      },
+      "observed_meaning_vi": "dng li",
+      "printed_headword": "stop",
+      "restored_meaning_vi": "dừng lại",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p007.jpg",
+        "original_unit_image_sha256": "25161853402f0189313449c3f2ce587b36e3138c8494d2abd905ccfd417b680b",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "stop",
+        "printed_meaning_exact_on_image": "dừng lại",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "18",
+        "word": "between",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "7",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0007-b0046"
+      },
+      "observed_meaning_vi": "gia",
+      "printed_headword": "between",
+      "restored_meaning_vi": "ở giữa",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p007.jpg",
+        "original_unit_image_sha256": "25161853402f0189313449c3f2ce587b36e3138c8494d2abd905ccfd417b680b",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p076.jpg",
+        "printed_glossary_image_sha256": "0b2543202014e0801510984b16266fa5e508c2e70813543e608fb08d6d32ab02",
+        "printed_word_exact_on_image": "between",
+        "printed_meaning_exact_on_image": "ở giữa",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "4",
+        "volume": "2",
+        "unit": "18",
+        "word": "near",
+        "source_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "source_pdf_page": "7",
+        "source_block": "d4c25ec1073b6ef91d48c274a-p0007-b0046"
+      },
+      "observed_meaning_vi": "gn",
+      "printed_headword": "near",
+      "restored_meaning_vi": "ở gần",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "4c25ec1073b6ef91d48c274abbabc0e658c1269d51e38f91748af816c97c1a59",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g04v2_p007.jpg",
+        "original_unit_image_sha256": "25161853402f0189313449c3f2ce587b36e3138c8494d2abd905ccfd417b680b",
+        "printed_glossary_pdf_page": 77,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g04v2_p077.jpg",
+        "printed_glossary_image_sha256": "3bb43810d44743f97b57d8e3455b4ae6873f606e0e496ce74c2115e744f8b4bf",
+        "printed_word_exact_on_image": "near",
+        "printed_meaning_exact_on_image": "ở gần",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "1",
+        "word": "countryside",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0018"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "countryside",
+      "restored_meaning_vi": "nông thôn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "countryside",
+        "printed_meaning_exact_on_image": "nông thôn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "1",
+        "word": "dolphin",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0018"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "dolphin",
+      "restored_meaning_vi": "cá heo",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "dolphin",
+        "printed_meaning_exact_on_image": "cá heo",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "3",
+        "word": "active",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0052"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "active",
+      "restored_meaning_vi": "nhanh nhẹn, năng động, hăng hái",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "active",
+        "printed_meaning_exact_on_image": "nhanh nhẹn, năng động, hăng hái",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "3",
+        "word": "clever",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0052"
+      },
+      "observed_meaning_vi": "lanh loi",
+      "printed_headword": "clever",
+      "restored_meaning_vi": "thông minh, lanh lợi",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "clever",
+        "printed_meaning_exact_on_image": "thông minh, lanh lợi",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "3",
+        "word": "malaysian",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0052"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "Malaysian",
+      "restored_meaning_vi": "thuộc nước Ma-lai-xi-a, có quốc tịch Ma-lai-xi-a",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p081.jpg",
+        "printed_glossary_image_sha256": "0143ea04141d099c5d519a66017cda65a22cc4e24190d598bd20242213d63017",
+        "printed_word_exact_on_image": "Malaysian",
+        "printed_meaning_exact_on_image": "thuộc nước Ma-lai-xi-a, có quốc tịch Ma-lai-xi-a",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "4",
+        "word": "always",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0070"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "always",
+      "restored_meaning_vi": "luôn luôn",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "always",
+        "printed_meaning_exact_on_image": "luôn luôn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "4",
+        "word": "go for a walk",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0070"
+      },
+      "observed_meaning_vi": "never (adv)",
+      "printed_headword": "go for a walk",
+      "restored_meaning_vi": "đi dạo bộ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p081.jpg",
+        "printed_glossary_image_sha256": "0143ea04141d099c5d519a66017cda65a22cc4e24190d598bd20242213d63017",
+        "printed_word_exact_on_image": "go for a walk",
+        "printed_meaning_exact_on_image": "đi dạo bộ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "4",
+        "word": "sometimes",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0070"
+      },
+      "observed_meaning_vi": "thinh thong",
+      "printed_headword": "sometimes",
+      "restored_meaning_vi": "thỉnh thoảng",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p082.jpg",
+        "printed_glossary_image_sha256": "28862846bff4bd6da7bade7ffc9f6f91cd98805dc8141724afe691786af1ee4c",
+        "printed_word_exact_on_image": "sometimes",
+        "printed_meaning_exact_on_image": "thỉnh thoảng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "4",
+        "word": "water the flowers",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0070"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "water the flowers",
+      "restored_meaning_vi": "tưới hoa",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p082.jpg",
+        "printed_glossary_image_sha256": "28862846bff4bd6da7bade7ffc9f6f91cd98805dc8141724afe691786af1ee4c",
+        "printed_word_exact_on_image": "water the flowers",
+        "printed_meaning_exact_on_image": "tưới hoa",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "5",
+        "word": "report",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "6",
+        "source_block": "d9d116addc2d7f578142c1b83-p0006-b0099"
+      },
+      "observed_meaning_vi": "dua (tin)",
+      "printed_headword": "report",
+      "restored_meaning_vi": "đưa (tin)",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p006.jpg",
+        "original_unit_image_sha256": "0e2ad1be4d140ee5e47eba9c1ae61165055a20f3d6649f44504ec8a55465b8bb",
+        "printed_glossary_pdf_page": 81,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p081.jpg",
+        "printed_glossary_image_sha256": "0143ea04141d099c5d519a66017cda65a22cc4e24190d598bd20242213d63017",
+        "printed_word_exact_on_image": "report",
+        "printed_meaning_exact_on_image": "đưa (tin)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "9",
+        "word": "aquarium",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "7",
+        "source_block": "d9d116addc2d7f578142c1b83-p0007-b0069"
+      },
+      "observed_meaning_vi": "crayon (n)",
+      "printed_headword": "aquarium",
+      "restored_meaning_vi": "bể kính nuôi cá",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p007.jpg",
+        "original_unit_image_sha256": "c5a201423402febd5c831998992a2711c8a9628c11778cceaf3eddaa5f62d498",
+        "printed_glossary_pdf_page": 80,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p080.jpg",
+        "printed_glossary_image_sha256": "4531b4d6ab68fe626ba454216f0e20062bcf8fb64eede35e0f30aea44bf93756",
+        "printed_word_exact_on_image": "aquarium",
+        "printed_meaning_exact_on_image": "bể kính nuôi cá",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "1",
+        "unit": "9",
+        "word": "theatre",
+        "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "source_pdf_page": "7",
+        "source_block": "d9d116addc2d7f578142c1b83-p0007-b0069"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "theatre",
+      "restored_meaning_vi": "nhà hát",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+        "original_unit_context_pdf_page": 7,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v1_p007.jpg",
+        "original_unit_image_sha256": "c5a201423402febd5c831998992a2711c8a9628c11778cceaf3eddaa5f62d498",
+        "printed_glossary_pdf_page": 82,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v1_p082.jpg",
+        "printed_glossary_image_sha256": "28862846bff4bd6da7bade7ffc9f6f91cd98805dc8141724afe691786af1ee4c",
+        "printed_word_exact_on_image": "theatre",
+        "printed_meaning_exact_on_image": "nhà hát",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "12",
+        "word": "fireworks show",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0035"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "fireworks show",
+      "restored_meaning_vi": "sự trình diễn pháo hoa",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "fireworks show",
+        "printed_meaning_exact_on_image": "sự trình diễn pháo hoa",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "13",
+        "word": "apple juice",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0062"
+      },
+      "observed_meaning_vi": "",
+      "printed_headword": "apple juice",
+      "restored_meaning_vi": "nước ép táo",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "apple juice",
+        "printed_meaning_exact_on_image": "nước ép táo",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "14",
+        "word": "do yoga",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0088"
+      },
+      "observed_meaning_vi": "tp yoga",
+      "printed_headword": "do yoga",
+      "restored_meaning_vi": "tập yoga",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "do yoga",
+        "printed_meaning_exact_on_image": "tập yoga",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "15",
+        "word": "headache",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0113"
+      },
+      "observed_meaning_vi": "dau du",
+      "printed_headword": "headache",
+      "restored_meaning_vi": "đau đầu",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "headache",
+        "printed_meaning_exact_on_image": "đau đầu",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "15",
+        "word": "sore throat",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0113"
+      },
+      "observed_meaning_vi": "dau hng",
+      "printed_headword": "sore throat",
+      "restored_meaning_vi": "đau họng",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p076.jpg",
+        "printed_glossary_image_sha256": "7a0e010e634bf65270b435707fdd79213ca677793f3530fed3146df1810fd812",
+        "printed_word_exact_on_image": "sore throat",
+        "printed_meaning_exact_on_image": "đau họng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "15",
+        "word": "stomach ache",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "5",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0005-b0113"
+      },
+      "observed_meaning_vi": "dau bng",
+      "printed_headword": "stomach ache",
+      "restored_meaning_vi": "đau bụng",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 5,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p005.jpg",
+        "original_unit_image_sha256": "f4a40754c879d3531251c1e5b265e7a666383595428a7dbd4ec277aa64187a98",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p076.jpg",
+        "printed_glossary_image_sha256": "7a0e010e634bf65270b435707fdd79213ca677793f3530fed3146df1810fd812",
+        "printed_word_exact_on_image": "stomach ache",
+        "printed_meaning_exact_on_image": "đau bụng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "16",
+        "word": "cold",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "6",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0019"
+      },
+      "observed_meaning_vi": "lnh",
+      "printed_headword": "cold",
+      "restored_meaning_vi": "lạnh",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p006.jpg",
+        "original_unit_image_sha256": "b99fd4642635daedd5fb9bcce6788c721d205c81f1fe03348cca50b58b2e1168",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "cold",
+        "printed_meaning_exact_on_image": "lạnh",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "17",
+        "word": "crow",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "6",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0034"
+      },
+      "observed_meaning_vi": "con qua",
+      "printed_headword": "crow",
+      "restored_meaning_vi": "con quạ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p006.jpg",
+        "original_unit_image_sha256": "b99fd4642635daedd5fb9bcce6788c721d205c81f1fe03348cca50b58b2e1168",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "crow",
+        "printed_meaning_exact_on_image": "con quạ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "18",
+        "word": "on foot",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "6",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059"
+      },
+      "observed_meaning_vi": "foot di b)",
+      "printed_headword": "on foot",
+      "restored_meaning_vi": "đi bộ",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p006.jpg",
+        "original_unit_image_sha256": "b99fd4642635daedd5fb9bcce6788c721d205c81f1fe03348cca50b58b2e1168",
+        "printed_glossary_pdf_page": 76,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p076.jpg",
+        "printed_glossary_image_sha256": "7a0e010e634bf65270b435707fdd79213ca677793f3530fed3146df1810fd812",
+        "printed_word_exact_on_image": "on foot",
+        "printed_meaning_exact_on_image": "đi bộ",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "5",
+        "volume": "2",
+        "unit": "19",
+        "word": "beautiful",
+        "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "source_pdf_page": "6",
+        "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0080"
+      },
+      "observed_meaning_vi": "dep",
+      "printed_headword": "beautiful",
+      "restored_meaning_vi": "đẹp",
+      "evidence_kind": "SAME_BOOK_PRINTED_WORDLIST_PAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+        "original_unit_context_pdf_page": 6,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g05v2_p006.jpg",
+        "original_unit_image_sha256": "b99fd4642635daedd5fb9bcce6788c721d205c81f1fe03348cca50b58b2e1168",
+        "printed_glossary_pdf_page": 75,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/secondary_wordlist_pages/g05v2_p075.jpg",
+        "printed_glossary_image_sha256": "fd4b5990947badd99947f77368f926b15a2d60726f71983e01c007670b0216dc",
+        "printed_word_exact_on_image": "beautiful",
+        "printed_meaning_exact_on_image": "đẹp",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "7",
+        "volume": "1",
+        "unit": "7",
+        "word": "trafficsign",
+        "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "source_pdf_page": "140",
+        "source_block": "daff8ccacae1a6818a9005ae9-p0140-b0083"
+      },
+      "observed_meaning_vi": "Cannes Film",
+      "printed_headword": "traffic sign",
+      "restored_meaning_vi": "biển báo giao thông",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "original_unit_context_pdf_page": 140,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "original_unit_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_glossary_pdf_page": 140,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "printed_glossary_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_word_exact_on_image": "traffic sign",
+        "printed_meaning_exact_on_image": "biển báo giao thông",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "7",
+        "volume": "1",
+        "unit": "8",
+        "word": "dul",
+        "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "source_pdf_page": "140",
+        "source_block": "daff8ccacae1a6818a9005ae9-p0140-b0182"
+      },
+      "observed_meaning_vi": "buon te, chan ngat",
+      "printed_headword": "dull",
+      "restored_meaning_vi": "buồn tẻ, chán ngắt",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "original_unit_context_pdf_page": 140,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "original_unit_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_glossary_pdf_page": 140,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "printed_glossary_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_word_exact_on_image": "dull",
+        "printed_meaning_exact_on_image": "buồn tẻ, chán ngắt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "7",
+        "volume": "1",
+        "unit": "8",
+        "word": "horrorflm",
+        "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "source_pdf_page": "140",
+        "source_block": "daff8ccacae1a6818a9005ae9-p0140-b0211"
+      },
+      "observed_meaning_vi": "phim kinh di",
+      "printed_headword": "horror film",
+      "restored_meaning_vi": "phim kinh dị",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "original_unit_context_pdf_page": 140,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "original_unit_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_glossary_pdf_page": 140,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p140.jpg",
+        "printed_glossary_image_sha256": "19cf72eb623756412c7a4171765611659d85b1950bd42a124719eb8fead13cad",
+        "printed_word_exact_on_image": "horror film",
+        "printed_meaning_exact_on_image": "phim kinh dị",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "7",
+        "volume": "1",
+        "unit": "12",
+        "word": "kit",
+        "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "source_pdf_page": "141",
+        "source_block": "daff8ccacae1a6818a9005ae9-p0141-b0137"
+      },
+      "observed_meaning_vi": "vay truyen thong cia",
+      "printed_headword": "kilt",
+      "restored_meaning_vi": "váy truyền thống của đàn ông Xcốt-len",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+        "original_unit_context_pdf_page": 141,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p141.jpg",
+        "original_unit_image_sha256": "82a1c284eb3e506909c027f72aae91d12fff166d088f69dfc2175a2cdf9a256c",
+        "printed_glossary_pdf_page": 141,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g07v1_p141.jpg",
+        "printed_glossary_image_sha256": "82a1c284eb3e506909c027f72aae91d12fff166d088f69dfc2175a2cdf9a256c",
+        "printed_word_exact_on_image": "kilt",
+        "printed_meaning_exact_on_image": "váy truyền thống của đàn ông Xcốt-len",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "1",
+        "word": "craftvilage",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0046"
+      },
+      "observed_meaning_vi": "lang nghe thicong",
+      "printed_headword": "craft village",
+      "restored_meaning_vi": "làng nghề thủ công",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "craft village",
+        "printed_meaning_exact_on_image": "làng nghề thủ công",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "1",
+        "word": "passdown",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0119"
+      },
+      "observed_meaning_vi": "truyenlai",
+      "printed_headword": "pass down",
+      "restored_meaning_vi": "truyền lại",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "pass down",
+        "printed_meaning_exact_on_image": "truyền lại",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "1",
+        "word": "policefficer",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0125"
+      },
+      "observed_meaning_vi": "congan",
+      "printed_headword": "police officer",
+      "restored_meaning_vi": "công an",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "police officer",
+        "printed_meaning_exact_on_image": "công an",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "2",
+        "word": "constructionsite",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0206"
+      },
+      "observed_meaning_vi": "congtruongxay dung",
+      "printed_headword": "construction site",
+      "restored_meaning_vi": "công trường xây dựng",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "construction site",
+        "printed_meaning_exact_on_image": "công trường xây dựng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "2",
+        "word": "iliveable",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0037"
+      },
+      "observed_meaning_vi": "(nodja dm)",
+      "printed_headword": "liveable",
+      "restored_meaning_vi": "(nơi, địa điểm) đáng sống",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "liveable",
+        "printed_meaning_exact_on_image": "(nơi, địa điểm) đáng sống",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "2",
+        "word": "lftver",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0026"
+      },
+      "observed_meaning_vi": "thic an thia",
+      "printed_headword": "leftover",
+      "restored_meaning_vi": "thức ăn thừa",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "leftover",
+        "printed_meaning_exact_on_image": "thức ăn thừa",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "3",
+        "word": "approprately",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0122"
+      },
+      "observed_meaning_vi": "phu hop, thich dang",
+      "printed_headword": "appropriately",
+      "restored_meaning_vi": "phù hợp, thích đáng",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "appropriately",
+        "printed_meaning_exact_on_image": "phù hợp, thích đáng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "3",
+        "word": "counselor",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "136",
+        "source_block": "d481abaf85a3e039affa2a234-p0136-b0138"
+      },
+      "observed_meaning_vi": "covannguoitan",
+      "printed_headword": "counsellor",
+      "restored_meaning_vi": "cố vấn, người tư vấn",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 136,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "original_unit_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_glossary_pdf_page": 136,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p136.jpg",
+        "printed_glossary_image_sha256": "bb718f0d45d27065650649078c2fdb8fadc1d5cd48f1836bd495f9b7a81ca7dd",
+        "printed_word_exact_on_image": "counsellor",
+        "printed_meaning_exact_on_image": "cố vấn, người tư vấn",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "4",
+        "word": "fishand chips",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "137",
+        "source_block": "d481abaf85a3e039affa2a234-p0137-b0081"
+      },
+      "observed_meaning_vi": "(mon an truyen thong",
+      "printed_headword": "fish and chips",
+      "restored_meaning_vi": "món cá và khoai tây rán (món ăn truyền thống của người Anh)",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 137,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "original_unit_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_glossary_pdf_page": 137,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "printed_glossary_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_word_exact_on_image": "fish and chips",
+        "printed_meaning_exact_on_image": "món cá và khoai tây rán (món ăn truyền thống của người Anh)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "4",
+        "word": "religous",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "137",
+        "source_block": "d481abaf85a3e039affa2a234-p0137-b0131"
+      },
+      "observed_meaning_vi": "(thuc) tongiao",
+      "printed_headword": "religious",
+      "restored_meaning_vi": "(thuộc) tôn giáo",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 137,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "original_unit_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_glossary_pdf_page": 137,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "printed_glossary_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_word_exact_on_image": "religious",
+        "printed_meaning_exact_on_image": "(thuộc) tôn giáo",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "5",
+        "word": "brlliant",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "137",
+        "source_block": "d481abaf85a3e039affa2a234-p0137-b0173"
+      },
+      "observed_meaning_vi": "rat antuong",
+      "printed_headword": "brilliant",
+      "restored_meaning_vi": "rất ấn tượng, rất thông minh",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 137,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "original_unit_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_glossary_pdf_page": 137,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "printed_glossary_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_word_exact_on_image": "brilliant",
+        "printed_meaning_exact_on_image": "rất ấn tượng, rất thông minh",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "5",
+        "word": "thiling",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "137",
+        "source_block": "d481abaf85a3e039affa2a234-p0137-b0076"
+      },
+      "observed_meaning_vi": "rat phan khichvarat vui",
+      "printed_headword": "thrilling",
+      "restored_meaning_vi": "rất phấn khích và rất vui",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 137,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "original_unit_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_glossary_pdf_page": 137,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p137.jpg",
+        "printed_glossary_image_sha256": "ef838a6311891a68c22fb16d82bf1e43055b9d0b2eea6c36242affe90b2a8d75",
+        "printed_word_exact_on_image": "thrilling",
+        "printed_meaning_exact_on_image": "rất phấn khích và rất vui",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "7",
+        "word": "permsion",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "138",
+        "source_block": "d481abaf85a3e039affa2a234-p0138-b0099"
+      },
+      "observed_meaning_vi": "dayd oupns",
+      "printed_headword": "permission",
+      "restored_meaning_vi": "sự cho phép",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 138,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p138.jpg",
+        "original_unit_image_sha256": "a1383b86612a6ec864b010ff03439297fe97eae83c5480e8e862ba5f1e580de2",
+        "printed_glossary_pdf_page": 138,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p138.jpg",
+        "printed_glossary_image_sha256": "a1383b86612a6ec864b010ff03439297fe97eae83c5480e8e862ba5f1e580de2",
+        "printed_word_exact_on_image": "permission",
+        "printed_meaning_exact_on_image": "sự cho phép",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "10",
+        "word": "ecologicalbalance",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "139",
+        "source_block": "d481abaf85a3e039affa2a234-p0139-b0047"
+      },
+      "observed_meaning_vi": "canbangsinhthai",
+      "printed_headword": "ecological balance",
+      "restored_meaning_vi": "cân bằng sinh thái",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 139,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "original_unit_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_glossary_pdf_page": 139,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "printed_glossary_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_word_exact_on_image": "ecological balance",
+        "printed_meaning_exact_on_image": "cân bằng sinh thái",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "11",
+        "word": "self-porrait",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "139",
+        "source_block": "d481abaf85a3e039affa2a234-p0139-b0012"
+      },
+      "observed_meaning_vi": "anh chan dung ty chup",
+      "printed_headword": "self-portrait",
+      "restored_meaning_vi": "ảnh chân dung tự chụp",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 139,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "original_unit_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_glossary_pdf_page": 139,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "printed_glossary_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_word_exact_on_image": "self-portrait",
+        "printed_meaning_exact_on_image": "ảnh chân dung tự chụp",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "12",
+        "word": "decsive",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "139",
+        "source_block": "d481abaf85a3e039affa2a234-p0139-b0100"
+      },
+      "observed_meaning_vi": "quyet doan",
+      "printed_headword": "decisive",
+      "restored_meaning_vi": "quyết đoán",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 139,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "original_unit_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_glossary_pdf_page": 139,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "printed_glossary_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_word_exact_on_image": "decisive",
+        "printed_meaning_exact_on_image": "quyết đoán",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "12",
+        "word": "hand-eyecordination",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "139",
+        "source_block": "d481abaf85a3e039affa2a234-p0139-b0127"
+      },
+      "observed_meaning_vi": "Suphoihoptayamat",
+      "printed_headword": "hand-eye coordination",
+      "restored_meaning_vi": "sự phối hợp tay và mắt",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 139,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "original_unit_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_glossary_pdf_page": 139,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "printed_glossary_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_word_exact_on_image": "hand-eye coordination",
+        "printed_meaning_exact_on_image": "sự phối hợp tay và mắt",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "9",
+        "volume": "1",
+        "unit": "12",
+        "word": "wel-paid",
+        "source_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "source_pdf_page": "139",
+        "source_block": "d481abaf85a3e039affa2a234-p0139-b0196"
+      },
+      "observed_meaning_vi": "dugctraluongcao",
+      "printed_headword": "well-paid",
+      "restored_meaning_vi": "được trả lương cao",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "481abaf85a3e039affa2a234c50ccd3d61e1e25dc9aadeee15b40844b2e67ab8",
+        "original_unit_context_pdf_page": 139,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "original_unit_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_glossary_pdf_page": 139,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g09v1_p139.jpg",
+        "printed_glossary_image_sha256": "f2ba8e6ddbc5afd123224e02db666a61025e7a6cb6dfa715d892ffb1040c90b0",
+        "printed_word_exact_on_image": "well-paid",
+        "printed_meaning_exact_on_image": "được trả lương cao",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "10",
+        "volume": "1",
+        "unit": "2",
+        "word": "publictransport",
+        "source_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "source_pdf_page": "125",
+        "source_block": "dbea36a09084dff4624334769-p0125-b0104"
+      },
+      "observed_meaning_vi": "giao thong cong cong",
+      "printed_headword": "public transport",
+      "restored_meaning_vi": "giao thông công cộng",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "bea36a09084dff46243347691cb7c7011915d97f8757a8f48ce571bf0d9d3602",
+        "original_unit_context_pdf_page": 125,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g10v1_p125.jpg",
+        "original_unit_image_sha256": "2a2dd9ca95c27f6acd23827fe6e98dba51a9f8f57a46dd7f8e75baf77ffaa040",
+        "printed_glossary_pdf_page": 125,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g10v1_p125.jpg",
+        "printed_glossary_image_sha256": "2a2dd9ca95c27f6acd23827fe6e98dba51a9f8f57a46dd7f8e75baf77ffaa040",
+        "printed_word_exact_on_image": "public transport",
+        "printed_meaning_exact_on_image": "giao thông công cộng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "5",
+        "word": "global waming",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "128",
+        "source_block": "dc5d6f203b865e84b180657af-p0128-b0035"
+      },
+      "observed_meaning_vi": "su nong len toan cau",
+      "printed_headword": "global warming",
+      "restored_meaning_vi": "sự nóng lên toàn cầu",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 128,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p128.jpg",
+        "original_unit_image_sha256": "23aea487c472dbaf4ad45712c4e581469faf9946b4a1dd13eb6f9e990f7dee7c",
+        "printed_glossary_pdf_page": 128,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p128.jpg",
+        "printed_glossary_image_sha256": "23aea487c472dbaf4ad45712c4e581469faf9946b4a1dd13eb6f9e990f7dee7c",
+        "printed_word_exact_on_image": "global warming",
+        "printed_meaning_exact_on_image": "sự nóng lên toàn cầu",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "7",
+        "word": "manage",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "130",
+        "source_block": "dc5d6f203b865e84b180657af-p0130-b0045"
+      },
+      "observed_meaning_vi": "dugc viec gi do)",
+      "printed_headword": "manage",
+      "restored_meaning_vi": "cố gắng (làm được việc gì đó)",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 130,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "original_unit_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_glossary_pdf_page": 130,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "printed_glossary_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_word_exact_on_image": "manage",
+        "printed_meaning_exact_on_image": "cố gắng (làm được việc gì đó)",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "8",
+        "word": "decision-",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "130",
+        "source_block": "dc5d6f203b865e84b180657af-p0130-b0058"
+      },
+      "observed_meaning_vi": "ki nang dua",
+      "printed_headword": "decision-making skills",
+      "restored_meaning_vi": "kĩ năng đưa ra quyết định",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 130,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "original_unit_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_glossary_pdf_page": 130,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "printed_glossary_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_word_exact_on_image": "decision-making skills",
+        "printed_meaning_exact_on_image": "kĩ năng đưa ra quyết định",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "8",
+        "word": "manage",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "130",
+        "source_block": "dc5d6f203b865e84b180657af-p0130-b0128"
+      },
+      "observed_meaning_vi": "quan li",
+      "printed_headword": "manage",
+      "restored_meaning_vi": "quản lí",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 130,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "original_unit_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_glossary_pdf_page": 130,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p130.jpg",
+        "printed_glossary_image_sha256": "34abf649b1c46330c6e0a6c1e43b69d7b646d82a7a5b700d290c74d8b3a9db20",
+        "printed_word_exact_on_image": "manage",
+        "printed_meaning_exact_on_image": "quản lí",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "8",
+        "word": "management skills",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "131",
+        "source_block": "dc5d6f203b865e84b180657af-p0131-b0010"
+      },
+      "observed_meaning_vi": "quan li tien",
+      "printed_headword": "money-management skills",
+      "restored_meaning_vi": "kĩ năng quản lí tiền",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 131,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "original_unit_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_glossary_pdf_page": 131,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "printed_glossary_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_word_exact_on_image": "money-management skills",
+        "printed_meaning_exact_on_image": "kĩ năng quản lí tiền",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "8",
+        "word": "ricecooker",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "131",
+        "source_block": "dc5d6f203b865e84b180657af-p0131-b0044"
+      },
+      "observed_meaning_vi": "noi com dien",
+      "printed_headword": "rice cooker",
+      "restored_meaning_vi": "nồi cơm điện",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 131,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "original_unit_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_glossary_pdf_page": 131,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "printed_glossary_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_word_exact_on_image": "rice cooker",
+        "printed_meaning_exact_on_image": "nồi cơm điện",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "11",
+        "volume": "1",
+        "unit": "8",
+        "word": "time-",
+        "source_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "source_pdf_page": "131",
+        "source_block": "dc5d6f203b865e84b180657af-p0131-b0065"
+      },
+      "observed_meaning_vi": "ki nang quan",
+      "printed_headword": "time-management skills",
+      "restored_meaning_vi": "kĩ năng quản lí thời gian",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "c5d6f203b865e84b180657af8f572b404bb05687af863f82c3316c38006d6b67",
+        "original_unit_context_pdf_page": 131,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "original_unit_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_glossary_pdf_page": 131,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g11v1_p131.jpg",
+        "printed_glossary_image_sha256": "5b866d0acb639322c0e80ce9c847557d99027d41b17c75da14954123901cad23",
+        "printed_word_exact_on_image": "time-management skills",
+        "printed_meaning_exact_on_image": "kĩ năng quản lí thời gian",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "1",
+        "word": "on top of the",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "147",
+        "source_block": "d840270e070c001c4b456b88b-p0147-b0071"
+      },
+      "observed_meaning_vi": "hanh phuc",
+      "printed_headword": "on top of the world",
+      "restored_meaning_vi": "rất vui sướng, hạnh phúc",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 147,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p147.jpg",
+        "original_unit_image_sha256": "91d059e0b72d2d2845789b8e4211f358e5ed79dc8bcf9d30b285ab76ff10c78b",
+        "printed_glossary_pdf_page": 147,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p147.jpg",
+        "printed_glossary_image_sha256": "91d059e0b72d2d2845789b8e4211f358e5ed79dc8bcf9d30b285ab76ff10c78b",
+        "printed_word_exact_on_image": "on top of the world",
+        "printed_meaning_exact_on_image": "rất vui sướng, hạnh phúc",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "1",
+        "word": "resistancewar",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "147",
+        "source_block": "d840270e070c001c4b456b88b-p0147-b0115"
+      },
+      "observed_meaning_vi": "cuoc khang",
+      "printed_headword": "resistance war",
+      "restored_meaning_vi": "cuộc kháng chiến",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 147,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p147.jpg",
+        "original_unit_image_sha256": "91d059e0b72d2d2845789b8e4211f358e5ed79dc8bcf9d30b285ab76ff10c78b",
+        "printed_glossary_pdf_page": 147,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p147.jpg",
+        "printed_glossary_image_sha256": "91d059e0b72d2d2845789b8e4211f358e5ed79dc8bcf9d30b285ab76ff10c78b",
+        "printed_word_exact_on_image": "resistance war",
+        "printed_meaning_exact_on_image": "cuộc kháng chiến",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "3",
+        "word": "in thelong run",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "149",
+        "source_block": "d840270e070c001c4b456b88b-p0149-b0080"
+      },
+      "observed_meaning_vi": "ve lau dai",
+      "printed_headword": "in the long run",
+      "restored_meaning_vi": "về lâu dài",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 149,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p149.jpg",
+        "original_unit_image_sha256": "31266dbfce80d1155fc164cfb6f2a5b733c8072d2c3442f3d0f52e98eb00c2fb",
+        "printed_glossary_pdf_page": 149,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p149.jpg",
+        "printed_glossary_image_sha256": "31266dbfce80d1155fc164cfb6f2a5b733c8072d2c3442f3d0f52e98eb00c2fb",
+        "printed_word_exact_on_image": "in the long run",
+        "printed_meaning_exact_on_image": "về lâu dài",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "8",
+        "word": "forestclearance",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "153",
+        "source_block": "d840270e070c001c4b456b88b-p0153-b0010"
+      },
+      "observed_meaning_vi": "pha rung",
+      "printed_headword": "forest clearance",
+      "restored_meaning_vi": "sự chặt, phá rừng",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 153,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p153.jpg",
+        "original_unit_image_sha256": "d0703f13503f8214ecd9d31e2a117ce1123cc6fefe822320743c69746b71d3ae",
+        "printed_glossary_pdf_page": 153,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p153.jpg",
+        "printed_glossary_image_sha256": "d0703f13503f8214ecd9d31e2a117ce1123cc6fefe822320743c69746b71d3ae",
+        "printed_word_exact_on_image": "forest clearance",
+        "printed_meaning_exact_on_image": "sự chặt, phá rừng",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "9",
+        "word": "lookdownon",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "154",
+        "source_block": "d840270e070c001c4b456b88b-p0154-b0012"
+      },
+      "observed_meaning_vi": "coi thuong nguoi khac, cho rang minh hon nguoi",
+      "printed_headword": "look down on",
+      "restored_meaning_vi": "coi thường người khác, cho rằng mình hơn người",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 154,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p154.jpg",
+        "original_unit_image_sha256": "cdd7e8a5e5d1306a3486b0c4fdc443af96978c403eb754117b40ea158b75c596",
+        "printed_glossary_pdf_page": 154,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p154.jpg",
+        "printed_glossary_image_sha256": "cdd7e8a5e5d1306a3486b0c4fdc443af96978c403eb754117b40ea158b75c596",
+        "printed_word_exact_on_image": "look down on",
+        "printed_meaning_exact_on_image": "coi thường người khác, cho rằng mình hơn người",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "9",
+        "word": "take into",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "154",
+        "source_block": "d840270e070c001c4b456b88b-p0154-b0087"
+      },
+      "observed_meaning_vi": "can nhac, xem xet",
+      "printed_headword": "take into account",
+      "restored_meaning_vi": "cân nhắc, xem xét",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 154,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p154.jpg",
+        "original_unit_image_sha256": "cdd7e8a5e5d1306a3486b0c4fdc443af96978c403eb754117b40ea158b75c596",
+        "printed_glossary_pdf_page": 154,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p154.jpg",
+        "printed_glossary_image_sha256": "cdd7e8a5e5d1306a3486b0c4fdc443af96978c403eb754117b40ea158b75c596",
+        "printed_word_exact_on_image": "take into account",
+        "printed_meaning_exact_on_image": "cân nhắc, xem xét",
+        "independent_teacher_approved": false
+      }
+    },
+    {
+      "target": {
+        "grade": "12",
+        "volume": "1",
+        "unit": "10",
+        "word": "learning",
+        "source_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "source_pdf_page": "155",
+        "source_block": "d840270e070c001c4b456b88b-p0155-b0010"
+      },
+      "observed_meaning_vi": "cong dong",
+      "printed_headword": "learning community",
+      "restored_meaning_vi": "cộng đồng học tập",
+      "evidence_kind": "ORIGINAL_PRINTED_GLOSSARY_PAGE_IMAGE_NOT_HUMAN_GOLD",
+      "evidence": {
+        "source_pdf_sha256": "840270e070c001c4b456b88bda686febf4f02ef70d7e02aa9b0acf08e0e9efd4",
+        "original_unit_context_pdf_page": 155,
+        "original_unit_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p155.jpg",
+        "original_unit_image_sha256": "ba0e4457e3152df71ac190b29314a797113906dfed16b018548ab096a1c997c0",
+        "printed_glossary_pdf_page": 155,
+        "printed_glossary_image_path": "data/reports/wordlist_vi_meaning_diacritics_20261208/pending_pdf_page_previews/g12v1_p155.jpg",
+        "printed_glossary_image_sha256": "ba0e4457e3152df71ac190b29314a797113906dfed16b018548ab096a1c997c0",
+        "printed_word_exact_on_image": "learning community",
+        "printed_meaning_exact_on_image": "cộng đồng học tập",
+        "independent_teacher_approved": false
+      }
+    }
+  ]
+}

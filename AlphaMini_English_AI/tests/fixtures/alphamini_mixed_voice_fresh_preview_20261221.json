@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "fresh-1",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "library",
+      "prefix": "Cho em hỏi từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Cho em hỏi từ library đọc thế nào ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào"
+      ]
+    },
+    {
+      "id": "fresh-2",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "single",
+      "expected": "toothbrush",
+      "prefix": "Từ ",
+      "suffix": " có nghĩa là gì vậy ạ?",
+      "spoken": "Từ toothbrush có nghĩa là gì vậy ạ?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ]
+    },
+    {
+      "id": "fresh-3",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "phrase",
+      "expected": "swimming pool",
+      "prefix": "Cho em hỏi cụm từ ",
+      "suffix": " đọc thế nào?",
+      "spoken": "Cho em hỏi cụm từ swimming pool đọc thế nào?",
+      "en_voice": "Microsoft David",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào"
+      ]
+    },
+    {
+      "id": "fresh-4",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "phrase",
+      "expected": "turn on the light",
+      "prefix": "Cụm từ ",
+      "suffix": " nghĩa là gì?",
+      "spoken": "Cụm từ turn on the light nghĩa là gì?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ]
+    },
+    {
+      "id": "fresh-5",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "calendar",
+      "prefix": "Từ ",
+      "suffix": " phát âm ra sao ạ?",
+      "spoken": "Từ calendar phát âm ra sao ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "phát âm ra sao",
+        "phát âm thế nào"
+      ]
+    },
+    {
+      "id": "fresh-vi",
+      "kind": "vi",
+      "spoken": "Hôm nay em học bài số ba.",
+      "expected_markers": [
+        "hôm nay",
+        "bài số ba"
+      ]
+    },
+    {
+      "id": "fresh-noise",
+      "kind": "noise",
+      "spoken": "",
+      "signal": "silence"
+    }
+  ]
+}

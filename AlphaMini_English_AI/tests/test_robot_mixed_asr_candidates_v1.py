@@ -62,6 +62,14 @@ class MixedASRCandidateTests(unittest.TestCase):
         self.assertFalse(m.lexical_review_needed("What does marker mean?"))
 
 
+    def test_spoken_directive_missing_target_uses_only_bounded_audio(self):
+        ws=[word(" Đọc",0,.18),word(" tử.",.18,.31),word(" Giúp",.99,1.2),word(" em",1.2,1.4)]
+        self.assertEqual(m.timed_target_gap(ws),(1,.31,.99))
+        self.assertTrue(m.missing_lexical_target("Cô ơi, đọc tử. Giúp em với."))
+        self.assertTrue(m.lexical_review_needed("Giải thích từ cho em nhé."))
+        self.assertFalse(m.missing_lexical_target("Đọc từ sách giúp em."))
+        self.assertIsNone(m.timed_target_gap([word(" Của",0,.31),word(" cho",.99,1.2)]))
+
     def test_gap_extension_needs_exactly_one_island_bounded_by_quiet(self):
         window=m.isolated_voice_window([0.0]*5+[.05]*8+[0.0]*7,1.0)
         self.assertIsNotNone(window)

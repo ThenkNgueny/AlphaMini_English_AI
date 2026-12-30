@@ -126,7 +126,7 @@ def test_robot_chat_preview_is_not_physical_playback_claim():
     root = Path(__file__).resolve().parents[1]
     js = (root / "src/web/static/js/robot-chat.js").read_text(encoding="utf-8")
     template = (root / "src/web/templates/robot_chat.html").read_text(encoding="utf-8")
-    assert 'sdk_ack_confirmed:"SDK đã xác nhận phát lời nói:' in js
+    assert "Chưa xác nhận loa đã phát thành tiếng" in js
     assert 'not_requested:"Lời nói dự kiến (chưa gửi tới robot):' in js
     assert 'id="repeatSpeech"' in template
     assert '/api/robot/education/speak-last' in js

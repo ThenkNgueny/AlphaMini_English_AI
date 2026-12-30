@@ -58,6 +58,28 @@ def sha_file(path: Path) -> str:
 def sha_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
+REVIEW_METADATA_FIELDS = frozenset({
+    "review_status", "pdf_checked", "reviewer", "review_note",
+    "reviewed_at", "human_gold",
+})
+
+
+def candidate_semantic_sha256(fixture: dict) -> str:
+    """Pin every source/question/expected field; exclude only review metadata.
+
+    The release gate separately validates named independent attestations.
+    A semantic edit requires a newly validated source audit, not this bypass.
+    """
+    if not isinstance(fixture.get("cases"), list):
+        raise ValueError("INVALID_CANDIDATE_CASES")
+    projected = {**fixture, "cases": [
+        {k:v for k,v in case.items() if k not in REVIEW_METADATA_FIELDS}
+        for case in fixture["cases"]
+    ]}
+    return hashlib.sha256(json.dumps(projected, ensure_ascii=False,
+        sort_keys=True, separators=(",", ":")).encode("utf8")).hexdigest()
+
+
 def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf8"))
 
@@ -106,9 +128,12 @@ def truth_is_reviewed(row: dict) -> bool:
         return False
     return (
         row.get("pdf_checked", "").strip().lower() in {"true", "1", "yes"} and
-        row.get("review_decision") in {"APPROVED_MATCH", "APPROVED_CORRECTION"} and
+        row.get("review_decision") in {"APPROVED_MATCH", "APPROVED_CORRECTION", "APPROVED_NON_TEXT_FALSE_POSITIVE"} and
         len(reviewer) >= 3 and len((row.get("review_note") or "").strip()) >= 15 and
-        bool((row.get("reference_text") or "").strip())
+        (bool((row.get("reference_text") or "").strip())
+         if row.get("review_decision") != "APPROVED_NON_TEXT_FALSE_POSITIVE"
+         else (not (row.get("reference_text") or "").strip()
+               and bool(normalized_for_metric(row.get("dataset_text") or ""))))
     )
 
 def levenshtein(a, b) -> int:
@@ -151,6 +176,9 @@ def reviewed_cer_wer(rows: list[dict]) -> dict:
     return {
         "status": "HUMAN_GROUND_TRUTH_AVAILABLE" if approved else "NOT_MEASURABLE_NO_INDEPENDENT_GROUND_TRUTH",
         "reviewed_samples": approved, "total_samples": len(rows),
+        "reviewed_non_text_false_positives": sum(
+            truth_is_reviewed(row) and row.get("review_decision") == "APPROVED_NON_TEXT_FALSE_POSITIVE"
+            for row in rows),
         "character_errors": character_edits if approved else None,
         "reference_characters": character_count if approved else None,
         "word_errors": word_edits if approved else None,
@@ -528,6 +556,7 @@ def build_audit(*, render: bool = True, sample_per_source: int = 12) -> dict:
             "official_sources_sha256": sha_file(OFFICIAL),
             "gold_ocr_queue_sha256": sha_file(QUEUE),
             "gold_candidates_sha256": sha_file(CANDIDATES),
+            "gold_candidates_semantic_sha256": candidate_semantic_sha256(load(CANDIDATES)),
             "source_pdf_sha256s": sorted(item["source_sha256"] for item in registered),
         },
         "invariants": {

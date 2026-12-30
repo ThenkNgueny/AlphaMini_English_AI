@@ -1,0 +1,197 @@
+{
+  "schema": "alphamini.robot_vocabulary_learning_reference.v1",
+  "policy": "AI_EDITORIAL_REFERENCE_NOT_TEXTBOOK_NOT_TEACHER_APPROVED",
+  "description": "Teacher-facing supplemental en-US IPA and Vietnamese glosses for selected curriculum contexts. English headwords and source provenance come ONLY from Core. These are supplementary reference translations, not claims about what the textbook prints. Verify with teacher before gold evaluation.",
+  "entry_count": 27,
+  "entries": [
+    {
+      "word": "subjects",
+      "grade": 6,
+      "volume": 1,
+      "meaning_vi": "các môn học",
+      "ipa_en_us": "/ˈsʌbdʒɪkts/"
+    },
+    {
+      "word": "has",
+      "grade": 6,
+      "volume": 1,
+      "meaning_vi": "có",
+      "ipa_en_us": "/hæz/"
+    },
+    {
+      "word": "wear",
+      "grade": 6,
+      "volume": 1,
+      "meaning_vi": "mặc hoặc đeo",
+      "ipa_en_us": "/wɛɹ/"
+    },
+    {
+      "word": "uniforms",
+      "grade": 6,
+      "volume": 1,
+      "meaning_vi": "đồng phục",
+      "ipa_en_us": "/ˈjunəˌfɔɹmz/"
+    },
+    {
+      "word": "lessons",
+      "grade": 6,
+      "volume": 1,
+      "meaning_vi": "các tiết học",
+      "ipa_en_us": "/ˈlɛsənz/"
+    },
+    {
+      "word": "break time",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "giờ ra chơi",
+      "ipa_en_us": "/breɪk taɪm/"
+    },
+    {
+      "word": "chat",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "trò chuyện",
+      "ipa_en_us": "/tʃæt/"
+    },
+    {
+      "word": "play",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "chơi",
+      "ipa_en_us": "/pleɪ/"
+    },
+    {
+      "word": "badminton",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "cầu lông",
+      "ipa_en_us": "/ˈbædˌmɪntən/"
+    },
+    {
+      "word": "basketball",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "bóng rổ",
+      "ipa_en_us": "/ˈbæskətˌbɔl/"
+    },
+    {
+      "word": "chess",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "cờ vua",
+      "ipa_en_us": "/tʃɛs/"
+    },
+    {
+      "word": "football",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "bóng đá",
+      "ipa_en_us": "/ˈfʊtˌbɔl/"
+    },
+    {
+      "word": "table tennis",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "bóng bàn",
+      "ipa_en_us": "/ˈteɪbəl ˈtɛnɪs/"
+    },
+    {
+      "word": "volleyball",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "bóng chuyền",
+      "ipa_en_us": "/ˈvɑliˌbɔl/"
+    },
+    {
+      "word": "word puzzles",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "trò chơi đố chữ",
+      "ipa_en_us": "/wɝd ˈpʌzəlz/"
+    },
+    {
+      "word": "box",
+      "grade": 2,
+      "volume": 1,
+      "meaning_vi": "cái hộp",
+      "ipa_en_us": "/bɑks/"
+    },
+    {
+      "word": "fox",
+      "grade": 2,
+      "volume": 1,
+      "meaning_vi": "con cáo",
+      "ipa_en_us": "/fɑks/"
+    },
+    {
+      "word": "ox",
+      "grade": 2,
+      "volume": 1,
+      "meaning_vi": "con bò đực",
+      "ipa_en_us": "/ɑks/"
+    },
+    {
+      "word": "bye",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "tạm biệt",
+      "ipa_en_us": "/baɪ/"
+    },
+    {
+      "word": "fine",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "khỏe, ổn",
+      "ipa_en_us": "/faɪn/"
+    },
+    {
+      "word": "goodbye",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "tạm biệt",
+      "ipa_en_us": "/ɡʊdˈbaɪ/"
+    },
+    {
+      "word": "hello",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "xin chào",
+      "ipa_en_us": "/həˈloʊ/"
+    },
+    {
+      "word": "hi",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "chào",
+      "ipa_en_us": "/haɪ/"
+    },
+    {
+      "word": "how",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "như thế nào",
+      "ipa_en_us": "/haʊ/"
+    },
+    {
+      "word": "i",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "tôi, mình",
+      "ipa_en_us": "/aɪ/"
+    },
+    {
+      "word": "thank you",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "cảm ơn bạn",
+      "ipa_en_us": "/θæŋk ju/"
+    },
+    {
+      "word": "you",
+      "grade": 3,
+      "volume": 1,
+      "meaning_vi": "bạn, các bạn",
+      "ipa_en_us": "/ju/"
+    }
+  ]
+}

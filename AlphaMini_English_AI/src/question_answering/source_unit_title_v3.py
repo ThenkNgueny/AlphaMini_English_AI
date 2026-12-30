@@ -185,6 +185,13 @@ def answer_unit_by_title(service, question: str, request: UnitTitleRequest):
         _GRADE_MENTION.search(question) and not entities.grades
         and not _ALL_GRADES.search(question)
     )
+    # An explicitly named Unit can inherit a verified book context.
+    if (request.unit_number is not None and not grade_label_without_number
+            and not entities.grades and service.context is not None
+            and isinstance(service.context.grade, int)):
+        entities.grades = [service.context.grade]
+        if not entities.volumes and isinstance(service.context.volume, int):
+            entities.volumes = [service.context.volume]
     if len(entities.grades) > 1 or len(entities.volumes) > 1:
         return _error_result(
             service, question, entities,
@@ -443,6 +450,12 @@ LIMIT 1800"""
                 semantic_requested or bool(getattr(service, "unit_language_enabled", False))
             ),
         )
+    # The same source-only layout policy applies to detailed single-Unit answers.
+    # This only moves already-present parenthesized PDF refs to section footers;
+    # it never invents pages or modifies the stored evidence graph.
+    if request.topic_question and (study_request is not None or requests_detail(question)):
+        from .unit_answer_layout_v1 import detailed_unit_section_sources
+        description = detailed_unit_section_sources(description)
     # Cite the exact verified original Unit heading, not only later excerpts.
     # Every candidate is already an RDF SourceBlock returned for this same graph.
     header_id = str(chosen.get("header_block") or "")
@@ -486,6 +499,14 @@ LIMIT 1800"""
         service.context.lexical_filter_grade = None
         service.context.lexical_filter_volume = None
 
+    if request.topic_question and (study_request is not None or requests_detail(question)):
+        # The heading and all other rows have already passed the same-book
+        # SourceBlock checks above. Cite only their actual recorded PDF pages.
+        verified_pages = sorted({int(row["page"]) for row in evidence
+                                 if row.get("graph") == graph
+                                 and str(row.get("page") or "").isdigit()})
+        if verified_pages and "**Dẫn chứng cuối phần:**" not in description:
+            description = description.rstrip() + "\n\n**Dẫn chứng cuối phần:** PDF trang " + ", ".join(map(str, verified_pages)) + "."
     return QAResult(
         question=question,
         intent=IntentDecision("GET_UNIT_INFO", .99, "unit_understanding_v1"),

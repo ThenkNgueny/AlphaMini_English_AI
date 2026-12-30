@@ -24,5 +24,5 @@ class FullSpeechTest(unittest.TestCase):
     def test_no_skip_on_failure(self):
         with patch.object(service,"worker_request_at",return_value={"sequence":1}) as send, patch.object(service,"_assistant_wait_for_tts_completion",return_value=False):
             self.assertFalse(service.speak_education_answer({"base_url":"test"},"One source-checked meaning: Red is a colour. Other meanings need checking.",threading.Event()))
-        self.assertEqual(send.call_count,1)
+        self.assertEqual([call.args[1] for call in send.call_args_list],["/api/tts","/api/metrics"])
 if __name__=="__main__":unittest.main()

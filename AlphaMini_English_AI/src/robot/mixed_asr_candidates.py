@@ -81,7 +81,12 @@ def timed_target_gap(words) -> tuple[int, float, float] | None:
         lo, hi = float(left.end), float(right.start)
         phrase = folded(" ".join(str(w.word) for w in words[max(0,idx-2):idx+1]))
         lead = before in _TERM_LEAD or phrase.endswith(("tu tieng anh", "cum tu", "tu vung"))
-        if (lead and after in _CROP_RIGHT
+        # Explicit spoken teaching requests can put the cue before the
+        # target and a polite request after it. A bare "cua" or "cho"
+        # is not enough: require the adjacent lexical request itself.
+        directed = bool(re.search(r"\b(?:doc|giai thich|phat am|phien am) tu$|\b(?:nghia|phien am) cua$",phrase))
+        bounded = (lead and after in _CROP_RIGHT) or (directed and folded(after) in {"giup","cho","trong","la","the"})
+        if (bounded
                 and float(left.probability) >= .42 and float(right.probability) >= .42
                 and .24 <= hi - lo <= 1.8):
             candidates.append((idx, lo, hi))
@@ -128,8 +133,9 @@ def localized_lexical_target(text: str) -> str:
 
 
 def missing_lexical_target(text: str) -> bool:
-    return bool(re.search(r"\b(?:cum tu|tu)(?: tieng anh)? (?:co nghia|nghia la|nghia gi|phat am|doc the nao)\b",
-                          folded(text)))
+    q=folded(text)
+    return bool(re.search(r"\b(?:cum tu|tu)(?: tieng anh)? (?:co nghia|nghia la|nghia gi|phat am|doc the nao)\b",q)
+                or re.search(r"\b(?:(?:doc|giai thich|phat am|phien am) tu|(?:nghia|phien am) cua) (?:giup|cho|trong|la|the)\b",q))
 
 
 def timed_localized_target(words):

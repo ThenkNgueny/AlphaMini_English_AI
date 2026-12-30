@@ -153,7 +153,13 @@ def test_foreign_grade_question_is_visible_non_retrieval_and_keeps_scope(chat, l
             assert notice["route"]=="learning_grade_conflict"
             assert notice["message_id"] and notice["error"] is None
             assert notice["coverage"]=={"scope_applied":False,"requested_grade":4}
-            assert not notice["evidence"] and not notice["rows"] and not notice.get("spoken_text")
+            assert not notice["evidence"] and not notice["rows"]
+            if target=="robot":
+                assert notice["spoken_text"]==" ".join(notice["display_text"].split())
+                assert notice["spoken_telemetry"]["speech_policy"]=="learner_notice"
+                assert notice["spoken_telemetry"]["source_count"]==0
+            else:
+                assert not notice.get("spoken_text")
             assert (notice["grade_scope"],notice["unit_scope"])==(3,unit)
             assert "chuyển sang lớp 4 hay học tiếp lớp 3" in notice["answer_text"]
             if target=="robot":

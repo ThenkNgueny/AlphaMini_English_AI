@@ -1,7 +1,8 @@
 """Native robot APIs in the primary FastAPI application; no web gateway proxy."""
 from __future__ import annotations
 from typing import Literal
-import threading, ipaddress, hashlib
+import threading, ipaddress, hashlib, subprocess
+from pathlib import Path
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel, Field, SecretStr
@@ -11,6 +12,7 @@ from src.robot import education_client, study_policy_v1 as study
 from src.web.routes_upload import api_ontology_library
 router=APIRouter(prefix="/api/robot",tags=["Robot"])
 ORIGIN="http://127.0.0.1:8000"
+_dependency_start_lock = threading.Lock()
 
 def require_local(request:Request, content_type: str = "application/json"):
     if request.client is None or request.client.host != "127.0.0.1":
@@ -28,8 +30,6 @@ def require_local(request:Request, content_type: str = "application/json"):
 
 def require_auth(request:Request, content_type: str = "application/json"):
     require_local(request,content_type)
-    if getattr(request.state,"robot_study",False):
-        return
     if s._auth_required() and not s._auth_validate(request.cookies.get(s.AUTH_COOKIE_NAME,"")):
         raise HTTPException(401,"Cần nhập PIN điều khiển")
 
@@ -61,6 +61,7 @@ class VoiceOptions(BaseModel):
     language:Literal["auto","vi","en"]="auto"
     review:bool=False
     listen_seconds:Literal[3,5,8,12]=12
+    start_without_wake:bool=False
 class RobotId(BaseModel):
     robot_id:str="web"
 
@@ -71,6 +72,8 @@ class ReplayChatMessage(BaseModel):
 class Connect(BaseModel):
     ip:str
     name:str="Alpha Mini"
+class SDKProbe(BaseModel):
+    ip:str=Field(min_length=7,max_length=15)
 class Command(BaseModel):
     robot_ids:list[str]=Field(min_length=1,max_length=16)
     command:str=""
@@ -89,43 +92,18 @@ class Volume(BaseModel):
     volume:int=Field(ge=0,le=100)
 
 def _study(request):
-    return bool(getattr(request.state,"robot_study",False))
+    # Presentation mode is decoupled from authentication. No cookie or header
+    # is accepted as a privilege token.
+    return False
 
 
-@router.get("/study/session")
-def study_session(request:Request):
-    require_local(request)
-    admin_ready=(s._auth_required() and s._auth_validate(request.cookies.get(s.AUTH_COOKIE_NAME,"")))
-    return {"required":s._auth_required() and not admin_ready,
-            "authenticated":study.session_ok(request.cookies.get(study.COOKIE,""))}
-
-
-@router.post("/study/login")
-def study_login(body:Login,request:Request):
-    require_local(request)
-    if s._auth_required() and not s._auth_validate(request.cookies.get(s.AUTH_COOKIE_NAME,"")):
-        ok,unused,ttl,_=s._auth_login(body.pin,request.client.host)
-        if not ok:
-            return JSONResponse({"error":"Mã vào phiên học chưa đúng hoặc cần chờ thử lại."},
-                                status_code=429 if ttl else 401)
-        # PIN validation never gives this browser an admin credential.
-        if unused:s._auth_logout(unused)
-    else:
-        ttl=getattr(s,"AUTH_SESSION_TTL",3600)
-    study.close_session(request.cookies.get(study.COOKIE,""))
-    response=JSONResponse({"ok":True,"authenticated":True})
-    response.set_cookie(study.COOKIE,study.open_session(ttl),httponly=True,samesite="strict",path="/",
-                        max_age=max(1,min(int(ttl),86400)))
-    return response
-
-
-@router.post("/study/logout")
-def study_logout(request:Request):
-    require_local(request)
-    study.close_session(request.cookies.get(study.COOKIE,""))
-    response=JSONResponse({"ok":True})
-    response.delete_cookie(study.COOKIE,path="/")
-    return response
+def require_education_access(request: Request, robot_id: str = "web",
+                             content_type: str = "application/json"):
+    """Local simulator requires no PIN; physical robot mode still requires PIN."""
+    require_local(request, content_type)
+    if str(robot_id) != "web" and s._auth_required():
+        if not s._auth_validate(request.cookies.get(s.AUTH_COOKIE_NAME,"")):
+            raise HTTPException(401, "Cần nhập PIN điều khiển Robot")
 
 
 @router.get("/auth/session")
@@ -164,6 +142,50 @@ class WiFiConfig(BLETarget):
     bssid: str = Field(min_length=1,max_length=64)
     password: SecretStr
 
+@router.post("/sdk/prepare")
+def sdk_prepare(request:Request):
+    require_auth(request)
+    return guarded(s.prepare_sdk_worker)
+
+@router.post("/bluetooth/prepare")
+def bluetooth_prepare(request: Request):
+    require_auth(request)
+    from src.robot.ble_runtime import ensure_ble_bridge
+    guarded(ensure_ble_bridge)
+    return {"ok": True}
+
+@router.post("/asr/prepare")
+def asr_prepare(body: RobotId, request: Request):
+    require_education_access(request, body.robot_id)
+    if body.robot_id == "web":
+        from src.robot.voice_runtime import ensure_preview_asr
+        guarded(ensure_preview_asr)
+    else:
+        guarded(s.prepare_robot_asr, body.robot_id)
+    return {"ok": True}
+
+@router.post("/dependencies/{service}/prepare")
+def dependency_prepare(service: Literal["fuseki", "ollama"], request: Request):
+    require_auth(request)
+    script = Path(__file__).resolve().parents[2] / "scripts" / "start_dependencies.ps1"
+    with _dependency_start_lock:
+        try:
+            result = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-File", str(script), "-Service", service],
+                cwd=script.parent.parent, capture_output=True, timeout=150,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise HTTPException(503, f"Không thể khởi động {service}.") from exc
+    if result.returncode:
+        raise HTTPException(503, f"Kiểm tra cấu hình và nhật ký .runtime/{service}.err.log.")
+    return {"ok": True}
+
+@router.post("/sdk/probe")
+def sdk_probe(body:SDKProbe,request:Request):
+    require_auth(request)
+    return guarded(s.probe_known_robot_sdk,body.ip)
+
 @router.post("/discover")
 def discover(request:Request):
     require_auth(request);return {"robots":guarded(s.wifi_devices, fresh_only=True)}
@@ -193,7 +215,7 @@ def connect(body:Connect,request:Request):
         cause=str(row.get("last_health_error") or "")
         if "TCP " in cause and "không phản hồi" in cause:
             explanation=(f"Không thể liên lạc với robot tại {ip}:8800. "
-                         "Hãy kiểm tra robot đang bật, đúng IP và cùng mạng LAN.")
+                         "SDK trên máy tính không thể mở cổng firmware của robot. Hãy kiểm tra chế độ SDK/EDU, đúng IP, cùng mạng LAN và không bị mạng cô lập.")
         elif "worker" in cause.lower() or "service" in cause.lower():
             explanation="Dịch vụ điều khiển Alpha Mini trên Windows chưa sẵn sàng. " + cause[:200]
         else:
@@ -274,12 +296,12 @@ def volume(rid:str,body:Volume,request:Request):
     return guarded(s.worker_request_at,slot["base_url"],"/api/volume",method="POST",payload={"volume":body.volume},timeout=10)
 @router.get("/education/state")
 def state(request:Request,robot_id:str="web"):
-    require_auth(request)
+    require_education_access(request,robot_id)
     value=guarded(s._education_state,guarded(s._education_id,robot_id))
     return study.state_payload(value) if _study(request) else value
 @router.get("/education/history")
 def history(request:Request,robot_id:str="web"):
-    require_auth(request);e=s._education_session(guarded(s._education_id,robot_id))
+    require_education_access(request,robot_id);e=s._education_session(guarded(s._education_id,robot_id))
     value=guarded(e.display_history)
     if not _study(request):
         return value
@@ -305,7 +327,7 @@ def history(request:Request,robot_id:str="web"):
     return {"session_id":value.get("session_id"),"messages":messages}
 @router.get("/education/library")
 def library(request:Request):
-    require_auth(request)
+    require_local(request)
     rows=api_ontology_library()
     if _study(request) and isinstance(rows,list):
         return [{**study.subset(x,("source_sha256",)),
@@ -315,13 +337,13 @@ def library(request:Request):
     return rows
 @router.get("/education/units")
 def available_units(request:Request,grade:int):
-    require_auth(request)
+    require_local(request)
     from src.robot.learning_scope import registered_units
     return {"grade":grade,"units":guarded(registered_units,grade)}
 
 @router.post("/education/configure")
 def configure(body:Scope,request:Request):
-    require_auth(request);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
+    require_education_access(request,body.robot_id);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
     with e.lock:
         if s._education_busy(rid):raise HTTPException(409,"Dừng nghe trước khi đổi phạm vi")
         payload=body.model_dump()
@@ -334,19 +356,19 @@ def configure(body:Scope,request:Request):
         return study.state_payload(value) if _study(request) else value
 @router.post("/education/reset")
 def reset(body:RobotId,request:Request):
-    require_auth(request);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
+    require_education_access(request,body.robot_id);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
     with e.lock:
         if s._education_busy(rid):raise HTTPException(409,"Dừng nghe trước khi đổi phiên")
         e.reset()
         value=s._education_state(rid)
         return study.state_payload(value) if _study(request) else value
 @router.post("/education/browser-transcript")
-async def browser_transcript(request:Request, mode: Literal["sentence", "english-word"] = "sentence"):
+async def browser_transcript(request:Request, mode: Literal["sentence", "english-word", "conversation"] = "sentence"):
     """Explicit simulator-only preview: no robot, chat turn, or audio storage."""
     from starlette.concurrency import run_in_threadpool
     from src.robot.voice_runtime import PREVIEW_MAX_BYTES, transcribe_browser_pcm
 
-    require_auth(request,"application/x-alphamini-pcm")
+    require_local(request,"application/x-alphamini-pcm")
     try:
         size = int(request.headers.get("content-length", ""))
     except ValueError:
@@ -376,7 +398,9 @@ async def browser_transcript(request:Request, mode: Literal["sentence", "english
                 scope = dict(e.scope)
                 return scope, take_snapshot(e, scope)
         scope, snapshot = await run_in_threadpool(capture_voice_scope)
-        hints = await run_in_threadpool(scoped_asr_hotwords, scope)
+        # A free-form conversation must not be biased by the selected Unit wordlist.
+        # The decoder itself remains multilingual (language=auto).
+        hints = "" if mode == "conversation" else await run_in_threadpool(scoped_asr_hotwords, scope)
         preview = await run_in_threadpool(guarded, transcribe_browser_pcm, bytes(data), hints)
         spoken = preview.get("text") if preview.get("ok") else None
         facet = spoken_reference(spoken)
@@ -397,7 +421,27 @@ async def browser_transcript(request:Request, mode: Literal["sentence", "english
                                               str(preview.get("language") or ""))
         if lexical.get("suggested_text"):
             lexical["original_text"] = transcript
+    # Confidence is only a gate for automatic conversational sends, never
+    # proof of what was actually spoken. Uncertain bilingual text stays editable.
+    mixed_status = str(preview.get("mixed_candidate") or "")
+    strong_mixed = mixed_status in {
+        "corroborated_timed_english_slot", "corroborated_vi_decode",
+        "corroborated_independent_decoder", "corroborated_acoustic_views",
+    }
+    weak_mixed = bool(mixed_status) and not strong_mixed
+    logprob = preview.get("mean_segment_logprob")
+    probability = float(preview.get("language_probability") or 0)
+    auto_safe = (
+        bool(transcript) and not preview.get("rejected") and not weak_mixed
+        and not lexical.get("retry_available") and not lexical.get("suggested_text")
+        and reference.get("state", "") not in ("confirm", "needs_word")
+        and isinstance(logprob, (int, float)) and float(logprob) >= -0.65
+        and (probability >= 0.8 or (strong_mixed and probability >= 0.65))
+    )
     return {"ok": bool(preview.get("ok")), "text": transcript,
+            "automatic_send_safe": auto_safe,
+            "language_probability": probability,
+            "mean_segment_logprob": logprob,
             "language": str(preview.get("language") or ""), "audio_source": "browser_mic_pcm",
             **({"lexical_review": lexical} if lexical else {}),
             **({"voice_reference": reference} if reference else {}),
@@ -407,13 +451,20 @@ async def browser_transcript(request:Request, mode: Literal["sentence", "english
 
 @router.post("/education/chat")
 def chat(body:TextQuestion,request:Request):
-    require_auth(request);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
+    from src.robot.education_client import record_speech_status
+
+    require_education_access(request,body.robot_id);rid=guarded(s._education_id,body.robot_id);e=s._education_session(rid)
     with e.lock:
-        if s._education_busy(rid):raise HTTPException(409,"Dừng nghe trước khi gửi text")
+        assistant=s._assistant_status(rid) if rid!="web" else {}
+        confirming_voice=(assistant.get("running") and assistant.get("phase")=="needs_review"
+                          and bool(assistant.get("transcript_pending")))
+        if s._education_busy(rid) and not confirming_voice:
+            raise HTTPException(409,"Robot đang nghe hoặc phát lời nói; chưa thể gửi text.")
         slot=s._slot_for_robot(rid) if body.speak and rid!="web" else None
-        if body.speak and slot is None:raise HTTPException(409,"Chưa kết nối robot")
+        if body.speak and rid!="web" and slot is None:raise HTTPException(409,"Chưa kết nối robot")
         if rid!="web":
             s._assistant_update(rid,phase="thinking",voice_mode="text",last_user_text=body.question,
+                                transcript_pending="",asr_review_reason="",
                                 last_error=None,last_qa_seconds=None,last_tts_seconds=None,
                                 last_tts_status=None,turn_started_at=s.time.time())
         qa_start=s.time.monotonic()
@@ -423,21 +474,27 @@ def chat(body:TextQuestion,request:Request):
             if rid!="web":s._assistant_update(rid,phase="idle",last_error="Không hoàn thành QA.")
             raise
         _speech_proof(result["spoken_text"], result.get("spoken_telemetry") or {})
-        has_vocabulary_audio=bool(result["spoken_text"])
-        result["tts_status"]="not_requested" if has_vocabulary_audio else "display_only"
+        has_speech=bool(result["spoken_text"])
+        result["tts_status"]="not_requested" if has_speech else "display_only"
         result["tts_error"]=None
         if rid!="web":
             s._assistant_update(rid,phase="idle",education_session_id=e.sid,
+                                education_message_id=result.get("message_id"),
                                 last_spoken_text=result["spoken_text"],
                                 last_qa_seconds=round(s.time.monotonic()-qa_start,2),
                                 last_tts_status=result["tts_status"],last_tts_error=None)
-        if body.speak and has_vocabulary_audio:
-            result.update(_perform_education_tts(rid,slot,result["spoken_text"]))
+        if slot is not None and has_speech:
+            result.update(_perform_verified_tts(rid,slot,result["spoken_text"],result.get("spoken_telemetry")))
+        if rid!="web":
+            record_speech_status(e.sid,result.get("message_id"),result["tts_status"])
         return study.turn_payload(result) if _study(request) else result
 
 
 def _speech_proof(text: str, telemetry: dict) -> str:
     """Reject a mismatch between the Core speech projection and its SDK payload."""
+    from src.robot.vietnamese_reply import (MAX_TUTOR_SPOKEN_CHARS,TUTOR_SPEECH_MODES,
+        MAX_COMPARISON_SPOKEN_CHARS,MAX_COMPARISON_SEGMENTS)
+
     text = " ".join(str(text or "").split())
     claimed = str((telemetry or {}).get("spoken_sha256") or "")
     actual = hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -449,6 +506,66 @@ def _speech_proof(text: str, telemetry: dict) -> str:
                     and telemetry.get("speech_available") is False)
     valid_vocabulary_audio=(bool(text) and telemetry.get("speech_available") is True
                             and telemetry.get("method") in allowed_speech_methods)
+    unit_count = telemetry.get("source_unit_count")
+    tutor_mode = telemetry.get("tutor_mode")
+    verified_conversation = (
+        bool(text) and telemetry.get("speech_available") is True
+        and telemetry.get("method") == "vi_source_unit_comparison_conversation"
+        and telemetry.get("speech_policy") == "source_bound_conversation"
+        and telemetry.get("language") == "vi"
+        and telemetry.get("source") == "verified_core_unit_headings"
+        and type(unit_count) is int and 2 <= unit_count <= 3
+    )
+    valid_tutor_audio = (
+        0 < len(text) <= MAX_TUTOR_SPOKEN_CHARS
+        and telemetry.get("speech_available") is True
+        and telemetry.get("method") == "vi_tutor_conversation"
+        and telemetry.get("speech_policy") == "tutor_conversation"
+        and telemetry.get("source") == "local_tutor_reply"
+        and tutor_mode in TUTOR_SPEECH_MODES
+        and telemetry.get("language") in (
+            {"en", "vi"} if tutor_mode in {"social", "close", "coach"} else {"en"}
+        )
+    )
+    # Validate exact ordered speech segments separately from the joined text.
+    from src.robot.source_speech_v1 import MAX_SOURCE_SPOKEN_CHARS, MAX_SPEECH_SEGMENTS, safe
+    import json
+    segments = telemetry.get("speech_segments")
+    comparison_plan=(telemetry.get("method")=="vi_source_unit_comparison_conversation"
+                     and telemetry.get("source")=="verified_core_unit_comparison_readout")
+    max_segments=MAX_COMPARISON_SEGMENTS if comparison_plan else MAX_SPEECH_SEGMENTS
+    max_chars=MAX_COMPARISON_SPOKEN_CHARS if comparison_plan else MAX_SOURCE_SPOKEN_CHARS
+    valid_segments = (
+        type(segments) is list and 1 <= len(segments) <= max_segments
+        and all(type(seg) is dict and set(seg)=={"text", "language"}
+                and isinstance(seg["text"],str) and seg["text"]==" ".join(seg["text"].split())
+                and seg["language"] in {"vi","en"} and safe(seg["text"]) for seg in segments)
+        and 0 < len(text) <= max_chars
+        and " ".join(seg["text"] for seg in segments)==text
+        and telemetry.get("speech_available") is True
+        and telemetry.get("speech_contract_version")==2
+        and telemetry.get("speech_segments_sha256")==hashlib.sha256(
+            json.dumps(segments,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf8")
+        ).hexdigest()
+    )
+    if valid_segments:
+        locales={seg["language"] for seg in segments}
+        valid_segments=telemetry.get("language")== (next(iter(locales)) if len(locales)==1 else "mixed")
+    count = telemetry.get("source_count")
+    verified_comparison_plan=(valid_segments and comparison_plan
+        and telemetry.get("speech_policy")=="source_bound_conversation"
+        and telemetry.get("language") in {"vi","mixed"}
+        and type(unit_count) is int and 2<=unit_count<=3 and count==unit_count)
+    verified_source_speech=(valid_segments
+        and telemetry.get("method")=="vi_source_grounded_conversation"
+        and telemetry.get("speech_policy")=="source_bound_conversation"
+        and telemetry.get("source")=="verified_core_learning_answer"
+        and type(count) is int and 1<=count<=1000)
+    valid_scope_notice=(valid_segments
+        and telemetry.get("method")=="vi_learning_scope_conversation"
+        and telemetry.get("speech_policy")=="learner_notice"
+        and telemetry.get("source") in {"core_scope_prompt","core_guard_notice"}
+        and type(count) is int and count==0)
     from src.audio_transcripts.library import COMMIT as AUDIO_TRANSCRIPT_COMMIT
     valid_transcript_audio = (
         bool(text) and telemetry.get("speech_available") is True
@@ -461,23 +578,36 @@ def _speech_proof(text: str, telemetry: dict) -> str:
     if (claimed != actual
             or not (is_screen_only and telemetry.get("speech_policy") == "vocabulary_only"
                     or valid_vocabulary_audio and telemetry.get("speech_policy") == "vocabulary_only"
-                    or valid_transcript_audio)):
-        raise HTTPException(409, "Lời nói không khớp nội dung từ vựng đã kiểm chứng")
+                    or valid_transcript_audio
+                    or valid_tutor_audio
+                    or verified_conversation
+                    or verified_comparison_plan
+                    or verified_source_speech
+                    or valid_scope_notice)):
+        raise HTTPException(409, "Lời nói không khớp nội dung được phép phát")
     return actual
 
 
-def _perform_education_tts(rid:str,slot:dict,text:str)->dict:
+def _perform_verified_tts(rid,slot,text,telemetry):
+    from src.robot.local_bilingual_tts import private_robot_address,speech_plan
+    if private_robot_address(slot) and speech_plan(text,telemetry):
+        return _perform_education_tts(rid,slot,text,telemetry=telemetry)
+    return _perform_education_tts(rid,slot,text)
+
+
+def _perform_education_tts(rid:str,slot:dict,text:str,*,telemetry=None)->dict:
     """Distinguish a speech preview from an SDK-confirmed TTS command."""
     started=s.time.monotonic()
     status="error"
     reason=None
     s._assistant_update(rid,phase="speaking",last_tts_status="pending",last_tts_error=None)
     try:
-        confirmed=s.speak_education_answer(slot,text,threading.Event())
-        if confirmed:
-            status="sdk_ack_confirmed"
+        status=s.speak_education_answer_with_plan(slot,text,threading.Event(),telemetry)
+        if status=="sdk_ack_confirmed":
+            pass
+        elif status=="delivery_unconfirmed":
+            reason="Đã gửi lời đọc nhưng chưa xác nhận loa robot phát xong. Hãy nghe kiểm tra trực tiếp."
         else:
-            status="completion_unconfirmed"
             reason="SDK chưa xác nhận phát xong lời nói. Có thể robot từ chối hoặc bị gián đoạn; hãy thử Đọc lại."
             try:
                 last=(s.worker_request_at(slot["base_url"],"/api/metrics",timeout=2).get("last_command") or {})
@@ -499,7 +629,7 @@ def _perform_education_tts(rid:str,slot:dict,text:str)->dict:
 @router.post("/education/speak-last")
 def speak_last(body:RobotId,request:Request):
     """Replay the last source-grounded speech without another QA query."""
-    require_auth(request)
+    require_education_access(request,body.robot_id)
     rid=guarded(s._education_id,body.robot_id)
     if rid=="web":raise HTTPException(409,"Chọn robot đã kết nối để đọc thành tiếng")
     e=s._education_session(rid)
@@ -512,9 +642,7 @@ def speak_last(body:RobotId,request:Request):
         text=str(snapshot.get("last_spoken_text") or "").strip()
         if not text or snapshot.get("education_session_id")!=e.sid:
             raise HTTPException(409,"Chưa có lời nói trong phiên học hiện tại để đọc lại")
-        # Never replay an unverified old SDK cache. Recompute the CURRENT
-        # vocabulary-only projection from the latest saved Core answer; a
-        # grammar turn (including one cached by an older process) stays silent.
+        # Recompute permitted speech from the latest saved Core answer.
         history=guarded(e.history)
         if not isinstance(history,dict) or history.get("session_id")!=e.sid:
             raise HTTPException(409,"Phiên hội thoại đã thay đổi")
@@ -528,8 +656,10 @@ def speak_last(body:RobotId,request:Request):
             {**meta,"answer_text":str(saved.get("content") or "")})
         _speech_proof(safe_text,telemetry)
         if not safe_text or safe_text!=text:
-            raise HTTPException(409,"Lời phát lại không thuộc từ vựng đã được kiểm chứng")
-        value={"spoken_text":safe_text,**_perform_education_tts(rid,slot,safe_text)}
+            raise HTTPException(409,"Lời phát lại không khớp câu trả lời trong phiên hiện tại")
+        from src.robot.education_client import record_speech_status
+        value={"spoken_text":safe_text,"spoken_telemetry":telemetry,**_perform_verified_tts(rid,slot,safe_text,telemetry)}
+        record_speech_status(e.sid,saved.get("id"),value["tts_status"])
         return study.speech_payload(value) if _study(request) else value
 
 def _saved_assistant_speech(e, message_id: int) -> tuple[str, dict]:
@@ -565,7 +695,7 @@ def preview_message(body:ReplayChatMessage,request:Request):
     Only the local 'web' education session is allowed in simulator mode.
     A saved assistant id must belong to its current Core chat session.
     """
-    require_auth(request)
+    require_education_access(request,body.robot_id)
     rid=guarded(s._education_id,body.robot_id)
     if rid!="web":
         raise HTTPException(409,"Chế độ mô phỏng chỉ dùng phiên Web")
@@ -581,6 +711,25 @@ def preview_message(body:ReplayChatMessage,request:Request):
         return study.speech_payload(value) if _study(request) else value
 
 
+@router.post("/education/preview-audio")
+def preview_audio(body:ReplayChatMessage,request:Request):
+    """Offline WAV from the same saved spoken plan; never accept arbitrary text."""
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid!="web":raise HTTPException(409,"Chỉ nghe thử trên phiên Web")
+    e=s._education_session(rid)
+    with e.lock:
+        spoken,telemetry=_saved_assistant_speech(e,body.message_id)
+        _speech_proof(spoken,telemetry)
+        from src.robot.local_bilingual_tts import speech_plan,render_wav
+        plan=speech_plan(spoken,telemetry)
+        if not plan:raise HTTPException(409,"Chưa có lời đọc phù hợp")
+        try:audio,_=render_wav(plan)
+        except Exception:raise HTTPException(503,"Chưa sẵn sàng giọng đọc cục bộ")
+    from fastapi.responses import Response
+    return Response(content=audio,media_type="audio/wav",headers={"Cache-Control":"no-store"})
+
+
 @router.post("/education/speak-message")
 def speak_message(body:ReplayChatMessage,request:Request):
     """Read the selected saved assistant answer, not arbitrary client-supplied text.
@@ -589,7 +738,7 @@ def speak_message(body:ReplayChatMessage,request:Request):
     message id; old sessions, user messages and cross-robot ids cannot be
     replayed. No new QA/LLM query is issued on playback.
     """
-    require_auth(request)
+    require_education_access(request,body.robot_id)
     rid=guarded(s._education_id,body.robot_id)
     if rid=="web":
         raise HTTPException(409,"Chọn robot Alpha Mini đã kết nối để robot đọc")
@@ -608,9 +757,11 @@ def speak_message(body:ReplayChatMessage,request:Request):
         if not spoken:
             return {"spoken_text":"","message_id":body.message_id,
                     "tts_status":"display_only","tts_error":None}
-        s._assistant_update(rid,education_session_id=e.sid,last_spoken_text=spoken)
-        value={"spoken_text":spoken,"message_id":body.message_id,
-               **_perform_education_tts(rid,slot,spoken)}
+        from src.robot.education_client import record_speech_status
+        s._assistant_update(rid,education_session_id=e.sid,education_message_id=body.message_id,last_spoken_text=spoken)
+        value={"spoken_text":spoken,"message_id":body.message_id,"spoken_telemetry":_telemetry,
+               **_perform_verified_tts(rid,slot,spoken,_telemetry)}
+        record_speech_status(e.sid,body.message_id,value["tts_status"])
         return study.speech_payload(value) if _study(request) else value
 
 
@@ -620,7 +771,8 @@ def voice_start(rid:str,request:Request,body:VoiceOptions=VoiceOptions()):
     if rid=="web":raise HTTPException(409,"Chưa chọn robot")
     if not s._education_session(rid).lesson_ready():
         raise HTTPException(409,"Giáo viên chưa chọn khối lớp hoặc bài học cho robot")
-    value=guarded(s._assistant_start,rid,language=body.language,review=body.review,listen_seconds=body.listen_seconds)
+    value=guarded(s._assistant_start,rid,start_without_wake=body.start_without_wake,
+                  language=body.language,review=body.review,listen_seconds=body.listen_seconds)
     return {"ok":True} if _study(request) else value
 @router.post("/robots/{rid}/assistant/listen-once")
 def voice_listen_once(rid:str,request:Request,body:VoiceOptions=VoiceOptions()):

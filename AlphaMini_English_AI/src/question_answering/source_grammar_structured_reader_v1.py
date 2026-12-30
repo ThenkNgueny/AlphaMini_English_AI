@@ -121,17 +121,21 @@ def render_verified_structured_grammar(profile: dict, pages: dict, question: str
             if source is None:
                 return None
             topic_proofs[key] = source
+    learning_lines, learning_proofs, representative = [], [], []
+    if grade <= 5 and topics is data["grammar_items"]:
+        from .source_primary_pedagogy_v1 import render_primary_pedagogy
+        learning_lines, learning_proofs, representative = render_primary_pedagogy(profile, question_folded)
     if grade <= 5:
-        text.append("- **Mẫu câu giao tiếp trong sách:** Các ví dụ sau lấy nguyên văn "
-                    "từ SourceBlock của đúng Unit.")
-        for item in topics:
-            text.append(f"- **{item['title_vi']} (PDF trang "
-                        f"{item['example_pdf_page']}):** {item['example']}")
-        text.append("- **Cách học:** Luyện nói theo mẫu và thay từ vựng theo ngữ cảnh.")
+        text.append("- **Mẫu câu giao tiếp trong sách:**")
+        if representative:
+            topic_proofs={}
+            for sample,page in representative[:6]:
+                text.append(f"- **PDF trang {page}:** {sample}")
+        else:
+            for item in topics:
+                text.append(f"- **{item['title_vi']} (PDF trang "
+                            f"{item['example_pdf_page']}):** {item['example']}")
     else:
-        text.append("- **Giải thích để học:** Công thức và ví dụ minh họa được "
-                    "biên soạn phục vụ giảng dạy; chỉ các dòng được ghi rõ là "
-                    "nguyên văn PDF mới là ví dụ trích sách.")
         for item in topics:
             text.extend([
                 f"- **{item['title_vi']} — Khái niệm:** {item['definition']}",
@@ -141,4 +145,17 @@ def render_verified_structured_grammar(profile: dict, pages: dict, question: str
                  == "SOURCE_TEXT_WITH_DERIVED_FORMULA"
                  else "  - **Ví dụ tự đặt:** ") + item["example"],
             ])
+        text.append("- **Nguồn chủ điểm:** Theo sách; công thức minh họa, ví dụ tự đặt được ghi riêng.")
+        if topics is data["grammar_items"]:
+            from .source_secondary_pedagogy_v1 import render_secondary_pedagogy
+            learning_lines, learning_proofs=render_secondary_pedagogy(profile,question_folded)
+    text.extend(learning_lines)
+    for row in learning_proofs:
+        topic_proofs[(int(row["page"]), str(row["block"]))] = row
+    if topics is data["grammar_items"] and not representative:
+        from .source_grammar_printed_enrichment_v1 import render_supplement
+        extra_lines, extra_proofs = render_supplement(profile, question_folded)
+        text.extend(extra_lines)
+        for row in extra_proofs:
+            topic_proofs[(int(row["page"]), str(row["block"]))] = row
     return "\n".join(text), list(topic_proofs.values())

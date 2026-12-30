@@ -298,11 +298,7 @@ def grammar_teaching_notes(section, *, pages=None, only_slug=None):
     if only_slug is not None:
         selected=[item for item in selected if item[0]==only_slug]
     if not selected:return [],[]
-    lines=[
-        "- **Giải thích để học (bổ sung từ chủ đề sách):** "
-        "Tên chủ điểm được đối chiếu với đề cương Unit; công thức và ví dụ dưới đây "
-        "là phần giảng giải minh họa, **không phải câu in nguyên văn trong PDF**."
-    ]
+    lines=[]
     for slug,keys,title,definition,pattern,usage,example in selected:
         lines.extend([
             "- **"+title+" — Khái niệm:** "+definition,
@@ -371,15 +367,7 @@ def primary_source_patterns(profile: dict, pages: dict, *, maximum: int=4):
             continue
         used.add(key);result.append((val,row,shape));proofs.append(row)
         if len(result)>=maximum:break
-    lines=[
-        "- **Mẫu câu giao tiếp trong sách:** Ở cấp tiểu học, bài học được trình bày "
-        "qua câu hỏi, câu trả lời và hoạt động nói; không nhất thiết có mục "
-        "Grammar riêng. Những mẫu dưới đây được đối chiếu trực tiếp với "
-        "SourceBlock của đúng Unit, không phải công thức ngữ pháp suy đoán."
-    ]
+    lines=["- **Mẫu câu giao tiếp trong sách:**"]
     for value,row,shape in result:
         lines.append(f"- **{shape} (PDF trang {row['page']}):** {value}")
-    lines.append("- **Cách học:** Đọc mẫu, nhận diện cách hỏi/trả lời rồi "
-                 "thay từ vựng phù hợp theo nội dung bài; không tự điền "
-                 "đáp án bài tập chưa xác minh.")
     return lines,proofs

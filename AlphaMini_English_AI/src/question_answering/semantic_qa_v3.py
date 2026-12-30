@@ -88,6 +88,14 @@ class SourceBackedV3QA(QAService):
         word_location=parse_wordlist_location(question)
         if word_location is not None:
             return answer_wordlist_location(self,question,word_location)
+        # Multi-Unit comparisons require independent source proof per Unit.
+        # Route before single-Unit title/overview and generic intent fallback.
+        from .source_unit_comparison_v1 import (
+            parse_unit_comparison, answer_unit_comparison,
+        )
+        comparison = parse_unit_comparison(question)
+        if comparison is not None:
+            return answer_unit_comparison(self, question, comparison)
         # A long Unit question may request several pedagogical facets together.
         # Parse its full text BEFORE a word like "grammar" or "vocabulary"
         # triggers a narrow, single-section route and loses the other asks.

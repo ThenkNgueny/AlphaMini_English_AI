@@ -77,7 +77,7 @@ def checked_glossary_answer(
             "citation": f"S{len(found)+1}",
             "source_type": "kb_canonical_source_block",
             "verification_status": row.get("verification_status") or "INCOMPLETE",
-            "evidence_role": row.get("lexical_origin") or "source_wordlist",
+            "evidence_role": row.get("lexical_origin") or "source_wordlist", 
             "source_graph": graph,
             "source_sha256": source.source_sha256,
             "source_block_ids": blocks,

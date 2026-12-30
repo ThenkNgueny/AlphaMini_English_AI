@@ -105,7 +105,7 @@ def request():
     return Request({
         "type": "http", "method": "POST", "scheme": "http",
         "path": "/api/robot/education/chat",
-        "headers": [(b"host", b"127.0.0.1:8000")],
+        "headers": [(b"host", b"127.0.0.1:8000"), (b"content-type", b"application/json")],
         "client": ("127.0.0.1", 45800), "server": ("127.0.0.1", 8000),
     })
 

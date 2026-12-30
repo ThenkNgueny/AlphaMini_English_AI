@@ -84,3 +84,4 @@ def cloud_remove(request: Request):
         return {"cloud": cloud_provider.remove()}
     except cloud_provider.CloudError as exc:
         raise HTTPException(409, str(exc)) from None
+

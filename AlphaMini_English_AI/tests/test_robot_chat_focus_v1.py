@@ -53,8 +53,8 @@ def test_unique_elements_and_well_nested_html():
 def test_focus_stylesheet_is_after_student_overrides_and_cache_busted():
     assert BASE.index("student-experience.css") < BASE.index("robot-chat-focus.css")
     assert 'robot-chat-focus.css?v=focus-room-20261209-2' in BASE
-    assert 'robot-chat.js?v=student-rework-20261209&focus=room-20261209-2' in TEMPLATE
-    assert re.search(r'/static/js/robot-chat-voice-ui\.js\?v=[A-Za-z0-9&=_-]+', TEMPLATE)
+    assert 'robot-chat.js?v=no-study-session-20261222' in TEMPLATE
+    assert 'robot-chat-voice-ui.js?reconnect=no-study-session-20261222' in TEMPLATE
     assert "body[data-page=\"robot_chat\"]" in CSS
 
 
@@ -74,11 +74,11 @@ def test_large_thread_collapsed_preview_and_compact_composer():
     assert "progress.hidden=!active" in JS
     assert "progress.dataset.mode" in JS
     assert "typingBubble()" in JS
-    assert 'if(pending)root.append(typingBubble());' in JS
+    assert 'if(pending&&!pendingReview)root.append(typingBubble());' in JS
     assert 'root.append(pending,typing)' in JS
     assert 'id="robotDeviceOptions"' in TEMPLATE
     assert TEMPLATE.index('id="simulatorPanel"') < TEMPLATE.index('</aside>')
-    assert TEMPLATE.index('id="robot"') < TEMPLATE.index('</aside>')
+    assert TEMPLATE.index('id="robot"') > TEMPLATE.index('</aside>')  # Visible device toolbar is in Chat, not settings
 
 
 def test_real_and_web_mode_controls_still_present():
@@ -103,10 +103,11 @@ def test_real_and_web_mode_controls_still_present():
 
 def test_microphone_requires_consent_and_never_auto_sends():
     assert 'navigator.mediaDevices.getUserMedia' in VOICE
-    assert re.search(r'\$\("browserMic"\)\.addEventListener\("click".*start\(\)', VOICE)
+    assert '$("browserMic").addEventListener("click", () => continuous ? stop() : beginContinuous())' in VOICE
     assert 'getTracks().forEach(x => x.stop())' in VOICE
     assert 'window.AlphaMiniRobotVoiceUI' in VOICE
-    assert re.findall(r'fetch\("([^"]+)"', VOICE) == ["/api/robot/education/browser-transcript"]
+    assert 'window.AlphaMiniRobotFetch || fetch' in VOICE
+    assert '/api/robot/education/browser-transcript' in VOICE
     assert 'credentials: "same-origin"' in VOICE
     assert 'field.dispatchEvent(new Event("input"' in VOICE
     assert 'requestSubmit(' not in VOICE

@@ -477,12 +477,34 @@ def _lookup_source_sentences(service, requested_words, count, *, per_word=1,
         # verified SourceBlock; never join blocks, correct OCR or invent text.
         if explicitly_scoped:
             from .source_sentence_fallback_v3 import verified_sentence_spans
+            from .source_reviewed_pattern_v1 import verified_pattern,records as reviewed_patterns
+            from src.rag.kb_adapter import KBDataReader
+            reader=KBDataReader()
+            # Editorial source review chooses a reusable textbook example;
+            # it only takes priority in an unconstrained, scoped one-sentence
+            # retrieval, and never substitutes a word-specific or creative answer.
+            reviewed_keys={(x.get("source_sha256"),x.get("unit"),str(x.get("page")),x.get("block_id")) for x in reviewed_patterns() if isinstance(x,dict)} if count==1 else set()
+        else:
+            reviewed_keys=set()
         for index, candidate in enumerate(candidates):
             graph = candidate.get("g", "")
             if graph not in books:
                 continue
             original = str(candidate.get("label") or "")
             source_rows = []
+            key=(graph.rsplit(":",1)[-1],scope.unit if scope else None,str(candidate.get("pageNum")),candidate.get("blockId"))
+            if explicitly_scoped and key in reviewed_keys:
+                registered=reader.registered_source(books[graph].grade,books[graph].volume)
+                review=verified_pattern(reader,registered,scope.unit,candidate.get("pageNum"),candidate.get("blockId"),original)
+                if review and original.casefold() not in seen:
+                    # The exact raw RDF text is returned unchanged, not the
+                    # pronoun-expanded text used to check syntactic completeness.
+                    reviewed_row={"word":"","kind":"usage_example","label":original,"display_label":original,
+                        "graph":graph,"block":candidate["blockId"],"page":str(candidate["pageNum"]),
+                        "grade":str(registered.grade),"volume":str(registered.volume),"unit_number":str(scope.unit),
+                        "sentence_origin":"source_pdf","source_type":"verified_source_block","translation_vi":"",
+                        "sentence_form":review["form"],"pattern_provenance":review["provenance"]}
+                    ranked_rows.append((-1,index,reviewed_row))
             row = _sentence_row(candidate, books[graph], "", _ANY, seen, translations)
             if row:
                 source_rows.append(row)

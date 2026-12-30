@@ -164,6 +164,8 @@ def display_text(result,question=""):
 
 def history_projection(history):
     """Return shallow copies only; old and new turns use the same renderer."""
+    from .education_client import ROBOT_SPEECH_STATUSES
+
     question=""
     messages=[]
     for item in history.get("messages",[]):
@@ -177,6 +179,9 @@ def history_projection(history):
             # A visible assistant answer is not necessarily suitable for speech.
             # Expose only this boolean, not raw Core evidence or technical metadata.
             m["speech_available"]=bool(spoken)
+            speech_status = meta.get("robot_speech_status")
+            if isinstance(speech_status, str) and speech_status in ROBOT_SPEECH_STATUSES:
+                m["speech_status"] = speech_status
             # Keep only the vetted action data for this UI; never expose Core traces.
             target = (meta.get("coverage") or {}).get("requested_grade") if meta.get("route") == "learning_grade_conflict" else None
             current = meta.get("grade_scope")
@@ -227,7 +232,7 @@ def speech_projection(result: dict, question: str = "") -> tuple[str, str, dict]
     spoken, telemetry = generate_vietnamese(result, displayed)
     if spoken and learner_text(spoken)!=" ".join(spoken.split()):
         # Never rewrite a signed quote; non-learner content stays silent.
-        spoken, telemetry=generate_vietnamese({**result,"evidence":[]},displayed)
+        spoken, telemetry=generate_vietnamese({**result,"error":"invalid_speech_projection"},displayed)
     spoken = " ".join(spoken.split())  # Canonical text, also used for SDK chunks.
     # All projections use the same signed Vietnamese rendering function.
     return displayed, spoken, telemetry

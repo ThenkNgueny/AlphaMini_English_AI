@@ -40,6 +40,25 @@
   const observer = new MutationObserver(updateRobotChatNavigation);
   observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   observer.observe(app, { attributes: true, attributeFilter: ["class", "hidden"] });
+  const openLocalTarget = (linkId, targetId, openSettings = false) => {
+    document.getElementById(linkId)?.addEventListener("click", event => {
+      const target = document.getElementById(targetId);
+      if (!target || app.hidden || app.classList.contains("hidden")) return;
+      event.preventDefault();
+      // Keep the original drawer behavior, then focus the selected tool.
+      if (isSmallScreen() && document.body.classList.contains("nav-open")) {
+        document.getElementById("navDrawerClose")?.click();
+      }
+      if (openSettings) {
+        if (target.getAttribute("aria-expanded") === "false") target.click();
+        else document.getElementById("closeRobotSettings")?.focus();
+      } else {
+        target.focus();
+      }
+    });
+  };
+  openLocalTarget("robotChatComposerLink", "question");
+  openLocalTarget("robotChatSettingsLink", "toggleSettings", true);
   window.addEventListener("resize", updateRobotChatNavigation);
   updateRobotChatNavigation();
 })();

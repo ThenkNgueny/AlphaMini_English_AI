@@ -14,6 +14,23 @@ from src.audio_transcripts.library import parse_request,answer_request,evidence
 
 
 def try_audio_transcript_chat(body, ChatOut):
+    # A named printed section (e.g. "Skills 2 Unit 1") must be resolved
+    # against the actual PDF curriculum headings, not guessed from the 9
+    # unrelated transcript TXT tracks available for that Unit. Explicit
+    # Track/TXT requests retain the original SHA-verified transcript route.
+    from src.question_answering.curriculum_sections_v1 import parse_section
+    from src.question_answering.semantic_facets_v3 import fold
+    import re
+    section = parse_section(body.question)
+    normalized = fold(body.question)
+    explicit_transcript = bool(re.search(
+        r"\b(?:track\s*\d+|transcript|\btxt\b|tep txt|ban txt)\b", normalized
+    ))
+    if (section is not None and not explicit_transcript
+            and any(k in section["kinds"] for k in
+                    ("skills1", "skills2", "language", "communication",
+                     "closer1", "closer2", "getting_started", "project"))):
+        return None
     # Hard Unit scope and chosen graph are resolved by the caller's direct
     # choices, never from accidental LLM rewriting of the user's request.
     req=parse_request(body.question,grade_scope=body.grade_scope,

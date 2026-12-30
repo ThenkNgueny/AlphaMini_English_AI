@@ -62,9 +62,8 @@ def suggest_unit_correction(question: str, grade_scope: int | None = None) -> li
 def clarification_text(question: str, choices: list[dict]) -> str:
     options = ", ".join(f"Unit {x['unit']}" for x in choices)
     return (
-        "Mình thấy số Unit có thể đã bị gõ nhầm nên chưa xác định được bài học. "
-        "Đây là lỗi nhập câu hỏi, không có nghĩa kho tri thức thiếu nội dung.\n\n"
-        f"Bạn muốn hỏi **{options}**? Hãy chọn một câu hỏi gợi ý bên dưới; "
-        "mình sẽ giữ nguyên yêu cầu giải thích bài học, từ vựng, ngữ pháp "
-        "và các đoạn luyện đọc."
+        "Mình chưa xác định chắc chắn Unit bạn muốn học. "
+        "Mình cần xác nhận bài học trước khi trả lời để không lấy nhầm nội dung.\n\n"
+        f"Bạn muốn hỏi **{options}**? Bạn có thể chọn câu hỏi gợi ý bên dưới "
+        "hoặc nói rõ Unit; mình sẽ giữ nguyên các yêu cầu còn lại."
     )

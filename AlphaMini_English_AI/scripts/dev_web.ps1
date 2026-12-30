@@ -1,4 +1,4 @@
-# AlphaMini: Web + E5 with automatic Python code reload and live VS Code logs.
+﻿# AlphaMini: Web + E5 with automatic Python code reload and live VS Code logs.
 # Usage from repo root: .\scripts\dev_web.ps1
 # Ctrl+C stops ONLY the foreground Web. Fuseki/Ollama remain running.
 $ErrorActionPreference = 'Stop'
@@ -18,6 +18,7 @@ try {
     Write-Host "After saving Python changes, wait for 'Application startup complete' then refresh browser with F5."
     Write-Host "Request/error logs appear in this terminal."
     Write-Host "Press Ctrl+C to stop the foreground Web."
+    Write-Host "Integrated SDK, BLE and both Whisper services start automatically; no robot is connected or activated."
     Write-Host "Fuseki and Ollama are managed separately; this command does not start or stop them."
     Write-Host "If a previous project Web occupies 8000, it will be safely restarted."
     Write-Host ""

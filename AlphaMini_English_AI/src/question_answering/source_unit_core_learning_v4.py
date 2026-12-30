@@ -82,6 +82,7 @@ def _printed_grammar(profile, outline, pages):
     teaching_lines, teaching_proofs = grammar_teaching_notes(section, pages=pages)
     if teaching_lines and not textbook_lines:
         lines.extend(teaching_lines)
+        lines.append("- **Nguồn chủ điểm:** Theo sách; công thức minh họa, ví dụ tự đặt.")
         proofs.extend(teaching_proofs)
     elif section and section.get("fragments") and not textbook_lines:
         # Avoid a lone misleading grammar label when OCR cannot recover a
@@ -361,10 +362,7 @@ def render_core_learning(profile, source_rows, outline, question, *, reader=None
         word in textfold for word in
         ("cac tu vung nao","nhung tu vung nao","wordlist","liet ke")
     ))
-    full_unit_requested=bool(re.search(
-        r"\b(?:toan bo|day du|tat ca|chi tiet|tron bo|full unit)\b",
-        textfold,
-    ))
+    full_unit_requested=bool(parsed and parsed.requested_all)
     grade,volume,unit=(int(profile[k]) for k in ("grade","volume","unit"))
     lines=[
         f"**Unit {unit} – {profile['title']}** (Lớp {grade}, tập {volume})",

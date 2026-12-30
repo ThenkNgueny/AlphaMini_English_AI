@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import os
 import re
 import socket
 import sys
@@ -73,7 +74,12 @@ def _project_python_args(process):
 
 def _is_owned_web_entrypoint(process):
     args = _project_python_args(process)
-    return args is not None and (
+    if args is None:
+        return False
+    # The project launch command can disable bytecode writes with -B.
+    if args[:1] == ["-B"]:
+        args = args[1:]
+    return (
         args[:2] == ["-m", "scripts.start_web"]
         or args[:3] == ["-m", "uvicorn", "src.web.app:app"]
     )
@@ -251,6 +257,14 @@ def start(*, port: int = DEFAULT_PORT, check: bool = False,
                 print("Cổng vừa bị chiếm lại; từ chối chạy trùng.", file=sys.stderr)
                 return 3
         else:
+            if not check:
+                from src.robot.runtime_startup import warm_once
+                try:
+                    states = warm_once()
+                    if states:
+                        print("Dịch vụ tích hợp: " + ", ".join(f"{k}={v}" for k, v in states.items()), flush=True)
+                except Exception as exc:
+                    print(f"Không kiểm tra được dịch vụ tích hợp: {exc}", file=sys.stderr)
             print(
                 f"AlphaMini đã chạy: {url} (API docs: {url}/api/docs). "
                 "Không khởi động trùng. Để xem log realtime trong terminal VS Code, "
@@ -272,6 +286,8 @@ def start(*, port: int = DEFAULT_PORT, check: bool = False,
     # The current terminal owns this server. Uvicorn prints access/error logs
     # to stdout/stderr and Ctrl+C stops this server, not Fuseki/Ollama.
     import uvicorn
+    from src.robot.runtime_startup import FLAG
+    os.environ.setdefault(FLAG, "1")
 
     print(
         f"Đang khởi động AlphaMini: {url} (API docs: {url}/api/docs). "

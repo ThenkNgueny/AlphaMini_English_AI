@@ -87,3 +87,4 @@ body.page-focus .workbench-sidebar {
 @media (prefers-reduced-motion: reduce) {
   .workbench-sidebar .workbench-nav-summary svg { transition: none; }
 }
+

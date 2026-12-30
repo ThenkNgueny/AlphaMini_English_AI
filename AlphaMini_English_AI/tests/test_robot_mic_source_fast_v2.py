@@ -80,7 +80,7 @@ def test_voice_presets_keep_robot_mic_and_browser_preview_separate():
     js = (root / "src/web/static/js/robot-chat.js").read_text(encoding="utf-8")
     # The 3s limit is an internal SDK clip size, not a human-facing deadline.
     assert 'id="listenSeconds"' not in html
-    assert "micro tích hợp Alpha Mini qua LAN, không dùng micro máy tính" in html
+    assert "micro tích hợp trên robot" in html and 'id="browserMic"' in html
     assert "d.source_verified&&d.audio_source" in js
     assert 'listenSeconds' not in js
     browser = (root / 'src/web/static/js/robot-chat-voice-ui.js').read_text(encoding='utf-8')

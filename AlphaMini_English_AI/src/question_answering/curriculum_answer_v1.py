@@ -244,8 +244,14 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
         if r["facet"]=="listening" or any("audio" in t["missing"] for t in verified_tasks):notes.append("Cần audio gốc")
         if any("image" in t["missing"] or "possible_image" in t["missing"] for t in verified_tasks):notes.append("Cần hoặc có thể cần hình minh họa gốc")
         if any("layout_unverified" in t["missing"] for t in verified_tasks):notes.append("Bố cục bài tập chưa được đối chiếu PDF")
+        # Parent section headings can be printed on the preceding page when
+        # a Grammar/Pronunciation facet continues on the next page. Cite the
+        # actual heading's page, not the facet's start, for the source row.
+        # The region start remains separate; child excerpts keep their pages.
+        heading_page=re.search(r"-p(\d+)-b\d+$",r["block"])
+        if heading_page is None:continue
         out.append(dict(graph=g,grade=r["grade"],volume=r["volume"],unit=r["unit"],lesson=r.get("lesson"),
-            page=r["start"],end_page=r["end"],section=r["kind"],curriculum_section=r["kind"],curriculum_facet=r["facet"],
+            page=int(heading_page[1]),start_page=r["start"],end_page=r["end"],section=r["kind"],curriculum_section=r["kind"],curriculum_facet=r["facet"],
             block=r["block"],label=r["heading"],facet_block=r["facet_block"],facet_heading=r["facet_heading"],section_number=r["number"],
             heading_inferred=r["heading_inferred"],content_blocks=sample,activities=[t["label"] for t in verified_tasks],activity_blocks=[b for t in verified_tasks for b in t["instruction_blocks"]],
             status="source_excerpt",missing=["audio"] if r["facet"]=="listening" else [],presentation_notes=notes))
@@ -279,3 +285,4 @@ def answer_section_rag(question,req,reader,selected_graph=None,**study):
     answer=result.answer_text
     return KBRagResult(question,"answered" if sources else "insufficient_evidence","GET_CURRICULUM_SECTION",
         answer,sources,[],{},{"route":"curriculum_exact_source","embedding_executed":False},[],answer,"rag_exact_source",{"validation_status":"source_bound_no_generation"})
+

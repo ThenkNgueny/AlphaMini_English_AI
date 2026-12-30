@@ -278,6 +278,7 @@ def _api_chat_source_modes(
 ) -> ChatOut:
     """Independent KB/RAG retrieval. Ollama cannot supply source facts."""
     from .chat_source_modes import run_sources
+    from src.kb.publication_guard import PRODUCTION_DATASET
     from .chat_language import language_assist
     from .chat_context_v3 import context_to_metadata
     from .chat_dataset_router import choose_web_qa
@@ -363,17 +364,25 @@ def _api_chat_source_modes(
     named_lexical = (None if parse_reverse_lexical_question(retrieval_question) is not None
                      else parse_lexical_question(retrieval_question))
     locked_word = None
-    if (named_lexical is not None and named_lexical.intent in lexical_intents
-            and body.unit_scope is not None and body.grade_scope is not None):
+    if named_lexical is not None and named_lexical.intent in lexical_intents:
         from src.question_answering.source_scoped_learning_v1 import LearningRequest
         word_entities = link_entities(retrieval_question)
-        if (len(word_entities.volumes) <= 1
-                and set(word_entities.units) <= {body.unit_scope}
-                and set(word_entities.grades) <= {body.grade_scope}):
+        word_grade=body.grade_scope if body.grade_scope is not None else (
+            word_entities.grades[0] if len(word_entities.grades)==1 else None)
+        word_unit=body.unit_scope if body.unit_scope is not None else (
+            word_entities.units[0] if len(word_entities.units)==1 else None)
+        # An explicitly named Grade/Unit is just as binding for the current
+        # lexical request as a UI-locked Unit, without changing the learner's
+        # selected scope. Do not inherit the previous volume for a new Unit.
+        if (word_grade is not None and word_unit is not None
+                and len(word_entities.volumes) <= 1
+                and set(word_entities.units) <= {word_unit}
+                and set(word_entities.grades) <= {word_grade}):
+            volume=word_entities.volumes[0] if word_entities.volumes else (
+                study_volume if body.unit_scope is not None else None)
             locked_word = LearningRequest(
-                "vocab", body.grade_scope,
-                word_entities.volumes[0] if word_entities.volumes else study_volume,
-                body.unit_scope, meaning=True, ipa=True, term=named_lexical.term,
+                "vocab", word_grade, volume, word_unit,
+                meaning=True, ipa=True, term=named_lexical.term,
             )
 
     # Canonicalize only the lookup sent to the already source-pinned lexical
@@ -391,7 +400,10 @@ def _api_chat_source_modes(
         _, _, details = rendered.partition("\n")
         return f"**Từ “{word}”**\n\n{details.lstrip()}"
 
+    kb_assertion_report = None
+
     def kb_fetch():
+        nonlocal kb_assertion_report
         graphs = [_TONGHOP_GRAPH, *webdb.list_upload_graph_uris()]
         selection = (
             choose_web_qa(context, dataset=dataset_name, graph=chosen_graph)
@@ -412,7 +424,7 @@ def _api_chat_source_modes(
             from .chat_grade_scope import restrict_kb
             restrict_kb(qa, allowed)
         from copy import deepcopy
-        before_context = deepcopy(context) if allowed is not None else None
+        before_context = deepcopy(context)
         # The curated 12-tense reference is stored in Fuseki, independently
         # of the RAG retriever. KB-only must be able to read it without
         # silently enabling the RAG switch or citing a textbook SourceBlock.
@@ -465,6 +477,15 @@ def _api_chat_source_modes(
                         intent=IntentDecision(named_lexical.intent, .99, "exact scoped lexical Wordlist"),
                         answer_text=lexical_wordlist_text(row["word"], candidate.answer_text),
                     )
+                elif body.unit_scope is None:
+                    # The user explicitly named a Unit. Never fall through to
+                    # a generic word/block inference that may cite the wrong
+                    # lesson or a physical membership block as the gloss.
+                    exact=replace(candidate, rows=[], graphs=[],
+                        intent=IntentDecision(named_lexical.intent,.99,"exact scoped lexical Wordlist"),
+                        answer_text=candidate.answer_text if candidate.error else
+                            "Chưa xác minh được một mục từ duy nhất trong Unit đã yêu cầu.",
+                        error=candidate.error or "scoped_learning_no_evidence")
             result = exact if exact is not None else (
                 answer_kb(qa, retrieval_question, learning, KBDataReader())
                 if learning is not None else qa.ask(retrieval_question)
@@ -483,6 +504,14 @@ def _api_chat_source_modes(
                     raw_bindings=None, source_queries=[], source_coverage={},
                     answer_text=f"Chưa xác minh được nội dung trong lớp {body.grade_scope} đang chọn.",
                     error="usage_examples_not_found" if no_examples else "grade_scope_no_verified_result")
+        # Check the physical source identity BEFORE composition, citation
+        # building, and any persistent conversation anchors. Do not just
+        # report an invalid citation as telemetry after presenting the claim.
+        if dataset_name == PRODUCTION_DATASET:
+            from .chat_verified_data_v1 import guard_kb_result
+            result, kb_assertion_report = guard_kb_result(
+                result, context=context, previous_context=before_context,
+            )
         return result, selection, qa
 
     from src.question_answering.multigrade_vocab_bundle_v1 import (
@@ -509,7 +538,7 @@ def _api_chat_source_modes(
             from dataclasses import replace
             exact = answer_rag(lexical_lookup_question, locked_word,
                                reader or KBDataReader(), chosen_graph,
-                               primary_wordlist_only=True)
+                               primary_wordlist_only=body.unit_scope is not None)
             word_rows = [s["unit_vocab_row"] for s in exact.sources
                          if isinstance(s.get("unit_vocab_row"), dict)]
             lexical_rag = replace(exact, intent=named_lexical.intent)
@@ -753,6 +782,7 @@ def _api_chat_source_modes(
     outcome.status["kb"]["source_scope"] = source_scope
     from src.kb.source_assertion_contract_v1 import verify_assertion_rows
     outcome.status["kb"]["assertion_evidence"] = (
+        kb_assertion_report if kb_assertion_report is not None else
         verify_assertion_rows(rows, coverage=current_coverage())
         if kb is not None else {"status": "KB_NOT_CALLED"}
     )
@@ -991,9 +1021,14 @@ def _try_tutor_chat(body: ChatIn) -> ChatOut | None:
     """Keep conversational tutoring out of Fuseki, RAG and source citations."""
     from src.kb.publication_guard import PRODUCTION_DATASET
     from . import chat_tutor_conversation_v1 as tutor
+    from . import chat_practice_state_v1 as drill
     from .chat_context_v3 import restore_chat_context, context_to_metadata, scoped_chat_history
-    if (body.library_source is not None or body.dataset not in (None, PRODUCTION_DATASET)
-            or not tutor.intent(body.question, practice_active=True)):
+    if body.library_source is not None or body.dataset not in (None, PRODUCTION_DATASET):
+        return None
+    # A composed source explanation with a final cloze must reach the
+    # verified grammar route, not be consumed as a standalone practice turn.
+    from src.question_answering.source_grammar_focus_v1 import concept, requested_facets
+    if requested_facets(body.question)["cloze"] and concept(body.question):
         return None
     sid = body.session_id or uuid.uuid4().hex
     native = (body.grade_scope is not None or body.unit_scope is not None
@@ -1001,17 +1036,73 @@ def _try_tutor_chat(body: ChatIn) -> ChatOut | None:
     kb, rag = body.kb_enabled is not False, body.rag_enabled is not False
     mode = ("kb_rag" if kb and rag else "kb_only" if kb else "rag_only" if rag else "off") if native else "legacy"
     earlier = scoped_chat_history(
-        webdb.list_recent_chat_messages(sid), dataset=PRODUCTION_DATASET, graph=body.graph,
+        webdb.list_recent_chat_messages(sid, limit=128), dataset=PRODUCTION_DATASET, graph=body.graph,
         source_mode=mode, default_dataset=PRODUCTION_DATASET,
         grade_scope=body.grade_scope, unit_scope=body.unit_scope,
-    )
+    ) if body.session_id else []
+    pending=drill._last_state(earlier)
+    # A verified source-derived exercise is deterministic and already saved;
+    # answering it must not depend on the optional Ollama/tutor switch.
+    verified_practice=bool(pending and pending.get("kind")=="grammar_cloze"
+                           and pending.get("status") in {"awaiting","answered"})
+    if not (verified_practice or tutor.intent(body.question, practice_active=True)
+            or tutor.open_dialogue_candidate(body.question, contextual=True)
+            or tutor.activity_request(body.question) or drill.practice_request(body.question)
+            or (body.session_id and len(body.question) <= 1200
+                and (body.tutor_chat_enabled if body.tutor_chat_enabled is not None else body.ollama_enabled))):
+        return None
     practice, prior_tutor = tutor.memory(earlier)
     kind = tutor.intent(body.question, practice_active=practice)
-    if kind is None:
-        return None
+    # For explicit personal recall only, restore the latest learner-authored
+    # facts across intervening source turns in this same scoped session.
+    if body.session_id and tutor.recall_requested(body.question):
+        personal_earlier=scoped_chat_history(
+            webdb.list_personal_recall_messages(sid), dataset=PRODUCTION_DATASET, graph=body.graph,
+            source_mode=mode,default_dataset=PRODUCTION_DATASET,
+            grade_scope=body.grade_scope,unit_scope=body.unit_scope,
+        )
+    else:
+        personal_earlier=earlier
+    personal=tutor.personal_recall_history(personal_earlier)
+    recall=tutor.recall_response(body.question,personal)
+    if recall is not None:
+        kind="social"
+        prior_tutor=personal
+        practice=False
     enabled = body.ollama_enabled if body.tutor_chat_enabled is None else body.tutor_chat_enabled
     started = time.monotonic()
-    text, telemetry = tutor.reply(kind, body.question, prior_tutor, enabled=enabled)
+    activity = tutor.activity_request(body.question, prior_tutor) if enabled and kind != "close" else None
+    # A new explicit conversational activity is not an answer to an older
+    # cloze. Explicit source-derived quiz requests still use the drill route.
+    explicit_activity = tutor.activity_request(body.question) if activity else None
+    supersedes_drill = bool(explicit_activity and not drill.practice_request(body.question))
+    drill_turn = drill.transition(body.question, earlier, grade=body.grade_scope, unit=body.unit_scope, graph=body.graph, enabled=enabled or verified_practice) if recall is None and not supersedes_drill else None
+    drill_state = None
+    if recall is not None:
+        text, telemetry = recall
+        kind = "social"
+    elif drill_turn is not None:
+        text, telemetry, drill_state = drill_turn
+        kind = "close" if drill_state.get("status") == "stopped" else "social"
+    elif activity:
+        text, telemetry = tutor.reply_activity(activity, body.question, prior_tutor, enabled=enabled)
+        kind = "close" if activity == "close" else "social"
+    elif ((kind is None or tutor.open_dialogue_preferred(body.question))
+            and tutor.open_dialogue_candidate(body.question, contextual=bool(prior_tutor))):
+        opened = tutor.reply_open(body.question, prior_tutor, practice_active=practice, enabled=enabled)
+        if opened is not None:
+            text, telemetry = opened
+            # Social metadata keeps an explicitly active drill alive, but speaking
+            # uses the full natural-language reply rather than question-only text.
+            kind = "social"
+        elif kind is not None:
+            text, telemetry = tutor.reply(kind, body.question, prior_tutor, enabled=enabled)
+        else:
+            return None
+    elif kind is not None:
+        text, telemetry = tutor.reply(kind, body.question, prior_tutor, enabled=enabled)
+    else:
+        return None
     response = ChatOut(
         session_id=sid, answer_text=text, intent="TUTOR_CONVERSATION", entities={},
         sparql_query=None, rows=[], evidence=[], error=None,
@@ -1021,7 +1112,8 @@ def _try_tutor_chat(body: ChatIn) -> ChatOut | None:
         qa_backend="local_tutor_conversation", qwen3_enabled=enabled,
         qwen3_called=telemetry["called"], qwen3_used=telemetry["used"],
         ollama_enabled=enabled, ollama_telemetry=telemetry,
-        coverage={"tutor_mode": kind, "textbook_evidence": False},
+        coverage={"tutor_mode": kind, "textbook_evidence": False,
+                  "tutor_language": telemetry.get("language", "en" if kind == "practice" else "vi")},
         kb_telemetry={"status": "not_applicable"}, rag_telemetry={"status": "not_applicable"},
     )
     webdb.ensure_chat_session(sid)
@@ -1029,6 +1121,8 @@ def _try_tutor_chat(body: ChatIn) -> ChatOut | None:
     meta = response.model_dump(exclude={"session_id", "answer_text", "rows"})
     # Social turns don't erase a verified referent and can never establish one.
     meta["qa_context_v3"] = context_to_metadata(restore_chat_context(earlier))
+    if drill_state is not None:
+        meta[drill._STATE_KEY] = drill_state
     response.message_id = webdb.append_chat_message(sid, role="assistant", content=text, meta=meta)
     return response
 
@@ -1179,7 +1273,8 @@ def _try_learning_selection(body: ChatIn) -> ChatOut | None:
 
 
 def _save_scope_notice(body: ChatIn, answer: str, route: str, *,
-                       error: str | None = None, requested_grade: int | None = None) -> ChatOut:
+                       error: str | None = None, requested_grade: int | None = None,
+                       intent: str = "CLARIFICATION_NEEDED") -> ChatOut:
     """A correction is a visible chat turn, never an evidence or scope change."""
     from src.kb.publication_guard import PRODUCTION_DATASET
     from .chat_context_v3 import context_to_metadata, restore_chat_context, scoped_chat_history
@@ -1191,7 +1286,7 @@ def _save_scope_notice(body: ChatIn, answer: str, route: str, *,
               or body.kb_enabled is not None or body.rag_enabled is not None)
     mode = ("kb_rag" if kb and rag else "kb_only" if kb else "rag_only" if rag else "off") if native else "legacy"
     response = ChatOut(
-        session_id=sid, answer_text=answer, intent="CLARIFICATION_NEEDED",
+        session_id=sid, answer_text=answer, intent=intent,
         entities={}, sparql_query=None, rows=[], evidence=[], error=error, route=route, duration_ms=0,
         dataset=dataset, graph=body.graph, grade_scope=body.grade_scope, unit_scope=body.unit_scope,
         qa_backend="registered_learning_scope", source_mode=mode, kb_enabled=kb, rag_enabled=rag,
@@ -1236,33 +1331,39 @@ def _locked_grade_notice(body: ChatIn) -> ChatOut | None:
 
 
 def _pending_grade_confirmation(body: ChatIn) -> ChatOut | None:
-    """Do not interpret a vague acknowledgment as a grade-switch decision."""
-    import re
+    """Only an explicit switch with a target may leave the current scope."""
     from src.kb.publication_guard import PRODUCTION_DATASET
+    from src.question_answering.learning_selection_v1 import grade_reply
     from .chat_context_v3 import scoped_chat_history
-    if body.grade_scope is None or not body.session_id or body.library_source is not None:
+    if body.grade_scope is None or body.library_source is not None:
         return None
-    q=" ".join(re.sub(r"[,;.!?]+"," ",body.question.casefold()).split())
-    if not re.fullmatch(
-        r"(?:(?:ừ|ừm|ờ|vâng|dạ|ok(?:ay)?|được(?: rồi)?|đồng ý|đúng rồi)"
-        r"(?: (?:nói tiếp|tiếp tục|làm đi)(?: đi)?)?|(?:nói tiếp|tiếp tục)(?: đi)?)",q
-    ):
+    current=body.grade_scope
+    explicit=grade_reply(body.question,current)
+    if explicit is None or (not body.session_id and explicit!="retain"):
         return None
     kb,rag=body.kb_enabled is not False,body.rag_enabled is not False
     mode="kb_rag" if kb and rag else "kb_only" if kb else "rag_only" if rag else "off"
     dataset=body.dataset or PRODUCTION_DATASET
     prior=scoped_chat_history(
-        webdb.list_recent_chat_messages(body.session_id),dataset=dataset,graph=body.graph,
+        webdb.list_recent_chat_messages(body.session_id) if body.session_id else [],dataset=dataset,graph=body.graph,
         source_mode=mode,default_dataset=PRODUCTION_DATASET,
-        grade_scope=body.grade_scope,unit_scope=body.unit_scope,
+        grade_scope=current,unit_scope=body.unit_scope,
     )
     meta=next((m.get("meta") or {} for m in reversed(prior) if m.get("role")=="assistant"),{})
-    if meta.get("route")!="learning_grade_conflict":
+    route=meta.get("route")
+    wanted=(meta.get("coverage") or {}).get("requested_grade") if route=="learning_grade_conflict" else None
+    if type(wanted) is not int or not 1<=wanted<=12 or wanted==current:
+        wanted=None
+    choice=grade_reply(body.question,current,wanted) if wanted is not None else explicit
+    if choice=="retain" or (choice=="ambiguous" and route=="learning_grade_retained"):
+        where=f"lớp {current}"+(f", Unit {body.unit_scope}" if body.unit_scope else "")
+        next_step=("Em muốn học từ vựng, mẫu câu hay ngữ pháp trong Unit này?"
+                   if body.unit_scope else "Em muốn học Unit nào trong lớp này?")
+        return _save_scope_notice(body,f"Mình tiếp tục học {where}. {next_step}",
+                                  "learning_grade_retained",intent="LEARNING_SCOPE_RETAINED")
+    if choice!="ambiguous" or wanted is None:
         return None
-    wanted=(meta.get("coverage") or {}).get("requested_grade")
-    if type(wanted) is not int or not 1<=wanted<=12 or wanted==body.grade_scope:
-        return None
-    answer=(f"Mình chưa đổi lớp. Em muốn ở lại lớp {body.grade_scope} hay chuyển sang lớp {wanted}? "
+    answer=(f"Mình chưa đổi lớp. Em muốn ở lại lớp {current} hay chuyển sang lớp {wanted}? "
             f"Nếu muốn đổi, nhắn «Chuyển sang lớp {wanted}».")
     return _save_scope_notice(body,answer,"learning_grade_conflict",requested_grade=wanted)
 
@@ -1272,6 +1373,11 @@ def _pending_grade_confirmation(body: ChatIn) -> ChatOut | None:
 @router.post("/api/chat", response_model=ChatOut)
 def api_chat(body: ChatIn) -> ChatOut:
     """Hỏi QAService. Trả câu trả lời + route + evidence."""
+    from .chat_input_normalization_v1 import normalize_question_presentation
+    normalized = normalize_question_presentation(body.question)
+    if normalized != body.question:
+        body = body.model_copy(update={"question": normalized,
+            "original_question": body.original_question or body.question})
     body = _carry_learning_scope(body)
     # Validate the explicit class before library/audio/RAG/legacy fast paths.
     # Otherwise "lớp 13" is ignored by NER and becomes an all-grades sample.
@@ -1289,25 +1395,32 @@ def api_chat(body: ChatIn) -> ChatOut:
             intent="CLARIFICATION_NEEDED", entities={}, sparql_query=None, rows=[], evidence=[],
             error="grade_out_of_scope", route="explicit_grade_guard", duration_ms=0,
         )
+    pending_confirmation = _pending_grade_confirmation(body)
+    if pending_confirmation is not None:
+        return pending_confirmation
     selection = _try_learning_selection(body)
     if selection is not None:
         return selection
     conflict = _locked_grade_notice(body)
     if conflict is not None:
         return conflict
-    pending_confirmation = _pending_grade_confirmation(body)
-    if pending_confirmation is not None:
-        return pending_confirmation
+    if body.grade_scope is not None:
+        import re
+        from src.question_answering.semantic_facets_v3 import fold
+        scope_query=fold(body.question)
+        if re.fullmatch(r"(?:which|what) grade (?:is (?:this|the|my) (?:lesson|unit) (?:from|in)|(?:am i|are we) (?:studying|learning|in))|(?:minh|em|toi|tui) dang hoc lop (?:may|nao)|(?:bai nay|unit nay) thuoc lop (?:may|nao)",scope_query):
+            where=f"Lớp {body.grade_scope}"+(f", Unit {body.unit_scope}" if body.unit_scope is not None else "")
+            return _save_scope_notice(body,f"Em đang học {where}.","learning_scope_status",intent="LEARNING_SCOPE_STATUS")
     if body.unit_scope is None or body.grade_scope is not None:
         tutor_turn = _try_tutor_chat(body)
         if tutor_turn is not None:
             return tutor_turn
     if body.tutor_only:
-        return ChatOut(
-            session_id=body.session_id or uuid.uuid4().hex,
-            answer_text="Em có thể chào hoặc luyện hội thoại ngay. Để hỏi nội dung sách, hãy chọn lớp hoặc bài học trước nhé.",
-            intent="CLARIFICATION_NEEDED", entities={}, sparql_query=None, rows=[], evidence=[],
-            error="lesson_scope_required", route="select_lesson_before_retrieval", duration_ms=0,
+        return _save_scope_notice(
+            body,
+            "Em muốn học lớp mấy? Nhắn «Học lớp 3» hoặc chọn lớp trong phần Cài đặt, "
+            "rồi hỏi lại câu vừa gửi nhé. Muốn tra nhiều lớp thì chọn «Tất cả các lớp».",
+            "learning_scope_prompt",
         )
     if body.library_source is not None:
         return _api_library_chat(body)
@@ -1530,8 +1643,13 @@ def api_chat(body: ChatIn) -> ChatOut:
         )
         return response
 
+    from src.question_answering.source_grammar_focus_v1 import concepts as explicit_grammar_concepts
+    # Grammar comparisons may use "meaning", "translation" and "examples"
+    # as pedagogical facets. Do not turn grammar terminology into wordlists.
+    grammar_comparison=len(explicit_grammar_concepts(body.question))>=2
     if (dataset_name == PRODUCTION_DATASET and not body.library_source
-            and (body.kb_enabled is not False or body.rag_enabled is not False)):
+            and (body.kb_enabled is not False or body.rag_enabled is not False)
+            and not grammar_comparison):
         from src.question_answering import learner_composed_qa_v1 as composed_qa
         from src.question_answering import learner_example_dialogue_v1 as dialogue_qa
         from src.rag.kb_adapter import KBDataReader
@@ -1543,12 +1661,50 @@ def api_chat(body: ChatIn) -> ChatOut:
             named_scope=link_entities(body.question)
             if named_scope.grades or named_scope.volumes or named_scope.units or named_scope.pages or named_scope.lessons:
                 memory=None  # An explicitly scoped new turn never inherits this example.
+        from src.question_answering import learner_grounded_followup_v1 as generated
+        tutor_enabled=bool(body.ollama_enabled if body.tutor_chat_enabled is None else body.tutor_chat_enabled)
+        grounded=None
+        reference_intent=generated._reference_intent(body.question)
+        if reference_intent is not None:
+            source_memory=generated.restore_lexical_memory(
+                earlier,grade=body.grade_scope,unit=body.unit_scope,graph=chosen_graph)
+            if reference_intent[0]=="example_named":
+                term=reference_intent[1]
+                if (body.grade_scope is not None and body.unit_scope is not None
+                    and not any(generated._simple_word(x.get("word"))==term for x in (source_memory or {}).get("items",[]))):
+                    from src.question_answering.source_scoped_learning_v1 import LearningRequest,collect
+                    rows,_=collect(LearningRequest("vocab",body.grade_scope,None,body.unit_scope,meaning=True,term=term),KBDataReader(),selected_graph=chosen_graph)
+                    # The new word must be physically present in the locked Unit.
+                    source_memory=generated.make_lexical_memory([dict(row,unit_number=str(body.unit_scope)) for row in rows],selected_word=term)
+            grounded=generated.lexical_followup(body.question,source_memory,tutor_enabled)
+        comparison=generated.comparison_followup(body.question,earlier,tutor_enabled) if grounded is None else None
+        if grounded is not None or comparison is not None:
+            if grounded is not None:
+                answer,updated_memory,rows,called=grounded
+            else:
+                answer,rows,called=comparison
+                updated_memory=None
+            evidence=_build_evidence("LEARNER_COMPOSED_QA",rows)
+            response=ChatOut(session_id=sid,answer_text=answer,
+                intent="LEARNER_COMPOSED_QA" if rows else "CLARIFICATION_NEEDED",entities={},rows=rows,evidence=evidence,sparql_query=None,error=None,
+                route="grounded_unit_followup" if comparison else "learner_composed_qa" if rows else "grounded_lexical_clarification",duration_ms=0,dataset=dataset_name,graph=chosen_graph,
+                grade_scope=body.grade_scope,unit_scope=body.unit_scope,source_mode=source_mode_for_turn,
+                kb_enabled=body.kb_enabled is not False,rag_enabled=body.rag_enabled is not False,ollama_enabled=tutor_enabled,
+                qwen3_enabled=tutor_enabled,qwen3_called=called,qwen3_used=bool(called and rows))
+            meta=response.model_dump(exclude={"session_id","answer_text","rows"})
+            meta["qa_context_v3"]=context_to_metadata(context)
+            if updated_memory is not None:meta["grounded_lexical_memory"]=updated_memory
+            response.message_id=webdb.append_chat_turn(sid,body.original_question or body.question,answer,meta)
+            return response
         follow_answer=dialogue_qa.answer_followup(body.question,memory) if memory else None
         composed=composed_qa.parse(body.question,body.grade_scope,body.unit_scope)
         source_q=dialogue_qa.parse_source_question(body.question,body.grade_scope,body.unit_scope)
         if follow_answer is not None or composed is not None or source_q is not None:
             made_at=time.monotonic()
             route="learner_composed_qa"
+            model_called=False
+            model_used=False
+            grounded_memory=None
             if follow_answer is not None:
                 answer,error=follow_answer,None
                 evidence=prior.get("evidence") or []
@@ -1557,11 +1713,20 @@ def api_chat(body: ChatIn) -> ChatOut:
             else:
                 reader=KBDataReader()
                 if composed is not None:
-                    answer,rows,error=composed_qa.answer(composed,reader,chosen_graph)
-                    entities={"grades":[composed.grade],"units":list(composed.units)}
+                    grounded_rows=[]
+                    answer,rows,error=composed_qa.answer(composed,reader,chosen_graph,grounded_rows=grounded_rows)
+                    entities={"grades":[composed.grade] if composed.grade else sorted({int(r["grade"]) for r in rows if r.get("grade")}),"units":list(composed.units)}
                     memory=None
-                    if not error:
+                    if composed.generated_examples and rows:
+                        # Generate only for verified words; context retains
+                        # verified underlying values even when not displayed.
+                        answer,grounded_memory,model_called,model_used=generated.append_examples(
+                            composed,answer,rows,tutor_enabled,memory_rows=grounded_rows)
+                        if not model_used and not error:error="partial_generated_examples"
+                    elif not error:
                         answer,memory,error=dialogue_qa.append_sense_examples(body.question,answer,rows)
+                    if grounded_memory is None and grounded_rows:
+                        grounded_memory=generated.make_lexical_memory(grounded_rows)
                 else:
                     answer,rows,error,memory=dialogue_qa.answer_source_question(source_q,reader,chosen_graph)
                     entities={"grades":[source_q.grade],"units":[source_q.unit]}
@@ -1573,12 +1738,15 @@ def api_chat(body: ChatIn) -> ChatOut:
                 duration_ms=int((time.monotonic()-made_at)*1000),dataset=dataset_name,
                 graph=chosen_graph,grade_scope=body.grade_scope,unit_scope=body.unit_scope,
                 source_mode=source_mode_for_turn,kb_enabled=body.kb_enabled is not False,
-                rag_enabled=body.rag_enabled is not False,ollama_enabled=False,
+                rag_enabled=body.rag_enabled is not False,ollama_enabled=model_called,
+                qwen3_enabled=tutor_enabled,qwen3_called=model_called,qwen3_used=model_used,
             )
             meta=response.model_dump(exclude={"session_id","answer_text","rows"})
             meta["qa_context_v3"]=context_to_metadata(context)
-            if memory is not None and evidence and not error:
+            if memory is not None and evidence and (not error or error in {"partial_generated_examples","partial_lexical_evidence"}):
                 meta["learner_example_memory"]=memory
+            if grounded_memory is not None and evidence and (not error or error in {"partial_generated_examples","partial_lexical_evidence"}):
+                meta["grounded_lexical_memory"]=grounded_memory
             response.message_id=webdb.append_chat_turn(sid,body.original_question or body.question,answer,meta)
             return response
 
@@ -1767,6 +1935,32 @@ def api_chat(body: ChatIn) -> ChatOut:
     # In all-grades mode choose a cited example, never change user's scope.
     if (dataset_name == PRODUCTION_DATASET and not body.library_source
             and (body.kb_enabled is not False or body.rag_enabled is not False)):
+        from src.question_answering.source_unit_title_focus_v1 import lookup as title_lookup
+        title = title_lookup(body.question, grade=body.grade_scope,
+                             unit=body.unit_scope, graph=chosen_graph)
+        if title is not None:
+            title_evidence = [{"subject": proof["block"],
+                               "predicate": "original_pdf_unit_title",
+                               "object": proof["label"], "raw": proof}
+                              for proof in title["proofs"]]
+            response = ChatOut(
+                session_id=sid, answer_text=title["answer"],
+                intent="GET_UNIT_TITLE" if not title["error"] else "CLARIFICATION_NEEDED",
+                entities={"grades": [title["grade"]] if title["grade"] else [],
+                          "units": [title["unit"]] if title["unit"] else []},
+                sparql_query=None, rows=list(title["proofs"]), evidence=title_evidence,
+                error=title["error"], route="source_bound_unit_title", duration_ms=0,
+                graphs=title["graphs"], dataset=dataset_name, graph=chosen_graph,
+                grade_scope=body.grade_scope, unit_scope=body.unit_scope,
+                source_mode=source_mode_for_turn, kb_enabled=body.kb_enabled is not False,
+                rag_enabled=body.rag_enabled is not False, ollama_enabled=body.ollama_enabled,
+                coverage={"source_unit_title_verified": not bool(title["error"])},
+            )
+            meta=response.model_dump(exclude={"session_id","answer_text","rows"})
+            meta["qa_context_v3"]=context_to_metadata(context)
+            response.message_id=webdb.append_chat_message(
+                sid,role="assistant",content=title["answer"],meta=meta)
+            return response
         from src.question_answering.source_grammar_focus_v1 import (
             concept as grammar_concept, lookup_any as grammar_lookup,
         )
@@ -1795,11 +1989,21 @@ def api_chat(body: ChatIn) -> ChatOut:
                     for proof in verified["proofs"]
                 ]
                 message=verified["answer"]
+                from . import chat_practice_state_v1 as drill
+                from src.question_answering.source_grammar_focus_v1 import requested_facets
+                practice=None
+                if requested_facets(body.question)["cloze"]:
+                    practice=drill.compose_source_cloze(body.question,source_evidence,grade=verified["grade"],
+                                       unit=verified["unit"],graph=verified["graph"],display=message)
+                    if practice:
+                        message+="\n\n**Câu luyện tập tự đặt (chưa có đáp án):**\n"+practice[0]
+                    else:
+                        message+="\n\nMình chưa tạo được câu điền từ có đáp án kiểm chứng cho chủ điểm này."
                 response=ChatOut(
                     session_id=sid, answer_text=message,
                     intent="GET_GRAMMAR_EXPLANATION", entities={
                         "grades":[verified["grade"]],
-                        "units":[verified["unit"]],
+                        "units":verified.get("units",[verified["unit"]]),
                         "grammar":[verified["slug"]]},
                     sparql_query=None,rows=list(verified["proofs"]),
                     evidence=source_evidence,error=None,
@@ -1812,13 +2016,36 @@ def api_chat(body: ChatIn) -> ChatOut:
                     ollama_enabled=body.ollama_enabled,
                     coverage={"grammar_topic_original_pdf_verified":True,
                               "general_explanation_not_textbook_quote":True,
-                              "teacher_gold_approved":False},
+                              "teacher_gold_approved":False,
+                              "grammar_composed_cloze":bool(practice)},
                 )
                 meta=response.model_dump(exclude={"session_id","answer_text","rows"})
                 meta["qa_context_v3"]=context_to_metadata(context)
+                if practice:meta[drill._STATE_KEY]=practice[1]
                 response.message_id=webdb.append_chat_message(
                     sid,role="assistant",content=message,meta=meta)
                 return response
+            # A focused grammar query with no verified topic in the selected
+            # book should never silently return an unrelated whole-Unit answer.
+            english = bool(re.search(r"\b(?:explain|what|compare|difference|grammar)\b", body.question, re.I)
+                           and not re.search(r"\b(?:lớp|ngữ pháp|giải thích)\b", body.question, re.I))
+            message = ("I couldn't verify this grammar topic in the selected textbook or Unit. "
+                       "Would you like to change the scope or ask about another grammar topic?"
+                       if english else
+                       "Mình chưa xác minh được chủ điểm ngữ pháp này trong sách/Unit đang chọn. "
+                       "Em muốn đổi phạm vi hay hỏi chủ điểm khác?")
+            response=ChatOut(session_id=sid,answer_text=message,
+                intent="CLARIFICATION_NEEDED",entities={},sparql_query=None,
+                rows=[],evidence=[],error=None,route="source_bound_grammar_unverified",
+                duration_ms=0,dataset=dataset_name,graph=chosen_graph,
+                grade_scope=body.grade_scope,unit_scope=body.unit_scope,
+                source_mode=source_mode_for_turn,kb_enabled=body.kb_enabled is not False,
+                rag_enabled=body.rag_enabled is not False,ollama_enabled=body.ollama_enabled)
+            meta=response.model_dump(exclude={"session_id","answer_text","rows"})
+            meta["qa_context_v3"]=context_to_metadata(context)
+            response.message_id=webdb.append_chat_message(
+                sid,role="assistant",content=message,meta=meta)
+            return response
 
     if follow_query is not None:
         # Never rewrite a stored user message or mutate persisted evidence.
@@ -1845,7 +2072,14 @@ def api_chat(body: ChatIn) -> ChatOut:
         )
         qa.analysis_mode = effective_mode
         qa.qwen3_enabled = effective_mode != "kb_only"
+        from copy import deepcopy
+        previous_context = deepcopy(context)
         result = qa.ask(body.question)
+        if dataset_name == PRODUCTION_DATASET:
+            from .chat_verified_data_v1 import guard_kb_result
+            result, _ = guard_kb_result(
+                result, context=context, previous_context=previous_context,
+            )
     except Exception as exc:  # noqa: BLE001
         duration_ms = int((time.monotonic() - t0) * 1000)
         err = f"{type(exc).__name__}: {exc}"
