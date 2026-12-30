@@ -6,7 +6,9 @@ Verified Unit ranges come from the KB-derived unit profiles for the same SHA.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
 from dataclasses import asdict, dataclass
+from threading import RLock
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -68,6 +70,10 @@ class KBDataReader:
         self.datasets_root = Path(datasets_root)
         self.profiles_root = Path(profiles_root)
         self._registry = registry
+        # Request/reader-local only: repeated source proofs reuse parsed data.
+        # No global corpus cache: the laptop also needs RAM for the local LLM.
+        self._dataset_cache = OrderedDict()
+        self._dataset_cache_lock = RLock()
 
     def registered_source(self, grade: int, volume: int) -> KBSource:
         if not 1 <= grade <= 12 or not 1 <= volume <= 2:
@@ -96,13 +102,41 @@ class KBDataReader:
         raise ValueError(f"Chưa có Dataset KB hoàn chỉnh: lớp {grade}, tập {volume}")
 
     def _dataset(self, source: KBSource) -> dict:
-        dataset = json.loads(source.dataset_path.read_text(encoding="utf-8"))
-        if (dataset.get("dataset_id") != source.dataset_id
-                or dataset.get("source_sha256") != source.source_sha256):
-            raise ValueError("Dataset JSON không trùng định danh đăng ký trong KB")
-        if not isinstance(dataset.get("pages"), list):
-            raise ValueError("KB Dataset không có danh sách trang")
-        return dataset
+        """Return read-only dataset data scoped to this reader.
+
+        Cache at most two parsed books. Identity and file metadata are checked
+        before reuse so a source edit or registered SHA change invalidates it.
+        Callers must not modify the returned read-only source data.
+        """
+        path = source.dataset_path.resolve()
+        def fingerprint():
+            st = path.stat()
+            return (str(path), source.dataset_id, source.source_sha256,
+                    st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        with self._dataset_cache_lock:
+            for _ in range(2):
+                key = fingerprint()
+                cached = self._dataset_cache.get(key)
+                if cached is not None:
+                    self._dataset_cache.move_to_end(key)
+                    return cached
+                dataset = json.loads(path.read_text(encoding="utf-8"))
+                if key != fingerprint():
+                    continue
+                if (dataset.get("dataset_id") != source.dataset_id
+                        or dataset.get("source_sha256") != source.source_sha256):
+                    raise ValueError("Dataset JSON không trùng định danh đăng ký trong KB")
+                if not isinstance(dataset.get("pages"), list):
+                    raise ValueError("KB Dataset không có danh sách trang")
+                # Discard older generations of this same file.
+                for old in list(self._dataset_cache):
+                    if old[0] == key[0]:
+                        self._dataset_cache.pop(old)
+                self._dataset_cache[key] = dataset
+                while len(self._dataset_cache) > 2:
+                    self._dataset_cache.popitem(last=False)
+                return dataset
+        raise ValueError("Dataset KB đang thay đổi; vui lòng thử lại")
 
     def _unit_pages(self, source: KBSource) -> dict[int, int]:
         """Verified KB unit boundaries only. Never infer a Unit from keywords."""

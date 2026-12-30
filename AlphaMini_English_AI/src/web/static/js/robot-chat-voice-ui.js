@@ -6,6 +6,14 @@
   const targetRate = 32000, limitSeconds = 15;
   const bars = [...document.querySelectorAll("#browserVoiceStage .rb-stage-wave span")];
   let webMode = true, run = null, pendingWordRetry = null, pendingChoice = null, pendingReference = null, pendingFollowup = null;
+  let continuous = false, activated = false, pendingReview = false, resumeHandle = null;
+  let browserDraftText = "";
+  function setDraft(text) { browserDraftText = String(text || ""); }
+  function pauseForAnswer() {
+    if (!continuous) return;
+    pendingReview = true;
+    endCapture();
+  }
   const retryButton = $("retryEnglishWord"), retryChoice = $("retryEnglishChoice"), followupButton = $("confirmVoiceReference");
   function offerQuestionChoice(detail = null) {
     pendingChoice = detail;
@@ -95,14 +103,55 @@
     if (r.stream) { r.stream.getTracks().forEach(x => x.stop()); r.stream = null; }
     if (r.context) { r.context.close().catch(() => {}); r.context = null; }
   }
-  function stop() {
+  function endCapture() {
     const r = run;
     run = null;
     if (r) { r.abort.abort(); release(r); }
     for (const bar of bars) bar.style.height = "";
-    $("browserVoiceStage").hidden = true;
-    $("browserMic").setAttribute("aria-pressed", "false");
-    $("browserMic").classList.remove("is-listening");
+    $("browserVoiceStage").hidden = !continuous;
+    $("browserMic").setAttribute("aria-pressed", continuous ? "true" : "false");
+    if (continuous) $("browserMic").classList.add("is-listening");
+    else $("browserMic").classList.remove("is-listening");
+  }
+  function stop() {
+    continuous = false;
+    activated = false;
+    pendingReview = false;
+    setDraft("");
+    clearTimeout(resumeHandle);
+    endCapture();
+  }
+  function scheduleResume() {
+    clearTimeout(resumeHandle);
+    if (!continuous || pendingReview || run || !webMode) return;
+    resumeHandle = setTimeout(() => {
+      if (continuous && !pendingReview && !run && webMode) void start();
+    }, 350);
+  }
+  async function afterSpeech() {
+    const started = Date.now();
+    while (continuous && window.AlphaMiniRobotSimulator?.isSpeaking?.() && Date.now() - started < 45000) {
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    if (window.AlphaMiniRobotSimulator?.isSpeaking?.()) window.AlphaMiniRobotSimulator?.stop();
+    if (continuous) await new Promise(resolve => setTimeout(resolve, 700));
+    scheduleResume();
+  }
+  function beginContinuous() {
+    if (!webMode || continuous) return;
+    continuous = true;
+    activated = false;
+    pendingReview = false;
+    info("Chờ Hello Mini", "Nói Hello Mini một lần. Sau đó có thể trò chuyện đến khi nhấn Dừng nghe.");
+    void start();
+  }
+  function resumeAfterSubmit() {
+    if (!continuous || !pendingReview) return;
+    // On a failed submission the original question is still editable.
+    if ($("question").value.trim()) return;
+    pendingReview = false;
+    setDraft("");
+    void afterSpeech();
   }
   function encode(r) {
     const audio = new Float32Array(r.count);
@@ -127,16 +176,22 @@
     if (!r || r.done) return;
     r.done = true;
     release(r);
+    if (continuous && !r.retry && (r.peakLevel || 0) < 0.012) {
+      endCapture();
+      scheduleResume();
+      return;
+    }
     if (r.count / r.rate < 0.1) {
-      stop();
+      if (continuous) { endCapture(); scheduleResume(); }
+      else stop();
       $("chatError").textContent = r.retry ? "Chưa nghe rõ từ tiếng Anh. Bạn có thể thử lại hoặc sửa bằng bàn phím." : "Chưa đủ âm thanh để nhận dạng.";
       return;
     }
     info("Đang nhận dạng...", "Âm thanh được xử lý ngay trên máy.");
     try {
-      const response = await (window.AlphaMiniRobotFetch || fetch)("/api/robot/education/browser-transcript" + (r.retry ? "?mode=english-word" : ""), {
+      const response = await (window.AlphaMiniRobotFetch || fetch)("/api/robot/education/browser-transcript" + (r.retry ? "?mode=english-word" : continuous ? "?mode=conversation" : ""), {
         method: "POST", credentials: "same-origin",
-        headers: {"Content-Type": "application/x-alphamini-pcm","X-AlphaMini-Study":"1"},
+        headers: {"Content-Type": "application/x-alphamini-pcm"},
         signal: r.abort.signal, body: encode(r)
       });
       const result = await response.json();
@@ -150,6 +205,55 @@
       const transcript = explicitDraft || (typeof lexical.suggested_text === "string" && lexical.suggested_text.trim()
         ? lexical.suggested_text.trim() : rawTranscript);
       const field = $("question");
+      if (continuous && !r.retry) {
+        // Only the exact wake phrase activates the session; do not guess it.
+        let utterance = rawTranscript;
+        if (!activated) {
+          const match = /^\s*hello\s+mini\b[\s,.!?:;-]*/i.exec(utterance);
+          if (!match) {
+            info("Chờ Hello Mini", "Chưa nghe đúng từ đánh thức. Hãy nói Hello Mini.");
+            return;
+          }
+          activated = true;
+          utterance = utterance.slice(match[0].length).trim();
+          info("Đã bật hội thoại", "Hãy nói câu hỏi bằng tiếng Việt, English hoặc cả hai.");
+          if (!utterance) return;
+        }
+        if (!utterance) return;
+        // Mixed-language uncertainty must not be rewritten or auto-sent.
+        if (!result.automatic_send_safe || field.value.trim()) {
+          if (!field.value.trim()) {
+            field.value = utterance;
+            field.dispatchEvent(new Event("input", {bubbles:true}));
+          }
+          pendingReview = true;
+          setDraft(utterance);
+          info("Cần xác nhận lời nghe", "Kiểm tra câu trong ô nhập rồi nhấn Gửi. Phiên vẫn được giữ.");
+          $("chatError").textContent = "Câu nói có phần chưa đủ tin cậy. Đã giữ nguyên bản ASR; không tự gửi sai.";
+          return;
+        }
+        if (typeof window.AlphaMiniRobotVoiceSubmit !== "function") {
+          pendingReview = true;
+          setDraft(utterance);
+          field.value = utterance;
+          field.dispatchEvent(new Event("input", {bubbles:true}));
+          info("Chưa gửi được", "Câu nói nằm trong ô nhập; hãy nhấn Gửi.");
+          return;
+        }
+        info("AlphaMini đang trả lời", "Câu vừa nói sẽ được lưu trong cùng đoạn chat.");
+        try {
+          await window.AlphaMiniRobotVoiceSubmit(utterance);
+        } catch (_) {
+          pendingReview = true;
+          setDraft(utterance);
+          if (!field.value.trim()) {
+            field.value = utterance;
+            field.dispatchEvent(new Event("input", {bubbles:true}));
+          }
+          info("Gửi câu hỏi chưa thành công", "Câu nói được giữ trong ô nhập để gửi lại.");
+        }
+        return;
+      }
       if (r.retry) {
         if (field.value !== r.retry.draft) {
           offerWordRetry();
@@ -215,7 +319,11 @@
     } catch (_) {
       if (run === r) $("chatError").textContent = "Chưa nghe rõ câu nói. Bạn có thể thử lại hoặc nhập chữ.";
     } finally {
-      if (run === r) { stop(); if (focus) $("question").focus(); }
+      if (run === r) {
+        endCapture();
+        if (continuous && !pendingReview) void afterSpeech();
+        if (focus) $("question").focus();
+      }
     }
   }
 
@@ -227,7 +335,8 @@
       $("chatError").textContent = "Trình duyệt không truy cập được micro của máy.";
       return;
     }
-    const r = {frames: [], count: 0, rate: 32000, done: false, abort: new AbortController(), retry, seconds: retry ? 5.5 : limitSeconds};
+    const r = {frames: [], count: 0, rate: 32000, peakLevel: 0, quietSamples: 0, heardSpeech: false,
+      done: false, abort: new AbortController(), retry, seconds: retry ? 5.5 : limitSeconds};
     run = r;
     $("browserVoiceStage").hidden = false;
     $("browserMic").classList.add("is-listening");
@@ -253,10 +362,14 @@
         r.frames.push(samples);
         r.count += samples.length;
         const peak = samples.reduce((a,b) => Math.max(a,Math.abs(b)),0);
+        r.peakLevel = Math.max(r.peakLevel, peak);
+        if (peak >= 0.018) { r.heardSpeech = true; r.quietSamples = 0; }
+        else if (r.heardSpeech) r.quietSamples += samples.length;
         bars.forEach((bar,i) => {
           bar.style.height = (9 + Math.round(46 * Math.min(1,peak * 3) / (1 + Math.abs(3-i)/4))) + "px";
         });
-        if (r.count >= Math.floor(r.seconds * r.rate)) void finish();
+        if ((continuous && r.heardSpeech && r.count > r.rate * 0.9 && r.quietSamples > r.rate * 1.5)
+            || r.count >= Math.floor(r.seconds * r.rate)) void finish();
       };
       r.timer = setTimeout(() => void finish(), 1000 * r.seconds);
       info("Đang lắng nghe...", retry ? "Chỉ nói lại từ hoặc cụm từ tiếng Anh, không cần đọc cả câu." : "Có thể nói tiếng Việt và English trong cùng một câu.");
@@ -275,7 +388,7 @@
     if (!webMode) cancelDraftReview();
     $("browserMic").hidden = !webMode;
   }
-  $("browserMic").addEventListener("click", () => run ? void finish() : void start());
+  $("browserMic").addEventListener("click", () => continuous ? stop() : beginContinuous());
   if (retryButton) retryButton.addEventListener("click", () => {
     if (pendingWordRetry && $("question").value === pendingWordRetry.draft) void start(pendingWordRetry);
   });
@@ -288,10 +401,14 @@
     if (pendingReference && $("question").value !== pendingReference.draft) pendingReference=null;
     if (pendingFollowup && $("question").value !== pendingFollowup.currentDraft) offerFollowup();
   });
-  $("browserVoiceStop").addEventListener("click", () => void finish());
+  $("browserVoiceStop").addEventListener("click", stop);
   $("browserVoiceUse").addEventListener("click", () => void finish(true));
-  document.addEventListener("visibilitychange", () => { if (document.hidden && run) stop(); });
+  // Browser may pause recording in the background; do not end the session
+  // solely because the learner switches tabs. Only Stop ends the voice mode.
   window.addEventListener("beforeunload", stop);
-  window.AlphaMiniRobotVoiceUI = Object.freeze({start, stop, isActive: () => !!run, setDevice, substituteEnglishTarget,
+  window.AlphaMiniRobotVoiceUI = Object.freeze({start, stop, isActive: () => !!run,
+    isSessionActive: () => continuous, draft: () => pendingReview ? browserDraftText : "",
+    pauseForAnswer, resumeAfterSubmit, setDevice, substituteEnglishTarget,
     cancelDraftReview});
 })();
+

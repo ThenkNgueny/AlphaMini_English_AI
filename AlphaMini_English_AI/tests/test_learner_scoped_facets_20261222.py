@@ -15,6 +15,8 @@ def test_hard_facet_order_and_negation():
         ("book",False,True),("bike",True,True))
     assert parse(THREE,4,1) is None
     assert parse(THREE,1,2) is None
+    assert parse("Trong Unit 1 lớp 1: ghi IPA của book, ghi nghĩa của bike, đừng ghi IPA của bike.",1,1).facets == (
+        ("book",False,True),("bike",True,False))
 
 
 def test_false_volume_is_premise_not_filter():
@@ -42,8 +44,7 @@ def channels(tmp_path,monkeypatch):
                 session=Session(require_lesson_scope=True)
                 session.configure(dict(grade_scope=grade,unit_scope=unit,kb_enabled=True,rag_enabled=True,ollama_enabled=False,tutor_chat_enabled=False))
                 monkeypatch.setattr(routes_robot.s,"_education_session",lambda *a:session)
-                assert c.post("/api/robot/study/login",json={"pin":""}).is_success
-                r=c.post("/api/robot/education/chat",json=dict(robot_id="web",question=q,speak=False),headers={"X-AlphaMini-Study":"1"})
+                r=c.post("/api/robot/education/chat",json=dict(robot_id="web",question=q,speak=False))
             assert r.is_success,r.text
             return r.json()
         yield ask
@@ -62,6 +63,8 @@ def test_hard_scoped_answers(channels,target):
     assert "ball" in items[2] and "/bɔːl/" in items[2] and "quả bóng" not in a
     d,a=ask(COUNT,5)
     assert not d["error"] and "Family time" in a and "thuộc tập 2, không phải tập 1" in a and "20 Unit" in a and "tập 1: 10 Unit" in a and "tập 2: 10 Unit" in a
+    d,a=ask("How many units are there in Grade 5, Volume 1, excluding Review?",5)
+    assert not d["error"] and "10 Unit" in a and d["evidence"]
     d,a=ask(STRICT,4)
     assert "Unit 11 không nằm trong lớp 4 tập 1" in a and "/lɪv/" not in a and "My home" not in a
     assert not d.get("evidence")

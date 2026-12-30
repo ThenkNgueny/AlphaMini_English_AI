@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "description": "Robot audio human-recorded Gold reference utterances. These are reference scripts, NOT actual captured audio. Collect PCM from Alpha Mini only.",
+  "recording_protocol": {
+    "source": "robot_mic_pcm",
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "sample_rate_hz": 32000,
+    "format": "WAV PCM S16LE",
+    "expected_capture_seconds": 3,
+    "required_robot_audio_provenance": true,
+    "environment": "quiet classroom + normal classroom noise (separate rounds)",
+    "tts_human_rating_scale": "1-5 audible Vietnamese clarity and semantic fidelity"
+  },
+  "thresholds": {
+    "max_wer": 0.2,
+    "max_cer": 0.12,
+    "max_p95_e2e_seconds": 18,
+    "min_tts_clarity": 4,
+    "min_tts_samples": 5
+  },
+  "cases": [
+    {
+      "id": "wake_hello_1",
+      "kind": "wake",
+      "reference": "Hello Mini",
+      "expected_wake": true,
+      "wav": "wake_hello_1.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "wake_hello_2",
+      "kind": "wake",
+      "reference": "Hello Mini",
+      "expected_wake": true,
+      "wav": "wake_hello_2.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "wake_hello_3",
+      "kind": "wake",
+      "reference": "Hello Mini",
+      "expected_wake": true,
+      "wav": "wake_hello_3.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "wake_negative_hello",
+      "kind": "wake",
+      "reference": "Hello",
+      "expected_wake": false,
+      "wav": "wake_negative_hello.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "wake_negative_chao",
+      "kind": "wake",
+      "reference": "Chào Mini",
+      "expected_wake": false,
+      "wav": "wake_negative_chao.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "wake_noise",
+      "kind": "wake",
+      "reference": "",
+      "expected_wake": false,
+      "wav": "wake_noise.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_book",
+      "kind": "question",
+      "reference": "Từ book có nghĩa là gì?",
+      "wav": "vi_book.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_employ",
+      "kind": "question",
+      "reference": "Từ employ có nghĩa là gì?",
+      "wav": "vi_employ.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_unit_grade12",
+      "kind": "question",
+      "reference": "Unit 5 lớp 12 học về chủ đề gì?",
+      "wav": "vi_unit_grade12.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_unit_grade9",
+      "kind": "question",
+      "reference": "Lớp 9 học những chủ đề gì?",
+      "wav": "vi_unit_grade9.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_pronunciation",
+      "kind": "question",
+      "reference": "Từ flexible phát âm như thế nào?",
+      "wav": "vi_pronunciation.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_multiword",
+      "kind": "question",
+      "reference": "Cụm từ fish and chips có nghĩa là gì?",
+      "wav": "vi_multiword.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_vocabulary",
+      "kind": "question",
+      "reference": "Liệt kê từ vựng Unit 1 lớp 3.",
+      "wav": "vi_vocabulary.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_examples",
+      "kind": "question",
+      "reference": "Cho tôi hai câu mẫu trong Unit 1 lớp 3.",
+      "wav": "vi_examples.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_quiet_speaker",
+      "kind": "question",
+      "reference": "Mình muốn học tiếng Anh lớp 5.",
+      "wav": "vi_quiet_speaker.wav",
+      "audio_verified": false
+    },
+    {
+      "id": "vi_long_speaker",
+      "kind": "question",
+      "reference": "Hãy giới thiệu nội dung bài học Unit 5 lớp 12 và các từ vựng quan trọng trong bài.",
+      "wav": "vi_long_speaker.wav",
+      "audio_verified": false
+    }
+  ]
+}

@@ -56,6 +56,12 @@ FACET_QUERY={
 
 def parse_section(question):
     q=fold(question)
+    # Excluded Review sections are filters on a question, not its subject.
+    q=re.sub(
+        r"\b(?:excluding|without counting|not counting|do not count|khong tinh|khong dem|loai tru|bo qua)"
+        r"\s+(?:(?:the|cac|nhung)\s+)?(?:reviews?(?:\s+sections?)?|(?:phan|bai)\s+on tap)\b",
+        " ", q,
+    )
     found=[(k,re.search(p,q)) for k,p in ALIASES.items() if re.search(p,q)]
     # A Unit-scoped revision request is different from a numbered Review
     # spanning multiple Units. Resolve the relationship, not the Unit number.

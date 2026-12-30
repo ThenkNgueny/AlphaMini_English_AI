@@ -69,13 +69,13 @@ _READ_WORD = re.compile(
 # the original question: grade/Unit guards still see the original turn.
 _LEXICAL_SCOPE_SUFFIX = re.compile(
     r"\s+(?:"
-    r"(?:trong|theo|ở|thuộc)\s+(?:(?:(?:unit|lesson|grade|class|lớp|khối|tập|bài|trang)\s*(?:[0-9]{1,3}|này))\b|bài\s+này\b|sách(?:\s+này)?\b)"
+    r"(?:trong|theo|ở|thuộc)\s+(?:(?:(?:unit|lesson|grade|class|lớp|khối|tập|bài|trang)\s*(?:[0-9]{1,3}|này))\b|bài\s+này\b|sách(?:\s+này)?\b|bảng\s+từ\s+vựng\b|danh\s+sách\s+từ\s+vựng\b|wordlist\b)"
     r"|(?:in|from|of)\s+(?:(?:this|the|current)\s+(?:unit|lesson|book)\b|(?:unit|lesson|grade|class)\s*[0-9]{1,3}\b)"
     r"|(?:unit|lesson|grade|class|lớp|khối|tập)\s*[0-9]{1,3}\b"
     r").*$", re.I,
 )
 _EXPLICIT_FACET_TARGET = re.compile(
-    r"\b(?:meaning|definition|translation|pronunciation|IPA|phonetic\s+transcription)"
+    r"\b(?:nghĩa(?:\s+tiếng\s+việt)?|meaning|definition|translation|pronunciation|IPA|phonetic\s+transcription)"
     r"\s+(?:of|for|của|cho)\s+(?:(?:the\s+word|từ(?:\s+tiếng\s+anh)?)\s+)?"
     r"(?P<target>.+)$", re.I,
 )

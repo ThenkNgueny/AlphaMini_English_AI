@@ -1,0 +1,5 @@
+{
+  "default_model": "qwen3:1.7b",
+  "robot_model": null,
+  "speech_mode": "hybrid"
+}

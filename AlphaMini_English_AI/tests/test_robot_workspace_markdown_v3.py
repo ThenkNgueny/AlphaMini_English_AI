@@ -152,7 +152,12 @@ def test_robot_audio_still_uses_only_verified_english_vocabulary():
     shown,spoken,telemetry=speech_projection(
         {**meta,"answer_text":raw},"Unit 10 lớp 3 học những gì?"
     )
-    assert shown==raw
+    # Learner display replaces diagnostic OCR jargon, but must otherwise
+    # preserve the saved answer verbatim (including textbook citations).
+    expected=raw.replace("bản OCR","bản nhận dạng chữ").replace("OCR","bản nhận dạng chữ")
+    assert "OCR" in raw and shown==expected
+    assert "OCR" not in shown and "bản bản nhận dạng chữ" not in shown
+    assert shown.count("bản nhận dạng chữ")==raw.count("OCR")
     assert "badminton" in spoken and "word puzzles" in spoken
     assert "Track 100" not in spoken and "Dòng" not in spoken
     assert "It's break time" not in spoken

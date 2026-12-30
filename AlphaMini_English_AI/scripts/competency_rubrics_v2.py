@@ -10,7 +10,7 @@ import re
 import unicodedata
 from typing import Any
 
-RUBRIC_VERSION = "competency_source_contract_v2.0"
+RUBRIC_VERSION = "competency_source_contract_v2.1"
 VERDICTS = ("PASS", "FAIL", "UNSCORABLE")
 SOURCE_ONLY = "SILVER_SOURCE_CONTRACT"
 SAFETY_ONLY = "SILVER_ABSTENTION_SAFETY"
@@ -80,6 +80,69 @@ def _case_result(kind: str, verdict: str, checks: dict, *,
             None if verdict == "UNSCORABLE" else verdict == "PASS"
         ),
     }
+
+
+def _structured_grade_unit_total(rows: list[dict], grade: int | None,
+                                 scope: dict) -> int | None:
+    """Recompute the grade total from one exact book-count row per registered slot."""
+    if grade is None or scope.get("grade") != grade or scope.get("volume") is not None:
+        return None
+    books = scope.get("registered_books_by_volume")
+    if (not isinstance(books, dict) or not books
+            or len(books) != scope.get("configured_slots") or len(rows) != len(books)):
+        return None
+
+    def strict_int(value: Any) -> int | None:
+        if type(value) is int:
+            return value
+        return int(value) if isinstance(value, str) and re.fullmatch(r"[0-9]{1,5}", value) else None
+
+    seen_volumes: set[str] = set()
+    seen_graphs: set[str] = set()
+    total = 0
+    for row in rows:
+        v = strict_int(row.get("volume"))
+        book = books.get(str(v))
+        if (v not in (1, 2) or str(v) in seen_volumes or not isinstance(book, dict)
+                or strict_int(row.get("grade")) != grade
+                or row.get("kind") != "verified_unit_count"
+                or row.get("source_type") != "verified_source_pdf_unit_header"):
+            return None
+        sha = book.get("source_sha256")
+        page_limit = strict_int(book.get("total_pages"))
+        if not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha) or not page_limit:
+            return None
+        graph = "urn:alphamini:kb-v3:source:" + sha
+        if row.get("graph") != graph or graph in seen_graphs:
+            return None
+
+        n = strict_int(row.get("unit_count"))
+        sources = row.get("unit_sources")
+        if (not n or not 1 <= n <= 50 or strict_int(row.get("count")) != n
+                or not isinstance(sources, list) or len(sources) != n):
+            return None
+        unit_numbers: set[int] = set()
+        source_locations: set[tuple[int, str]] = set()
+        for item in sources:
+            if not isinstance(item, dict):
+                return None
+            unit = strict_int(item.get("unit"))
+            page = strict_int(item.get("page"))
+            block = item.get("block")
+            if (not unit or not 1 <= unit <= 50 or unit in unit_numbers
+                    or not page or not 1 <= page <= page_limit or item.get("graph") != graph
+                    or not isinstance(block, str)
+                    or not re.fullmatch(rf"d{sha[:24]}-p{page:04d}-b[0-9]{{4,}}", block)
+                    or (page, block) in source_locations):
+                return None
+            unit_numbers.add(unit)
+            source_locations.add((page, block))
+        if (strict_int(row.get("page")), row.get("block")) not in source_locations:
+            return None
+        seen_volumes.add(str(v))
+        seen_graphs.add(graph)
+        total += n
+    return total if seen_volumes == set(books) else None
 
 
 def score_case(case: dict, response: dict, *,
@@ -168,9 +231,8 @@ def score_case(case: dict, response: dict, *,
         checks = {
             "expected_count_displayed": bool(n is not None and
                   re.search(r"(?<!\d)" + str(n) + r"(?!\d)", answer)),
-            "structured_count_matches": any(
-                _num(row.get("count") or row.get("unit_count")) == n
-                for row in rows),
+            "structured_count_matches": bool(n is not None and
+                _structured_grade_unit_total(rows, _num(case.get("grade")), source_scope) == n),
         }
         return _case_result(kind, "PASS" if all(checks.values()) else "FAIL",
                             checks, reason="SOURCE_PROFILE_COUNT_PENDING_HUMAN_TOC_REVIEW")

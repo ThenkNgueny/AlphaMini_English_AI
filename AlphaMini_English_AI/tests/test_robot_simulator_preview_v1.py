@@ -173,7 +173,7 @@ def test_real_fastapi_simulator_endpoint_with_fake_session(monkeypatch):
     monkeypatch.setattr(api.s, "_education_session", lambda rid: session)
     with patch.object(api, "_perform_education_tts",
                       side_effect=AssertionError("Do not call physical TTS")):
-        with TestClient(app) as client:
+        with TestClient(app, client=("127.0.0.1", 52525)) as client:
             res=client.post("/api/robot/education/preview-message",
                             json={"robot_id":"web","message_id":11},
                             headers={"host":"127.0.0.1:8000"})

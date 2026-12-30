@@ -45,6 +45,18 @@ def test_low_decoder_log_probability_needs_review_even_for_educational_query():
         )
 
 
+def test_only_recognized_practice_replies_bypass_lesson_target_check():
+    reply = "Em thích chơi bóng đá với các bạn."
+    with patch.object(s, "_assistant_status", return_value=_diagnostics()):
+        assert s._assistant_asr_review_reason("mini", reply)
+        assert not s._assistant_asr_review_reason("mini", reply, practice_active=True)
+        assert s._assistant_asr_review_reason(
+            "mini", "Cho em hỏi từ buốc công niên là gì ạ?", practice_active=True,
+        )
+    with patch.object(s, "_assistant_status", return_value=_diagnostics(-0.9)):
+        assert s._assistant_asr_review_reason("mini", reply, practice_active=True)
+
+
 def test_direct_misheard_phrase_never_queries_kb_and_preserves_exact_transcript():
     spoken = "Lấy đứa phật, yôn."
     updates = []
@@ -80,6 +92,9 @@ def test_wake_mode_misheard_vietnamese_is_not_sent_to_kb():
         patch.object(s, "_assistant_update",
                      side_effect=lambda rid, **payload: updates.append(payload)),
         patch.object(s, "_education_session", return_value=qa),
+        # Continuous voice remains active until explicit stop/review cancellation.
+        # Simulate the learner stopping at the pending editable transcript.
+        patch.object(s, "_assistant_wait_for_review_resolution", return_value=False),
     ):
         s._assistant_loop("mini", Event())
     assert any(u.get("transcript_pending") == spoken
@@ -93,7 +108,8 @@ def test_frontend_shows_reviewable_transcript_from_hello_mini_too():
     html = (root / "src/web/templates/robot_chat.html").read_text(encoding="utf8")
     assert "a.transcript_pending&&(reviewRequestedFor===rid||a.asr_review_reason)" in js
     assert 'reviewedTranscriptKey' in js
-    assert 'id="reviewSpeech" type="checkbox" checked' in html
+    assert 'id="reviewSpeech" type="checkbox"' in html
+    assert 'robotPath("listen-once"),{language,review}' in js
 
 
 def test_mixed_candidate_requires_native_review_even_with_high_confidence():

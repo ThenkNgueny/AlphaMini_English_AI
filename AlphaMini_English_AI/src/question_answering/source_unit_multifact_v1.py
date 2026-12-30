@@ -94,7 +94,10 @@ def _unit_title_anchors(row:dict)->list[dict]:
             # not a running footer or an unrelated sentence mentioning it.
             # Short printed headings such as "Hello" and "My family" are
             # also valid exact physical title anchors for the same source page.
-            exact_title = _fold(text).strip() == _fold(title).strip()
+            # A physically verified opener can have whitespace fused by OCR.
+            # Only accept spacing equivalence, not a different title token.
+            exact_title = (_fold(text).strip() == _fold(title).strip()
+                           or re.sub(r"\s+", "", _fold(text)) == re.sub(r"\s+", "", _fold(title)))
             title_fragment = (
                 2 <= len(words) <= max(len(title_words) + 2, 4)
                 and words.issubset(title_words)
@@ -124,8 +127,21 @@ def answer_unit_title_plus_sentence(service,question:str,req:UnitMultiFact)->QAR
     unit=answer_unit_by_title(service,scoped,UnitTitleRequest(req.unit,True))
     if unit.error or not unit.rows or len(unit.graphs)!=1:
         return replace(unit,question=question)
-    titles={str(x.get("unit_title") or "") for x in unit.rows}
-    if len(titles)!=1 or not next(iter(titles)):
+    # Derived teaching-note proof rows may carry exact source identities
+    # without repeating the catalogue title. Do not mistake a missing label
+    # on those rows for a conflicting Unit title. Reject any foreign scope.
+    def scoped_row(x):
+        try:
+            return (x.get("graph")==unit.graphs[0]
+                    and int(x.get("grade") or 0)==req.grade
+                    and int(x.get("volume") or 0)==req.volume
+                    and int(x.get("unit_number") or 0)==req.unit)
+        except (TypeError,ValueError):return False
+    if any(not scoped_row(x) for x in unit.rows):
+        return replace(unit,question=question,error="unit_title_unverified")
+    title_rows=[x for x in unit.rows if str(x.get("unit_title") or "").strip()]
+    titles={str(x["unit_title"]).strip() for x in title_rows}
+    if len(titles)!=1:
         return replace(unit,question=question,error="unit_title_unverified")
     title=next(iter(titles))
     sources=answer_sentence_request(
@@ -133,21 +149,61 @@ def answer_unit_title_plus_sentence(service,question:str,req:UnitMultiFact)->QAR
         f"Cho một câu tiếng Anh có nguồn trong Unit {req.unit} lớp {req.grade} tập {req.volume}.",
         SentenceRequest("corpus",1,grade=req.grade,volume=req.volume,unit=req.unit),
     )
-    cited=[x for x in sources.rows if (
-        x.get("graph")==unit.graphs[0]
-        and int(x.get("grade") or 0)==req.grade
-        and int(x.get("volume") or 0)==req.volume
-        and x.get("block") and x.get("page") and x.get("label")
-    )]
+    # Source-sentence API may omit unit_number on exact paragraph rows.
+    # Resolve page ownership and exact SourceBlock before attaching it.
+    from src.rag.kb_adapter import KBDataReader
+    reader=KBDataReader();book=reader.registered_source(req.grade,req.volume)
+    owner=reader._unit_pages(book)
+    blocks={(int(pg["page_number"]),str(b["block_id"])):b.get("normalized_text","")
+            for pg in reader._dataset(book)["pages"] if owner.get(int(pg["page_number"]))==req.unit
+            for b in pg.get("blocks",[]) if b.get("block_id")}
+    from .source_sentence_fallback_v3 import verified_sentence_spans
+    from .source_reviewed_pattern_v1 import verified_row as verified_pattern_row
+    cited=[]
+    for x in sources.rows:
+        try:
+            raw=blocks.get((int(x["page"]),str(x["block"])))
+            if (x.get("graph")==unit.graphs[0]=="urn:alphamini:kb-v3:source:"+book.source_sha256
+                    and int(x.get("grade") or 0)==req.grade and int(x.get("volume") or 0)==req.volume
+                    and (not x.get("unit_number") or int(x["unit_number"])==req.unit)
+                    and raw and str(x.get("label") or "")==raw
+                    and x.get("sentence_origin")=="source_pdf"
+                    and (x.get("display_label") in verified_sentence_spans(raw, re.compile(r".+",re.S))
+                         or verified_pattern_row(reader,book,req.unit,x))):
+                cited.append(dict(x,unit_number=str(req.unit)))
+        except (KeyError,TypeError,ValueError):continue
     if sources.error or not cited:
         return replace(unit,question=question,error="same_unit_sentence_not_verified",
                        answer_text="Đã nhận diện được Unit nhưng chưa xác minh được câu nguồn trong chính Unit đó.")
     # Assert each printed title fragment belongs to the very same Book/Unit.
-    first=min(unit.rows,key=lambda x:int(x.get("page") or 9999))
+    first=min(title_rows,key=lambda x:int(x.get("page") or 9999))
     title_anchors=_unit_title_anchors(first)
     seen=set()
     combined=[]
-    for x in [*title_anchors,*unit.rows,*cited]:
+    # Retain exact opener title evidence (including the registered profile's
+    # physical title anchor when OCR split or fused its heading). A Unit
+    # overview may contain Wordlist appendices outside the Unit boundaries;
+    # they are unrelated to a title + one-sentence task, and must not be
+    # attached or used as proof for a locked-Unit response.
+    profile_path=reader.profiles_root/book.source_sha256/f"unit-{req.unit:02d}.json"
+    try:
+        profile=json.loads(profile_path.read_text("utf8"))
+        if (profile.get("source_graph")==unit.graphs[0] and int(profile.get("unit",0))==req.unit
+                and int(profile.get("grade",0))==req.grade and int(profile.get("volume",0))==req.volume
+                and str(profile.get("title","")).strip()==title):
+            opener=int(profile["pdf_pages"]["start"])
+            topic_keys={(int(ref["page"]),str(ref["block"])) for ref in profile.get("topic",{}).get("evidence",[])
+                        if ref.get("graph")==unit.graphs[0] and int(ref["page"])==opener}
+            for row in title_rows:
+                key=(int(row.get("page",0)),str(row.get("block","")))
+                if key in topic_keys and blocks.get(key)==row.get("label") and row.get("source_type")=="verified_source_block":
+                    title_anchors.append(dict(row,kind="unit_title_source"))
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
+    title_anchors=[x for x in title_anchors if scoped_row(x) and blocks.get((int(x["page"]),str(x["block"])))==x.get("label")]
+    if not title_anchors:
+        return replace(unit,question=question,error="unit_title_unverified")
+    for x in [*title_anchors,cited[0]]:
         key=(x.get("graph"),x.get("page"),x.get("block"))
         if key not in seen:
             combined.append(x)
@@ -155,7 +211,7 @@ def answer_unit_title_plus_sentence(service,question:str,req:UnitMultiFact)->QAR
     example=cited[0]
     response=(
         f"**Unit {req.unit} – {title}** (Lớp {req.grade}, tập {req.volume}).\n"
-        f"**Câu tiếng Anh có nguồn:** {example['label']}\n"
+        f"**Câu tiếng Anh có nguồn:** {example['display_label']}\n"
         f"Trích dẫn: trang PDF {example['page']}, SourceBlock {example['block']}."
     )
     return QAResult(

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "voice-ref-read",
+      "kind": "vi",
+      "spoken": "Từ đó đọc thế nào ạ?"
+    },
+    {
+      "id": "voice-ref-ipa",
+      "kind": "vi",
+      "spoken": "Phiên âm của nó là gì?"
+    },
+    {
+      "id": "voice-ref-meaning",
+      "kind": "vi",
+      "spoken": "Từ ấy có nghĩa gì?"
+    },
+    {
+      "id": "voice-ref-ambiguous",
+      "kind": "vi",
+      "spoken": "Đọc thế nào ạ?"
+    }
+  ]
+}

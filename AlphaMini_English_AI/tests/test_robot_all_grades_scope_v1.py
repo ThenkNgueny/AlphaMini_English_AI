@@ -124,7 +124,7 @@ def test_request_reaches_core_without_unit_or_grade_filters_when_all_selected():
 def test_api_all_grades_enables_chat_on_real_core_for_multiple_grades():
     with TemporaryDirectory(prefix="robot_all_grades_") as folder:
         with patch.object(db, "DEFAULT_DB_PATH", Path(folder) / "all.sqlite"):
-            with TestClient(app) as client:
+            with TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",51042)) as client:
                 session = Session(require_lesson_scope=True)
 
                 def local_core(path, body=None, timeout=90):
@@ -145,7 +145,13 @@ def test_api_all_grades_enables_chat_on_real_core_for_multiple_grades():
                         "/api/robot/education/chat",
                         json={"robot_id": "web", "question": "lấy unit 1 lớp 4"},
                     )
-                    assert not_configured.status_code in (400, 409)
+                    # A learner without a selected scope sees a normal chat
+                    # notice rather than a transport error. It must not expose
+                    # unscoped textbook content before selection.
+                    assert not_configured.status_code==200
+                    unconfigured=not_configured.json()
+                    assert not unconfigured.get("evidence"),unconfigured
+                    assert unconfigured.get("answer_text"),unconfigured
                     applied = client.post(
                         "/api/robot/education/configure",
                         json={

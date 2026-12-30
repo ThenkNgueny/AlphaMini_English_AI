@@ -1,0 +1,258 @@
+{
+  "schema": "wordlist-proper-noun-pronunciation-exempt-v1",
+  "policy": "USER_DECISION_PROPER_NAMES_NEED_NO_IPA",
+  "review_status": "EXACT_CORPUS_NAME_CLASSIFICATION_NO_PHONETIC_REVIEW",
+  "note": "Exact source+word listed named entities; language/nationality adjectives remain pronunciation-required. To extend, add only source-anchored proper names.",
+  "entries": [
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "america",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "australia",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "japan",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "malaysia",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "singapore",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "thailand",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "viet nam",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 6,
+      "source_block": "d363b9c046091818d1b37cb20-p0006-b0018",
+      "category": "country"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "bangkok",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 7,
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0091",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "london",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 7,
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0091",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "sydney",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 7,
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0091",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "tokyo",
+      "source_sha256": "363b9c046091818d1b37cb20d058f6c68d963b0b5332182df8820f72c19f841d",
+      "source_page": 7,
+      "source_block": "d363b9c046091818d1b37cb20-p0007-b0091",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "ba na hills",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_page": 7,
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0092",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "bai dinh pagoda",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_page": 7,
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0092",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "hoan kiem lake",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_page": 7,
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0092",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "suoi tien theme park",
+      "source_sha256": "9d116addc2d7f578142c1b8376879ee722fb8357be2e312a86c1ef0cb8b6aaff",
+      "source_page": 7,
+      "source_block": "d9d116addc2d7f578142c1b83-p0007-b0092",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "dragon bridge",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ha noi opera house",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ho chi minh city museum",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ngo mon square",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0059",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "huong river",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0102",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "phong nha cave",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0102",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "phu quoc island",
+      "source_sha256": "1d6dbee9a76bcd48c5698f448ad7fd3e3f86a92e7343dab67b3572c9eb921600",
+      "source_page": 6,
+      "source_block": "d1d6dbee9a76bcd48c5698f44-p0006-b0102",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 6,
+      "volume": 2,
+      "unit": 9,
+      "word": "times square",
+      "source_sha256": "eaaaf74bc013a0c46be4b1705b4a5c10da98447e68b639a32e1934ed12e762d3",
+      "source_page": 73,
+      "source_block": "deaaaf74bc013a0c46be4b170-p0073-b0003",
+      "category": "geographical_name"
+    },
+    {
+      "grade": 7,
+      "volume": 1,
+      "unit": 12,
+      "word": "australia",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "source_page": 141,
+      "source_block": "daff8ccacae1a6818a9005ae9-p0141-b0092",
+      "category": "country"
+    },
+    {
+      "grade": 7,
+      "volume": 1,
+      "unit": 12,
+      "word": "canada",
+      "source_sha256": "aff8ccacae1a6818a9005ae9fbb30edc023b6af426ae994c76179209c89222bf",
+      "source_page": 141,
+      "source_block": "daff8ccacae1a6818a9005ae9-p0141-b0098",
+      "category": "country"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "runtime/listening_audio",
+  "files": [
+    {
+      "relative_path": "global_success/global_success_lop_1_den_5_mau_de_nghe.zip",
+      "size_bytes": 14693023,
+      "sha256": "a6359c14ec41af1fab54a8600aaccc8e4ed2966b3c51cc3d627331183fe82b4e"
+    },
+    {
+      "relative_path": "global_success/lop_1_de_on_hk2_01.mp3",
+      "size_bytes": 3865539,
+      "sha256": "ab0ef46d796a5e2ff0e05e411997353a944e1df90cf123c47396b6f69b85bf84"
+    },
+    {
+      "relative_path": "global_success/lop_2_de_on_hk2_15.mp3",
+      "size_bytes": 3263046,
+      "sha256": "ad75f480f4de0bc4b5320a0ebe8456132915d3f951083215b468d8a2fefc8e7e"
+    },
+    {
+      "relative_path": "global_success/lop_3_de_on_hk2_25.mp3",
+      "size_bytes": 6968851,
+      "sha256": "7b658ace121e60f5e6ceaf23db6d34ae69617ea1c9dd74d1c6cb75eee5dbdec0"
+    },
+    {
+      "relative_path": "global_success/lop_4_de_on_hk2_07.mp3",
+      "size_bytes": 4324382,
+      "sha256": "c43c9d6edf037ebab0f7dc8a6dabafbf9b889cf542b0986dff435a2976291480"
+    },
+    {
+      "relative_path": "global_success/lop_5_de_on_hk2_05.mp3",
+      "size_bytes": 4147744,
+      "sha256": "dc3d144eca2ed8f4dc598abfc490c5687c49e07e71572eb028e7c56b9f666f77"
+    }
+  ],
+  "note": "Original recordings are third-party educational materials; distribution permissions must be confirmed before publishing."
+}

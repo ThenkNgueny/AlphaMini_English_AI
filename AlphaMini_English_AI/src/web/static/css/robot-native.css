@@ -145,3 +145,85 @@ body[data-page="robot_chat"] .robot-chat-native{flex:1;display:flex;flex-directi
  .robot-chat-native .rb-steps li{font-size:10px}
 }
 @media(max-height:650px){.robot-chat-native .rb-chat-head{padding:6px 10px}.robot-chat-native .rb-voice-progress{padding:5px 8px;gap:3px}.robot-chat-native .rb-spoken{max-height:44px}.robot-chat-native .compose{padding:5px 8px}.robot-chat-native .rb-compose-foot>.muted{display:none}}
+
+/* Compact robot connection wizard: only one connection method/step is expanded. */
+.native-robot.rb-connect-page .robot-content{gap:12px}
+.rb-connect-page .rb-connect-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;align-items:start}
+.rb-connect-page .rb-connect-card{padding:16px;min-width:0}
+.rb-connect-page .rb-panel-head{margin-bottom:12px}
+.rb-connect-page .rb-connect-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--rb-border);border-radius:10px;background:var(--rb-sub);margin-bottom:16px}
+.rb-connect-page .rb-connect-tabs button{background:transparent;border-color:transparent;color:var(--rb-muted);padding:8px 5px;min-height:36px;font-size:12px;line-height:1.35;border-radius:7px}
+.rb-connect-page .rb-connect-tabs button[aria-selected="true"]{background:var(--rb-card);color:var(--rb-primary);border-color:var(--rb-border);box-shadow:0 1px 3px #15253b12}
+.rb-connect-page .rb-connect-pane,.rb-connect-page .rb-connect-stage{display:grid;gap:12px;min-width:0}
+.rb-connect-page .rb-connect-pane>button,.rb-connect-page .rb-connect-stage>button{justify-self:start}
+.rb-connect-page .rb-connect-intro{display:grid;gap:4px}
+.rb-connect-page .rb-connect-hint{padding-top:10px;border-top:1px solid var(--rb-border)}
+.rb-connect-page .rb-connect-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rb-connect-page .rb-connect-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:5px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--rb-border)}
+.rb-connect-page .rb-connect-steps li{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--rb-muted);font-weight:650;min-width:0}
+.rb-connect-page .rb-connect-steps li span{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;border:1px solid var(--rb-border)}
+.rb-connect-page .rb-connect-steps li[data-state="active"]{color:var(--rb-primary)}
+.rb-connect-page .rb-connect-steps li[data-state="active"] span{background:var(--rb-primary);color:var(--rb-on-primary);border-color:var(--rb-primary)}
+.rb-connect-page .rb-connect-steps li[data-state="done"]{color:var(--rb-ready)}
+.rb-connect-page .rb-connect-scroll{max-height:none;overflow:visible;align-content:start;min-width:0;gap:6px}
+.rb-connect-page .rb-connect-scroll:empty{display:none}
+.rb-connect-page .rb-device-scroll{margin-top:10px}
+.rb-connect-page .rb-connect-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rb-connect-page .rb-connect-summary:empty{display:none}
+.rb-connect-page .rb-connect-summary .rb-stat{padding:9px 10px;background:var(--rb-sub);border-radius:9px}
+.rb-connect-page .rb-connect-summary .rb-stat strong{font-size:19px;line-height:1.25}
+.rb-connect-page .rb-connect-summary .rb-stat span{font-size:11px}
+.rb-connect-page .rb-connect-scroll .robot-item{padding:9px;gap:7px}
+.rb-connect-page .rb-connect-scroll .robot-item button{min-height:34px;padding:6px 9px;font-size:12px}
+.rb-connect-page .rb-connect-notice:not(:empty){padding:8px 12px}
+.rb-connect-page .rb-connect-card .rb-form{gap:10px}
+.rb-connect-page .rb-connect-card .rb-form>button{justify-self:start}
+.rb-connect-page .rb-connect-card .rb-form input,.rb-connect-page .rb-connect-card .rb-form select{min-height:38px}
+.rb-connect-page #wifiResult{padding:8px 10px}
+.rb-connect-page #wifiSetup .rb-form{gap:8px}
+@container (max-width:760px){.rb-connect-page .rb-connect-grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:420px){.rb-connect-page .rb-connect-card{padding:12px}.rb-connect-page .rb-connect-tabs button{font-size:11px;padding:7px 3px}.rb-connect-page .rb-connect-steps li{font-size:10px}.rb-connect-page .rb-connect-actions>button{flex:1}.rb-connect-page .rb-connect-summary .rb-stat{padding:7px}}
+
+/* Connection page: compact rows and page buttons, never nested scroll. */
+.rb-connect-page{gap:10px}
+.rb-connect-page .rb-connect-card{padding:12px}
+.rb-connect-page .rb-panel-head{margin-bottom:9px}
+.rb-connect-page .rb-connect-tabs{margin-bottom:10px}
+.rb-connect-page .rb-connect-pane,.rb-connect-page .rb-connect-stage{gap:8px}
+.rb-connect-page .rb-connect-scroll .robot-item{padding:7px 9px;gap:6px;flex-wrap:nowrap}
+.rb-connect-page .rb-connect-scroll .rb-item-info{min-width:0;gap:1px}
+.rb-connect-page .rb-connect-scroll .rb-chip{flex-shrink:1;white-space:normal}
+.rb-connect-page .rb-connect-scroll .robot-item button{min-height:31px;flex:none;padding:5px 8px;white-space:nowrap}
+.rb-connect-page .rb-list-pages{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.rb-connect-page .rb-list-pages button{min-height:30px;padding:4px 9px;font-size:12px}
+.rb-connect-page .rb-connect-summary .rb-stat{padding:7px 9px}
+@container (max-width:420px){.rb-connect-page .rb-connect-scroll .robot-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}.rb-connect-page .rb-connect-scroll .robot-item .rb-chip{grid-column:1;justify-self:start}.rb-connect-page .rb-connect-scroll .robot-item button{grid-column:2;grid-row:1 / span 2}.rb-connect-page .rb-connect-scroll .rb-item-info{grid-column:1}}
+
+/* Narrow workspace: show one of two panels with a tab, never nested scrolling. */
+.rb-connect-page .rb-connect-panel-tabs{display:none}
+@container (max-width:760px){
+ .rb-connect-page .rb-connect-panel-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;background:var(--rb-sub);border:1px solid var(--rb-border);border-radius:9px}
+ .rb-connect-page .rb-connect-panel-tabs button{min-height:31px;padding:4px 6px;font-size:12px;border-color:transparent;background:transparent;color:var(--rb-muted)}
+ .rb-connect-page .rb-connect-panel-tabs button[aria-pressed="true"]{color:var(--rb-primary);background:var(--rb-card);border-color:var(--rb-border)}
+ .rb-connect-page .rb-connect-grid[data-active-panel="add"] .rb-device-card,.rb-connect-page .rb-connect-grid[data-active-panel="list"] #robotAddCard{display:none}
+ .rb-connect-page .robot-content{gap:8px}
+ .rb-connect-page .rb-page-head{gap:5px}
+ .rb-connect-page .rb-page-head p{margin-top:2px}
+ .rb-connect-page .rb-connect-card .rb-form{gap:6px}
+ .rb-connect-page .rb-connect-card .rb-form label{gap:3px}
+ .rb-connect-page .rb-connect-intro{gap:2px}
+ .rb-connect-page .rb-connect-steps{padding-bottom:6px}
+ .rb-connect-page .rb-connect-notice:not(:empty){padding:5px 8px}
+}
+
+.rb-connect-page #sdkLocalStatus[data-state="ready"]{color:var(--rb-ready)}
+.rb-connect-page #sdkLocalStatus[data-state="error"]{color:var(--rb-error)}
+
+body[data-page="robot"] .workbench-content.container{padding-bottom:8px}
+
+/* Search the complete saved fleet before paging; keep the list in one layout. */
+.rb-connect-page .rb-device-search{display:flex;align-items:center;gap:6px;margin-top:9px;min-width:0}
+.rb-connect-page .rb-device-search input{flex:1;min-width:0;min-height:32px;padding:5px 9px;font-size:12px}
+.rb-connect-page .rb-device-search button{flex:none;min-height:30px;padding:4px 8px;font-size:12px}
+.rb-connect-page .rb-device-search .robot-muted{font-size:11px;white-space:nowrap}
+@container(max-width:420px){.rb-connect-page .rb-device-search .robot-muted{white-space:normal;max-width:60px;line-height:1.3}}

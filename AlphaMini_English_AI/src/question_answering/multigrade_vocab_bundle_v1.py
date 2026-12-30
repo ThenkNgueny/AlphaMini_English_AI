@@ -614,7 +614,7 @@ def answer_multigrade_vocab_request(service, question: str,
                     f"trang PDF {row['page']}."
                 )
                 if request.include_technical_source:
-                    line += f" SourceBlock {row['block']}; graph {row['graph']}."
+                    line += f" SourceBlock {row['block']}; graph {row['graph']}." 
                 if row.get("unit_basis")=="printed_wordlist_unit_sourceblock":
                     line+=f" Unit {row['unit']} ghi ngay trong Wordlist."
                 elif row.get("related_units"):

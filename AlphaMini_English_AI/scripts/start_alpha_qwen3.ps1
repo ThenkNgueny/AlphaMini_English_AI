@@ -1,12 +1,12 @@
-# AlphaMini English AI: one-click local Qwen3-0.6B Knowledge Base launcher.
+# AlphaMini English AI: one-click local Qwen3-1.7B Knowledge Base launcher.
 # Usage: powershell -ExecutionPolicy Bypass -File .\scripts\start_alpha_qwen3.ps1
 param([switch]$NoRestartWeb)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$configPath = Join-Path $root 'config\llm\qwen3_0_6b.json'
+$configPath = Join-Path $root 'config\llm\qwen3_1_7b.json'
 $config = Get-Content -Raw -Encoding UTF8 $configPath | ConvertFrom-Json
 if ($config.scope -ne 'knowledge_base_only' -or $config.provider -ne 'ollama' -or $config.rag_enabled -ne $false) { throw 'Invalid local KB-only configuration' }
-if ($config.model -ne 'qwen3:0.6b' -or $config.base_url -ne 'http://127.0.0.1:11434/v1') { throw 'Unexpected model or provider URL' }
+if ($config.model -ne 'qwen3:1.7b' -or $config.base_url -ne 'http://127.0.0.1:11434/v1') { throw 'Unexpected model or provider URL' }
 $exe = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'
 $python = Join-Path $root '.venv\Scripts\python.exe'
 if (-not (Test-Path $exe)) { throw 'Ollama is missing: install Ollama.Ollama first' }

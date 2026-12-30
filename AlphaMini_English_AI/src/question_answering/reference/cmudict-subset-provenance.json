@@ -1,0 +1,14 @@
+{
+  "schema": "alphamini-independently-sourced-cmudict-subset-v1",
+  "upstream": "CMU Pronouncing Dictionary",
+  "upstream_package": "cmudict 1.1.3",
+  "dialect": "en-US",
+  "cmudict_data_sha256": "6ee7b6bfe07e609434bda22e64ed6377b3a68de9ee4994232e81406fc5811be3",
+  "original_review_wordlist_sha256": "f868923365e997f780ff5909d1df3733b24c5e7c6ccabc9a55ecee8f2e3c0b17",
+  "all_tokens_unambiguous": true,
+  "selected_tokens": 1397,
+  "covered_exact_terms": 1286,
+  "approved_as_teacher_gold": false,
+  "subset_only": true,
+  "status": "INDEPENDENT_EN_US_SOURCE_NOT_TEACHER_GOLD"
+}

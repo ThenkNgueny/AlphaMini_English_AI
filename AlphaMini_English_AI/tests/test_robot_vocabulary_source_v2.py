@@ -235,3 +235,4 @@ def test_scoped_vocabulary_bad_evidence_stays_silent(tamper):
         proofs.insert(0, copy.deepcopy(proofs[3]))
     assert vocabulary_items(result) == []
     assert speech_projection(result)[1] == ""
+

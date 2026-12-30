@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "mix-01-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "single",
+      "expected": "orange",
+      "prefix": "Cho em hỏi từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi từ orange có nghĩa là gì?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-01-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "orange",
+      "prefix": "Từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Từ orange đọc thế nào ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "repeat-01",
+      "kind": "repeat",
+      "spoken": "orange",
+      "expected": "orange",
+      "completes": [
+        "mix-01-a",
+        "mix-01-b"
+      ],
+      "en_voice": "Microsoft David"
+    },
+    {
+      "id": "mix-02-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "single",
+      "expected": "umbrella",
+      "prefix": "Cho em hỏi từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi từ umbrella có nghĩa là gì?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-02-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "umbrella",
+      "prefix": "Từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Từ umbrella đọc thế nào ạ?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": true
+    },
+    {
+      "id": "repeat-02",
+      "kind": "repeat",
+      "spoken": "umbrella",
+      "expected": "umbrella",
+      "completes": [
+        "mix-02-a",
+        "mix-02-b"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "mix-03-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "single",
+      "expected": "mountain",
+      "prefix": "Cho em hỏi từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi từ mountain có nghĩa là gì?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-03-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "mountain",
+      "prefix": "Từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Từ mountain đọc thế nào ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "repeat-03",
+      "kind": "repeat",
+      "spoken": "mountain",
+      "expected": "mountain",
+      "completes": [
+        "mix-03-a",
+        "mix-03-b"
+      ],
+      "en_voice": "Microsoft David"
+    },
+    {
+      "id": "mix-04-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "single",
+      "expected": "teacher",
+      "prefix": "Cho em hỏi từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi từ teacher có nghĩa là gì?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-04-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "single",
+      "expected": "teacher",
+      "prefix": "Từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Từ teacher đọc thế nào ạ?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "repeat-04",
+      "kind": "repeat",
+      "spoken": "teacher",
+      "expected": "teacher",
+      "completes": [
+        "mix-04-a",
+        "mix-04-b"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "mix-05-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "phrase",
+      "expected": "ice cream",
+      "prefix": "Cho em hỏi cụm từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi cụm từ ice cream có nghĩa là gì?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-05-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "phrase",
+      "expected": "ice cream",
+      "prefix": "Cụm từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Cụm từ ice cream đọc thế nào ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": true
+    },
+    {
+      "id": "repeat-05",
+      "kind": "repeat",
+      "spoken": "ice cream",
+      "expected": "ice cream",
+      "completes": [
+        "mix-05-a",
+        "mix-05-b"
+      ],
+      "en_voice": "Microsoft David"
+    },
+    {
+      "id": "mix-06-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "phrase",
+      "expected": "school bag",
+      "prefix": "Cho em hỏi cụm từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi cụm từ school bag có nghĩa là gì?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-06-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "phrase",
+      "expected": "school bag",
+      "prefix": "Cụm từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Cụm từ school bag đọc thế nào ạ?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "repeat-06",
+      "kind": "repeat",
+      "spoken": "school bag",
+      "expected": "school bag",
+      "completes": [
+        "mix-06-a",
+        "mix-06-b"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "mix-07-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "phrase",
+      "expected": "take a photo",
+      "prefix": "Cho em hỏi cụm từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi cụm từ take a photo có nghĩa là gì?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-07-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "phrase",
+      "expected": "take a photo",
+      "prefix": "Cụm từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Cụm từ take a photo đọc thế nào ạ?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "repeat-07",
+      "kind": "repeat",
+      "spoken": "take a photo",
+      "expected": "take a photo",
+      "completes": [
+        "mix-07-a",
+        "mix-07-b"
+      ],
+      "en_voice": "Microsoft David"
+    },
+    {
+      "id": "mix-08-a",
+      "kind": "mixed",
+      "facet": "meaning",
+      "shape": "phrase",
+      "expected": "washing machine",
+      "prefix": "Cho em hỏi cụm từ ",
+      "suffix": " có nghĩa là gì?",
+      "spoken": "Cho em hỏi cụm từ washing machine có nghĩa là gì?",
+      "en_voice": "Microsoft Zira",
+      "min_frame": [
+        "nghĩa là gì",
+        "nghĩa gì"
+      ],
+      "with_noise": false
+    },
+    {
+      "id": "mix-08-b",
+      "kind": "mixed",
+      "facet": "pronunciation",
+      "shape": "phrase",
+      "expected": "washing machine",
+      "prefix": "Cụm từ ",
+      "suffix": " đọc thế nào ạ?",
+      "spoken": "Cụm từ washing machine đọc thế nào ạ?",
+      "en_voice": "Microsoft Mark",
+      "min_frame": [
+        "đọc thế nào",
+        "đọc như thế nào",
+        "đọc sao"
+      ],
+      "with_noise": true
+    },
+    {
+      "id": "repeat-08",
+      "kind": "repeat",
+      "spoken": "washing machine",
+      "expected": "washing machine",
+      "completes": [
+        "mix-08-a",
+        "mix-08-b"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "vi-01",
+      "kind": "vi",
+      "spoken": "Từ cái cốc có nghĩa là gì?",
+      "expected_markers": [
+        "cái cốc",
+        "nghĩa là gì"
+      ]
+    },
+    {
+      "id": "vi-02",
+      "kind": "vi",
+      "spoken": "Từ áo mưa đọc thế nào ạ?",
+      "expected_markers": [
+        "áo mưa",
+        "đọc thế nào"
+      ]
+    },
+    {
+      "id": "vi-03",
+      "kind": "vi",
+      "spoken": "Hôm nay trời có nhiều mây.",
+      "expected_markers": [
+        "hôm nay",
+        "nhiều mây"
+      ]
+    },
+    {
+      "id": "vi-04",
+      "kind": "vi",
+      "spoken": "Em muốn học tiếng Anh lớp ba.",
+      "expected_markers": [
+        "tiếng anh",
+        "lớp ba"
+      ]
+    },
+    {
+      "id": "en-01",
+      "kind": "en",
+      "spoken": "What does notebook mean?",
+      "expected_markers": [
+        "notebook",
+        "mean"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "en-02",
+      "kind": "en",
+      "spoken": "How do you pronounce playground?",
+      "expected_markers": [
+        "pronounce",
+        "playground"
+      ],
+      "en_voice": "Microsoft Zira"
+    },
+    {
+      "id": "en-03",
+      "kind": "en",
+      "spoken": "I want to learn English today.",
+      "expected_markers": [
+        "learn english",
+        "today"
+      ],
+      "en_voice": "Microsoft Mark"
+    },
+    {
+      "id": "noise-silence",
+      "kind": "noise",
+      "spoken": "",
+      "signal": "silence"
+    },
+    {
+      "id": "noise-fan",
+      "kind": "noise",
+      "spoken": "",
+      "signal": "fan"
+    },
+    {
+      "id": "noise-ticks",
+      "kind": "noise",
+      "spoken": "",
+      "signal": "ticks"
+    }
+  ]
+}

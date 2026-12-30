@@ -443,3 +443,4 @@ def unit_topic_overview(
         or _student_facing_unit_fallback(profile, source_rows)
         or source_outline_unit_topic_brief(profile, source_rows)
     )
+

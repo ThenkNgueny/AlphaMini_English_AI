@@ -29,7 +29,9 @@ def test_browser_preview_preserves_mixed_text_without_chat_turn():
         response = client().post(PATH, content=audio, headers=PCM)
         assert response.status_code == 200
         assert response.json() == {"ok": True, "text": "Tu boarding school nghia la gi?",
-                                   "language": "vi", "audio_source": "browser_mic_pcm", "review_required": True}
+                                   "language": "vi", "audio_source": "browser_mic_pcm", "review_required": True,
+                                   "automatic_send_safe": False, "language_probability": 0.0,
+                                   "mean_segment_logprob": None}
         session.assert_called_once_with("web")
         decode.assert_called_once_with(audio, "boarding school, favourite")
 
@@ -38,14 +40,18 @@ def test_audio_bounds_and_ordinary_access_controls():
     with (patch("src.robot.service.start_runtime"),
           patch("src.robot.service._auth_required", return_value=False) as auth,
           patch("src.robot.service._auth_validate", return_value=False),
-          patch("src.robot.voice_runtime.transcribe_browser_pcm") as decode):
+          patch("src.robot.voice_runtime.transcribe_browser_pcm",
+                return_value={"ok": True, "text": "What does book mean?", "language": "en"}) as decode):
         c = client()
         assert c.post(PATH, content=b"x" * 6399, headers=PCM).status_code == 413
         assert c.post(PATH, content=b"x" * 960002, headers=PCM).status_code == 413
         assert c.post(PATH, json={"text": "fake"}).status_code == 415
         auth.return_value = True
-        assert c.post(PATH, content=b"x" * 6400, headers=PCM).status_code == 401
+        assert c.post(PATH, content=b"x" * 6400,
+                      headers={**PCM, "Origin": "http://localhost:8001"}).status_code == 403
         decode.assert_not_called()
+        assert c.post(PATH, content=b"x" * 6400, headers=PCM).status_code == 200
+        decode.assert_called_once()
 
 
 def test_no_hint_without_book_unit():

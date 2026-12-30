@@ -114,7 +114,7 @@ def audit(*, source_root=Path("TaiLieu"), datasets_root=Path("data/datasets"),
                 store.graph(graph_uri).add(triple)
 
     # Only a specifically labeled, provenance-backed fixture may share a sense.
-    fixtures = json.loads(Path("tests/data/cross_grade_linking_labels.json").read_text(encoding="utf-8"))
+    fixtures = json.loads(Path("data/qa_eval/cross_grade_linking_labels.json").read_text(encoding="utf-8"))
     reviewed = next(case for case in fixtures["pairs"]
                     if case["category"] == "same_word_same_sense"
                     and case["surface"].casefold() == "football")

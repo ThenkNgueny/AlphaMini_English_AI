@@ -106,5 +106,6 @@ def test_ui_restores_original_flow_and_keeps_english_only_speech():
     assert ".rb-vocab-item" not in css
     assert ".rb-unit-answer" not in css
     assert "en-US" in js
-    assert 'speech.lang = voice?.lang || "en-US"' in js
+    assert 'speech.lang = voice?.lang || defaultLocale' in js
+    assert "vi-VN" in js
     assert "layout=readable-grammar-20261214" in template

@@ -1,0 +1,46 @@
+/* Continuous AlphaMini voice is an inline composer status, never a screen overlay. */
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage[hidden] {display:none!important}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage.rb-voice-stage {
+  position:relative!important;inset:auto!important;z-index:auto!important;
+  display:flex!important;align-items:center;justify-content:center;
+  background:transparent!important;backdrop-filter:none!important;
+  overflow:visible!important;padding:5px 12px!important;
+  min-height:0!important;max-height:none!important;flex:0 0 auto;
+  border-top:1px solid color-mix(in srgb,var(--rb-text,#333) 10%,transparent);
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage[hidden] {display:none!important}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-card {
+  width:min(100%,1120px)!important;display:flex!important;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:5px 10px!important;text-align:left!important;
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-signal,
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-eyebrow,
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-note {
+  display:none!important;
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage h2 {
+  font-size:13px!important;line-height:1.4!important;margin:0!important;
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-transcript {
+  flex:1 1 220px;min-width:0;font-size:12px!important;
+  line-height:1.45!important;margin:0!important;max-width:580px;
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-actions {
+  display:flex!important;gap:6px!important;align-items:center!important;
+  flex-wrap:wrap!important;justify-content:flex-end!important;
+}
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-actions button {
+  min-height:32px!important;padding:5px 12px!important;font-size:12px!important;
+  border-radius:9px!important;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages {min-height:120px}
+@media(max-width:680px){
+  body[data-page="robot_chat"] .robot-chat-native #browserVoiceStage .rb-stage-card {
+    align-items:flex-start;flex-direction:column;
+  }
+}
+
+/* A hands-free session needs one Stop control, not a second "use audio" action. */
+body[data-page="robot_chat"] .robot-chat-native #browserVoiceUse {display:none!important}
+body[data-page="robot_chat"] .robot-chat-native #directListen {display:none!important}
+

@@ -1,4 +1,4 @@
-﻿"""Chat toolbar must own robot selector and speaking actions, not hidden settings."""
+﻿"""Compact device picker and mic composer own robot controls, not hidden settings."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 from fastapi.testclient import TestClient
@@ -17,12 +17,21 @@ def test_robot_device_and_speaking_controls_are_in_visible_chat():
     assert toolbar.select_one('select#robot') is not None
     assert toolbar.select_one('#robotStatus') is not None
     assert toolbar.select_one('button#refresh') is not None
-    assert toolbar.select_one('a.rb-connect-link[href="/robot"]') is not None
-    assert toolbar.select_one('details#rbVoiceControls') is not None
-    assert toolbar.select_one('button#start') is not None
-    assert toolbar.select_one('button#directListen') is not None
-    assert toolbar.select_one('input#speak') is not None
-    assert toolbar.find_previous_sibling('header',class_='rb-chat-head') is not None
+    # The shared workspace sidebar owns the Robot connection link.
+    # A duplicate link in the message toolbar is not required.
+    assert toolbar.select_one('select#robot') is not None
+    assert toolbar.has_attr('hidden')
+    assert toolbar.find_previous_sibling('header',class_='rb-chat-head').select_one('button#devicePickerToggle[aria-controls="devicePickerPanel"]')
+    composer=chat.select_one('form#compose')
+    assert composer.select_one('#browserMic')
+    assert composer.select_one('button#robotMic[aria-controls="rbVoiceControls"]')
+    panel=composer.select_one('section#rbVoiceControls[hidden]')
+    assert panel is not None
+    assert panel.select_one('button#start') is not None
+    assert panel.select_one('button#directListen') is not None
+    assert panel.select_one('input#speak') is not None
+    assert not toolbar.select_one('#rbVoiceControls')
+
 
 def test_settings_remains_for_advanced_options_and_voice_simulator():
     soup=parsed()

@@ -1,55 +1,14 @@
 """Learner-only robot capability and presentation; not an administrator token."""
 import re
-import secrets
-import threading
-import time
 import unicodedata
 
-COOKIE="alpha_mini_study_session"
-PREFIX="/api/robot/"
-NOTICE="Phiên này chỉ hỗ trợ học cùng Robot. Bạn có thể hỏi nội dung bài, cách đọc hoặc trang sách."
+# Text safety helpers for learner-facing robot answers.
+# The old time-limited study cookie, login and API capability list were
+# removed; this module no longer handles authentication or permissions.
+NOTICE="Yêu cầu này chỉ phù hợp với chức năng quản trị Robot, không phải câu hỏi bài học."
 TRY_AGAIN="Chưa hoàn thành thao tác. Bạn thử lại nhé."
 NO_ANSWER="Chưa tìm được câu trả lời phù hợp trong bài. Bạn thử hỏi lại nhé."
-LOGIN_PATHS={PREFIX+"study/"+x for x in ("session","login","logout")}
-READ={"robots","education/state","education/history","education/library","education/units"}
-POST={"education/"+x for x in ("configure","reset","chat","browser-transcript","speak-last","preview-message","speak-message")}
 TECH_SCOPE={"kb_enabled","rag_enabled","ollama_enabled","tutor_chat_enabled"}
-_sessions={}
-_lock=threading.Lock()
-
-
-def open_session(ttl):
-    now=time.monotonic()
-    with _lock:
-        for k in list(_sessions):
-            if _sessions[k]<=now:
-                _sessions.pop(k,None)
-        if len(_sessions)>=128:
-            _sessions.pop(min(_sessions,key=_sessions.get),None)
-        token=secrets.token_urlsafe(32)
-        _sessions[token]=now+max(1,min(int(ttl),86400))
-    return token
-
-
-def session_ok(token):
-    with _lock:
-        return bool(token and _sessions.get(token,0)>time.monotonic())
-
-
-def close_session(token):
-    with _lock:
-        _sessions.pop(token,None)
-
-
-def allowed_api(method,path):
-    if not path.startswith(PREFIX):
-        return False
-    relative=path[len(PREFIX):]
-    if method in {"GET","HEAD"}:
-        return relative in READ
-    if method!="POST":
-        return False
-    return relative in POST or bool(re.fullmatch(r"robots/[A-Za-z0-9_.:-]{1,128}/assistant/(?:start|stop|listen-once)",relative))
 
 
 def _fold(text):
@@ -99,11 +58,22 @@ MIXED_NOTICE="Mình chỉ trả lời phần học; phần cài đặt Robot kh�
 
 
 def safe_lookup_from_mixed(text):
-    pieces=re.split(r'[.!?;]\s+(?:sau\s+đó\s+|rồi\s+)?',text.strip(),maxsplit=1,flags=re.I)
+    pieces=re.split(r'(?:[.!?;]\s+|,\s*(?=(?:then|and then|sau đó|rồi)\b))(?:sau\s+đó\s+|rồi\s+|then\s+|and then\s+)?',text.strip(),maxsplit=1,flags=re.I)
     if len(pieces)!=2 or not technical_request(pieces[1]) or technical_request(pieces[0]):
         return None
     hit=_LEARNING_LOOKUP.fullmatch(pieces[0].strip())
     if not hit:
+        # A standalone lexical clause can be passed through unchanged; the
+        # source resolver will enforce grade/Unit and exact word provenance.
+        # Never pass the technical tail or let the model decide permissions.
+        from src.question_answering.lexical_intent_v3 import parse_lexical_question
+        safe=pieces[0].strip()
+        parsed=parse_lexical_question(safe)
+        if parsed and parsed.term and parsed.intent in {"GET_WORD_MEANING","GET_WORD_PRONUNCIATION","GET_WORD_DETAILS","GET_WORD_TRANSLATION"}:
+            return safe
+        # "Explain the meaning of X" is a bounded English lexical phrase.
+        if re.fullmatch(r"(?:please\s+)?(?:explain|tell me|give me|what is)\s+(?:the\s+)?(?:meaning|pronunciation)\s+of\s+[a-z][a-z' -]{0,35}",safe,re.I):
+            return safe
         return None
     word,unit,grade,volume=hit.groups()
     unit,grade=int(unit),int(grade)
@@ -137,7 +107,23 @@ def learner_text(value,*,fallback=""):
         line=re.sub(r"^RAG tìm thấy nội dung trong Dataset KB",
                     "Mình tìm thấy nội dung trong sách",line,flags=re.I)
         line=re.sub(r"\s*Bạn có thể xem nguyên văn trong phần Truy vấn & nguồn dữ liệu\.\s*$","",line,flags=re.I)
-        line=re.sub(r"\bOCR\b(?:\s+nguồn)?","bản nhận dạng chữ",line,flags=re.I)
+        # Legacy QA descriptions may already be stored in chat history. Keep
+        # textbook claims/citations but present diagnostic vocabulary naturally.
+        line=re.sub(r"\b(\d+)\s+blocks?\s+nguồn\b",r"\1 đoạn trích",line,flags=re.I)
+        line=re.sub(r"\b(\d+)\s+blocks?(?=\s+có\s+dẫn\s+nguồn)",r"\1 đoạn trích",line,flags=re.I)
+        line=re.sub(r"(\btrang(?:\s+PDF)?\s+\d+\s*,)\s*blocks?\s*:\s*",r"\1 ",line,flags=re.I)
+        line=re.sub(r"\bKết luận về Word Sense\s*:", "Về nghĩa của từ:",line,flags=re.I)
+        line=re.sub(r"\bnhãn\s+POS\b","từ loại",line,flags=re.I)
+        line=re.sub(r"(,\s*)Word Sense(?=\s+và\s+đối\s+chiếu)","",line,flags=re.I)
+        line,removed=re.subn(
+            r"(?:^|[\t ;])(?:\*{1,2})?(?:Nghĩa(?: tiếng Việt)?|IPA|Phiên âm(?: IPA)?)"
+            r"(?:\*{1,2})?\s*:\s*\(không yêu cầu\)\s*[;.]?",
+            " ",line,flags=re.I,
+        )
+        if removed:
+            line=re.sub(r"[\t ]+[—–;]\s*$","",line)
+        # Avoid doubling “bản” when older source notes already say “bản OCR”.
+        line=re.sub(r"\b(?:bản\s+)?OCR\b(?:\s+nguồn)?","bản nhận dạng chữ",line,flags=re.I)
         line=re.sub(r"\b(?:ASR|TTS|QA)\b","",line,flags=re.I)
         line=re.sub(r"[,;]\s*(?=[.])","",line)
         if line.strip(" ,;.-*"):
@@ -155,17 +141,20 @@ def state_payload(value):
     output=subset(value,("robot_id","session_id","server_time"))
     output["scope"]=subset(value.get("scope"),("grade_scope","unit_scope","library_source","all_grades"))
     a=value.get("assistant") or {}
-    public=subset(a,("running","phase","voice_mode","education_session_id","phase_started_at","turn_started_at",
+    public=subset(a,("running","phase","voice_mode","education_session_id","education_message_id","phase_started_at","turn_started_at",
                      "capture_started_at","capture_mode","capture_kind","capture_window_ms","last_qa_seconds",
                      "last_user_text","transcript_pending","last_tts_status","last_spoken_text"))
     public["last_spoken_text"]=learner_text(public.get("last_spoken_text"))
+    rendered=speech_payload({"spoken_text":public["last_spoken_text"],"spoken_telemetry":a.get("spoken_telemetry")})
+    if rendered.get("spoken_telemetry"):
+        public["spoken_telemetry"]=rendered["spoken_telemetry"]
     if a.get("last_error"):public["last_error"]=TRY_AGAIN
     if a.get("asr_review_reason"):public["asr_review_reason"]="Chưa nghe đủ rõ."
     d=subset(a.get("asr_diagnostics"),("source_verified","audio_source","language","mixed_candidate","mixed_original","capture_phase","status"))
     if d:public["asr_diagnostics"]=d
     u=subset(a.get("ui_state"),("label","hint","severity"))
     if u:
-        u["label"]=learner_text(u.get("label"),fallback="Phiên học")
+        u["label"]=learner_text(u.get("label"),fallback="Robot Chat")
         u["hint"]=learner_text(u.get("hint"))
         public["ui_state"]=u
     output["assistant"]=public
@@ -175,6 +164,19 @@ def state_payload(value):
 def speech_payload(value):
     result=subset(value,("robot_id","session_id","message_id","tts_status","delivery"))
     result["spoken_text"]=learner_text(value.get("spoken_text"))
+    # Expose only locale and exact permitted text segments, not proof hashes,
+    # raw source records, routing metadata or technical diagnostics.
+    t=value.get("spoken_telemetry") or {}
+    locale=t.get("language")
+    if locale in {"en","vi","mixed"}:
+        public={"language":locale}
+        segments=t.get("speech_segments")
+        if (isinstance(segments,list) and 1<=len(segments)<=24
+                and all(isinstance(s,dict) and s.get("language") in {"en","vi"}
+                        and isinstance(s.get("text"),str) and learner_text(s["text"])==s["text"] for s in segments)
+                and " ".join(s["text"] for s in segments)==result["spoken_text"]):
+            public["speech_segments"]=[{"text":s["text"],"language":s["language"]} for s in segments]
+        result["spoken_telemetry"]=public
     if value.get("tts_error"):result["tts_error"]="Robot chưa đọc xong. Bạn thử lại nhé."
     return result
 
@@ -184,9 +186,9 @@ def turn_payload(value):
     result.update(subset(value,("grade_scope","unit_scope")))
     result["coverage"]=subset(value.get("coverage"),("all_grades",))
     route=value.get("route")
-    result["route"]=route if route in {"learning_grade_conflict","learning_scope_selected"} else "study_answer"
+    result["route"]=route if route in {"learning_grade_conflict","learning_grade_retained","learning_scope_selected","learning_scope_prompt","learning_scope_status"} else "study_answer"
     intent=value.get("intent")
-    result["intent"]=intent if intent in {"CLARIFICATION_NEEDED","LEARNING_SCOPE_SELECTED"} else "STUDY_ANSWER"
+    result["intent"]=intent if intent in {"CLARIFICATION_NEEDED","LEARNING_SCOPE_SELECTED","LEARNING_SCOPE_RETAINED","LEARNING_SCOPE_STATUS"} else "STUDY_ANSWER"
     result["error"]=bool(value.get("error"))
     result["display_text"]=learner_text(value.get("display_text") or value.get("answer_text"),fallback=NO_ANSWER)
     return result

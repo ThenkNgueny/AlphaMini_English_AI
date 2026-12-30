@@ -55,6 +55,41 @@ def test_scan_api_dispatches_only_after_auth_and_uses_just_in_time_boot():
     scan.assert_called_once_with()
 
 
+def test_chat_prepares_browser_whisper_without_robot_or_microphone():
+    with (patch.object(s, "start_runtime"),
+          patch.object(asr, "ensure_preview_asr") as prepare,
+          patch.object(s, "prepare_robot_asr") as robot_prepare):
+        assert api.asr_prepare(api.RobotId(), local_request("/api/robot/asr/prepare")) == {"ok": True}
+    prepare.assert_called_once_with()
+    robot_prepare.assert_not_called()
+
+
+def test_chat_prepares_whisper_for_authorized_robot_without_starting_assistant():
+    request = local_request("/api/robot/asr/prepare")
+    body = api.RobotId(robot_id="robot-for-chat")
+    with (patch.object(s, "start_runtime"),
+          patch.object(s, "_auth_required", return_value=True),
+          patch.object(s, "_auth_validate", side_effect=[False, True]),
+          patch.object(s, "prepare_robot_asr") as prepare,
+          patch.object(s, "_assistant_start_education") as start):
+        with pytest.raises(api.HTTPException) as denied:
+            api.asr_prepare(body, request)
+        assert denied.value.status_code == 401
+        prepare.assert_not_called()
+        assert api.asr_prepare(body, request) == {"ok": True}
+    prepare.assert_called_once_with("robot-for-chat")
+    start.assert_not_called()
+
+
+@pytest.mark.parametrize("name", ["fuseki", "ollama"])
+def test_system_start_button_calls_only_the_requested_dependency(name):
+    with (patch.object(s, "start_runtime"),
+          patch.object(s, "_auth_required", return_value=False),
+          patch.object(api.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as run):
+        assert api.dependency_prepare(name, local_request()) == {"ok": True}
+    assert run.call_args.args[0][-2:] == ["-Service", name]
+
+
 def test_existing_local_ble_service_reused_without_spawning():
     with (patch.object(ble,"_health",return_value=HEALTH),
           patch.object(ble,"_occupied") as occupied,

@@ -14,7 +14,7 @@ from pathlib import Path
 from scripts.execute_ocr_gold_audit_v3 import (
     OUTPUT, ROOT, OFFICIAL, QUEUE, CANDIDATES,
     load, sha_file, sha_text, normalized_for_metric, reviewed_cer_wer,
-    truth_is_reviewed, atomic_json,
+    truth_is_reviewed, atomic_json, candidate_semantic_sha256,
 )
 
 SOURCE_LOCK = "source_sha256"
@@ -55,6 +55,11 @@ def evaluate() -> dict:
         (CANDIDATES, "gold_candidates_sha256"),
     ):
         if sha_file(path) != source[field]:
+            if (path == CANDIDATES
+                    and source.get("gold_candidates_semantic_sha256")
+                    and candidate_semantic_sha256(load(path)) ==
+                        source["gold_candidates_semantic_sha256"]):
+                continue  # only review metadata (or serialization) changed
             raise ValueError("PINNED_INPUT_CHANGED: " + str(path))
     sources = {
         (item["sha256"], item["grade"], item["volume"]): item
@@ -171,6 +176,8 @@ def evaluate() -> dict:
             raise ValueError("FALSE_APPROVED_MATCH_IN_P4: " + row["block_id"])
         if row["review_decision"] == "APPROVED_CORRECTION" and actual == ref:
             raise ValueError("FALSE_CORRECTION_IN_P4: " + row["block_id"])
+        if row["review_decision"] == "APPROVED_NON_TEXT_FALSE_POSITIVE" and (ref or not actual):
+            raise ValueError("FALSE_NON_TEXT_FALSE_POSITIVE_IN_P4: " + row["block_id"])
     metric = reviewed_cer_wer(p4)
     verified_by_book = Counter((int(r["grade"]), int(r["volume"]))
                                for r in p4 if truth_is_reviewed(r))

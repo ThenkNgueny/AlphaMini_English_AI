@@ -62,7 +62,7 @@ def test_general_styles_are_answer_scoped_and_nav_is_unchanged():
     with TestClient(app) as client:
         html = client.get("/robot/chat").text
         assert 'robot-answer-comparison.js?v=20261222-2' in html
-        assert 'robot-answer-comparison.css?v=20261222-2' in html
+        assert 'robot-answer-comparison.css?v=20261222-unified-v3' in html
         assert 'id="navToggle"' in html
         assert "robot-chat-navigation.js" in html
         assert 'robot-answer-comparison.js?v=20261222-2' not in client.get("/chat").text
@@ -71,5 +71,5 @@ def test_general_styles_are_answer_scoped_and_nav_is_unchanged():
     css = (ROOT/"src/web/static/css/robot-answer-comparison.css").read_text("utf8")
     assert 'body[data-page="robot_chat"]' in css
     assert ".rb-answer-readable" in css
-    assert "@media(max-width:680px)" in css
+    assert "@media (max-width:700px)" in css
     assert not any(x in css for x in ["#navToggle", ".workbench-sidebar", ".compose {"])

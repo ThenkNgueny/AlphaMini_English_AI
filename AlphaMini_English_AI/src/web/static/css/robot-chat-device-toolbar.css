@@ -7,22 +7,44 @@ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-devi
 body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-strip .rb-chip {display:inline-flex;align-items:center;min-height:26px;max-width:260px;white-space:normal;font-size:11px}
 body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-actions {display:flex;align-items:center;flex:none;gap:6px;margin-left:auto}
 body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-actions :is(button,a) {display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 9px;font-size:11px;border-radius:9px}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-toolbar {display:flex;flex:0 0 auto;padding:0;border:0;background:transparent}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-disclosure {position:relative;width:auto}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-disclosure>summary {display:flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;color:var(--rb-focus-accent,var(--rb-primary,#315ddc));background:var(--rb-sub,#f3f7fd);border:1px solid var(--rb-focus-line,#dae4f4);border-radius:10px}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-expanded {position:absolute;top:calc(100% + 8px);right:0;z-index:32;display:grid;gap:10px;width:min(430px,calc(100vw - 36px));max-height:min(440px,70dvh);overflow:auto;padding:14px;border:1px solid var(--rb-focus-line,#dae4f4);border-radius:13px;background:var(--rb-focus-surface,var(--rb-card,#fff));box-shadow:0 14px 35px rgba(16,34,75,.17)}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-actions {display:flex;flex-wrap:wrap;gap:7px}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-actions button {flex:1 1 140px;min-height:37px}
+/* Keep the selected device in one discreet header control, reveal picker on demand. */
+body[data-page="robot_chat"] .robot-chat-native #devicePickerPanel[hidden],
+body[data-page="robot_chat"] .robot-chat-native #rbVoiceControls[hidden]{display:none!important}
+body[data-page="robot_chat"] .robot-chat-native #devicePickerToggle{
+ display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 8px;
+ font-size:11px;font-weight:600;white-space:nowrap;max-width:130px;
+}
+body[data-page="robot_chat"] .robot-chat-native #currentDeviceName{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body[data-page="robot_chat"] .robot-chat-native .rb-device-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--rb-muted,#8194b1)}
+body[data-page="robot_chat"] .robot-chat-native #devicePickerToggle[data-state="ready"] .rb-device-dot{background:#30a77b}
+body[data-page="robot_chat"] .robot-chat-native #devicePickerToggle[data-state="error"] .rb-device-dot{background:#ea8a62}
+body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-command-bar{min-height:0}
+body[data-page="robot_chat"] .robot-chat-native .rb-voice-picker{position:relative;flex:none;align-self:flex-end}
+body[data-page="robot_chat"] .robot-chat-native .rb-voice-picker .rb-mic-options{
+ position:absolute;inset:auto -48px calc(100% + 9px) auto;z-index:35;
+ display:grid;gap:12px;min-width:0;width:min(340px,calc(100vw - 42px));
+ max-height:min(320px,60dvh);overflow:auto;padding:14px;border:1px solid var(--rb-focus-line,#dae4f4);
+ border-radius:13px;background:var(--rb-focus-surface,var(--rb-card,#fff));
+ box-shadow:0 14px 35px rgba(16,34,75,.17)
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-mic-options .rb-voice-actions{
+ display:flex;flex-wrap:wrap;gap:8px
+}
+body[data-page="robot_chat"] .robot-chat-native .rb-mic-options .rb-voice-actions button{flex:1 1 120px;min-height:36px}
+body[data-page="robot_chat"] .robot-chat-native #rbVoiceControls #directListen{display:inline-flex!important;align-items:center;justify-content:center}
+body[data-page="robot_chat"] .robot-chat-native .rb-mic-options .rb-read-toggle{flex:1 1 100%;padding:3px 0}
 @media(max-width:900px){
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-command-bar {padding:8px 12px}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-strip {flex-basis:100%}
+ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-command-bar{padding:8px 12px}
+ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-strip{flex-basis:100%}
 }
 @media(max-width:560px){
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-select {flex-basis:100%;max-width:none}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-select label {min-width:78px}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-actions {margin-left:0}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-toolbar {width:100%}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-disclosure {width:100%}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-disclosure>summary {width:100%}
-body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-voice-expanded {right:auto;left:0;width:min(430px,calc(100vw - 45px))}
+ body[data-page="robot_chat"] .robot-chat-native #devicePickerToggle{max-width:91px;padding:4px 6px;gap:4px}
+ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-select{flex-basis:100%;max-width:none}
+ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-select label{min-width:78px}
+ body[data-page="robot_chat"] .robot-chat-native .rb-chat-device-toolbar .rb-device-actions{margin-left:0}
+ body[data-page="robot_chat"] .robot-chat-native .rb-mic-options{right:-43px}
+}
+@media(max-width:380px){
+ body[data-page="robot_chat"] .robot-chat-native #devicePickerToggle{max-width:42px}
+ body[data-page="robot_chat"] .robot-chat-native #currentDeviceName{display:none}
 }

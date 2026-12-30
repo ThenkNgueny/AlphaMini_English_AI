@@ -413,6 +413,7 @@ _assistant_sessions_lock = threading.RLock()
 _assistant_sessions: dict[str, dict[str, Any]] = {}
 _assistant_threads: dict[str, threading.Thread] = {}
 _assistant_stop_events: dict[str, threading.Event] = {}
+ASSISTANT_FOLLOW_UP_SECONDS = 8
 
 
 
@@ -695,6 +696,72 @@ def _ensure_worker(slot: dict[str, Any]) -> None:
         f"Windows SDK Worker {port} không phản hồi sau khi khởi động. "
         f"Kiểm tra nhật ký: {slot.get('log_path', '')}"
     )
+
+
+def prepare_sdk_worker() -> dict[str, Any]:
+    """Warm the local Windows worker, not a robot-side control session."""
+    with _worker_pool_lock:
+        slot = _slot_for_port(ALPHA_WORKER_PORT)
+        _ensure_worker(slot)
+        status = _worker_status(slot, timeout=1.2)
+        if status is None or status.get("runtime") != "alphamini-native":
+            raise RuntimeError("SDK Worker trên Windows chưa phản hồi. Bấm Thử lại.")
+    return {"ok": True, "worker_ready": True,
+            "connected": status.get("connected") is True, "robot_sdk_port": 8800}
+
+
+def probe_known_robot_sdk(address: str) -> dict[str, Any]:
+    """Bounded TCP readiness retry for a previously identified LAN robot only.
+
+    Does not open a control session, change firmware, persist discovery, or set
+    desired_connected. A TCP response is not equivalent to an SDK handshake.
+    """
+    try:
+        ip = ipaddress.IPv4Address(address)
+    except ValueError as exc:
+        raise ValueError("IP phải là IPv4 hợp lệ") from exc
+    if not ip.is_private or ip.is_loopback or ip.is_unspecified or ip.is_link_local:
+        raise ValueError("Chỉ kiểm tra robot qua IPv4 LAN riêng")
+    host = str(ip)
+    with _state_lock:
+        known = any(row.get("alpha_mini") is True
+                    and str(row.get("address") or row.get("ip") or "") == host
+                    for row in robots.values())
+    if not known:
+        raise ValueError("Chưa xác định robot này. Hãy quét LAN để kiểm tra lại.")
+    prepare_sdk_worker()
+    # A verified, already-open session is the only path that reports connected.
+    with _worker_pool_lock:
+        slots = [slot for slot in _worker_slots.values() if slot.get("address") == host]
+        connected = False
+        for slot in slots:
+            state = _worker_status(slot, timeout=1.2) or {}
+            device = state.get("device") or {}
+            if (state.get("runtime") == "alphamini-native" and state.get("connected") is True
+                    and str(device.get("address") or device.get("ip") or "") == host):
+                connected = True
+                break
+    sdk_ready = connected
+    if not sdk_ready:
+        # Wi-Fi activation and SDK startup are independent. Give the real
+        # robot a short grace period, never send a guessed BLE command.
+        for attempt in range(3):
+            try:
+                with socket.create_connection((host, 8800), timeout=0.6):
+                    sdk_ready = True
+                    break
+            except OSError:
+                if attempt < 2:
+                    time.sleep(0.4)
+    if connected:
+        message = "Robot đã kết nối SDK."
+    elif sdk_ready:
+        message = "Cổng SDK của robot đã phản hồi. Bấm Kết nối SDK để bắt đầu."
+    else:
+        message = ("SDK trên Windows đã sẵn sàng nhưng robot chưa phản hồi cổng 8800. "
+                   "Kiểm tra robot đã bật chế độ SDK/EDU, cùng mạng Wi-Fi, không bị mạng cô lập; rồi bấm Kiểm tra lại.")
+    return {"ok": True, "worker_ready": True, "sdk_ready": sdk_ready,
+            "connected": connected, "ip": host, "port": 8800, "message": message}
 
 
 def _allocate_worker(robot_id: str, address: str) -> dict[str, Any]:
@@ -1542,7 +1609,8 @@ def _education_busy(rid: str) -> bool:
 def _education_state(rid: str) -> dict[str, Any]:
     e = _education_session(rid)
     status = _assistant_status(rid) if rid != "web" else {}
-    return dict(robot_id=rid, session_id=e.sid, scope=dict(e.scope), assistant=status, voice_engine="whisper-small", server_time=time.time())
+    return dict(robot_id=rid, session_id=e.sid, scope=dict(e.scope), assistant=status,
+                voice_engine="whisper-small", direct_conversation=True, server_time=time.time())
 
 def _assistant_session(robot_id: str) -> dict[str, Any]:
     with _assistant_sessions_lock:
@@ -1709,6 +1777,9 @@ def _assistant_ui_state(snapshot: dict[str, Any]) -> dict[str, str]:
     elif tts_status == "completion_unconfirmed":
         state = ("tts_unconfirmed", "Chưa xác nhận phát âm thanh", "warning",
                  "Kiểm tra âm lượng và kết nối trước khi nhấn Đọc lại.")
+    elif tts_status == "delivery_unconfirmed":
+        state = ("tts_sent_unconfirmed", "Đã gửi lời nói, chưa xác nhận âm thanh", "warning",
+                 "Hãy kiểm tra robot đã đọc xong rồi bật nghe lại.")
     elif tts_status == "sdk_ack_confirmed":
         state = ("tts_ack", "SDK đã xác nhận lệnh phát", "ready",
                  "Cần nghe trực tiếp để kiểm tra phát âm tiếng Việt.")
@@ -1914,6 +1985,10 @@ def _assistant_command_asr(slot: dict[str, Any], time_limit_ms: int, robot_id: s
                     "elapsed_seconds": round(float(result.get("elapsed_seconds") or 0.0), 2),
                     "audio_bytes": int(result.get("audio_bytes") or 0),
                     "speech_ms": round(float(stats.get("speech_ms") or 0.0), 1),
+                    "vad_end_gap_ms": stats.get("vad_end_gap_ms"),
+                    "vad_start_gap_ms": stats.get("vad_start_gap_ms"),
+                    "filtered_seconds": stats.get("filtered_seconds"),
+                    "preprocess_seconds": stats.get("preprocess_seconds"),
                     "mean_segment_logprob": stats.get("mean_segment_logprob"),
                     "mixed_candidate": str(stats.get("mixed_candidate") or "")[:40],
                     "mixed_original": str(stats.get("mixed_original") or "")[:380],
@@ -2013,8 +2088,9 @@ def _assistant_play_wake_ack(slot: dict[str, Any], stop_event: threading.Event) 
             log.warning("Alpha Mini Vietnamese wake ACK not confirmed by SDK")
     except Exception as exc:
         log.warning("Alpha Mini Vietnamese wake ACK failed: %s", exc)
-    # An unsupported output voice must not discard a successfully heard wake.
-    return not stop_event.wait(0.3)
+        return False
+    # Transport failure cannot establish that the speaker is idle.
+    return confirmed and not stop_event.wait(0.35)
 
 
 def _assistant_tts_wait_seconds(text: str) -> float:
@@ -2065,6 +2141,14 @@ def _assistant_wait_for_tts_completion(slot: dict[str, Any], job: dict[str, Any]
 
 
 
+# A worker port may be reused after disconnecting one robot and connecting another.
+_tts_no_ack_until: dict[tuple[str, str], float] = {}
+
+
+def _tts_device(slot: dict[str, Any]) -> tuple[str, str]:
+    return str(slot.get("base_url") or ""), str(slot.get("address") or slot.get("robot_id") or "")
+
+
 def speak_education_answer(slot, text, stop_event):
     parts=education.speech_chunks(text)
     if not parts:return False
@@ -2076,9 +2160,59 @@ def speak_education_answer(slot, text, stop_event):
                               payload={"text":part,"reliable":True},timeout=8)
         if not _assistant_wait_for_tts_completion(slot,job,part,stop_event,strict=True):
             log.warning("Education TTS stopped at chunk %d/%d (sequence=%s)",index,len(parts),job.get("sequence"))
+            if not stop_event.is_set() and type(job.get("sequence")) is int and job["sequence"] > 0:
+                try:
+                    last = (worker_request_at(slot["base_url"], "/api/metrics", timeout=2).get("last_command") or {})
+                    if (last.get("sequence") == job["sequence"] and last.get("name") == "tts"
+                            and last.get("transport_mode") == "ack" and last.get("result") is False
+                            and not last.get("error")):
+                        _tts_no_ack_until[_tts_device(slot)] = time.monotonic() + 600.0
+                except (OSError, RuntimeError, ValueError):
+                    log.debug("Could not read the rejected TTS command from worker metrics")
             return False
         log.info("Education TTS acknowledged chunk %d/%d (%d chars)",index,len(parts),len(part))
     return True
+
+def speak_education_answer_delivery(slot, text, stop_event) -> str:
+    """Distinguish confirmed playback from unconfirmed transport delivery."""
+    device = _tts_device(slot)
+    base, _ = device
+    if stop_event.is_set():
+        return "completion_unconfirmed"
+    if not base:
+        # Preserve legacy error reporting for malformed worker configuration.
+        confirmed = speak_education_answer(slot, text, stop_event)
+        return "sdk_ack_confirmed" if confirmed else "completion_unconfirmed"
+    if _tts_no_ack_until.get(device, 0.0) <= time.monotonic():
+        confirmed = speak_education_answer(slot, text, stop_event)
+        if confirmed:
+            _tts_no_ack_until.pop(device, None)
+            return "sdk_ack_confirmed"
+        # This utterance may have been audible already. Change only future turns.
+        return "completion_unconfirmed"
+    parts = education.speech_chunks(text)
+    if not parts:
+        return "completion_unconfirmed"
+    for part in parts:
+        if stop_event.is_set():
+            return "completion_unconfirmed"
+        job = worker_request_at(base, "/api/tts", method="POST",
+                                payload={"text": part, "reliable": False}, timeout=8)
+        # Positive worker status proves only dispatch, never audible output.
+        if not _assistant_wait_for_tts_completion(slot, job, part, stop_event, strict=True):
+            return "completion_unconfirmed"
+        if stop_event.wait(max(3.5, min(15.0, len(part) / 8.0 + 1.5))):
+            return "completion_unconfirmed"
+    return "delivery_unconfirmed"
+
+
+def speak_education_answer_with_plan(slot,text,stop_event,telemetry=None):
+    """Use an offline bilingual waveform for a real private robot; native SDK
+    remains the route for English-only and legacy/manual commands."""
+    from .local_bilingual_tts import deliver
+    status=deliver(slot,text,telemetry,stop_event,worker_request_at)
+    if status is not None:return status
+    return speak_education_answer_delivery(slot,text,stop_event)
 
 
 def _assistant_strip_wake_ack_echo(text: str) -> tuple[str, str]:
@@ -2107,6 +2241,8 @@ def _assistant_low_quality_asr_reason(text: str) -> str:
     value = str(text or "").strip()
     if not value:
         return ""
+    if "\ufffd" in value or any(c.isalpha() and not unicodedata.name(c, "").startswith("LATIN ") for c in value):
+        return "unsupported script in Vietnamese/English transcript"
     tokens = re.findall(r"[^\W_]+", value, flags=re.UNICODE)
     if len(tokens) == 1 and len(tokens[0]) <= 1:
         return "single-character transcript"
@@ -2200,22 +2336,23 @@ def _assistant_wait_for_question(
     slot: dict[str, Any],
     robot_id: str,
     stop_event: threading.Event,
+    *,
+    follow_up: bool = False,
 ) -> str:
-    """Wait for the first intelligible utterance, without a session deadline.
-
-    The Alpha Mini firmware offers only bounded per-call PCM file recording,
-    so we capture short clips repeatedly. Their 3s duration is a hardware
-    safety bound, NOT a deadline for when the student must start speaking.
-    The UI may be stopped at any time and never launches KB/QA on silence.
-    """
+    """Wait indefinitely for the first question and briefly for follow-ups."""
+    deadline = time.monotonic() + ASSISTANT_FOLLOW_UP_SECONDS if follow_up else None
     while not stop_event.is_set():
+        window_ms = _assistant_window_ms(robot_id)
+        if deadline is not None:
+            remaining_ms = int((deadline - time.monotonic()) * 1000)
+            if remaining_ms < 2500:
+                return ""
+            window_ms = min(window_ms, remaining_ms)
         _assistant_update(
             robot_id, phase="listening_command",
-            capture_mode="continuous", last_error=None,
+            capture_mode="continuous", follow_up_listening=follow_up, last_error=None,
         )
-        text = _assistant_command_asr(
-            slot, _assistant_window_ms(robot_id), robot_id=robot_id
-        )
+        text = _assistant_command_asr(slot, window_ms, robot_id=robot_id)
         if stop_event.is_set():
             return ""
         text = str(text or "").strip()
@@ -2228,15 +2365,50 @@ def _assistant_wait_for_question(
     return ""
 
 
-def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
-    _assistant_update(robot_id, running=True, phase="waiting_wake", last_error=None)
+def _assistant_hold_transcript(robot_id: str, text: str, reason: str) -> None:
+    _assistant_update(
+        robot_id, phase="needs_review", last_user_text=text, transcript_pending=text,
+        asr_review_reason=reason, asr_retrying=False, last_error=None,
+    )
+
+
+def _assistant_wait_for_review_resolution(robot_id: str, stop_event: threading.Event) -> bool:
+    """Keep the voice session alive while a doubtful transcript is edited.
+
+    Only an explicit Chat submission clears transcript_pending. Wait for its
+    session lock before rearming the microphone; never record over Chat TTS.
+    """
+    while not stop_event.is_set():
+        state = _assistant_status(robot_id)
+        if not state.get("transcript_pending"):
+            e = _education_session(robot_id)
+            with e.lock:
+                pass
+            return not stop_event.wait(0.75)
+        if stop_event.wait(0.25):
+            break
+    return False
+
+
+def _assistant_loop(
+    robot_id: str, stop_event: threading.Event, *, start_without_wake: bool = False,
+) -> None:
+    phase = "listening_command" if start_without_wake else "waiting_wake"
+    _assistant_update(robot_id, running=True, phase=phase, last_error=None)
     startup_stagger_done = False
+    follow_up = False
+    # Once Hello Mini is heard, the conversation stays active until Stop.
+    conversation_active = bool(start_without_wake)
+    practice_active = False
+    retry_draft = None
     try:
         while not stop_event.is_set():
             slot = _slot_for_robot(robot_id)
             if slot is None:
+                follow_up = False
+                practice_active = False
                 _assistant_update(robot_id, phase="waiting_robot", last_error="Robot chưa kết nối qua LAN SDK")
-                if stop_event.wait(1.0):
+                if start_without_wake or stop_event.wait(1.0):
                     break
                 continue
             if not startup_stagger_done:
@@ -2248,74 +2420,82 @@ def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
                 startup_stagger_done = True
                 if stagger_seconds and stop_event.wait(stagger_seconds):
                     break
-            with _assistant_config_lock:
-                wake_word = str(_assistant_config.get("wake_word") or "hello mini").strip()
-                wake_mode = "strict_phrase"
-                wake_ms = max(2500, min(int(_assistant_config.get("wake_window_ms") or 3000), 15000))
-                command_ms = _assistant_window_ms(robot_id)
-            _assistant_update(
-                robot_id, phase="waiting_wake", wake_word=wake_word,
-                wake_mode=wake_mode, capture_mode="continuous",
-                listening_until_wake=True, last_error=None,
-            )
-            try:
-                heard = _assistant_command_asr(slot, min(wake_ms, 15000), robot_id=robot_id, wake=True)
-            except RobotConnectionLost as exc:
+            following_up = conversation_active
+            follow_up = False
+            if not conversation_active:
+                with _assistant_config_lock:
+                    wake_word = str(_assistant_config.get("wake_word") or "hello mini").strip()
+                    wake_mode = "strict_phrase"
+                    wake_ms = max(2500, min(int(_assistant_config.get("wake_window_ms") or 3000), 15000))
+                _assistant_update(
+                    robot_id, phase="waiting_wake", wake_word=wake_word,
+                    wake_mode=wake_mode, capture_mode="continuous",
+                    listening_until_wake=True, follow_up_listening=False, last_error=None,
+                )
+                try:
+                    heard = _assistant_command_asr(slot, min(wake_ms, 15000), robot_id=robot_id, wake=True)
+                except RobotConnectionLost as exc:
+                    if stop_event.is_set():
+                        break
+                    _mark_robot_connection_lost(robot_id, str(exc))
+                    _assistant_update(robot_id, phase="waiting_robot", last_error=str(exc))
+                    if stop_event.wait(1.0):
+                        break
+                    continue
+                except Exception as exc:
+                    # Operator clicked "Dừng nghe": a cancelled in-flight SDK/ASR
+                    # operation is not a failed listening attempt.
+                    if stop_event.is_set():
+                        break
+                    _assistant_update(robot_id, phase="error", last_error=str(exc))
+                    break
                 if stop_event.is_set():
                     break
-                _mark_robot_connection_lost(robot_id, str(exc))
-                _assistant_update(robot_id, phase="waiting_robot", last_error=str(exc))
-                if stop_event.wait(1.0):
+                if not heard:
+                    # A quiet chunk is NOT a timeout. Keep sampling until the
+                    # wake phrase or the operator's explicit Stop action.
+                    if stop_event.wait(0.08):
+                        break
+                    continue
+                wake_source = _assistant_wake_source_from_heard(heard, wake_word, "strict_phrase")
+                log.info(
+                    "Assistant wake ASR robot=%s heard=%r wake=%r accepted=%s",
+                    robot_id, "[redacted]", wake_word, bool(wake_source),
+                )
+                if wake_source is None:
+                    # Wake detector heard normal ambient speech; ignore it completely.
+                    # The assistant is not activated until the configured wake phrase is recognised.
+                    continue
+                _assistant_update(
+                    robot_id,
+                    phase="wake_ack",
+                    last_heard=heard,
+                    last_user_text="",
+                    last_reply="",
+                    last_error=None,
+                    asr_diagnostics={},
+                    wake_source=wake_source,
+                )
+                if not _assistant_play_wake_ack(slot, stop_event):
+                    if not stop_event.is_set():
+                        _assistant_update(robot_id, last_error="Đã nhận Hello Mini nhưng chưa xác nhận robot đọc xong. Hãy kiểm tra loa và bật nghe lại.")
                     break
-                continue
-            except Exception as exc:
-                # Operator clicked "Dừng nghe": a cancelled in-flight SDK/ASR
-                # operation is not a failed listening attempt.
-                if stop_event.is_set():
-                    break
-                _assistant_update(robot_id, phase="error", last_error=str(exc))
-                break
-            if stop_event.is_set():
-                break
-            if not heard:
-                # A quiet chunk is NOT a timeout. Keep sampling until the
-                # wake phrase or the operator's explicit Stop action.
-                if stop_event.wait(0.08):
-                    break
-                continue
-            wake_source = _assistant_wake_source_from_heard(heard, wake_word, "strict_phrase")
-            log.info(
-                "Assistant wake ASR robot=%s heard=%r wake=%r accepted=%s",
-                robot_id, "[redacted]", wake_word, bool(wake_source),
-            )
-            if wake_source is None:
-                # Wake detector heard normal ambient speech; ignore it completely.
-                # The assistant is not activated until the configured wake phrase is recognised.
-                continue
-            _assistant_update(
-                robot_id,
-                phase="wake_ack",
-                last_heard=heard,
-                last_user_text="",
-                last_reply="",
-                last_error=None,
-                asr_diagnostics={},
-                wake_source=wake_source,
-            )
-            if not _assistant_play_wake_ack(slot, stop_event):
-                break
+                conversation_active = True
+                _assistant_update(robot_id, conversation_active=True, listening_until_wake=False)
 
-            # Always open a NEW microphone window after the audible acknowledgement.
-            # The wake utterance itself is never reused as the user's AI command.
+            # Capture the question separately from wake acknowledgement and TTS.
             _assistant_update(
                 robot_id, phase="listening_command", last_error=None,
                 capture_mode="continuous", listening_until_wake=False,
+                follow_up_listening=following_up, conversation_active=conversation_active,
+                voice_mode="conversation" if conversation_active else "wake",
                 turn_started_at=time.time(), last_qa_seconds=None,
                 last_tts_seconds=None, last_tts_status=None,
             )
             log.info("Assistant command ASR bias robot=%s hints=%r", robot_id, ALPHA_MINI_COMMAND_ASR_HINTS)
             try:
-                command = _assistant_wait_for_question(slot, robot_id, stop_event)
+                command = _assistant_wait_for_question(
+                    slot, robot_id, stop_event, follow_up=False)
             except RobotConnectionLost as exc:
                 if stop_event.is_set():
                     break
@@ -2354,10 +2534,16 @@ def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
             if stop_event.is_set():
                 break
             if not command:
+                if retry_draft is not None:
+                    _assistant_hold_transcript(robot_id, *retry_draft)
+                    retry_draft = None
+                    if _assistant_wait_for_review_resolution(robot_id, stop_event):
+                        continue
+                    break
                 if stop_event.is_set():
                     break
-                # No voice is not an error; keep the hands-free wake session.
-                _assistant_update(robot_id, phase="waiting_wake", last_error=None)
+                # Silence is never a session-ending event after wake activation.
+                _assistant_update(robot_id, phase="listening_command" if conversation_active else "waiting_wake", follow_up_listening=conversation_active, last_error=None)
                 continue
             quality_reason = _assistant_low_quality_asr_reason(command)
             repetition_reason = _assistant_pathological_asr_reason(command)
@@ -2367,29 +2553,65 @@ def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
                     "Rejected pathological command ASR robot=%s reason=%s text=%r",
                     robot_id, reject_reason, "[redacted]",
                 )
+                if retry_draft is not None:
+                    _assistant_hold_transcript(robot_id, *retry_draft)
+                    retry_draft = None
+                    if _assistant_wait_for_review_resolution(robot_id, stop_event):
+                        continue
+                    break
                 _assistant_update(
                     robot_id,
-                    phase="waiting_wake",
+                    phase="listening_command" if conversation_active else "waiting_wake",
                     last_heard="",
                     last_user_text="",
                     last_error=None,
                 )
+                follow_up = conversation_active
                 continue
 
-            review_reason = _assistant_asr_review_reason(robot_id, command)
+            review_reason = _assistant_asr_review_reason(robot_id, command, practice_active=practice_active)
             if review_reason:
                 # A noisy Vietnamese clip must not silently become a KB query.
-                # Leave the exact ASR text in the editor for user approval.
-                _assistant_update(robot_id, phase="needs_review", last_user_text=command,
-                                  transcript_pending=command, asr_review_reason=review_reason,
-                                  last_error=None)
+                if start_without_wake and retry_draft is None:
+                    _assistant_update(robot_id, phase="speaking", asr_retrying=True)
+                    try:
+                        delivery = speak_education_answer_delivery(
+                            slot, "Mình chưa nghe rõ. Bạn nói lại nhé.", stop_event,
+                        )
+                    except Exception:
+                        log.warning("Robot could not deliver the speech retry prompt", exc_info=True)
+                        delivery = "completion_unconfirmed"
+                    if stop_event.is_set():
+                        break
+                    if delivery == "sdk_ack_confirmed":
+                        if stop_event.wait(0.35):
+                            break
+                        retry_draft = (command, review_reason)
+                        follow_up = True
+                        continue
+                    # Preserve the editable transcript, but do not rearm ASR
+                    # after a retry prompt whose playback is unconfirmed.
+                    _assistant_hold_transcript(robot_id, command, review_reason)
+                    _assistant_update(robot_id, last_tts_status=delivery,
+                                      last_error="Chưa xác nhận robot đọc xong. Bạn có thể sửa câu vừa nhận và gửi trong chat.")
+                    break
+                _assistant_hold_transcript(robot_id, command, review_reason)
+                if _assistant_wait_for_review_resolution(robot_id, stop_event):
+                    continue
                 break
-            _assistant_update(robot_id, phase="thinking", last_user_text=command, last_error=None)
+            retry_draft = None
+            _assistant_update(robot_id, phase="thinking", last_user_text=command,
+                              asr_retrying=False, last_error=None)
             try:
                 e = _education_session(robot_id)
                 qa_start=time.monotonic()
                 with e.lock:
                     result = e.ask(command)
+                tutor_mode = (result.get("coverage") or {}).get("tutor_mode")
+                if result.get("route") != "local_tutor_conversation":
+                    practice_active = False
+                elif tutor_mode != "social":
+                    practice_active = tutor_mode == "practice"
                 _assistant_update(robot_id,last_qa_seconds=round(time.monotonic()-qa_start,2))
                 reply = result["answer_text"]
                 tts_reply = result["spoken_text"]
@@ -2410,26 +2632,33 @@ def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
             if not tts_reply:
                 # Full grammar, model sentences and prose remain visible.
                 # No empty or non-vocabulary utterance reaches the SDK.
-                _assistant_update(robot_id, phase="waiting_wake", last_reply=reply,
+                follow_up = conversation_active
+                _assistant_update(robot_id, phase="listening_command" if follow_up else "waiting_wake", last_reply=reply,
                                   last_error=None, last_tts_status="display_only",
                                   last_tts_seconds=0, speech_wait_seconds=0)
+                education.record_speech_status(result.get("session_id"), result.get("message_id"), "display_only")
                 with _assistant_sessions_lock:
                     session = _assistant_session(robot_id)
                     session["turn_count"] = int(session.get("turn_count") or 0) + 1
                     session["last_response_id"] = meta.get("response_id")
                     session["updated_at"] = time.time()
                 continue
-            # Keep the recorder closed until every vocabulary TTS chunk is ACKed.
+            # Keep the recorder closed until every spoken chunk is acknowledged.
             _assistant_update(robot_id, phase="speaking", last_reply=reply,
                               last_error=None, last_tts_status="pending",
                               speech_wait_seconds=round(_assistant_tts_wait_seconds(tts_reply), 2))
             try:
                 tts_start=time.monotonic()
-                confirmed = speak_education_answer(slot, tts_reply, stop_event)
+                delivery = speak_education_answer_with_plan(slot, tts_reply, stop_event,result.get("spoken_telemetry"))
+                confirmed = delivery == "sdk_ack_confirmed"
                 _assistant_update(robot_id,last_tts_seconds=round(time.monotonic()-tts_start,2),
-                                  last_tts_status="sdk_ack_confirmed" if confirmed else "completion_unconfirmed")
+                                  last_tts_status=delivery)
+                education.record_speech_status(result.get("session_id"), result.get("message_id"), delivery)
             except Exception as exc:
-                _assistant_update(robot_id, phase="error", last_error=f"AI trả lời được nhưng TTS lỗi: {exc}")
+                education.record_speech_status(result.get("session_id"), result.get("message_id"), "error")
+                _assistant_update(robot_id, phase="error", last_error="Đã có câu trả lời nhưng robot chưa xác nhận đọc xong. Hãy kiểm tra loa và bật nghe lại.")
+                # No confirmed completion means the speaker may still be
+                # active. Do not reopen the microphone or replay the utterance.
                 break
 
             with _assistant_sessions_lock:
@@ -2451,10 +2680,16 @@ def _assistant_loop(robot_id: str, stop_event: threading.Event) -> None:
             if confirmed and stop_event.wait(0.35):
                 break
             if not confirmed:
-                _assistant_update(robot_id, last_error="Chưa xác nhận TTS hoàn thành; dừng nghe để tránh chồng âm.")
+                if not stop_event.is_set():
+                    _assistant_update(robot_id, last_error="Chưa xác nhận robot đọc xong; nội dung đã lưu trong chat. Hãy kiểm tra loa và bật nghe lại.")
+                # A no-ACK transport dispatch does not prove the speaker
+                # stopped. Never rearm the microphone on an estimate alone.
                 break
+            # A tutor goodbye ends only the lesson topic, not the voice session.
+            follow_up = conversation_active
     finally:
-        _assistant_update(robot_id, running=False, phase="idle")
+        _assistant_update(robot_id, running=False, phase="idle", follow_up_listening=False,
+                          conversation_active=False, asr_retrying=False)
         with _assistant_sessions_lock:
             _assistant_threads.pop(robot_id, None)
             _assistant_stop_events.pop(robot_id, None)
@@ -2482,7 +2717,7 @@ def _assistant_window_ms(robot_id: str) -> int:
     return value if value in {3000,5000,8000,12000} else 12000
 
 
-def _assistant_asr_review_reason(robot_id: str, text: str) -> str:
+def _assistant_asr_review_reason(robot_id: str, text: str, *, practice_active: bool = False) -> str:
     """Never reinterpret uncertain Vietnamese speech as a different question.
 
     A plausible-looking Whisper hallucination can pass VAD and still be unrelated
@@ -2497,6 +2732,9 @@ def _assistant_asr_review_reason(robot_id: str, text: str) -> str:
     if has_incomplete_number_reference(raw):
         return "ASR missing number after textbook label: verify transcript"
     if diagnostics.get("capture_phase") == "question":
+        end_gap = diagnostics.get("vad_end_gap_ms")
+        if type(end_gap) in (int, float) and end_gap < 100:
+            return "ASR speech reached recording boundary: verify transcript"
         if diagnostics.get("mixed_candidate") == "lexical_slot_needs_review":
             return "ASR cannot confirm the English word: verify transcript"
         if diagnostics.get("mixed_candidate"):
@@ -2521,7 +2759,12 @@ def _assistant_asr_review_reason(robot_id: str, text: str) -> str:
     )
     if not educational and (len(folded.split()) >= 5 or
                             re.match(r"^(?:lay|cho|doc|liet ke|tim)\b", folded)):
-        return "ASR transcript has no clear lesson target: verify transcript"
+        from src.web.chat_tutor_conversation_v1 import intent, open_dialogue_candidate
+        # Only high-confidence contextual personal dialogue may continue.
+        # Unrelated or noisy Vietnamese still goes to the editable draft.
+        if (intent(raw, practice_active=practice_active) is None
+                and not (practice_active and open_dialogue_candidate(raw, contextual=True))):
+            return "ASR transcript has no clear lesson target: verify transcript"
     return ""
 
 
@@ -2571,6 +2814,7 @@ def _assistant_single_turn(robot_id: str, stop_event: threading.Event) -> None:
                 last_spoken_text="", spoken_telemetry=result.get("spoken_telemetry"),
                 last_tts_status="display_only", last_tts_seconds=0,
             )
+            education.record_speech_status(result.get("session_id"), result.get("message_id"), "display_only")
             with _assistant_sessions_lock:
                 session=_assistant_session(robot_id)
                 session["turn_count"]=int(session.get("turn_count") or 0)+1
@@ -2578,10 +2822,16 @@ def _assistant_single_turn(robot_id: str, stop_event: threading.Event) -> None:
         _assistant_update(robot_id,phase="speaking",last_reply=result["answer_text"],
                           education_session_id=e.sid,education_message_id=result.get("message_id"),last_spoken_text=result["spoken_text"],spoken_telemetry=result.get("spoken_telemetry"))
         tts_start=time.monotonic()
-        confirmed=speak_education_answer(slot,result["spoken_text"],stop_event)
+        try:
+            delivery=speak_education_answer_with_plan(slot,result["spoken_text"],stop_event,result.get("spoken_telemetry"))
+        except Exception:
+            education.record_speech_status(result.get("session_id"), result.get("message_id"), "error")
+            _assistant_update(robot_id,last_tts_status="error")
+            raise
         _assistant_update(robot_id,last_tts_seconds=round(time.monotonic()-tts_start,2),
-                          last_tts_status="sdk_ack_confirmed" if confirmed else "completion_unconfirmed")
-        if not confirmed and not stop_event.is_set():
+                          last_tts_status=delivery)
+        education.record_speech_status(result.get("session_id"), result.get("message_id"), delivery)
+        if delivery not in ("sdk_ack_confirmed", "delivery_unconfirmed") and not stop_event.is_set():
             raise RuntimeError("Đã có đáp án nhưng SDK chưa xác nhận TTS.")
         with _assistant_sessions_lock:
             session=_assistant_session(robot_id)
@@ -2596,41 +2846,59 @@ def _assistant_single_turn(robot_id: str, stop_event: threading.Event) -> None:
             _assistant_stop_events.pop(robot_id,None)
 
 
-def _assistant_start(robot_id: str, *, direct: bool = False, language: str = "auto", review: bool = False, listen_seconds: int = 12) -> dict[str, Any]:
+def _assistant_start(
+    robot_id: str, *, direct: bool = False, start_without_wake: bool = False,
+    language: str = "auto", review: bool = False, listen_seconds: int = 12,
+) -> dict[str, Any]:
     e = _education_session(robot_id)
     with e.lock:
-        return _assistant_start_education(robot_id,direct=direct,language=language,review=review,listen_seconds=listen_seconds)
+        return _assistant_start_education(
+            robot_id, direct=direct, start_without_wake=start_without_wake,
+            language=language, review=review, listen_seconds=listen_seconds,
+        )
 
-def _assistant_start_education(robot_id: str, *, direct: bool = False, language: str = "auto", review: bool = False, listen_seconds: int = 12) -> dict[str, Any]:
+def prepare_robot_asr(robot_id: str) -> None:
+    """Ready the decoder for a connected robot without starting capture."""
     global ALPHA_MULTILINGUAL_ASR_ENABLED
-    if listen_seconds not in {3,5,8,12}:
-        raise ValueError("Thời gian nghe không hợp lệ")
-    if language not in {"auto", "vi", "en"}:
-        raise ValueError("Ngôn ngữ nhận dạng không hợp lệ.")
-    if review and not direct:
-        raise ValueError("Kiểm tra văn bản trước khi gửi chỉ dùng cho Nói ngay")
     if _slot_for_robot(robot_id) is None:
         raise RuntimeError("Robot chưa kết nối qua LAN SDK")
-    # Only a user pressing Nói ngay / Hello Mini starts the heavy Whisper
-    # decoder. Its LAN ingest listener follows the actual route to this robot
-    # instead of a stale Wi-Fi address left in audio_network.json.
     with _state_lock:
-        address = str((robots.get(robot_id) or {}).get("address") or (robots.get(robot_id) or {}).get("ip") or "")
+        robot = robots.get(robot_id) or {}
+        address = str(robot.get("address") or robot.get("ip") or "")
     if not address:
         raise RuntimeError("Robot chưa có địa chỉ LAN để nhận âm thanh.")
     from .voice_runtime import ensure_voice_asr
     health = ensure_voice_asr(address)
     if health.get("model") != "small" or not health.get("ok"):
         raise RuntimeError("Whisper Small chưa sẵn sàng để nhận giọng nói.")
-    # User-triggered ASR readiness supersedes the legacy eager-start flag.
-    # The voice decoder itself still must be physically ready first.
     ALPHA_MULTILINGUAL_ASR_ENABLED = True
+
+
+def _assistant_start_education(
+    robot_id: str, *, direct: bool = False, start_without_wake: bool = False,
+    language: str = "auto", review: bool = False, listen_seconds: int = 12,
+) -> dict[str, Any]:
+    if listen_seconds not in {3,5,8,12}:
+        raise ValueError("Thời gian nghe không hợp lệ")
+    if language not in {"auto", "vi", "en"}:
+        raise ValueError("Ngôn ngữ nhận dạng không hợp lệ.")
+    if review and not direct:
+        raise ValueError("Kiểm tra văn bản trước khi gửi chỉ dùng cho Nói ngay")
+    if direct and start_without_wake:
+        raise ValueError("Chọn nghe một lượt hoặc trò chuyện liên tục")
+    prepare_robot_asr(robot_id)
     with _assistant_sessions_lock:
         existing = _assistant_threads.get(robot_id)
         if existing and existing.is_alive():
             return _assistant_status(robot_id)
         stop_event = threading.Event()
-        thread = threading.Thread(target=_assistant_single_turn if direct else _assistant_loop, args=(robot_id, stop_event), daemon=True, name=f"mini-ai-{robot_id[:8]}")
+        thread = threading.Thread(
+            target=_assistant_single_turn if direct else _assistant_loop,
+            args=(robot_id, stop_event),
+            kwargs={"start_without_wake": True} if start_without_wake else {},
+            daemon=True,
+            name=f"mini-ai-{robot_id[:8]}",
+        )
         _assistant_stop_events[robot_id] = stop_event
         _assistant_threads[robot_id] = thread
         _assistant_update(
@@ -2647,16 +2915,18 @@ def _assistant_start_education(robot_id: str, *, direct: bool = False, language:
             review_transcript=bool(review),
             transcript_pending="",
             asr_review_reason="",
+            asr_retrying=False,
             command_window_ms=listen_seconds*1000,
             capture_started_at=None,
             capture_window_ms=0,
             capture_kind="",
             capture_mode="continuous",
-            listening_until_wake=not direct,
+            listening_until_wake=not (direct or start_without_wake),
+            conversation_active=bool(start_without_wake),
             last_qa_seconds=None,
             last_tts_seconds=None,
             turn_started_at=None,
-            voice_mode="direct" if direct else "wake",
+            voice_mode="direct" if direct else "conversation" if start_without_wake else "wake",
             last_tts_status=None,
         )
         thread.start()
@@ -2667,18 +2937,22 @@ def _assistant_stop(robot_id: str, *, wait: bool = True) -> dict[str, Any]:
     with _assistant_sessions_lock:
         stop_event = _assistant_stop_events.get(robot_id)
         thread = _assistant_threads.get(robot_id)
-    if stop_event:
-        stop_event.set()
-    slot = _slot_for_robot(robot_id, verify=False)
-    if slot is not None:
-        try:
-            worker_request_at(slot["base_url"], "/api/speech/stop", method="POST", payload={}, timeout=4)
-        except Exception:
-            pass
-        try:
-            worker_request_at(slot["base_url"], "/api/stop-tts", method="POST", payload={}, timeout=4)
-        except Exception:
-            pass
+        phase = (_assistant_sessions.get(robot_id) or {}).get("phase")
+        first_stop = stop_event is not None and not stop_event.is_set()
+        if first_stop:
+            stop_event.set()
+    endpoint = None
+    if phase in {"speaking", "wake_ack"} and (first_stop or stop_event is None):
+        endpoint = "/api/stop-tts"
+    elif first_stop and phase in {"waiting_wake", "listening_command"}:
+        endpoint = "/api/speech/stop"
+    if endpoint:
+        slot = _slot_for_robot(robot_id, verify=False)
+        if slot is not None:
+            try:
+                worker_request_at(slot["base_url"], endpoint, method="POST", payload={}, timeout=4)
+            except Exception:
+                log.debug("Could not stop robot audio on %s", endpoint, exc_info=True)
     if wait and thread and thread.is_alive() and thread is not threading.current_thread():
         thread.join(timeout=3.0)
     if not thread or not thread.is_alive():

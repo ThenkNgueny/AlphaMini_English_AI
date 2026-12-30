@@ -1,10 +1,28 @@
 """Local Core adapter. Core owns facts, history and retrieval; no cloud fallback."""
 from __future__ import annotations
 import json, re, os, uuid, threading, hashlib
+import logging
+import sqlite3
 from pathlib import Path
 from urllib.parse import urlencode
 
 class EducationError(RuntimeError): pass
+
+ROBOT_SPEECH_STATUSES = frozenset({
+    "display_only", "not_requested", "sdk_ack_confirmed",
+    "delivery_unconfirmed", "completion_unconfirmed", "error",
+})
+
+
+def record_speech_status(session_id, message_id, status):
+    if not session_id or type(message_id) is not int or message_id <= 0 or status not in ROBOT_SPEECH_STATUSES:
+        return
+    from src.web.db import set_robot_speech_status
+    try:
+        set_robot_speech_status(session_id, message_id, status)
+    except sqlite3.Error:
+        logging.getLogger(__name__).warning("Could not store robot speech status", exc_info=True)
+
 
 def request(path, body=None, timeout=90):
     # Same process, same Chat service and SQLite history. No network hop to another app.
@@ -43,7 +61,10 @@ def normalize_scope(body):
         switches[key]=val
     tutor = body.get("tutor_chat_enabled")
     if tutor is None:
-        tutor = switches["ollama_enabled"]
+        # Textbook retrieval's optional wording model is a separate switch;
+        # ordinary pupil dialogue must not be disabled just because KB-only
+        # mode is used. Explicit tutor_chat_enabled=False still wins.
+        tutor = True
     if type(tutor) is not bool:
         raise ValueError("Tutor configuration must be boolean")
     if not (switches["kb_enabled"] or switches["rag_enabled"]):
@@ -209,10 +230,6 @@ class Session:
         from src.question_answering.learning_selection_v1 import parse_selection
         scope_request = not self.scope.get("library_source") and parse_selection(question) is not None
         tutor_only = self.require_lesson_scope and not self.lesson_ready()
-        if tutor_only and not scope_request:
-            from src.web.chat_tutor_conversation_v1 import intent as tutor_intent
-            if tutor_intent(question, practice_active=True) is None:
-                raise EducationError("Cần chọn lớp hoặc bài học trước khi hỏi nội dung sách.")
         from .learning_scope import explicitly_other_unit, evidence_matches_unit
         from .spoken_numbers import normalize_education_numbers
         # Typed questions may express the same book/Unit numbers as speech.
@@ -233,8 +250,6 @@ class Session:
             core_scope={key:value for key,value in self.scope.items()
                         if key!="all_grades"}
             result=request("/api/chat",dict(question=question,original_question=original_question,session_id=self.sid,tutor_only=tutor_only,**core_scope))
-            if tutor_only and isinstance(result, dict) and result.get("error") == "lesson_scope_required":
-                raise EducationError("Cần chọn lớp hoặc bài học trước khi hỏi nội dung sách.")
             if not isinstance(result,dict) or result.get("session_id")!=self.sid or not isinstance(result.get("answer_text"),str) or not isinstance(result.get("evidence"),list):
                 raise EducationError("Phản hồi Chat API sai hợp đồng")
             clarification_only = (
@@ -247,8 +262,17 @@ class Session:
                     "vocab_ordinal_clarification",
                     "learning_scope_prompt",
                     "learning_grade_conflict",
+                    "source_bound_grammar_unverified",
+                    "source_bound_unit_title",
                 }
                 and not result["evidence"] and not result.get("rows")
+            )
+            retained_scope = (
+                result.get("intent") == "LEARNING_SCOPE_RETAINED"
+                and result.get("route") == "learning_grade_retained"
+                and result.get("grade_scope") == self.scope["grade_scope"]
+                and result.get("unit_scope") == self.scope["unit_scope"]
+                and not result.get("error") and not result["evidence"] and not result.get("rows")
             )
             changed_scope = (
                 scope_request and result.get("intent") == "LEARNING_SCOPE_SELECTED"
@@ -278,8 +302,16 @@ class Session:
                 and result["answer_text"] == status_notice
                 and not result["evidence"] and not result.get("rows")
             )
+            scope_status_only=(
+                result.get("intent")=="LEARNING_SCOPE_STATUS"
+                and result.get("route")=="learning_scope_status"
+                and result.get("grade_scope")==self.scope["grade_scope"]
+                and result.get("unit_scope")==self.scope["unit_scope"]
+                and result["answer_text"]==f"Em đang học Lớp {self.scope['grade_scope']}"+(f", Unit {self.scope['unit_scope']}" if self.scope["unit_scope"] is not None else "")+"."
+                and not result.get("error") and not result["evidence"] and not result.get("rows")
+            )
             if (selected_unit is not None and not result.get("error")
-                    and not (clarification_only or tutor_conversation or changed_scope or lexical_status_only)
+                    and not (clarification_only or retained_scope or tutor_conversation or changed_scope or lexical_status_only or scope_status_only)
                     and not evidence_matches_unit(result,selected_unit,
                                                    grade=self.scope["grade_scope"])):
                 result=self._blocked_turn(question,core_saved=True)

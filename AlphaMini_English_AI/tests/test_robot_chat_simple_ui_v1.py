@@ -44,7 +44,7 @@ def test_all_robot_chat_js_controls_exist_exactly_once():
         "app", "login", "loginForm", "pin", "loginError",
         "robot", "robotStatus", "voiceHint", "refresh",
         "start", "directListen", "stop", "speak",
-        "source", "grade", "gradeLabel", "kb", "rag", "llm",
+        "source", "grade", "gradeLabel",
         "apply", "asrLanguage", "reviewSpeech", "reset", "sideError",
         "messages", "state", "session", "toggleSettings",
         "voiceProgress", "captureProgress", "progressSteps",
@@ -60,9 +60,10 @@ def test_primary_controls_visible_outside_advanced_settings():
     advanced_begin = html.index('<details class="rb-advanced"')
     advanced_end = html.index("</details>", advanced_begin)
     advanced = html[advanced_begin:advanced_end]
-    assert all(f'id="{key}"' in advanced for key in ("kb", "rag", "llm", "reviewSpeech"))
+    assert all(f'id="{key}"' in advanced for key in ("reviewSpeech",))
     assert all(f'id="{key}"' not in advanced for key in ("robot", "start", "directListen", "stop", "speak", "question", "send"))
-    assert html.index('id="start"') < html.index('id="messages"')
+    # The current compact microphone picker lives in the composer.
+    assert html.index('id="messages"') < html.index('id="start"') < html.index('id="send"')
     assert html.index('id="robot"') < html.index('id="messages"')
     assert html.index('id="send"') > html.index('id="messages"')
 
@@ -81,9 +82,9 @@ def test_layout_has_no_fixed_voice_countdown_and_works_on_mobile():
     document = parse()
     assert "listenSeconds" not in document.ids
     assert 'id="advancedSettings"' in HTML
-    assert '<a class="rb-connect-link" href="/robot"' in HTML
+    assert 'id="robot"' in HTML
     assert 'robot-chat-simple.css?v=studio-simplified-20261208' in BASE
-    assert 'robot-chat.js?v=student-rework-20261209' in HTML
+    assert 'robot-chat.js?v=no-study-session-20261222' in HTML
     assert '@container (max-width:780px)' in CSS
     assert '@container (max-width:510px)' in CSS
     assert '.robot-chat-native .rb-voice-toolbar' in CSS

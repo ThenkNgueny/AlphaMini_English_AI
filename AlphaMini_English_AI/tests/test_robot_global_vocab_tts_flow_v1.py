@@ -124,15 +124,18 @@ def test_hello_mini_starts_next_listen_only_after_speech_ack():
         "spoken_text": "subjects. has. wear. uniforms. lessons.",
         "message_id": 100,
     }
-    wake_count = [0]
-
     def recognize(slot, duration, robot_id=None, *, wake=False):
         assert wake
-        wake_count[0] += 1
-        if wake_count[0] == 1:
-            order.append("first_wake")
-            return "Hello Mini"
-        order.append("next_wake")
+        order.append("first_wake")
+        return "Hello Mini"
+
+    def wait_for_question(slot, robot_id, stop_event, *, follow_up=False):
+        if "tts_start" not in order:
+            return "Lấy từ vựng, Unit, lớp 6."
+        # Continuous listening deliberately uses an indefinite capture
+        # window even on a subsequent turn; no new wake is required.
+        assert follow_up is False
+        order.append("follow_up")
         assert "tts_completed" in order
         stop.set()
         return ""
@@ -140,7 +143,7 @@ def test_hello_mini_starts_next_listen_only_after_speech_ack():
     def complete_tts(slot, text, stop_event):
         assert text.startswith("subjects. has.")
         order.append("tts_start")
-        assert "next_wake" not in order
+        assert "follow_up" not in order
         order.append("tts_completed")
         return True
 
@@ -148,15 +151,16 @@ def test_hello_mini_starts_next_listen_only_after_speech_ack():
         patch.object(s, "_slot_for_robot", return_value={"base_url": "sdk", "port": 8770}),
         patch.object(s, "_assistant_command_asr", side_effect=recognize),
         patch.object(s, "_assistant_wait_for_question",
-                     side_effect=lambda *args: "Lấy từ vựng, Unit, lớp 6."),
+                     side_effect=wait_for_question),
         patch.object(s, "_assistant_play_wake_ack", return_value=True),
+        patch.object(s, "_assistant_collect_command", side_effect=lambda slot,command,*a,**kw:command),
         patch.object(s, "_assistant_asr_review_reason", return_value=""),
         patch.object(s, "_education_session", return_value=qa),
         patch.object(s, "speak_education_answer", side_effect=complete_tts),
         patch.object(s, "_assistant_update") as update,
     ):
         s._assistant_loop("test-tts-order", stop)
-    assert order == ["first_wake", "tts_start", "tts_completed", "next_wake"]
+    assert order == ["first_wake", "tts_start", "tts_completed", "follow_up"]
     qa.ask.assert_called_once()
     assert any(c.kwargs.get("phase") == "speaking"
                and c.kwargs.get("last_tts_status") == "pending"
@@ -203,7 +207,8 @@ def test_no_source_evidence_no_bilingual_speech():
     assert spoken == ""
     assert telemetry["speech_available"] is False
 
-def test_failed_tts_never_opens_next_listening_window():
+@pytest.mark.parametrize("delivery", ["completion_unconfirmed", "delivery_unconfirmed", "exception"])
+def test_failed_tts_never_opens_next_listening_window(delivery):
     stop = threading.Event()
     qa = MagicMock()
     qa.sid = "study"
@@ -219,15 +224,19 @@ def test_failed_tts_never_opens_next_listening_window():
         patch.object(s, "_assistant_wait_for_question",
                      return_value="Lấy từ vựng, Unit, lớp 6."),
         patch.object(s, "_assistant_play_wake_ack", return_value=True),
+        patch.object(s, "_assistant_collect_command", side_effect=lambda slot,command,*a,**kw:command),
         patch.object(s, "_assistant_asr_review_reason", return_value=""),
         patch.object(s, "_education_session", return_value=qa),
-        patch.object(s, "speak_education_answer", return_value=False) as speak,
+        patch.object(s, "speak_education_answer_delivery", **({"side_effect": RuntimeError("simulated transport failure")} if delivery=="exception" else {"return_value": delivery})) as speak,
         patch.object(s, "_assistant_update") as update,
     ):
         s._assistant_loop("test-tts-failed", stop)
     assert wake.call_count == 1
     speak.assert_called_once()
-    assert any(c.kwargs.get("last_tts_status") == "completion_unconfirmed"
+    if delivery != "exception":
+        assert any(c.kwargs.get("last_tts_status") == delivery
+                   for c in update.call_args_list)
+    assert any("chưa xác nhận" in str(c.kwargs.get("last_error")).lower()
                for c in update.call_args_list)
-    assert any("Chưa xác nhận TTS" in str(c.kwargs.get("last_error"))
-               for c in update.call_args_list)
+    qa.ask.assert_called_once()
+    assert any(c.kwargs.get("running") is False for c in update.call_args_list)

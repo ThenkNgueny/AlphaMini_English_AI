@@ -1,0 +1,1423 @@
+{
+  "schema": "wordlist-grades1-5-display-drafts-v1",
+  "status": "AI_SUGGESTED_NOT_TEXTBOOK_VERIFIED",
+  "note": "Display-only, never publish as Gold. Original book/Fuseki wins. Missing IPA in badly joined OCR heads is deliberately unresolved.",
+  "entries": [
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 2,
+      "word": "old",
+      "meaning_vi": "cũ; già",
+      "ipa": "/əʊld/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "cooking",
+      "meaning_vi": "nấu ăn",
+      "ipa": "/ˈkʊkɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "dancing",
+      "meaning_vi": "nhảy múa",
+      "ipa": "/ˈdɑːnsɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "drawing",
+      "meaning_vi": "vẽ tranh",
+      "ipa": "/ˈdrɔːɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "painting",
+      "meaning_vi": "vẽ tranh; hội họa",
+      "ipa": "/ˈpeɪntɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "running",
+      "meaning_vi": "chạy bộ",
+      "ipa": "/ˈrʌnɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "singing",
+      "meaning_vi": "ca hát",
+      "ipa": "/ˈsɪŋɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "swimming",
+      "meaning_vi": "bơi lội",
+      "ipa": "/ˈswɪmɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 5,
+      "word": "walking",
+      "meaning_vi": "đi bộ",
+      "ipa": "/ˈwɔːkɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 8,
+      "word": "schoolbag",
+      "meaning_vi": "cặp sách",
+      "ipa": "/ˈskuːlbæɡ/"
+    },
+    {
+      "grade": 3,
+      "volume": 1,
+      "unit": 10,
+      "word": "word puzzles",
+      "meaning_vi": "trò chơi đố chữ",
+      "ipa": "/wɜːd ˈpʌzlz/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 11,
+      "word": "sure numbers from eleven to twenty",
+      "meaning_vi": "Chuỗi OCR có khả năng bị ghép sai; phần từ 11 đến 20 là các số từ mười một đến hai mươi",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 12,
+      "word": "teacher",
+      "meaning_vi": "giáo viên",
+      "ipa": "/ˈtiːtʃə/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "dancing",
+      "meaning_vi": "nhảy múa",
+      "ipa": "/ˈdɑːnsɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "drawing a picture",
+      "meaning_vi": "vẽ một bức tranh",
+      "ipa": "/ˈdrɔːɪŋ ə ˈpɪktʃə/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "listening to music",
+      "meaning_vi": "nghe nhạc",
+      "ipa": "/ˈlɪsənɪŋ tə ˈmjuːzɪk/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "playing basketball",
+      "meaning_vi": "chơi bóng rổ",
+      "ipa": "/ˈpleɪɪŋ ˈbɑːskɪtbɔːl/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "reading",
+      "meaning_vi": "đọc sách; đọc",
+      "ipa": "/ˈriːdɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "singing",
+      "meaning_vi": "ca hát",
+      "ipa": "/ˈsɪŋɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "watching tv",
+      "meaning_vi": "xem tivi",
+      "ipa": "/ˈwɒtʃɪŋ ˌtiː ˈviː/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 18,
+      "word": "writing",
+      "meaning_vi": "viết",
+      "ipa": "/ˈraɪtɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "cycling",
+      "meaning_vi": "đạp xe",
+      "ipa": "/ˈsaɪklɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "flying a kite",
+      "meaning_vi": "thả diều",
+      "ipa": "/ˈflaɪɪŋ ə kaɪt/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "painting",
+      "meaning_vi": "vẽ tranh; hội họa",
+      "ipa": "/ˈpeɪntɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "playing badminton",
+      "meaning_vi": "chơi cầu lông",
+      "ipa": "/ˈpleɪɪŋ ˈbædmɪntən/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "running",
+      "meaning_vi": "chạy bộ",
+      "ipa": "/ˈrʌnɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "skating",
+      "meaning_vi": "trượt patin; trượt băng",
+      "ipa": "/ˈskeɪtɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "skipping",
+      "meaning_vi": "nhảy dây",
+      "ipa": "/ˈskɪpɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 19,
+      "word": "walking",
+      "meaning_vi": "đi bộ",
+      "ipa": "/ˈwɔːkɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 20,
+      "word": "climbing",
+      "meaning_vi": "leo trèo",
+      "ipa": "/ˈklaɪmɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 20,
+      "word": "counting",
+      "meaning_vi": "đếm",
+      "ipa": "/ˈkaʊntɪŋ/"
+    },
+    {
+      "grade": 3,
+      "volume": 2,
+      "unit": 20,
+      "word": "swinging",
+      "meaning_vi": "đánh đu",
+      "ipa": "/ˈswɪŋɪŋ/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 1,
+      "word": "malaysia",
+      "meaning_vi": "Ma-lai-xi-a",
+      "ipa": "/məˈleɪziə/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "at",
+      "meaning_vi": "ở; vào (thời điểm)",
+      "ipa": "/æt/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "forty-five",
+      "meaning_vi": "bốn mươi lăm"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "o'clock",
+      "meaning_vi": "giờ đúng"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "thirty",
+      "meaning_vi": "ba mươi"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "go to bed",
+      "meaning_vi": "đi ngủ",
+      "ipa": "/ɡəʊ tə bed/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "go to school",
+      "meaning_vi": "đi học",
+      "ipa": "/ɡəʊ tə skuːl/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 2,
+      "word": "have breakfast",
+      "meaning_vi": "ăn sáng",
+      "ipa": "/hæv ˈbrekfəst/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 3,
+      "word": "do housework",
+      "meaning_vi": "làm việc nhà",
+      "ipa": "/duː ˈhaʊswɜːk/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 3,
+      "word": "listen to music",
+      "meaning_vi": "nghe nhạc",
+      "ipa": "/ˈlɪsən tə ˈmjuːzɪk/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 3,
+      "word": "study at school",
+      "meaning_vi": "học ở trường",
+      "ipa": "/ˈstʌdi æt skuːl/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 4,
+      "word": "grapes",
+      "meaning_vi": "nho",
+      "ipa": "/ɡreɪps/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "word": "cook",
+      "meaning_vi": "nấu ăn",
+      "ipa": "/kʊk/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "word": "draw",
+      "meaning_vi": "vẽ",
+      "ipa": "/drɔː/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "word": "ride a bike",
+      "meaning_vi": "đi xe đạp",
+      "ipa": "/raɪd ə baɪk/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "word": "ride a horse",
+      "meaning_vi": "cưỡi ngựa",
+      "ipa": "/raɪd ə hɔːs/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 5,
+      "word": "swim but",
+      "meaning_vi": "OCR ghép hai từ «swim» (bơi) và «but» (nhưng); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 6,
+      "word": "playground",
+      "meaning_vi": "sân chơi",
+      "ipa": "/ˈpleɪɡraʊnd/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 7,
+      "word": "review",
+      "meaning_vi": "ôn tập; bài ôn tập",
+      "ipa": "/rɪˈvjuː/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 7,
+      "word": "vietnamese days of the week",
+      "meaning_vi": "Chuỗi OCR có thể ghép mục «Vietnamese» và «days of the week»; lần lượt là tiếng Việt và các ngày trong tuần",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 8,
+      "word": "english teacher",
+      "meaning_vi": "giáo viên tiếng Anh",
+      "ipa": "/ˈɪŋɡlɪʃ ˈtiːtʃə/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 8,
+      "word": "maths teacher because",
+      "meaning_vi": "OCR ghép «maths teacher» (giáo viên toán) và «because» (bởi vì); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 9,
+      "word": "july",
+      "meaning_vi": "tháng Bảy",
+      "ipa": "/dʒuˈlaɪ/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 9,
+      "word": "june",
+      "meaning_vi": "tháng Sáu",
+      "ipa": "/dʒuːn/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 9,
+      "word": "september sports day",
+      "meaning_vi": "OCR có thể ghép «September» (tháng Chín) và «Sports Day» (ngày hội thể thao)",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "at",
+      "meaning_vi": "ở; vào (thời điểm)",
+      "ipa": "/æt/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "in",
+      "meaning_vi": "trong; vào (thời gian)",
+      "ipa": "/ɪn/"
+    },
+    {
+      "grade": 4,
+      "volume": 1,
+      "unit": 10,
+      "word": "on",
+      "meaning_vi": "trên; vào (ngày)",
+      "ipa": "/ɒn/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 11,
+      "word": "at",
+      "meaning_vi": "ở; vào (thời điểm)",
+      "ipa": "/æt/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 11,
+      "word": "in",
+      "meaning_vi": "trong; vào (thời gian)"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 13,
+      "word": "eyes",
+      "meaning_vi": "đôi mắt",
+      "ipa": "/aɪz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "at noon",
+      "meaning_vi": "vào buổi trưa",
+      "ipa": "/æt nuːn/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "in the afternoon",
+      "meaning_vi": "vào buổi chiều",
+      "ipa": "/ɪn ði ˌɑːftəˈnuːn/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "in the evening",
+      "meaning_vi": "vào buổi tối",
+      "ipa": "/ɪn ði ˈiːvnɪŋ/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "in the morning",
+      "meaning_vi": "vào buổi sáng",
+      "ipa": "/ɪn ðə ˈmɔːnɪŋ/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "clean the floor",
+      "meaning_vi": "lau sàn nhà",
+      "ipa": "/kliːn ðə flɔː/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "wash the clothes",
+      "meaning_vi": "giặt quần áo",
+      "ipa": "/wɒʃ ðə kləʊðz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 14,
+      "word": "wash the dishes",
+      "meaning_vi": "rửa bát đĩa",
+      "ipa": "/wɒʃ ðə ˈdɪʃɪz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 15,
+      "word": "cinema",
+      "meaning_vi": "rạp chiếu phim",
+      "ipa": "/ˈsɪnəmə/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 15,
+      "word": "swimming pool cook meals",
+      "meaning_vi": "OCR ghép «swimming pool» (hồ bơi) và «cook meals» (nấu các bữa ăn); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 15,
+      "word": "watch films",
+      "meaning_vi": "xem phim",
+      "ipa": "/wɒtʃ fɪlmz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 17,
+      "word": "get",
+      "meaning_vi": "nhận; lấy; đến (tùy ngữ cảnh)",
+      "ipa": "/ɡet/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "crocodiles",
+      "meaning_vi": "cá sấu",
+      "ipa": "/ˈkrɒkədaɪlz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "giraffes",
+      "meaning_vi": "hươu cao cổ",
+      "ipa": "/dʒɪˈrɑːfs/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "hippos",
+      "meaning_vi": "hà mã",
+      "ipa": "/ˈhɪpəʊz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "lions dance beautifully",
+      "meaning_vi": "OCR ghép «lions» (sư tử) và «dance beautifully» (múa đẹp); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "roar loudly",
+      "meaning_vi": "gầm lớn",
+      "ipa": "/rɔː ˈlaʊdli/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "run quickly",
+      "meaning_vi": "chạy nhanh",
+      "ipa": "/rʌn ˈkwɪkli/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 19,
+      "word": "sing merrily",
+      "meaning_vi": "hát vui vẻ",
+      "ipa": "/sɪŋ ˈmerɪli/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "building a campfire",
+      "meaning_vi": "đốt dựng lửa trại",
+      "ipa": "/ˈbɪldɪŋ ə ˈkæmpfaɪə/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "dancing around the campfire",
+      "meaning_vi": "nhảy múa quanh lửa trại",
+      "ipa": "/ˈdɑːnsɪŋ əˈraʊnd ðə ˈkæmpfaɪə/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "playing card games",
+      "meaning_vi": "chơi các trò chơi bài",
+      "ipa": "/ˈpleɪɪŋ kɑːd ɡeɪmz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "playing tug of war",
+      "meaning_vi": "chơi kéo co",
+      "ipa": "/ˈpleɪɪŋ ˌtʌɡ əv ˈwɔː/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "putting up a tent",
+      "meaning_vi": "dựng lều",
+      "ipa": "/ˈpʊtɪŋ ʌp ə tent/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "singing songs",
+      "meaning_vi": "hát các bài hát",
+      "ipa": "/ˈsɪŋɪŋ sɒŋz/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "taking a photo",
+      "meaning_vi": "chụp ảnh",
+      "ipa": "/ˈteɪkɪŋ ə ˈfəʊtəʊ/"
+    },
+    {
+      "grade": 4,
+      "volume": 2,
+      "unit": 20,
+      "word": "telling a story",
+      "meaning_vi": "kể chuyện",
+      "ipa": "/ˈtelɪŋ ə ˈstɔːri/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 1,
+      "word": "city",
+      "meaning_vi": "thành phố",
+      "ipa": "/ˈsɪti/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 1,
+      "word": "countryside dolphin",
+      "meaning_vi": "OCR ghép «countryside» (vùng nông thôn) và «dolphin» (cá heo); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 1,
+      "word": "table tennis",
+      "meaning_vi": "bóng bàn",
+      "ipa": "/ˈteɪbl ˌtenɪs/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 3,
+      "word": "american",
+      "meaning_vi": "người Mỹ; thuộc Mỹ",
+      "ipa": "/əˈmerɪkən/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 3,
+      "word": "australian",
+      "meaning_vi": "người Úc; thuộc Úc",
+      "ipa": "/ɒˈstreɪliən/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 3,
+      "word": "japanese",
+      "meaning_vi": "người Nhật; tiếng Nhật",
+      "ipa": "/ˌdʒæpəˈniːz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 3,
+      "word": "malaysian active",
+      "meaning_vi": "OCR ghép «Malaysian» (người Malaysia) và «active» (năng động); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 4,
+      "word": "play the violin",
+      "meaning_vi": "chơi đàn vi-ô-lông",
+      "ipa": "/pleɪ ðə ˌvaɪəˈlɪn/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 4,
+      "word": "surf the internet",
+      "meaning_vi": "lướt Internet",
+      "ipa": "/sɜːf ði ˈɪntənet/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 4,
+      "word": "water the flowers always",
+      "meaning_vi": "OCR có thể ghép «water the flowers» (tưới hoa) và «always» (luôn luôn); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 5,
+      "word": "grow flowers",
+      "meaning_vi": "trồng hoa",
+      "ipa": "/ɡrəʊ ˈflaʊəz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 5,
+      "word": "teach children",
+      "meaning_vi": "dạy trẻ em",
+      "ipa": "/tiːtʃ ˈtʃɪldrən/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 5,
+      "word": "the news",
+      "meaning_vi": "tin tức",
+      "ipa": "/ðə njuːz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 5,
+      "word": "write stories",
+      "meaning_vi": "viết truyện",
+      "ipa": "/raɪt ˈstɔːriz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "first floor",
+      "meaning_vi": "tầng một",
+      "ipa": "/ˌfɜːst ˈflɔː/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "go downstairs",
+      "meaning_vi": "đi xuống tầng dưới",
+      "ipa": "/ɡəʊ ˌdaʊnˈsteəz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "go past",
+      "meaning_vi": "đi qua",
+      "ipa": "/ɡəʊ pɑːst/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "go upstairs",
+      "meaning_vi": "đi lên tầng trên",
+      "ipa": "/ɡəʊ ˌʌpˈsteəz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "ground floor",
+      "meaning_vi": "tầng trệt",
+      "ipa": "/ˌɡraʊnd ˈflɔː/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "second floor",
+      "meaning_vi": "tầng hai",
+      "ipa": "/ˌsekənd ˈflɔː/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 6,
+      "word": "third floor go along",
+      "meaning_vi": "OCR ghép «third floor» (tầng ba) và «go along» (đi dọc theo); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 7,
+      "word": "do projects",
+      "meaning_vi": "làm dự án",
+      "ipa": "/duː ˈprɒdʒekts/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 7,
+      "word": "play games",
+      "meaning_vi": "chơi trò chơi"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 7,
+      "word": "solve maths problems",
+      "meaning_vi": "giải các bài toán",
+      "ipa": "/sɒlv mæθs ˈprɒbləmz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 7,
+      "word": "good for group work",
+      "meaning_vi": "phù hợp để làm việc nhóm",
+      "ipa": "/ɡʊd fə ɡruːp wɜːk/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 7,
+      "word": "interesting",
+      "meaning_vi": "thú vị",
+      "ipa": "/ˈɪntrəstɪŋ/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 8,
+      "word": "in front of",
+      "meaning_vi": "ở phía trước",
+      "ipa": "/ɪn ˈfrʌnt əv/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 8,
+      "word": "pencil sharpener",
+      "meaning_vi": "đồ gọt bút chì",
+      "ipa": "/ˈpensl ˌʃɑːpənə/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 9,
+      "word": "listen to music",
+      "meaning_vi": "nghe nhạc",
+      "ipa": "/ˈlɪsən tə ˈmjuːzɪk/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 9,
+      "word": "play chess",
+      "meaning_vi": "chơi cờ vua",
+      "ipa": "/pleɪ tʃes/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 9,
+      "word": "theatre dance around the campfire",
+      "meaning_vi": "OCR ghép «theatre» (nhà hát) và «dance around the campfire» (múa quanh lửa trại); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 9,
+      "word": "watch the fish",
+      "meaning_vi": "ngắm cá",
+      "ipa": "/wɒtʃ ðə fɪʃ/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "ba na hills",
+      "meaning_vi": "Bà Nà Hills",
+      "ipa": "/bɑː nɑː hɪlz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "bai dinh pagoda",
+      "meaning_vi": "chùa Bái Đính",
+      "ipa": "/baɪ dɪn pəˈɡəʊdə/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "hoan kiem lake",
+      "meaning_vi": "hồ Hoàn Kiếm",
+      "ipa": "/hwɑːn kiːem leɪk/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "play games",
+      "meaning_vi": "chơi trò chơi"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "suoi tien theme park plant trees",
+      "meaning_vi": "OCR ghép «Suoi Tien Theme Park» (khu du lịch Suối Tiên) và «plant trees» (trồng cây); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "visit the old buildings",
+      "meaning_vi": "tham quan các tòa nhà cổ",
+      "ipa": "/ˈvɪzɪt ði əʊld ˈbɪldɪŋz/"
+    },
+    {
+      "grade": 5,
+      "volume": 1,
+      "unit": 10,
+      "word": "walk around the lake",
+      "meaning_vi": "đi bộ quanh hồ",
+      "ipa": "/wɔːk əˈraʊnd ðə leɪk/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 11,
+      "word": "buy souvenirs",
+      "meaning_vi": "mua quà lưu niệm"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 11,
+      "word": "see some interesting places",
+      "meaning_vi": "tham quan những địa điểm thú vị",
+      "ipa": "/siː sʌm ˈɪntrəstɪŋ ˈpleɪsɪz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 11,
+      "word": "take a boat trip around the bay",
+      "meaning_vi": "đi thuyền tham quan quanh vịnh",
+      "ipa": "/teɪk ə bəʊt trɪp əˈraʊnd ðə beɪ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 11,
+      "word": "walk on the beach",
+      "meaning_vi": "đi bộ trên bãi biển",
+      "ipa": "/wɔːk ɒn ðə biːtʃ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "buy a branch of peach blossoms",
+      "meaning_vi": "mua một cành hoa đào",
+      "ipa": "/baɪ ə brɑːntʃ əv piːtʃ ˈblɒsəmz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "buy roses",
+      "meaning_vi": "mua hoa hồng",
+      "ipa": "/baɪ ˈrəʊzɪz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "decorate the house",
+      "meaning_vi": "trang trí nhà cửa",
+      "ipa": "/ˈdekəreɪt ðə haʊs/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "do the shopping",
+      "meaning_vi": "đi mua sắm",
+      "ipa": "/duː ðə ˈʃɒpɪŋ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "flower festival",
+      "meaning_vi": "lễ hội hoa"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "make banh chung",
+      "meaning_vi": "gói bánh chưng",
+      "ipa": "/meɪk bɑːn tʃʊŋ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "make spring rolls fireworks show",
+      "meaning_vi": "OCR ghép «make spring rolls» (làm nem cuốn) và «fireworks show» (màn bắn pháo hoa); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 12,
+      "word": "new year party",
+      "meaning_vi": "tiệc năm mới",
+      "ipa": "/ˌnjuː jɪə ˈpɑːti/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "word": "at mid-autumn festival",
+      "meaning_vi": "vào dịp Tết Trung thu",
+      "ipa": "/æt ˌmɪd ˈɔːtəm ˈfestɪvl/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "word": "burgers",
+      "meaning_vi": "bánh mì kẹp thịt",
+      "ipa": "/ˈbɜːɡəz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "word": "on children's day",
+      "meaning_vi": "vào Ngày Quốc tế Thiếu nhi",
+      "ipa": "/ɒn ˈtʃɪldrənz deɪ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "word": "on sports day",
+      "meaning_vi": "vào ngày hội thể thao",
+      "ipa": "/ɒn spɔːts deɪ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 13,
+      "word": "on teachers' day apple juice",
+      "meaning_vi": "OCR ghép «on Teachers' Day» (vào Ngày Nhà giáo) và «apple juice» (nước táo); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "do morning exercise",
+      "meaning_vi": "tập thể dục buổi sáng",
+      "ipa": "/duː ˈmɔːnɪŋ ˈeksəsaɪz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "drink fresh juice",
+      "meaning_vi": "uống nước ép tươi",
+      "ipa": "/drɪŋk freʃ dʒuːs/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "eat healthy food",
+      "meaning_vi": "ăn thực phẩm lành mạnh",
+      "ipa": "/iːt ˈhelθi fuːd/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "eat vegetables",
+      "meaning_vi": "ăn rau",
+      "ipa": "/iːt ˈvedʒtəblz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "every day",
+      "meaning_vi": "mỗi ngày",
+      "ipa": "/ˈevri deɪ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "once a week",
+      "meaning_vi": "mỗi tuần một lần",
+      "ipa": "/wʌns ə wiːk/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "three times a week",
+      "meaning_vi": "ba lần một tuần",
+      "ipa": "/θriː taɪmz ə wiːk/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 14,
+      "word": "twice a week",
+      "meaning_vi": "hai lần một tuần",
+      "ipa": "/twaɪs ə wiːk/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 15,
+      "word": "drink warm water",
+      "meaning_vi": "uống nước ấm",
+      "ipa": "/drɪŋk wɔːm ˈwɔːtə/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 15,
+      "word": "go to the dentist",
+      "meaning_vi": "đi khám nha sĩ",
+      "ipa": "/ɡəʊ tə ðə ˈdentɪst/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 15,
+      "word": "take some medicine",
+      "meaning_vi": "uống một ít thuốc",
+      "ipa": "/teɪk sʌm ˈmedsən/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 16,
+      "word": "trousers",
+      "meaning_vi": "quần dài",
+      "ipa": "/ˈtraʊzəz/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "dwarfs",
+      "meaning_vi": "những chú lùn",
+      "ipa": "/dwɔːfs/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "grasshopper",
+      "meaning_vi": "châu chấu",
+      "ipa": "/ˈɡrɑːshɒpə/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "snow white",
+      "meaning_vi": "Bạch Tuyết",
+      "ipa": "/snəʊ waɪt/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "cook well",
+      "meaning_vi": "nấu ăn giỏi",
+      "ipa": "/kʊk wel/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "run fast",
+      "meaning_vi": "chạy nhanh",
+      "ipa": "/rʌn fɑːst/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "sing beautifully",
+      "meaning_vi": "hát hay",
+      "ipa": "/sɪŋ ˈbjuːtɪfli/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 17,
+      "word": "work hard",
+      "meaning_vi": "làm việc chăm chỉ",
+      "ipa": "/wɜːk hɑːd/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "by bus",
+      "meaning_vi": "bằng xe buýt",
+      "ipa": "/baɪ bʌs/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "by taxi",
+      "meaning_vi": "bằng taxi",
+      "ipa": "/baɪ ˈtæksi/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "dragon bridge",
+      "meaning_vi": "cầu Rồng",
+      "ipa": "/ˈdræɡən brɪdʒ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ha noi opera house",
+      "meaning_vi": "Nhà hát Lớn Hà Nội",
+      "ipa": "/hɑː nɔɪ ˈɒprə haʊs/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ho chi minh city museum",
+      "meaning_vi": "Bảo tàng Thành phố Hồ Chí Minh",
+      "ipa": "/həʊ tʃiː mɪn ˈsɪti mjuˈziːəm/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 18,
+      "word": "ngo mon square by bicycle",
+      "meaning_vi": "OCR ghép «Ngo Mon Square» (Quảng trường Ngọ Môn) và «by bicycle» (bằng xe đạp); cần đối chiếu sách",
+      "needs_ocr_repair": true
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "dam sen aquarium",
+      "meaning_vi": "thủy cung Đầm Sen",
+      "ipa": "/dɑːm sen əˈkweəriəm/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "huong river",
+      "meaning_vi": "sông Hương",
+      "ipa": "/hwəŋ ˈrɪvə/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "phong nha cave",
+      "meaning_vi": "động Phong Nha",
+      "ipa": "/fɒŋ nɑː keɪv/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "phu quoc island",
+      "meaning_vi": "đảo Phú Quốc",
+      "ipa": "/fuː kwɒk ˈaɪlənd/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "go camping",
+      "meaning_vi": "đi cắm trại",
+      "ipa": "/ɡəʊ ˈkæmpɪŋ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "join a music club",
+      "meaning_vi": "tham gia câu lạc bộ âm nhạc",
+      "ipa": "/dʒɔɪn ə ˈmjuːzɪk klʌb/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "practise swimming",
+      "meaning_vi": "luyện tập bơi",
+      "ipa": "/ˈpræktɪs ˈswɪmɪŋ/"
+    },
+    {
+      "grade": 5,
+      "volume": 2,
+      "unit": 20,
+      "word": "visit an eco-farm",
+      "meaning_vi": "tham quan nông trại sinh thái",
+      "ipa": "/ˈvɪzɪt ən ˈiːkəʊ fɑːm/"
+    }
+  ]
+}

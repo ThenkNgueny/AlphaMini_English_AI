@@ -64,7 +64,7 @@
           <button type="button" class="rb-sim-play" id="simulatorPlay" disabled>▶ Nghe thử trên máy tính</button>
           <button type="button" class="secondary rb-small" id="simulatorStop" disabled>■ Dừng</button>
           <label for="simulatorVoice">Giọng đọc
-            <select id="simulatorVoice" aria-label="Giọng đọc tiếng Anh trên máy tính"><option value="">Tự động chọn giọng</option></select>
+            <select id="simulatorVoice" aria-label="Giọng đọc trên máy tính"><option value="">Tự động chọn giọng</option></select>
           </label>
           <label for="simulatorRate">Tốc độ
             <select id="simulatorRate" aria-label="Tốc độ giọng nói">
@@ -80,7 +80,7 @@
       <details class="rb-advanced" id="advancedSettings">
         <summary>Xem lại câu nói <span aria-hidden="true">⌄</span></summary>
         <div class="rb-advanced-content">
-          <label class="rb-check"><input id="reviewSpeech" type="checkbox" checked> Xem và sửa câu nói trước khi gửi</label>
+          <label class="rb-check"><input id="reviewSpeech" type="checkbox"> Xem và sửa câu nói trước khi gửi</label>
           <p id="micSource" class="muted">Nói rõ và tránh tiếng nhạc khi đặt câu hỏi.</p>
           <p id="asrFeedback" class="muted" role="status" aria-live="polite"></p>
       <details class="rb-spoken-details" id="speechDetails">
@@ -105,19 +105,22 @@
           <span class="rb-avatar" aria-hidden="true"><img src="/static/alphamini-robot-64.png" alt="" width="39" height="39"></span>
           <div>
             <h1>Học cùng AlphaMini</h1>
-            <p id="state" class="status" role="status" aria-live="polite">Đang chuẩn bị phiên…</p>
+            <p id="state" class="status" role="status" aria-live="polite">Đang kết nối…</p>
           </div>
         </div>
         <div class="rb-head-actions">
           <span id="session" class="rb-session muted"></span>
           <button id="stop" type="button" class="danger" hidden>Dừng nghe</button>
           <button id="exitRobotStudy" type="button" class="secondary rb-small" hidden style="display:none">Rời phiên học</button>
+          <button id="devicePickerToggle" class="rb-device-toggle secondary rb-small" type="button" aria-label="Đổi thiết bị" aria-expanded="false" aria-controls="devicePickerPanel" title="Đổi thiết bị">
+            <span class="rb-device-dot" aria-hidden="true"></span><span id="currentDeviceName">Mô phỏng</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
           <button id="toggleSettings" type="button" class="secondary rb-small" aria-expanded="true" aria-controls="robotSettings">Cài đặt</button>
         </div>
       </header>
 
       <!-- Device and speaking controls belong to the chat workspace, not the settings drawer. -->
-      <div class="rb-chat-device-toolbar" aria-label="Thiết bị và luyện giao tiếp">
+      <div class="rb-chat-device-toolbar" id="devicePickerPanel" aria-label="Chọn thiết bị" hidden>
         <div class="rb-command-bar" role="group" aria-label="Chọn robot và công cụ tương tác">
       <section class="rb-device-strip" aria-label="Thiết bị giao tiếp">
         <div class="rb-device-select">
@@ -128,25 +131,9 @@
         <div class="rb-device-actions">
           <button class="secondary rb-small" id="refresh" type="button" title="Cập nhật danh sách thiết bị">↻ Làm mới</button>
         </div>
+        <span class="muted" id="whisperStatus" role="status" aria-live="polite"></span>
       </section>
 
-      <section class="rb-voice-toolbar" aria-label="Trò chuyện bằng giọng nói">
-        <details class="rb-voice-disclosure" id="rbVoiceControls">
-          <summary>🎙 Luyện nói với Robot</summary>
-        <div class="rb-voice-expanded">
-        <div class="rb-voice-copy">
-          <strong>Trò chuyện bằng giọng nói</strong>
-          <span id="voiceHint" class="rb-voice-hint" role="status" aria-live="polite">Chọn Alpha Mini đã kết nối để dùng micro trên robot.</span>
-        </div>
-        <div class="rb-voice-actions">
-          <button id="start" type="button" class="rb-voice-primary">◉ Bật Hello Mini</button>
-          <button id="directListen" type="button" class="secondary">🎙 Nói ngay</button>
-
-          <label class="rb-read-toggle" for="speak"><input type="checkbox" id="speak"> Tự động đọc đáp án</label>
-        </div>
-        </div>
-        </details>
-      </section>
       </div>
       </div>
 
@@ -189,9 +176,25 @@
         <div id="amTurnStatus" class="am-turn-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
         <div class="rb-compose-main">
           <textarea id="question" maxlength="4000" rows="1" placeholder="Nhập câu hỏi…" aria-label="Nhập câu hỏi học tập"></textarea>
+          <div class="rb-voice-picker">
           <button id="browserMic" class="rb-browser-mic" type="button" aria-label="Nói câu hỏi bằng micro máy tính" title="Nói bằng micro máy tính" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg>
           </button>
+            <button id="robotMic" class="rb-browser-mic rb-robot-mic" type="button" aria-label="Luyện nói với Robot" title="Luyện nói với Robot" aria-expanded="false" aria-controls="rbVoiceControls" hidden>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg>
+            </button>
+            <section class="rb-voice-expanded rb-mic-options" id="rbVoiceControls" aria-label="Luyện nói với Robot" hidden>
+              <div class="rb-voice-copy">
+                <strong>Luyện nói với Robot</strong>
+                <span id="voiceHint" class="rb-voice-hint" role="status" aria-live="polite"></span>
+              </div>
+              <div class="rb-voice-actions">
+                <button id="start" type="button" class="rb-voice-primary">Bật Hello Mini</button>
+                <button id="directListen" type="button" class="secondary">Nghe ngay</button>
+                <label class="rb-read-toggle" for="speak"><input type="checkbox" id="speak"> Tự động đọc đáp án</label>
+              </div>
+            </section>
+          </div>
           <button id="send" type="submit" class="rb-send" aria-label="Gửi câu hỏi">➤</button>
         </div>
         <div class="rb-compose-foot">
@@ -210,13 +213,14 @@
 </section>
 <link rel="stylesheet" href="/static/css/chat-turn-feedback.css?v=20261218">
 <link rel="stylesheet" href="/static/css/robot-chat-calm.css?v=20261218">
-<link rel="stylesheet" href="/static/css/robot-chat-device-toolbar.css?v=20261221-chat-controls">
-<link rel="stylesheet" href="/static/css/robot-answer-comparison.css?v=20261222-2">
+<link rel="stylesheet" href="/static/css/robot-chat-device-toolbar.css?v=20261230-compact-device-mic-v2">
+<link rel="stylesheet" href="/static/css/robot-answer-comparison.css?v=20261222-unified-v3">
+<link rel="stylesheet" href="/static/css/robot-voice-inline-continuous.css?v=20261229-continuous-1">
 <script src="/static/js/chat-turn-feedback.js?v=20261218" defer></script>
 <script src="/static/js/qa-markdown.js?v=coursework-visual-20261201-2" defer></script>
 <script src="/static/js/robot-answer-comparison.js?v=20261222-2" defer></script>
 <script src="/static/js/chat-read-aloud.js?v=student-rework-20261209" defer></script>
-<script src="/static/js/robot-chat-voice-ui.js?reconnect=20261222&v=voice-scope-reference-20261221-v7-r3&study=20261221" defer></script>
-<script src="/static/js/robot-tts-simulator.js?v=robot-speech-preview-20261209&vocab=20261214-en-only&audio-txt=20261215&study=20261221" defer></script>
-<script src="/static/js/robot-chat.js?v=robot-chat-reconnect-20261222&ui=student-rework-20261209&focus=room-20261209-2&speech=p1p5-20261212&vocab=20261212&scope=20261214-all-grades&replay=20261214&audio=english-only-20261214&layout=readable-grammar-20261214&families=4-groups&single=on&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&autostart-services=20261215&grade-feedback=20261218&turn-feedback=20261218&calm=20261218&mixed-slot=20261221&study=20261221" defer></script>
-<script src="/static/js/robot-chat-navigation.js?v=restore-original-hamburger-20261222" defer></script>
+<script src="/static/js/robot-chat-voice-ui.js?reconnect=no-study-session-20261222&v=voice-inline-continuous-20261229-v1&study=20261221" defer></script>
+<script src="/static/js/robot-tts-simulator.js?v=robot-speech-preview-20261230-local-bilingual&audio-txt=20261215&study=20261221&continuous=1" defer></script>
+<script src="/static/js/robot-chat.js?v=no-study-session-20261222&ui=student-rework-20261209&focus=room-20261209-2&speech=p1p5-20261212&vocab=20261212&scope=20261214-all-grades&replay=20261214&audio=english-only-20261214&layout=readable-grammar-20261214&families=4-groups&single=on&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&autostart-services=automatic-20261230&grade-feedback=20261218&turn-feedback=20261218&calm=20261218&mixed-slot=20261221&study=20261221&follow-up=20261229&delivery-history=1&direct-conversation=1&continuous-voice=20261229-v1&bilingual-speech=1&compact-device-mic=20261230-v2&local-wav=20261230-v1" defer></script>
+<script src="/static/js/robot-chat-navigation.js?v=learner-menu-20261222" defer></script>

@@ -45,11 +45,12 @@ def test_learner_projected_manage_keeps_ipa_and_hides_internals(tmp_path,monkeyp
     monkeypatch.setattr(routes_robot.s,"_education_session",lambda *a:session)
     monkeypatch.setattr(routes_robot,"_perform_education_tts",lambda *a:pytest.fail("No hardware"))
     with TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",50100)) as c:
-        assert c.post("/api/robot/study/login",json={"pin":""}).is_success
-        r=c.post("/api/robot/education/chat",json=dict(robot_id="web",question=CASES[2][2][0],speak=False),
-                 headers={"X-AlphaMini-Study":"1"})
+        r=c.post("/api/robot/education/chat",json=dict(robot_id="web",question=CASES[2][2][0],speak=False))
+        history=c.get("/api/robot/education/history")
     assert r.is_success,r.text
     d=r.json()
     assert not d["error"] and all(t in d["display_text"] for t in ("Unit 7","Unit 8","cố gắng","quản lí","/ˈmænɪdʒ/","PDF 130"))
-    assert not {"rows","evidence","sparql_query"} & d.keys()
     assert "SourceBlock" not in d["display_text"]
+    assert history.is_success, history.text
+    assert all(not {"meta","rows","evidence","sparql_query"} & message.keys()
+               for message in history.json()["messages"] if message["role"]=="assistant")

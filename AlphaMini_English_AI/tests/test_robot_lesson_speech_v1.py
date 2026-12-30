@@ -146,7 +146,7 @@ def test_missing_both_sections_directs_to_visual_reading_not_generic_prose():
 def test_sample_sentence_cannot_be_fabricated_from_unquoted_prose():
     result = _unit_fixture(wordlist=[], quotes=[])
     result["answer_text"] = result["answer_text"].replace(
-        "Sách tập trung vào nghe, đọc và nói",
+        "Sách tập trung vào nghe, đọc và nói", 
         "Where are you from? Sách tập trung vào nghe, đọc và nói"
     )
     assert select_unit_speech(result).selected_examples == ()

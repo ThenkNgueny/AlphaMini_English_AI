@@ -1,6 +1,6 @@
 """On-demand offline Whisper Small launcher for the native Alpha Mini voice UI.
 
-Only an explicit user voice action may start ASR. The decoder listens on
+Chat can prepare the decoder before a voice action. The decoder listens on
 loopback; its robot-audio ingest binds only to the Windows LAN IPv4 selected
 by the route to the connected robot. No global firewall changes or downloads.
 """
@@ -140,14 +140,21 @@ def _ensure_asr(lan_ip: str, port: int, timeout: float) -> dict:
         raise RuntimeError(f"Whisper Small quá thời gian khởi động. Kiểm tra {log_path}.")
 
 
+def ensure_preview_asr() -> dict:
+    health = _ensure_asr("", PREVIEW_PORT, 45)
+    if health.get("preview_only") is not True:
+        raise RuntimeError("Whisper cho micro máy tính chưa sẵn sàng.")
+    return health
+
+
 def transcribe_browser_pcm(data: bytes, hotwords: str = "", *, english_word_only: bool = False) -> dict:
     """Use the separate loopback-only preview worker, never robot ingest."""
     if not 6400 <= len(data) <= PREVIEW_MAX_BYTES or len(data) % 2:
         raise ValueError("invalid PCM length")
     if english_word_only and (len(data) > 6 * 32000 * 2 or hotwords):
         raise ValueError("English word preview must be short and unprompted")
-    health = _ensure_asr("", PREVIEW_PORT, 45)
-    if health.get("preview_only") is not True or (english_word_only and health.get("english_word_preview") is not True):
+    health = ensure_preview_asr()
+    if english_word_only and health.get("english_word_preview") is not True:
         raise RuntimeError("Whisper preview service not available")
     req = Request(f"http://{HOST}:{PREVIEW_PORT}/preview-transcript", data=data,
                   headers={"Content-Type": "application/x-alphamini-pcm",
