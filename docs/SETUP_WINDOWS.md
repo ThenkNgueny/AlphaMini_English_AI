@@ -39,6 +39,22 @@ Thứ tự khôi phục an toàn: tải gói → kiểm tra dung lượng/giải
 
 Tệp PDF gốc không nhất thiết nằm trong runtime Chat Dataset-only, nhưng cần giữ bản sao hợp lệ để kiểm tra OCR/trang và nhập lại PDF. **Không phát tán nội dung sách nếu không có quyền sử dụng.**
 
+### Bản dữ liệu đang phục vụ (bắt buộc để tái hiện kết quả mới nhất)
+
+- Giữ nguyên data/unified/active.json cùng thư mục mà pointer trỏ tới trong data/unified/revisions/. Revision có manifest.json, datasets/, canonical/, rag/, RDF/SHACL liên quan. Không đổi revision hoặc sửa pointer bằng tay.
+- Khôi phục data/collections/official_sources.json, data/canonical/, data/datasets/, data/rdf/ và PDF gốc theo SHA. Giữ dữ liệu nguồn để đối chiếu; revision đang hoạt động dùng chung cho KB/RAG.
+- Khôi phục data/reviewed/, data/working/, data/reference/ và các chứng cứ OCR được tham chiếu trong data/reports/ (đặc biệt ocr_independent_v1/ và ocr_full_visual_v1/ nếu có). Các tệp coursework_student_layout_v1.json, coursework_machine_spacing_v1.json, coursework_visual_line_review_v1.json, coursework_content_enrichment_v1.json, coursework_answer_keys_v1/derived_keys.json và coursework_text_catalog_v1.json phải khớp phiên bản nguồn. Code mới không tự khôi phục các sửa đổi học liệu.
+- Backup Fuseki cần đúng Dataset AlphaminiEnglishAi và đồng bộ revision. Không ghi đè TDB2 đang mở.
+- Danh mục bên trong Drive chưa được xác minh; kiểm tra đủ tệp trước khi bàn giao. Không mặc định Drive có SDK, Whisper hoặc dữ liệu mới nhất.
+
+Kiểm tra pointer, không ghi dữ liệu:
+
+~~~powershell
+.\.venv\Scripts\python.exe -c "from src.data_source import active_root, datasets_root, rag_root_for; print(active_root()); print(datasets_root()); print(rag_root_for())"
+~~~
+
+Nếu active_root() là None, runtime có thể dùng Dataset gốc, không phải revision bàn giao mới nhất.
+
 ## 3. Cấu hình đường dẫn phụ thuộc máy
 
 **Điểm dễ gây lỗi nhất khi chuyển máy:** các launcher hiện chưa hoàn toàn portable.
@@ -59,7 +75,7 @@ git clone https://github.com/ThenkNgueny/AlphaMini_English_AI.git
 cd AlphaMini_English_AI\AlphaMini_English_AI
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install fastapi uvicorn pydantic python-multipart rdflib pyshacl pymupdf PyYAML requests httpx pytest
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
 ~~~
 
 **Chưa có lockfile tổng cho core.** Đây là danh sách phụ thuộc chính rút từ code/môi trường, không phải cam kết tất cả tính năng đã tái lập trên máy mới. Môi trường được kiểm tra tại dự án có FastAPI 0.133.1, Uvicorn 0.41.0, RDFLib 7.6.0, pySHACL 0.40.1, PyMuPDF 1.28.2 và Python 3.13.2; nếu kết hợp phiên bản khác phải thử lại.
@@ -73,9 +89,19 @@ py -3.13 -m venv .venv
 .\scripts\setup_e5_local.ps1 -Stage verify
 ~~~
 
-Script tải từ Hugging Face có revision cố định, không cần chạy Stage model khi đã có model hoàn chỉnh từ nguồn bàn giao. Script Stage install có các version pin riêng; nếu kho package chưa cung cấp được, không sửa model path/index hoặc hạ phiên bản tùy tiện. Đọc [cấu hình E5/RAG](../config/rag.yaml).
+Script tải từ Hugging Face có revision cố định, không cần chạy Stage model khi đã có model hoàn chỉnh từ nguồn bàn giao. Script Stage install có các version pin riêng; nếu kho package chưa cung cấp được, không sửa model path/index hoặc hạ phiên bản tùy tiện. Đọc [cấu hình E5/RAG](../AlphaMini_English_AI/config/rag.yaml).
 
 Nếu muốn chạy **ingest OCR**: môi trường OCR là **.venv-ocr/** và file thư viện là **requirements-ocr.txt**. OCR không bắt buộc khi chỉ dùng các Dataset đã phục hồi; không cài OCR vào .venv chính nếu không cần.
+
+### OCR khi cần nhập PDF mới
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-ocr.txt
+py -3.13 -m venv .venv-ocr
+.\.venv-ocr\Scripts\python.exe -m pip install rapidocr_onnxruntime==1.2.3 onnxruntime==1.30.0 numpy==2.5.3 opencv-python==5.0.0.93 Pillow PyYAML pyclipper shapely six
+~~~
+
+OCR dùng venv riêng theo requirements-ocr.txt; không cài PaddleOCR vào Python 3.13 Windows. Nếu chỉ dùng kho đã bàn giao thì không phải OCR lại toàn bộ sách.
 
 ## 5. Khởi động và khôi phục Fuseki
 
@@ -134,6 +160,14 @@ Script start_all hiện kiểm tra **Fuseki + Qwen3 1.7B** kể cả với -Simu
 
 **Mở thử:** http://127.0.0.1:8000/ · /chat · /robot/chat · /upload · /mapping · /status · /api/docs.
 
+### Theo dõi Web đã chạy
+
+~~~powershell
+.\scripts\dev_all.ps1 -StatusOnly
+~~~
+
+dev_web.ps1 dùng --restart --reload; chỉ chạy khi muốn chủ động khởi động hoặc restart Web. Autoreload rồi F5 trình duyệt, không restart Fuseki/Ollama. Launcher start_all.ps1 có -ReuseWeb để giữ tiến trình Web.
+
 ## 8. Robot thật và micro / loa
 
 Chỉ thực hiện khi cần demo Alpha Mini thật, dùng cùng mạng LAN và được cấp quyền truy cập robot. Web Chat mô phỏng không cần bước này.
@@ -149,7 +183,7 @@ py -3.13 -m venv .runtime\robot\.asr-venv
 .\scripts\start_robot.ps1
 ~~~
 
-Trước khi khởi động, cần kiểm tra SDK ở **src/robot/vendor/**, model Whisper Small tại **config/robot/asr_runtime.json**, file **.runtime/robot/runtime/audio_network.json**, cấu hình đúng IP máy Windows và đúng mạng. Script có kiểm tra nghiêm ngặt và sẽ dừng nếu thiếu thành phần; **không tự chế file cấu hình IP khi chưa xác minh**. PIN chỉ áp dụng khi điều khiển robot vật lý theo cấu hình bảo vệ.
+SDK nhà cung cấp nằm ngoài Git; nhận bản SDK được phép phân phối từ người bàn giao, đặt đúng src/robot/vendor/mini/, không chép thư viện không rõ nguồn hoặc thông tin đăng nhập. Trước khi khởi động, cần kiểm tra SDK ở **src/robot/vendor/**, model Whisper Small tại **config/robot/asr_runtime.json**, file **.runtime/robot/runtime/audio_network.json**, cấu hình đúng IP máy Windows và đúng mạng. Script có kiểm tra nghiêm ngặt và sẽ dừng nếu thiếu thành phần; **không tự chế file cấu hình IP khi chưa xác minh**. PIN chỉ áp dụng khi điều khiển robot vật lý theo cấu hình bảo vệ.
 
 - **Web simulator:** có thể dùng micro máy tính, ASR preview (8799), TTS loa máy tính nếu máy hỗ trợ.
 - **Robot thật:** micro và loa của robot, worker SDK (8770), BLE (8766), ASR (8798).
@@ -162,8 +196,9 @@ Trước khi khởi động, cần kiểm tra SDK ở **src/robot/vendor/**, mod
 Invoke-RestMethod http://127.0.0.1:8000/health
 Invoke-RestMethod http://127.0.0.1:8000/api/fuseki/status
 Invoke-RestMethod http://127.0.0.1:8000/api/rag/status
-.\.venv\Scripts\python.exe -m scripts.verify_primary_scope
+.\.venv\Scripts\python.exe -m scripts.verify_ontology
 .\.venv\Scripts\python.exe -m pytest tests\test_robot_natural_followup_20261229.py -q
+.\.venv\Scripts\python.exe -m pytest tests/test_coursework_student_formats_all_20261231.py tests/test_full_unit_dossier_20261230.py tests/test_robot_inline_listening_20261230.py tests/test_robot_vocabulary_replay_20261230.py -q
 node scripts\qa_robot_browser_continuous_voice_20261229.js
 ~~~
 
@@ -186,4 +221,4 @@ Lệnh Node cuối cần cài Node.js, chỉ là **mô phỏng kiểm thử 20 l
 
 **Bàn giao đạt khi:** người khác có thể restore đủ 16 nguồn và model, bật Fuseki/Ollama/Web, mở 3 màn hình chính, truy vấn ra chứng cứ trang PDF, chạy smoke test, và biết rõ phần nào chưa nghiệm thu robot thật.
 
-**Tiếp theo:** [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
+**Tiếp theo:** [Kiến trúc / phát triển](PROJECT_GUIDE.md) · [Hướng dẫn người dùng](USER_GUIDE.md).

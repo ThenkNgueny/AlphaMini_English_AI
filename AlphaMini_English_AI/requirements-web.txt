@@ -1,0 +1,20 @@
+# Direct dependencies observed in Windows Python 3.13 developer environment.
+# Not a full transitive lock. E5 is installed by scripts/setup_e5_local.ps1.
+# SDK/ASR and isolated OCR have their own requirements.
+fastapi==0.133.1
+uvicorn==0.41.0
+pydantic==2.13.5
+python-multipart==0.0.32
+rdflib==7.6.0
+pyshacl==0.40.1
+PyMuPDF==1.28.2
+PyYAML==6.0.2
+requests==2.34.2
+httpx==0.28.1
+pytest==9.1.1
+psutil==7.2.2
+Jinja2==3.1.6
+Pillow==12.3.0
+pypdf==6.17.0
+pypdfium2==5.13.0
+numpy==2.5.3

@@ -16,6 +16,8 @@
 - **Tài liệu kỹ thuật chi tiết/lịch sử:** các tệp khác trong thư mục docs/ ghi nhận thiết kế, lần sửa lỗi, kết quả test và kế hoạch tại từng thời điểm. Chúng hữu ích để truy vết nhưng có thể đã lỗi thời.
 - **Nguồn chính xác cuối cùng:** source code trong src/, config/, scripts/; phải kiểm tra thực tế trước khi thay đổi dữ liệu hoặc deploy.
 
+- [Hướng dẫn người dùng: Chat, Robot, ôn tập và ví dụ QA](USER_GUIDE.md).
+
 ## Checklist bàn giao
 
 - [ ] Tải đủ model và kho tri thức, xác minh danh mục 16 nguồn sách.

@@ -14,9 +14,14 @@
 | Upload | http://127.0.0.1:8000/upload | Ingest PDF vào KB |
 | Mapping | http://127.0.0.1:8000/mapping | RDF và nguồn dữ liệu |
 | Trạng thái | http://127.0.0.1:8000/status | Chẩn đoán |
+| Thư viện | http://127.0.0.1:8000/library | Tra cứu sách và Unit |
+| Luyện nghe | http://127.0.0.1:8000/robot/listening | Lời thoại TXT bằng TTS |
+| Ôn tập | http://127.0.0.1:8000/review | Trắc nghiệm và trò chơi |
 | API Swagger | http://127.0.0.1:8000/api/docs | Tài liệu API |
 
 **Chốt kiến trúc:** một Web trên cổng **8000**; một Dataset Fuseki chính **AlphaminiEnglishAi** trên cổng **3030**; một pipeline ingest PDF; RAG sử dụng lại dữ liệu nguồn từ KB, không tạo kho ingest PDF riêng.
+
+**Hướng dẫn người học:** [Sử dụng Chat, Robot, bài tập và ôn tập](docs/USER_GUIDE.md).
 
 ## 2. Tải AI model và kho tri thức
 
@@ -28,13 +33,15 @@ Tải các gói được chia sẻ rồi giải nén. **Đối chiếu tên và 
 | --- | --- |
 | Danh mục 16 nguồn sách lớp 1–12 | data/collections/official_sources.json |
 | Dữ liệu KB, SourceBlock, RDF | data/datasets/, data/canonical/, data/rdf/, data/working/unit_profiles_v1/ |
-| Chỉ mục RAG | data/rag/kb/ |
+| Revision KB/RAG hoạt động | data/unified/active.json và revision tương ứng trong data/unified/revisions/ |
+| Chỉ mục RAG | data/unified/revisions/<revision>/rag/ (fallback data/rag/kb/) |
+| Học liệu bổ sung | data/reviewed/, data/working/, data/reference/ và chứng cứ OCR trong data/reports/ |
 | Model E5 multilingual-small | data/models/semantic-e5/ |
 | Database Apache Jena Fuseki | Dataset AlphaminiEnglishAi trong run/databases của bản Fuseki tương ứng |
 | Model Qwen3 (Ollama) | Ollama phải nhận model qwen3:1.7b qua lệnh ollama list |
 | Model nhận dạng tiếng nói Whisper Small | Theo đường dẫn model_dir trong config/robot/asr_runtime.json |
 
-**Git không chứa đầy đủ dữ liệu/model/runtime.** Các bản cập nhật dữ liệu (bao gồm bài tập, đáp án và đối chiếu OCR) cần khôi phục từ gói kho tri thức mới nhất; mã nguồn mới không tự thay thế gói dữ liệu. Clone repo chỉ có code sẽ không đủ để trả lời câu hỏi SGK. Không ghi đè database Fuseki khi đang chạy, không đổi tên Dataset, không xóa dữ liệu vì bị Git ignore. Hướng dẫn restore an toàn: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
+**Git không chứa đầy đủ dữ liệu/model/runtime.** Cần gói Drive có revision hoạt động và các bản bổ sung bài tập/đáp án/OCR cùng phiên bản; không dùng Dataset gốc thay cho revision mới nhất. Clone repo chỉ có code sẽ không đủ để trả lời câu hỏi SGK. Không ghi đè database Fuseki khi đang chạy, không đổi tên Dataset, không xóa dữ liệu vì bị Git ignore. Hướng dẫn restore an toàn: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
 
 ## 3. Cài đặt từ máy mới (Windows)
 
@@ -47,10 +54,10 @@ git clone https://github.com/ThenkNgueny/AlphaMini_English_AI.git
 cd AlphaMini_English_AI\AlphaMini_English_AI
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install fastapi uvicorn pydantic python-multipart rdflib pyshacl pymupdf PyYAML requests httpx pytest
+.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
 ~~~
 
-Đây là **thư viện Web/KB cơ bản, chưa phải lockfile đầy đủ**. Dự án hiện chưa cung cấp một lockfile thống nhất cho tất cả Web/KB/RAG. Môi trường Robot và ASR có lockfile riêng trong config/robot/.
+File requirements-web.txt ghi phiên bản phụ thuộc trực tiếp của môi trường phát triển, không phải lockfile toàn bộ phụ thuộc bắc cầu. Dự án hiện chưa cung cấp một lockfile thống nhất cho tất cả Web/KB/RAG. Môi trường Robot và ASR có lockfile riêng trong config/robot/.
 
 **Bước 2 — chuẩn bị E5:**
 
@@ -99,6 +106,8 @@ Mở **http://127.0.0.1:8000/**. Script dev_web chỉ chạy Web + cấu hình E
 ~~~
 
 **Cảnh báo:** scripts/start_dependencies.ps1 hiện dùng đường dẫn Fuseki/Java cố định của máy phát triển; config/llm/qwen3_1_7b.json có đường dẫn lưu Ollama riêng. Không chạy launcher tích hợp trên máy mới trước khi đối chiếu đường dẫn. Chi tiết: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md#3-cấu-hình-đường-dẫn-phụ-thuộc-máy).
+
+**Nếu Web đang chạy:** dùng .\scripts\dev_all.ps1 -StatusOnly để xem trạng thái, không gọi lại dev_web.ps1 chỉ để xem log vì lệnh đó dùng --restart.
 
 ## 4. Kiểm tra và sửa lỗi nhanh
 
