@@ -10,8 +10,16 @@ from .source_unit_core_learning_v4 import _verified_pages
 from src.rag.kb_adapter import KBDataReader
 
 def _is_contrast(question):
-    return any(x in _compact(question) for x in ("differencebetween","differencesbetween","comparisonbetween","compare",
-       "contrast","distinguish","phanbiet","khacnhau","sosanh"))
+    compact=_compact(question)
+    if any(x in compact for x in ("differencebetween","differencesbetween","comparisonbetween","compare",
+       "contrast","distinguish","phanbiet","khacnhau","sosanh")):
+        return True
+    # A learner may ask to explain both coordinated concepts without
+    # explicitly saying "compare". Preserve both, rather than selecting
+    # the longest alias and incorrectly reporting the other topic missing.
+    q=_compact_to_words(question)
+    pair=r"\bcomparative\s+(?:adjectives?\s+(?:and|as well as|&)\s+(?:comparative\s+)?adverbs?|adverbs?\s+(?:and|as well as|&)\s+(?:comparative\s+)?adjectives?)\b"
+    return bool(re.search(pair,q) and not re.search(r"\b(?:not|without|exclude|instead of)\s+(?:comparative\s+)?(?:adjectives?|adverbs?)\b",q))
 
 
 def concepts(question):

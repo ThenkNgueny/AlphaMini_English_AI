@@ -6,7 +6,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   let current = "", language = "en", segments = [], ticket = 0, speaking = false, activeUtterance = null;
-  let messageId=null, activeAudio=null, audioUrl=null;
+  let messageId=null, activeAudio=null, audioUrl=null, vocabularySelection=null;
   const synth = window.speechSynthesis;
   const browserAvailable = () => !!synth && typeof window.SpeechSynthesisUtterance === "function";
   const localAvailable = () => typeof window.Audio === "function" && typeof window.fetch === "function" && !!messageId;
@@ -45,16 +45,17 @@
     if(audioUrl){window.URL.revokeObjectURL(audioUrl);audioUrl=null;}
     state(current ? "Đã dừng phát mô phỏng." : "Chưa có lời nói để phát.");
   }
-  function show(text, locale, plan, id) {
+  function show(text, locale, plan, id, wordSelection=null) {
     text = String(text || "").trim();
     // Backend may supply a longer, SHA-verified listening TXT transcript.
     // Keep a bounded browser-only speech budget; never accept arbitrary UI text.
     if (!text || text.length > 3200) text = "";
     if (text===current && !plan && !locale && !id) return;
     const nextId=Number.isSafeInteger(Number(id))&&Number(id)>0?Number(id):null;
-    if(text===current && nextId===messageId && JSON.stringify(plan||[])===JSON.stringify(segments) && (!locale||locale===language))return;
+    if(text===current && nextId===messageId && JSON.stringify(wordSelection)===JSON.stringify(vocabularySelection) && JSON.stringify(plan||[])===JSON.stringify(segments) && (!locale||locale===language))return;
     if (speaking) stop();
     messageId=nextId;
+    vocabularySelection=wordSelection;
     // A bilingual preview may switch language only at exact backend-defined
     // boundaries. Never read text from a segment not present in spoken_text.
     const normal = value => String(value || "").trim().replace(/\s+/g," ");
@@ -117,7 +118,7 @@
     // robot media path, avoiding the OS's wrong-locale fallback voice.
     if(localAvailable() && (language==="mixed"||language==="vi"||!browserAvailable()||!words.every(p=>voices.some(v=>voiceLocale(v)===p.language)))){
       const id=messageId;
-      window.fetch("/api/robot/education/preview-audio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({robot_id:"web",message_id:id})})
+      window.fetch("/api/robot/education/"+(vocabularySelection?.track_id?"preview-track-audio":vocabularySelection?.word?"preview-word-audio":"preview-audio"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({robot_id:"web",message_id:id,...(vocabularySelection||{})})})
         .then(response=>{if(!response.ok)throw Error("voice unavailable");return response.blob();})
         .then(blob=>{
           if(turn!==ticket||!speaking)return;

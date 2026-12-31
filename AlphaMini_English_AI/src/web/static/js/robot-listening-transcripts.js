@@ -44,6 +44,8 @@ function pdfLabel(item) {
     return "Đã đối chiếu đoạn bài tập với SourceBlock thuộc tập "+item.volume+
       ", PDF trang "+item.pdf_page+", "+item.source_block_id+
       ". Số Track/chất lượng bản chép chưa được xác minh độc lập.";
+  if(item.section_correction?.review_heading_pdf_page)
+    return "Đã xác định mục Review trong tập "+item.section_correction.volume+", PDF trang "+item.section_correction.review_heading_pdf_page+". Chưa xác minh số Track hoặc lời thoại với bản ghi âm gốc.";
   return "Chưa xác minh vị trí Track trong PDF. Chỉ có TXT từ commit nguồn; không gán trang/tập giả.";
 }
 function fields() {
@@ -63,7 +65,7 @@ function pageInfo() {
 }
 async function renderListing() {
   if (content.hidden || loading) return;
-  loading=true;pageInfo();show("Đang tải danh mục bản TXT...");
+  loading=true;pageInfo();show("Đang tải danh mục bài nghe...");
   try {
     const query=new URLSearchParams({page:String(page),page_size:"24"});
     for (const [key,value] of Object.entries(fields()))
@@ -83,19 +85,26 @@ async function renderListing() {
         :aligned
           ?"Đã đối chiếu bài tập · tập "+item.volume+", trang "+item.pdf_page+
             " (số Track chưa xác minh)"
-          :"Chưa định vị được Track trong PDF","robot-muted");
+          :item.section_heading_pdf_page
+            ?"Đã xác định mục Review · tập "+item.volume+", trang "+item.section_heading_pdf_page+" (chưa xác minh số Track)"
+            :"Chưa định vị được Track trong PDF","robot-muted");
       const btn=node("button","Xem TXT","secondary");
       btn.type="button";
       btn.onclick=()=>loadTrack(item);
-      card.append(title,details,proof,btn);
+      card.append(title,details,proof);
+      if(item.duplicate_content_refs?.length){
+        const labels=item.duplicate_content_refs.map(x=>(kinds[x.section_kind]||x.section_kind)+" "+(x.section_number??"")+" · Track "+x.track_number);
+        card.append(node("p","Trùng nội dung TXT với "+labels.join(", ")+"; giữ riêng mã Track theo nguồn.","robot-muted"));
+      }
+      card.append(btn);
       holder.append(card);
     }
-    if (!result.tracks.length) holder.append(node("p","Không có Track đúng bộ lọc. Nếu chọn tập, chỉ hiện những Track đã đối chiếu PDF.","rb-empty"));
-    show("Tìm thấy "+total+" TXT · "+result.pdf_track_anchor_count+
+    if (!result.tracks.length) holder.append(node("p","Không có bài nghe đúng bộ lọc. Nếu chọn tập, chỉ hiện bài đã xác định được tập sách.","rb-empty"));
+    show("Tìm thấy "+total+" bài nghe · "+result.pdf_track_anchor_count+
         " nhãn Track đúng PDF · "+
         (result.pdf_source_alignment_count-result.pdf_track_anchor_count)+
         " có đoạn bài tập trùng PDF (chưa xác minh số Track) · "+
-        "không có MP3 gốc. Chọn Xem TXT để đọc.");
+        "Chọn bài để nghe bằng giọng tổng hợp.");
     pageInfo();
   } catch (e) {
     show("Lỗi danh mục TXT: "+e.message);

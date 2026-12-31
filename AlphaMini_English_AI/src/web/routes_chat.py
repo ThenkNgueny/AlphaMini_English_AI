@@ -319,7 +319,11 @@ def _api_chat_source_modes(
     # A multi-facet lesson overview is NOT a request for just its last
     # mentioned "Project", "Grammar", or "Culture" section. Preserve
     # the ENTIRE question for both KB and RAG.
+    from src.question_answering.source_unit_full_dossier_v1 import is_full_dossier
+    full_dossier=is_full_dossier(original_scoped)
     curriculum = None if full_study_question else parse_section(original_scoped)
+    from src.question_answering.coursework_rag_v1 import coursework_request
+    coursework_intent=None if full_study_question or curriculum is not None else coursework_request(original_scoped)
     learning = None if full_study_question or curriculum is not None else parse_learning(original_scoped, context)
     from src.question_answering.lexical_intent_v3 import (
         parse_lexical_question, parse_reverse_lexical_question,
@@ -334,6 +338,9 @@ def _api_chat_source_modes(
         turn = TurnPlan(retrieval_question, "source_verified_unit_title",
                         reason="exact_pdf_heading", grade=named_unit.grade,
                         volume=named_unit.volume, unit=named_unit.unit)
+    elif full_study_question:
+        retrieval_question=original_scoped
+        turn=TurnPlan(retrieval_question,"typed_full_study",reason="whole_source_scope")
     elif curriculum is not None:
         retrieval_question = original_scoped
         scope = link_entities(original_scoped)
@@ -341,6 +348,9 @@ def _api_chat_source_modes(
                         grade=scope.grades[0] if len(scope.grades)==1 else None,
                         volume=scope.volumes[0] if len(scope.volumes)==1 else None,
                         unit=scope.units[0] if len(scope.units)==1 else None,quantity=scope.requested_count)
+    elif coursework_intent is not None:
+        retrieval_question=original_scoped
+        turn=TurnPlan(retrieval_question,"typed_coursework",reason="physical_exercise_scope")
     elif learning is not None:
         retrieval_question = original_scoped
         turn = TurnPlan(retrieval_question,"typed_scoped_learning",reason=learning.kind,
@@ -361,7 +371,7 @@ def _api_chat_source_modes(
             except ValueError:
                 retrieval_question = original_scoped
 
-    named_lexical = (None if parse_reverse_lexical_question(retrieval_question) is not None
+    named_lexical = (None if full_study_question or parse_reverse_lexical_question(retrieval_question) is not None
                      else parse_lexical_question(retrieval_question))
     locked_word = None
     if named_lexical is not None and named_lexical.intent in lexical_intents:
@@ -435,7 +445,7 @@ def _api_chat_source_modes(
         curated_slugs = requested_tense_slugs(
             retrieval_question, grade=body.grade_scope,
             unit_number=body.unit_scope, selected_graph=chosen_graph,
-        ) if learning is None and curriculum is None else None
+        ) if learning is None and curriculum is None and not full_study_question else None
         curated_answer = (
             render_curated_tense_answer(retrieval_question, client=qa.fuseki)
             if curated_slugs is not None else None
@@ -518,7 +528,7 @@ def _api_chat_source_modes(
         parse_multigrade_vocab_request, answer_compact_grade_examples_rag,
     )
     compact_vocab = parse_multigrade_vocab_request(retrieval_question) if (
-        learning is None and curriculum is None and body.unit_scope is None and locked_word is None
+        learning is None and curriculum is None and not full_study_question and body.unit_scope is None and locked_word is None
     ) else None
     if compact_vocab is not None and (not compact_vocab.compact_examples
             or (body.grade_scope is not None and compact_vocab.grades!=(body.grade_scope,))):
@@ -557,7 +567,10 @@ def _api_chat_source_modes(
                     volume=ent.volumes[0] if len(ent.volumes)==1 else None,
                     unit=ent.units[0],reader=reader or KBDataReader(),
                     selected_graph=chosen_graph)
-        if (body.unit_scope is not None and learning is not None
+        if full_dossier:
+            from src.question_answering.source_unit_full_dossier_v1 import answer_full_dossier_rag
+            result=answer_full_dossier_rag(retrieval_question,reader or KBDataReader(),chosen_graph,study_grade=study_grade,study_volume=study_volume,study_unit=study_unit)
+        elif (body.unit_scope is not None and learning is not None
                 and learning.kind == "vocab" and learning.unit == body.unit_scope):
             # The typed Wordlist reader already binds the requested Unit and
             # physical citations. Do not fall back to the older raw glossary
@@ -572,6 +585,13 @@ def _api_chat_source_modes(
             result = answer_compact_grade_examples_rag(
                 retrieval_question, compact_vocab, reader or KBDataReader(), context, chosen_graph,
             )
+        elif curriculum is not None:
+            from src.question_answering.curriculum_answer_v1 import answer_section_rag
+            result = answer_section_rag(retrieval_question,curriculum,reader or KBDataReader(),chosen_graph,
+                study_grade=study_grade,study_volume=study_volume,study_unit=study_unit)
+        elif coursework_intent is not None:
+            from src.question_answering.coursework_rag_v1 import answer_coursework_rag
+            result=answer_coursework_rag(retrieval_question,reader or KBDataReader(),chosen_graph,study_grade=study_grade,study_volume=study_volume,study_unit=study_unit)
         elif body.unit_scope is not None:
             from .chat_locked_sentence_patterns import locked_sentence_patterns
             pattern_entities = link_entities(retrieval_question)
@@ -588,17 +608,13 @@ def _api_chat_source_modes(
                     grade=body.grade_scope, unit_number=body.unit_scope,
                     reader=reader, generation_mode="deterministic",
                 )
-        elif curriculum is not None:
-            from src.question_answering.curriculum_answer_v1 import answer_section_rag
-            result = answer_section_rag(retrieval_question,curriculum,reader or KBDataReader(),chosen_graph,
-                study_grade=study_grade,study_volume=study_volume,study_unit=study_unit)
         else:
             result = (answer_rag(retrieval_question,learning,reader or KBDataReader(),chosen_graph)
                   if learning is not None else run_rag_from_kb(
             retrieval_question, selected_graph=chosen_graph, top_k=5,
             grade=body.grade_scope, reader=reader, generation_mode="deterministic",
         ))
-        if result is not None and result.status=="answered":
+        if result is not None and result.status=="answered" and not full_dossier:
             from src.rag.full_unit_wordlist import augment_full_unit_wordlist
             scopes=link_entities(retrieval_question)
             level=(scopes.grades[0] if len(scopes.grades)==1 else body.grade_scope)

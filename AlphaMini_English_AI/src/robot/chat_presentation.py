@@ -111,7 +111,12 @@ def display_text(result,question=""):
         # IPA/glosses, grammar, examples/reading and source references.
         # Never turn a full lesson into a short overview in the chat UI.
         # Speech is projected independently from the SAME unchanged Core answer.
-        return answer.strip() or "Chưa có câu trả lời phù hợp."
+        from src.question_answering.source_wordlist_pos_v1 import refresh_old_unknown
+        return refresh_old_unknown(answer,result.get("evidence")).strip() or "Chưa có câu trả lời phù hợp."
+    if result.get("intent") in {"GET_EXERCISE","GET_ACTIVITY","GET_REVIEW","GET_TEST"}:
+        # Keep semantic Markdown (speaker names, numbered questions and
+        # answer options) for source coursework instead of flattening it.
+        return answer.strip() or "Chưa có nội dung bài tập phù hợp."
     topic=overview(result,question)
     if topic:
         unit,grade,title=topic
@@ -179,6 +184,10 @@ def history_projection(history):
             # A visible assistant answer is not necessarily suitable for speech.
             # Expose only this boolean, not raw Core evidence or technical metadata.
             m["speech_available"]=bool(spoken)
+            from .vocabulary_replay import replay_words
+            m["vocabulary_replay_words"]=replay_words(original,m["content"])
+            from .listening_replay import replay_tracks
+            m["listening_replay_tracks"]=replay_tracks(original,m["content"])
             speech_status = meta.get("robot_speech_status")
             if isinstance(speech_status, str) and speech_status in ROBOT_SPEECH_STATUSES:
                 m["speech_status"] = speech_status

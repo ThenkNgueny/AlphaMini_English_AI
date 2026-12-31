@@ -83,3 +83,18 @@ def test_direct_questions_use_new_verified_topics(client,question,grade,unit,req
     assert required in result['answer_text']
     assert result['evidence']
     assert result['coverage']['teacher_gold_approved'] is False
+
+
+@pytest.mark.parametrize("mode",["kb","rag","hybrid"])
+@pytest.mark.parametrize("question",[
+    "Explain comparative adjectives and comparative adverbs in Grade 8 Unit 2.",
+    "Explain comparative adverbs and adjectives in Grade 8 Unit 2.",
+])
+def test_coordinated_comparative_topics_without_compare_keyword(client,mode,question):
+    r=client.post("/api/chat",json={"session_id":uuid.uuid4().hex,"question":question,
+        "grade_scope":8,"unit_scope":2,"kb_enabled":mode!="rag","rag_enabled":mode!="kb","ollama_enabled":False})
+    assert r.status_code==200
+    d=r.json()
+    assert d["route"]=="source_bound_grammar_explanation" and d["evidence"],d
+    assert "Tính từ" in d["answer_text"] and "Trạng từ" in d["answer_text"]
+    assert all(str(e["raw"]["grade"])=="8" and str(e["raw"]["unit_number"])=="2" for e in d["evidence"])
