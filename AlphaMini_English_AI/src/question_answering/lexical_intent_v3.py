@@ -399,6 +399,13 @@ def parse_lexical_question(question: str) -> LexicalQuestion | None:
     question=normalize_question(question)
     if not question:
         return None
+    # A long whole-Unit request may contain an exclusion such as "from Unit
+    # or another grade". The lexical parser must not treat that scope phrase
+    # as a headword merely because the request also mentions meaning/IPA.
+    from .source_unit_study_summary_v2 import parse_study_intent
+    study=parse_study_intent(question)
+    if study is not None and study.requested_all and len(set(study.facets))>=3:
+        return None
     vocab_headword = _SINGLE_VOCAB_TERM.search(question)
     if (vocab_headword is not None and
             vocab_headword.group(1).casefold() in _NON_HEADWORD_AFTER_VOCAB):

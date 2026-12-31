@@ -56,7 +56,7 @@ Tại thư mục repo mới clone:
 
 ~~~powershell
 git clone https://github.com/ThenkNgueny/AlphaMini_English_AI.git
-cd AlphaMini_English_AI
+cd AlphaMini_English_AI\AlphaMini_English_AI
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install fastapi uvicorn pydantic python-multipart rdflib pyshacl pymupdf PyYAML requests httpx pytest

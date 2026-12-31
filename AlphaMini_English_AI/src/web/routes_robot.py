@@ -69,6 +69,14 @@ class ReplayChatMessage(BaseModel):
     """Replay an authenticated assistant message from the current session only."""
     robot_id:str="web"
     message_id:int=Field(ge=1)
+class ReplayVocabulary(ReplayChatMessage):
+    session_id:str=Field(min_length=1,max_length=128)
+    word:str=Field(min_length=1,max_length=80)
+
+class ReplayListening(ReplayChatMessage):
+    session_id:str=Field(min_length=1,max_length=128)
+    track_id:str=Field(min_length=1,max_length=100)
+
 class Connect(BaseModel):
     ip:str
     name:str="Alpha Mini"
@@ -728,6 +736,164 @@ def preview_audio(body:ReplayChatMessage,request:Request):
         except Exception:raise HTTPException(503,"Chưa sẵn sàng giọng đọc cục bộ")
     from fastapi.responses import Response
     return Response(content=audio,media_type="audio/wav",headers={"Cache-Control":"no-store"})
+
+
+def _saved_vocabulary_speech(e,body):
+    if body.session_id!=e.sid:
+        raise HTTPException(409,"Phiên hội thoại đã thay đổi")
+    history=guarded(e.history)
+    if not isinstance(history,dict) or history.get("session_id")!=e.sid:
+        raise HTTPException(409,"Phiên hội thoại đã thay đổi")
+    from src.robot.chat_presentation import speech_projection
+    from src.robot.vocabulary_replay import replay_word
+    question=""
+    for message in history.get("messages") or []:
+        if not isinstance(message,dict):continue
+        if message.get("role")=="user":
+            question=str(message.get("content") or "")
+            continue
+        if message.get("role")!="assistant" or str(message.get("id",message.get("message_id")))!=str(body.message_id):
+            continue
+        meta=message.get("meta") if isinstance(message.get("meta"),dict) else {}
+        result={**meta,"answer_text":str(message.get("content") or "")}
+        display,_,_=speech_projection(result,question)
+        plan=replay_word(result,display,body.word)
+        if plan is None:raise HTTPException(404,"Không tìm thấy từ vựng trong câu trả lời")
+        _speech_proof(*plan)
+        return plan
+    raise HTTPException(404,"Không tìm thấy câu trả lời trong hội thoại")
+
+@router.post("/education/preview-word")
+def preview_word(body:ReplayVocabulary,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid!="web":raise HTTPException(409,"Chỉ nghe thử trên phiên Web")
+    e=s._education_session(rid)
+    with e.lock:
+        spoken,telemetry=_saved_vocabulary_speech(e,body)
+        return {"session_id":e.sid,"message_id":body.message_id,"word":body.word,
+                "spoken_text":spoken,"spoken_telemetry":telemetry,
+                "tts_status":"preview_only","delivery":"browser_simulation_only"}
+
+@router.post("/education/preview-word-audio")
+def preview_word_audio(body:ReplayVocabulary,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid!="web":raise HTTPException(409,"Chỉ nghe thử trên phiên Web")
+    e=s._education_session(rid)
+    with e.lock:
+        spoken,telemetry=_saved_vocabulary_speech(e,body)
+        from src.robot.local_bilingual_tts import speech_plan,render_wav
+        plan=speech_plan(spoken,telemetry)
+        if not plan:raise HTTPException(409,"Chưa có lời đọc phù hợp")
+        try:audio,_=render_wav(plan)
+        except Exception:raise HTTPException(503,"Chưa sẵn sàng giọng đọc cục bộ")
+    from fastapi.responses import Response
+    return Response(content=audio,media_type="audio/wav",headers={"Cache-Control":"no-store"})
+
+@router.post("/education/speak-word")
+def speak_word(body:ReplayVocabulary,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid=="web":raise HTTPException(409,"Chọn robot đã kết nối để đọc")
+    e=s._education_session(rid)
+    with e.lock:
+        if s._education_busy(rid):raise HTTPException(409,"Dừng chế độ nghe trước khi robot đọc")
+        slot=s._slot_for_robot(rid)
+        if slot is None:raise HTTPException(409,"Robot chưa kết nối")
+        spoken,telemetry=_saved_vocabulary_speech(e,body)
+        # Do not replace whole-message replay, stored history or conversation.
+        return {"session_id":e.sid,"message_id":body.message_id,"word":body.word,
+                "spoken_text":spoken,"spoken_telemetry":telemetry,
+                **_perform_verified_tts(rid,slot,spoken,telemetry)}
+
+
+def _saved_track_speech(e,body):
+    if body.session_id!=e.sid:raise HTTPException(409,"Phiên hội thoại đã thay đổi")
+    history=guarded(e.history)
+    if not isinstance(history,dict) or history.get("session_id")!=e.sid:
+        raise HTTPException(409,"Phiên hội thoại đã thay đổi")
+    from src.robot.chat_presentation import speech_projection
+    from src.robot.listening_replay import replay_track
+    question=""
+    for message in history.get("messages") or []:
+        if not isinstance(message,dict):continue
+        if message.get("role")=="user":
+            question=str(message.get("content") or "")
+            continue
+        if message.get("role")!="assistant" or str(message.get("id",message.get("message_id")))!=str(body.message_id):continue
+        meta=message.get("meta") if isinstance(message.get("meta"),dict) else {}
+        result={**meta,"answer_text":str(message.get("content") or "")}
+        display,_,_=speech_projection(result,question)
+        plan=replay_track(result,display,body.track_id)
+        if plan is None:raise HTTPException(404,"Không tìm thấy bài nghe trong câu trả lời")
+        _speech_proof(*plan)
+        return plan
+    raise HTTPException(404,"Không tìm thấy câu trả lời trong hội thoại")
+
+@router.post("/education/preview-track")
+def preview_track(body:ReplayListening,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid!="web":raise HTTPException(409,"Chỉ nghe thử trên phiên Web")
+    e=s._education_session(rid)
+    with e.lock:
+        spoken,telemetry=_saved_track_speech(e,body)
+        return {"session_id":e.sid,"message_id":body.message_id,"track_id":body.track_id,
+                "spoken_text":spoken,"spoken_telemetry":telemetry,
+                "tts_status":"preview_only","delivery":"browser_simulation_only"}
+
+@router.post("/education/preview-track-audio")
+def preview_track_audio(body:ReplayListening,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid!="web":raise HTTPException(409,"Chỉ nghe thử trên phiên Web")
+    e=s._education_session(rid)
+    with e.lock:
+        spoken,_telemetry=_saved_track_speech(e,body)
+    # Local English TTS never truncates an approved transcript. Each
+    # rendering batch follows the existing 320/900-character limits.
+    from src.robot.local_bilingual_tts import render_wav
+    import io,wave,textwrap
+    parts=textwrap.wrap(spoken,width=280,break_long_words=False,break_on_hyphens=False)
+    if " ".join(parts)!=spoken or any(len(x)>320 for x in parts):
+        raise HTTPException(409,"Bài nghe chưa có định dạng phù hợp")
+    buffers=[]
+    try:
+        for i in range(0,len(parts),3):
+            wav,_=render_wav([{"text":x,"language":"en"} for x in parts[i:i+3]])
+            buffers.append(wav)
+        out=io.BytesIO()
+        with wave.open(out,"wb") as dest:
+            fmt=None
+            for wav in buffers:
+                with wave.open(io.BytesIO(wav),"rb") as src:
+                    params=(src.getnchannels(),src.getsampwidth(),src.getframerate(),src.getcomptype())
+                    if fmt is None:
+                        fmt=params
+                        dest.setnchannels(fmt[0]);dest.setsampwidth(fmt[1]);dest.setframerate(fmt[2])
+                    if params!=fmt:raise ValueError("Audio format mismatch")
+                    dest.writeframes(src.readframes(src.getnframes()))
+        audio=out.getvalue()
+        if len(audio)>45_000_000:raise ValueError("Audio too long")
+    except Exception:raise HTTPException(503,"Chưa phát được bài nghe bằng giọng đọc cục bộ")
+    from fastapi.responses import Response
+    return Response(content=audio,media_type="audio/wav",headers={"Cache-Control":"no-store"})
+
+@router.post("/education/speak-track")
+def speak_track(body:ReplayListening,request:Request):
+    require_education_access(request,body.robot_id)
+    rid=guarded(s._education_id,body.robot_id)
+    if rid=="web":raise HTTPException(409,"Chọn robot đã kết nối để đọc")
+    e=s._education_session(rid)
+    with e.lock:
+        if s._education_busy(rid):raise HTTPException(409,"Dừng chế độ nghe trước khi robot đọc")
+        slot=s._slot_for_robot(rid)
+        if slot is None:raise HTTPException(409,"Robot chưa kết nối")
+        spoken,telemetry=_saved_track_speech(e,body)
+        return {"session_id":e.sid,"message_id":body.message_id,"track_id":body.track_id,
+                "spoken_text":spoken,"spoken_telemetry":telemetry,
+                **_perform_verified_tts(rid,slot,spoken,telemetry)}
 
 
 @router.post("/education/speak-message")

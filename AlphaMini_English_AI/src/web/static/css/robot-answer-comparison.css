@@ -179,3 +179,27 @@ body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readab
     gap:5px 8px;
   }
 }
+
+/* Compact per-term English pronunciation, not the full answer replay. */
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-detail-title { flex:1; min-width:0; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable button.rb-vocab-play {
+  display:inline-grid; place-items:center; flex:0 0 30px; width:30px; min-width:30px;
+  height:30px; min-height:30px; padding:0; margin:0; border-radius:8px;
+  border:1px solid var(--ra-line); color:var(--ra-accent); background:transparent;
+  font-size:16px; line-height:1; cursor:pointer;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable button.rb-vocab-play:disabled { opacity:.45; cursor:not-allowed; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable button.rb-vocab-play:focus-visible { outline:2px solid var(--ra-accent); outline-offset:2px; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg .rb-answer-readable .rb-answer-field { grid-template-columns:minmax(78px,88px) minmax(0,1fr); }
+
+/* Item-local speaker controls. No whole-answer play control at the bottom. */
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) .rb-message-head {
+  display:flex; align-items:center; gap:8px; min-width:0; margin-bottom:5px;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) .rb-message-head > strong { margin:0; }
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) button.rb-inline-listen {
+  display:inline-grid; place-items:center; width:30px; min-width:30px; height:30px; min-height:30px;
+  padding:0; margin:0 0 0 5px; font-size:16px; line-height:1; border:1px solid var(--rb-reading-line,#dfe7f1);
+  border-radius:8px; vertical-align:middle; background:transparent;
+}
+body[data-page="robot_chat"] .robot-chat-native .messages .msg:not(.user) .rb-header-play { margin-left:auto; }

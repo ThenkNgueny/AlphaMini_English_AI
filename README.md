@@ -34,7 +34,7 @@ Tải các gói được chia sẻ rồi giải nén. **Đối chiếu tên và 
 | Model Qwen3 (Ollama) | Ollama phải nhận model qwen3:1.7b qua lệnh ollama list |
 | Model nhận dạng tiếng nói Whisper Small | Theo đường dẫn model_dir trong config/robot/asr_runtime.json |
 
-**Git không chứa đầy đủ dữ liệu/model/runtime.** Clone repo chỉ có code sẽ không đủ để trả lời câu hỏi SGK. Không ghi đè database Fuseki khi đang chạy, không đổi tên Dataset, không xóa dữ liệu vì bị Git ignore. Hướng dẫn restore an toàn: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
+**Git không chứa đầy đủ dữ liệu/model/runtime.** Các bản cập nhật dữ liệu (bao gồm bài tập, đáp án và đối chiếu OCR) cần khôi phục từ gói kho tri thức mới nhất; mã nguồn mới không tự thay thế gói dữ liệu. Clone repo chỉ có code sẽ không đủ để trả lời câu hỏi SGK. Không ghi đè database Fuseki khi đang chạy, không đổi tên Dataset, không xóa dữ liệu vì bị Git ignore. Hướng dẫn restore an toàn: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
 
 ## 3. Cài đặt từ máy mới (Windows)
 
@@ -44,7 +44,7 @@ Tải các gói được chia sẻ rồi giải nén. **Đối chiếu tên và 
 
 ~~~powershell
 git clone https://github.com/ThenkNgueny/AlphaMini_English_AI.git
-cd AlphaMini_English_AI
+cd AlphaMini_English_AI\AlphaMini_English_AI
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install fastapi uvicorn pydantic python-multipart rdflib pyshacl pymupdf PyYAML requests httpx pytest

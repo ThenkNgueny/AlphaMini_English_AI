@@ -29,14 +29,16 @@ def corrections(row):
 def display_row(row):
     from .coursework_visual_v1 import visual_corrections
     from .coursework_reconstruction_v1 import unified_corrections
+    from .coursework_machine_spacing_v1 import machine_spacing
     unified=unified_corrections(row)
     if unified is None:
         visual=visual_corrections(row)
-        from .coursework_machine_spacing_v1 import machine_spacing
         machine=machine_spacing(row)
         legacy=corrections(row)
     else:
-        visual,machine,legacy=unified['visual'],unified['machine'],unified['legacy']
+        visual,machine,legacy=unified['visual'],{**machine_spacing(row),**unified['machine']},{**unified['legacy'],**corrections(row)}
+    from .coursework_visual_line_review_v1 import visual_line_corrections
+    visual={**visual,**visual_line_corrections(row)}
     fixes={**machine,**legacy,**visual}
     if not fixes:return row
     out=dict(row)
@@ -48,6 +50,15 @@ def display_row(row):
         out["content_lines"]=[" | ".join(fixes.get(x,x) for x in s.split(" | ")) for s in row["content_lines"]]
     if "content_blocks" in row:
         out["content_blocks"]=[dict(b,text=fixes.get(b["text"],b["text"])) for b in row["content_blocks"]]
+    if "structured_lines" in row:
+        # Reuse exact per-block corrections in geometry-rendered Review
+        # lines; longest exact source strings first, never regenerate text.
+        def substitute(line):
+            for old,new in sorted(fixes.items(),key=lambda x:-len(x[0])):
+                if old:
+                    line=re.sub(r"(?<![A-Za-z0-9])"+re.escape(old)+r"(?![A-Za-z0-9])",lambda _:new,line)
+            return line
+        out["structured_lines"]=[substitute(x) for x in row["structured_lines"]]
     if "activities" in row:
         # A multi-block activity may be reconstructed only when the full
         # original string is a single verified block; otherwise keep verbatim.

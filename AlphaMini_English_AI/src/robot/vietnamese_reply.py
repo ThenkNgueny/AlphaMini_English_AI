@@ -335,6 +335,10 @@ def generate_vietnamese(result: dict, display: str) -> tuple[str, dict]:
                and result.get("error") in {"partial_generated_examples","partial_lexical_evidence"})
     if (result.get("error") and not partial) or not result.get("evidence"):
         return silent("unverified_or_error")
+    from .source_speech_v1 import coursework_notice_parts
+    coursework=coursework_notice_parts(result,display)
+    if coursework:
+        return _signed_parts(result,display,coursework,method="vi_source_grounded_conversation",source="verified_core_learning_answer",policy="source_bound_conversation",source_count=len(result["evidence"]))
     parts=grounded_parts(result,display)
     if parts and partial:
         from .source_speech_v1 import part, bounded

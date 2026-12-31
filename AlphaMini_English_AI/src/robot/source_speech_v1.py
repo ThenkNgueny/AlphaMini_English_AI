@@ -472,3 +472,48 @@ def guarded_notice_parts(result):
             and not result.get("evidence")):
         return bounded([part("Mình chưa có lời giải thích đáng tin cậy cho chủ điểm này. Em hỏi rõ hơn nhé.","vi")])
     return []
+
+
+def coursework_notice_parts(result,display):
+    # Exercise layouts, blanks, picture tasks and complete keys are kept on
+    # screen. However, the robot should acknowledge a successful grounded
+    # lookup rather than remain silent. Never read an unverified solution.
+    if result.get("intent") not in {"GET_EXERCISE","GET_ACTIVITY","GET_REVIEW","GET_TEST","SAMPLE_EXERCISES","GET_CURRICULUM_SECTION"}:
+        return []
+    if result.get("error") or not result.get("evidence"):return []
+    answer=str(result.get("answer_text") or "")
+    if not re.search(r"(?m)^## (?:Bài tập và thực hành|Ôn tập và thực hành)\s*$",answer):return []
+    for ev in result["evidence"]:
+        raw=ev.get("raw") if isinstance(ev,dict) else None
+        if not isinstance(raw,dict):return []
+        if raw.get("source_type")=="kb_canonical_source_block":
+            graph=raw.get("source_graph");page=raw.get("pdf_page")
+            blocks=raw.get("source_block_ids") or []
+            unit=raw.get("unit_number")
+        else:
+            graph=raw.get("graph");page=raw.get("page")
+            blocks=[raw.get("block")]
+            unit=raw.get("unit",raw.get("unit_number"))
+        g=_GRAPH.fullmatch(str(graph or ""))
+        try:
+            grade=int(raw.get("grade"));volume=int(raw.get("volume"));page=int(page)
+            if not g or not 1<=grade<=12 or volume not in (1,2) or page<1 or not blocks:return []
+            if result.get("grade_scope") is not None and grade!=int(result["grade_scope"]):return []
+            if result.get("unit_scope") is not None and (unit is None or int(unit)!=int(result["unit_scope"])):return []
+            if result.get("graph") and graph!=result.get("graph"):return []
+            for block in blocks:
+                b=_BLOCK.fullmatch(str(block or ""))
+                if not b or not g[1].startswith(b[1]) or int(b[2])!=page:return []
+        except (TypeError,ValueError):return []
+    items=[part("Mình đã đưa bài tập lên màn hình.","vi")]
+    if re.search(r"(?m)^\*\*(?:Đáp án suy ra từ nguồn sách|Đáp án phần có đủ căn cứ|Đáp án in trong sách):\*\*",answer):
+        items.append(part("Các đáp án có căn cứ được ghi cùng bài tập. Em xem phần lời giải nhé.","vi"))
+    elif "**Đáp án:** Chưa đủ căn cứ" in answer:
+        items.append(part("Một số câu chưa có lời giải đáng tin cậy, nên mình không đoán đáp án.","vi"))
+    # Mention only a Track appearing in the Core's exact linked-track block;
+    # never read the transcript unsolicited or claim the printed number was
+    # checked if the link is based solely on aligned activity text.
+    links=re.findall(r"(?m)^\*\*Bản nghe bằng văn bản:\*\* Track (\d{1,3})\b",answer)
+    if len(set(links))==1:
+        items.append(part("Em có thể yêu cầu phát bài nghe số "+links[0]+".","vi"))
+    return bounded(items)

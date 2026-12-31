@@ -67,7 +67,7 @@ def test_general_styles_are_answer_scoped_and_nav_is_unchanged():
         assert "robot-chat-navigation.js" in html
         assert 'robot-answer-comparison.js?v=20261222-2' not in client.get("/chat").text
     source = (ROOT/"src/web/static/js/robot-chat.js").read_text("utf8")
-    assert "window.AlphaMiniAnswerLayout?.enhance(block)" in source
+    assert "window.AlphaMiniAnswerLayout?.enhance(block,title=>vocabularyReplayButton(message,title))" in source
     css = (ROOT/"src/web/static/css/robot-answer-comparison.css").read_text("utf8")
     assert 'body[data-page="robot_chat"]' in css
     assert ".rb-answer-readable" in css
