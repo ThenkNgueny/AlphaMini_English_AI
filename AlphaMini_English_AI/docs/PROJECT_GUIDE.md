@@ -74,7 +74,9 @@ Global Success PDF
 | Unit profiles | Metadata học tập theo Unit | data/working/unit_profiles_v1/ |
 | Fuseki | RDF thực thi SPARQL | /AlphaminiEnglishAi trên 3030 |
 | OWL/SHACL | Quy tắc cấu trúc và validation | ontology/education.ttl, ontology/education_shapes.ttl |
-| RAG index | Tìm bằng E5 + lexical | data/rag/kb/ |
+| Revision hoạt động | Nguồn runtime chung KB/RAG | data/unified/active.json → data/unified/revisions/<revision>/datasets, rag, canonical, manifest.json |
+| RAG index | Tìm bằng E5 + lexical | revision hoạt động (fallback data/rag/kb/) |
+| Học liệu bổ sung | OCR, từ vựng, ngữ pháp, bài tập và đáp án | data/reviewed/, data/working/, chứng cứ data/reports/ |
 | Embedding model | E5 multilingual-small, 384 chiều | data/models/semantic-e5/ |
 | Model & KB bàn giao | Tải offline khi chuyển máy | [Google Drive dự án](https://drive.google.com/drive/folders/1Cl9AUhzvFSEK4__fg04MELzdii9F5UIZ?usp=sharing) |
 
@@ -135,6 +137,14 @@ Bắt đầu code theo một tính năng: **route → phần xử lý nghiệp v
 
 Các tệp quan trọng của phần giao diện voice: src/web/static/js/robot-chat.js, src/web/static/js/robot-chat-voice-ui.js, src/web/static/js/robot-tts-simulator.js và src/web/static/css/robot-voice-inline-continuous.css.
 
+### 5.4 Học liệu theo Unit, ôn tập và phát âm
+
+- Unit: chủ đề, từ vựng (nghĩa/IPA), mẫu câu, ngữ pháp, các phần và bài tập văn bản. Bài cần ảnh/âm thanh không biến thành bài văn bản.
+- Hội thoại chia người nói; trắc nghiệm tách lựa chọn; nối, điền, chia động từ và viết có yêu cầu rõ; đáp án có căn cứ ở cuối bài. Bài mở không có một đáp án duy nhất.
+- Mỗi từ vựng hoặc Track có điều khiển nghe riêng; đọc nội dung đã chọn bằng TTS, không cần MP3.
+- Luyện phát âm: nghe mẫu, học sinh nói, nhận dạng và phản hồi. ASR nhận đúng lời không đồng nghĩa đánh giá đủ từng âm vị; cần nghiệm thu phần cứng riêng.
+- Ôn tập và trò chơi tại /review, /review/quiz, /review/game.
+
 ## 6. Phát triển tính năng đúng cách
 
 1. Xác định hành vi người dùng, phạm vi lớp/Unit và bằng chứng cần có.
@@ -161,7 +171,7 @@ Invoke-RestMethod http://127.0.0.1:8000/api/fuseki/status
 node scripts\qa_robot_browser_continuous_voice_20261229.js
 
 # Kiểm tra nguồn/lớp và ontology theo script đang có
-.\.venv\Scripts\python.exe -m scripts.verify_primary_scope
+.\.venv\Scripts\python.exe -m pytest tests/test_coursework_student_formats_all_20261231.py tests/test_full_unit_dossier_20261230.py -q
 .\.venv\Scripts\python.exe -m scripts.verify_ontology
 ~~~
 
@@ -182,9 +192,9 @@ Khi yêu cầu nghiệm thu chất lượng học liệu, **bắt buộc** có c
 ## 9. Tài liệu tham chiếu sâu
 
 - [Cài đặt đầy đủ / sao lưu / khắc phục lỗi](SETUP_WINDOWS.md).
-- [Kiến trúc chi tiết được ghi nhận trước đây](ALPHAMINI_SYSTEM_ARCHITECTURE_2026-11-30.md).
+- [Hướng dẫn sử dụng Web và Robot](USER_GUIDE.md).
 - [Cấu hình E5/RAG](../config/rag.yaml).
 - [Cấu hình Fuseki và SHACL](../config/fuseki.yaml).
-- [Voice và robot simulator](ROBOT_CHAT_SIMULATOR.md).
+- [Cài đặt robot, SDK và ASR](SETUP_WINDOWS.md#8-robot-thật-và-micro--loa).
 
 Các báo cáo trong docs/ với ngày cũ là **lịch sử tiến độ**, không mặc nhiên phản ánh trạng thái mới nhất của tất cả module. Khi chỉnh sửa sản phẩm, đối chiếu source code và test thực tế.
