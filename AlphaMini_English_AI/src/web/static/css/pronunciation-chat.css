@@ -1,0 +1,14 @@
+.am-vocab-practice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:.9rem}
+.am-vocab-practice-button{font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;border:1px solid var(--border-strong,#cfd9e8);border-radius:10px;padding:6px 12px;background:var(--accent-bg,#f4f7fc);color:var(--fg,#1f3556);transition:background-color .15s,border-color .15s}
+.am-vocab-practice-button:hover,.am-vocab-practice-button:focus-visible{background:var(--accent-bg,#e8f0ff);border-color:var(--accent,#315ddc)}
+.ai-composer-actions #amPronunciationOpen{display:inline-grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;padding:0;margin-left:auto;border:1px solid var(--border-strong,#cfd9e8);border-radius:10px;background:transparent;color:inherit;overflow:hidden;cursor:pointer;transition:background-color .15s,border-color .15s}
+.ai-composer-actions #amPronunciationOpen:hover{background:rgba(127,127,127,.13);border-color:var(--accent,#315ddc)}
+.ai-composer-actions #amPronunciationOpen svg{display:block;flex-shrink:0}
+.am-practice-selection{outline:2px solid #14977d!important;outline-offset:2px}
+#amPronunciationDialog{width:min(740px,95vw);max-height:90vh;padding:0;border:1px solid var(--border-strong,#cfdbe9);border-radius:18px;overflow:hidden;background:var(--wb-card,#fff);color:var(--fg,#1b2c44);box-shadow:0 24px 70px rgba(15,23,42,.26)}
+#amPronunciationDialog::backdrop{background:rgba(10,18,32,.56);backdrop-filter:blur(2px)}
+#amPronunciationDialog .am-pron-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px 13px 20px;border-bottom:1px solid var(--border,#e2e9f3);background:var(--wb-card,#fff)}
+#amPronunciationTitle{font-size:15px;font-weight:700;letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#amPronunciationClose{display:grid;place-items:center;width:34px;height:34px;padding:0;flex:0 0 34px;border:1px solid var(--border-strong,#cfd9e8);background:transparent;color:var(--muted,#5d6f89);border-radius:10px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+#amPronunciationClose:hover{background:var(--accent-bg,#eef3fc);color:var(--fg,#162a4a);border-color:var(--accent,#315ddc)}
+#amPronunciationFrame{display:block;width:100%;height:min(680px,calc(90vh - 61px));border:0;background:var(--wb-card,#fff)}

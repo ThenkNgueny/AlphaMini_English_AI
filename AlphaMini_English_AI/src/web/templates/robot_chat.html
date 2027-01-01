@@ -13,25 +13,25 @@
       <div class="rb-side-intro">
         <div class="rb-settings-heading">
           <h2>Thiết lập buổi học</h2>
-          <button id="closeRobotSettings" type="button" class="secondary" aria-label="Đóng cài đặt">×</button>
+          <button id="closeRobotSettings" type="button" class="secondary am-icon-close-btn" aria-label="Đóng cài đặt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
       </div>
 
       <section class="rb-side-section" aria-labelledby="studyOptionsTitle">
         <h3 id="studyOptionsTitle"><span class="rb-section-number">01</span> Nội dung học</h3>
         <div class="rb-form">
-          <label for="source">Bộ tài liệu
+          <label for="source">Bộ sách
             <select id="source"><option value="official">Global Success</option></select>
           </label>
           <label id="gradeLabel" for="grade">Khối lớp
-            <select id="grade" required><option value="">Chọn phạm vi kiến thức</option><option value="all">Tất cả các lớp (1–12)</option></select>
+            <select id="grade" required><option value="">Chọn lớp học</option><option value="all">Tất cả các lớp (1–12)</option></select>
           </label>
-          <label id="unitLabel" for="unit">Bài học được phép
+          <label id="unitLabel" for="unit">Bài học
             <select id="unit" disabled><option value="">Toàn bộ Unit trong lớp đã chọn</option></select>
           </label>
-          <p id="scopeNotice" class="rb-scope-notice" role="status" aria-live="polite">Chọn tất cả các lớp hoặc một lớp, rồi nhấn Khóa phạm vi bài học.</p>
+          <p id="scopeNotice" class="rb-scope-notice" role="status" aria-live="polite">Chọn tất cả các lớp hoặc một lớp, rồi nhấn Chọn bài học.</p>
           <p class="rb-help">Có thể chọn một lớp, một Unit hoặc tất cả các lớp. Chào hỏi và luyện hội thoại không cần tra sách.</p>
-          <button id="apply" type="button" class="rb-apply">Khóa phạm vi bài học</button>
+          <button id="apply" type="button" class="rb-apply">Chọn bài học</button>
         </div>
         <p id="sideError" class="err" role="status" aria-live="polite"></p>
       </section>
@@ -47,19 +47,19 @@
 
       <details id="robotDeviceOptions" class="rb-settings-tools">
         <summary>Nghe thử và mô phỏng giọng nói</summary>
-        <details id="simulatorPanel" class="rb-simulator" aria-label="Mô phỏng lời nói Alpha Mini không cần robot">
+        <details id="simulatorPanel" class="rb-simulator" aria-label="Nghe giọng AlphaMini không cần robot">
         <summary class="rb-sim-summary"><span class="rb-sim-summary-icon" aria-hidden="true">🔊</span>
           <span class="rb-sim-summary-copy"><strong>Giọng nói của AlphaMini</strong><small id="simulatorSummaryText">Chưa có lời nói · Nhấn để nghe thử</small></span>
           <span class="rb-sim-summary-expand" aria-hidden="true">⌄</span>
         </summary>
         <div class="rb-sim-body">
         <div class="rb-sim-head">
-          <div class="rb-sim-title"><span aria-hidden="true">🔊</span><strong>Mô phỏng lời nói Alpha Mini</strong>
+          <div class="rb-sim-title"><span aria-hidden="true">🔊</span><strong>Nghe giọng AlphaMini</strong>
             <span class="rb-sim-badge">Không cần robot</span></div>
           <label class="rb-sim-auto" for="simulatorAutoplay"><input type="checkbox" id="simulatorAutoplay"> Tự phát câu trả lời</label>
         </div>
         <p class="rb-sim-intro">Dùng loa máy tính để nghe thử, không gửi âm thanh tới robot.</p>
-        <div id="simulatorText" class="rb-sim-text" aria-live="polite">Hãy gửi câu hỏi để xem lời nói dự kiến của Alpha Mini.</div>
+        <div id="simulatorText" class="rb-sim-text" aria-live="polite">Hãy hỏi AlphaMini để nghe câu trả lời.</div>
         <div class="rb-sim-controls">
           <button type="button" class="rb-sim-play" id="simulatorPlay" disabled>▶ Nghe thử trên máy tính</button>
           <button type="button" class="secondary rb-small" id="simulatorStop" disabled>■ Dừng</button>
@@ -140,13 +140,13 @@
       <section id="voiceProgress" class="rb-voice-progress" hidden aria-label="Trạng thái nghe và trả lời">
         <span class="rb-activity-orb" aria-hidden="true"><span class="rb-orb-bar"></span><span class="rb-orb-bar"></span><span class="rb-orb-bar"></span><span class="rb-orb-bar"></span><span class="rb-orb-bar"></span></span>
         <div class="rb-activity-copy">
-          <div class="rb-progress-head"><strong id="progressTitle">Đang xử lý câu hỏi</strong><span id="progressClock" class="rb-clock"></span></div>
+          <div class="rb-progress-head"><strong id="progressTitle">AlphaMini đang suy nghĩ</strong><span id="progressClock" class="rb-clock"></span></div>
           <p id="progressDetail" class="muted" aria-live="polite"></p>
         </div>
         <ol class="rb-steps" id="progressSteps" hidden>
           <li data-step="wake">Đánh thức</li>
           <li data-step="listen">Thu âm</li>
-          <li data-step="asr">Nhận dạng</li>
+          <li data-step="asr">Hiểu câu nói</li>
           <li data-step="qa">Trả lời</li>
           <li data-step="tts">Đọc đáp án</li>
         </ol>
@@ -171,6 +171,7 @@
         </div>
       </section>
 
+      <button type="button" class="rb-browser-mic" id="amPronunciationOpen" title="Kiểm tra phát âm bằng micro máy tính">Kiểm tra phát âm</button>
       <form id="compose" class="compose">
         <label for="question" class="rb-compose-label">Hỏi AlphaMini</label>
         <div id="amTurnStatus" class="am-turn-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -214,13 +215,22 @@
 <link rel="stylesheet" href="/static/css/chat-turn-feedback.css?v=20261218">
 <link rel="stylesheet" href="/static/css/robot-chat-calm.css?v=20261218">
 <link rel="stylesheet" href="/static/css/robot-chat-device-toolbar.css?v=20261230-compact-device-mic-v2">
-<link rel="stylesheet" href="/static/css/robot-answer-comparison.css?v=20261222-unified-v3&word-replay=20261230-v6">
+<link rel="stylesheet" href="/static/css/robot-answer-comparison.css?v=20261222-unified-v3">
 <link rel="stylesheet" href="/static/css/robot-voice-inline-continuous.css?v=20261229-continuous-1">
-<script src="/static/js/chat-turn-feedback.js?v=20261218" defer></script>
+<script src="/static/js/chat-turn-feedback.js?v=20261231-friendly" defer></script>
 <script src="/static/js/qa-markdown.js?v=coursework-visual-20261201-2" defer></script>
-<script src="/static/js/robot-answer-comparison.js?v=20261222-2&word-replay=20261230-v6" defer></script>
+<script src="/static/js/robot-answer-comparison.js?v=20261222-2" defer></script>
 <script src="/static/js/chat-read-aloud.js?v=student-rework-20261209" defer></script>
 <script src="/static/js/robot-chat-voice-ui.js?reconnect=no-study-session-20261222&v=voice-inline-continuous-20261229-v1&study=20261221" defer></script>
-<script src="/static/js/robot-tts-simulator.js?v=robot-speech-preview-20261230-local-bilingual&audio-txt=20261215&study=20261221&continuous=1&word-replay=20261230-v6" defer></script>
-<script src="/static/js/robot-chat.js?v=no-study-session-20261222&ui=student-rework-20261209&focus=room-20261209-2&speech=p1p5-20261212&vocab=20261212&scope=20261214-all-grades&replay=20261214&audio=english-only-20261214&layout=readable-grammar-20261214&families=4-groups&single=on&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&autostart-services=automatic-20261230&grade-feedback=20261218&turn-feedback=20261218&calm=20261218&mixed-slot=20261221&study=20261221&follow-up=20261229&delivery-history=1&direct-conversation=1&continuous-voice=20261229-v1&bilingual-speech=1&compact-device-mic=20261230-v2&local-wav=20261230-v1&word-replay=20261230-v6" defer></script>
+<script src="/static/js/robot-tts-simulator.js?v=robot-speech-preview-20261230-local-bilingual&audio-txt=20261215&study=20261221&continuous=1" defer></script>
+<link rel="stylesheet" href="/static/css/pronunciation-chat.css?v=20261231-web-final">
+<script src="/static/js/pronunciation-chat.js?v=20261231-web-final" defer></script>
+<script src="/static/js/listening-playback.js?v=20270101-mcp-student-v4" defer></script>
+<script src="/static/js/robot-chat.js?listening=20270101-mcp-student-v4&pronunciation=20261231-2&v=no-study-session-20261222&ui=student-rework-20261209&focus=room-20261209-2&speech=p1p5-20261212&vocab=20261212&scope=20261214-all-grades&replay=20261214&audio=english-only-20261214&layout=readable-grammar-20261214&families=4-groups&single=on&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&autostart-services=automatic-20261230&grade-feedback=20261218&turn-feedback=20261218&calm=20261218&mixed-slot=20261221&study=20261221&follow-up=20261229&delivery-history=1&direct-conversation=1&continuous-voice=20261229-v1&bilingual-speech=1&compact-device-mic=20261230-v2&local-wav=20261230-v1" defer></script>
 <script src="/static/js/robot-chat-navigation.js?v=learner-menu-20261222" defer></script>
+
+<dialog id="amPronunciationDialog" aria-labelledby="amPronunciationTitle" style="width:min(800px,96vw);max-height:90vh;padding:0;border:1px solid #b8c6ce;border-radius:14px;overflow:hidden;background:#fff;color:#172b36">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #d7e1e7"><strong id="amPronunciationTitle">Kiểm tra phát âm</strong><button type="button" id="amPronunciationClose" aria-label="Đóng kiểm tra phát âm">Đóng</button></div>
+<iframe id="amPronunciationFrame" title="Luyện phát âm từ, câu và đoạn" allow="microphone 'self'" src="about:blank" style="display:block;width:100%;height:77vh;border:0"></iframe>
+</dialog>
+

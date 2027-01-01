@@ -1,13 +1,118 @@
-<section class="knowledge-library" aria-label="Thư viện tri thức">
-  <div class="library-head"><div><h1>Thư viện tri thức</h1><p>Danh mục nguồn học tập đang có trong Base. Thêm tài liệu bằng quy trình Upload PDF hiện tại.</p></div><a class="library-action" href="/upload">+ Thêm tài liệu</a></div>
-  <div id="libraryStatus" role="status">Đang tải danh mục…</div>
-  <div id="domainCards" class="domain-cards"></div>
-  <h2>Sách Global Success</h2><label for="libraryGrade">Lọc lớp</label><select id="libraryGrade"><option value="">Tất cả lớp</option></select>
-  <div class="library-table-scroll"><table><thead><tr><th>Lớp</th><th>Tập</th><th>Tài liệu</th><th>Trang đã xử lý</th></tr></thead><tbody id="officialBooks"></tbody></table></div>
-  <h2>Tài liệu mở rộng đang kích hoạt</h2><div id="extraBooks"></div>
-  <p class="library-note">Số trang xử lý không phải tỷ lệ chính xác OCR. Tài liệu mới cần vượt qua kiểm định và kích hoạt trước khi sử dụng.</p>
+<section class="knowledge-library am-lib" aria-label="Thư viện sách học">
+  <div class="am-lib-head">
+    <div class="am-lib-head-copy">
+      <span class="am-lib-eyebrow">Global Success · Lớp 1 – 12</span>
+      <h1>Thư viện tri thức</h1>
+      <p>Danh sách các bộ sách và tài liệu mở rộng mà AlphaMini đang dùng để trả lời câu hỏi của bạn.</p>
+    </div>
+    <a class="am-lib-cta" href="/upload">+ Thêm tài liệu PDF</a>
+  </div>
+
+  <div class="am-lib-status-bar">
+    <span class="am-lib-dot" aria-hidden="true"></span>
+    <div id="libraryStatus" role="status">Đang tải danh mục sách…</div>
+  </div>
+
+  <div id="domainCards" class="am-lib-domains"></div>
+
+  <div class="am-lib-panel">
+    <div class="am-lib-panel-head">
+      <div>
+        <h2>Sách giáo khoa Global Success</h2>
+        <p class="am-lib-sub">Lớp 1–2 và 7–12 có 1 cuốn cả năm; lớp 3–6 chia làm Tập 1 và Tập 2.</p>
+      </div>
+      <div class="am-lib-filter">
+        <label for="libraryGrade">Lọc lớp</label>
+        <select id="libraryGrade">
+          <option value="">Tất cả lớp</option>
+        </select>
+      </div>
+    </div>
+    <div class="am-lib-table-wrap">
+      <table class="am-lib-table">
+        <thead>
+          <tr>
+            <th>Lớp</th>
+            <th>Tập</th>
+            <th>Sách / Tài liệu</th>
+            <th>Số trang</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody id="officialBooks"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="am-lib-panel">
+    <div class="am-lib-panel-head">
+      <div>
+        <h2>Tài liệu mở rộng đang kích hoạt</h2>
+        <p class="am-lib-sub">Các file PDF tải thêm sẽ xuất hiện ở đây sau khi kiểm định và kích hoạt.</p>
+      </div>
+    </div>
+    <div id="extraBooks" class="am-lib-extra"></div>
+  </div>
+
+  <p class="am-lib-note">Lưu ý: số trang đã xử lý thể hiện mức độ nạp nội dung vào hệ thống, không phải điểm đánh giá độ chính xác của nhận dạng chữ.</p>
 </section>
 <style>
-.knowledge-library{display:grid;gap:16px;min-width:0}.library-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.library-head h1,.knowledge-library h2{margin:0}.library-head p,.library-note{font-size:13px;opacity:.8}.library-action{background:#3265ef;color:white!important;padding:10px 14px;border-radius:8px;text-decoration:none}.domain-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.domain-card{border:1px solid #9099a65c;border-radius:12px;padding:14px;display:grid;gap:5px}.library-table-scroll{overflow:auto;border:1px solid #9099a65c;border-radius:10px}.knowledge-library table{width:100%;border-collapse:collapse;text-align:left}.knowledge-library th,.knowledge-library td{padding:10px;border-bottom:1px solid #9099a63b;overflow-wrap:anywhere}.knowledge-library select{width:fit-content;max-width:100%;padding:8px;background:transparent;color:inherit;border:1px solid #9099a65c;border-radius:8px}
+.am-lib{display:grid;gap:18px;min-width:0}
+.am-lib-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,#0f2356 0%,#1d4ed8 100%);color:#f8fafc;box-shadow:0 12px 30px rgba(15,35,86,.18)}
+.am-lib-head-copy{display:grid;gap:6px;max-width:640px}
+.am-lib-eyebrow{display:inline-flex;width:fit-content;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);font-size:12px;font-weight:700;letter-spacing:.02em;color:#e0e7ff}
+.am-lib-head h1{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:800;color:#fff}
+.am-lib-head p{margin:0;font-size:14px;line-height:1.5;color:rgba(241,245,249,.9)}
+.am-lib-cta{display:inline-flex;align-items:center;gap:6px;background:#ffffff;color:#1e3a8a!important;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(15,23,42,.22);transition:transform .16s ease,box-shadow .16s ease}
+.am-lib-cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,23,42,.28)}
+.am-lib-status-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid var(--border,#e2e8f0);background:var(--surface,#ffffff);font-size:14px;font-weight:600}
+.am-lib-dot{width:9px;height:9px;border-radius:50%;background:#10b981;flex:0 0 9px;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.am-lib-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.am-lib-domain-card{border:1px solid var(--border,#e2e8f0);background:var(--surface,#ffffff);border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.am-lib-domain-card strong{display:block;font-size:15px}
+.am-lib-domain-card span{font-size:13px;opacity:.78}
+.am-lib-domain-pill{padding:6px 11px;border-radius:999px;background:rgba(37,99,235,.12);color:#2563eb;font-size:13px;font-weight:700;white-space:nowrap}
+.am-lib-panel{border:1px solid var(--border,#e2e8f0);background:var(--surface,#ffffff);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
+.am-lib-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.am-lib-panel-head h2{margin:0;font-size:18px;font-weight:800}
+.am-lib-sub{margin:4px 0 0;font-size:13px;opacity:.75}
+.am-lib-filter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.am-lib-filter select{padding:8px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--surface-2,transparent);color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.am-lib-table-wrap{overflow:auto;border:1px solid var(--border,#e2e8f0);border-radius:12px}
+.am-lib-table{width:100%;border-collapse:collapse;text-align:left;min-width:640px}
+.am-lib-table th{padding:11px 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.72;background:rgba(148,163,184,.08);border-bottom:1px solid var(--border,#e2e8f0)}
+.am-lib-table td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.18);vertical-align:middle;font-size:14px}
+.am-lib-table tbody tr:last-child td{border-bottom:none}
+.am-lib-table tbody tr:hover{background:rgba(37,99,235,.04)}
+.am-lib-grade{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:8px;background:rgba(37,99,235,.1);color:#1d4ed8;font-weight:700;font-size:13px;white-space:nowrap}
+.am-lib-vol{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(100,116,139,.12);color:inherit;white-space:nowrap}
+.am-lib-vol-full{background:rgba(99,102,241,.14);color:#4338ca}
+.am-lib-book-title{font-weight:700;display:block}
+.am-lib-book-file{display:block;font-size:12px;opacity:.68;margin-top:2px;overflow-wrap:anywhere}
+.am-lib-prog{display:grid;gap:5px;min-width:110px}
+.am-lib-prog-text{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.am-lib-bar{height:6px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden}
+.am-lib-bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#10b981)}
+.am-lib-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.am-lib-badge.is-ok{background:rgba(16,185,129,.14);color:#047857}
+.am-lib-badge.is-warn{background:rgba(245,158,11,.16);color:#b45309}
+.am-lib-badge.is-miss{background:rgba(239,68,68,.14);color:#b91c1c}
+.am-lib-extra{font-size:14px;opacity:.85;display:grid;gap:8px}
+.am-lib-extra-empty{padding:14px 16px;border-radius:12px;border:1px dashed var(--border,#cbd5e1);opacity:.78}
+.am-lib-note{margin:0;font-size:12.5px;opacity:.7;padding:0 4px}
+:root[data-theme="dark"] .am-lib-status-bar,
+:root[data-theme="dark"] .am-lib-domain-card,
+:root[data-theme="dark"] .am-lib-panel{background:#11192d;border-color:rgba(148,163,184,.18)}
+:root[data-theme="dark"] .am-lib-table-wrap{border-color:rgba(148,163,184,.18)}
+:root[data-theme="dark"] .am-lib-table th{background:rgba(30,41,59,.65);border-bottom-color:rgba(148,163,184,.18)}
+:root[data-theme="dark"] .am-lib-table tbody tr:hover{background:rgba(59,130,246,.08)}
+:root[data-theme="dark"] .am-lib-grade{background:rgba(59,130,246,.18);color:#93c5fd}
+:root[data-theme="dark"] .am-lib-domain-pill{background:rgba(59,130,246,.2);color:#93c5fd}
+:root[data-theme="dark"] .am-lib-vol-full{background:rgba(129,140,248,.22);color:#c7d2fe}
+:root[data-theme="dark"] .am-lib-badge.is-ok{background:rgba(16,185,129,.2);color:#6ee7b7}
+:root[data-theme="dark"] .am-lib-badge.is-warn{background:rgba(245,158,11,.2);color:#fcd34d}
+:root[data-theme="dark"] .am-lib-badge.is-miss{background:rgba(239,68,68,.2);color:#fca5a5}
+:root[data-theme="dark"] .am-lib-filter select{background:#0f172a;border-color:rgba(148,163,184,.28);color:#e2e8f0}
+:root[data-theme="dark"] .am-lib-extra-empty{border-color:rgba(148,163,184,.25)}
 </style>
-<script src="/static/js/library-portal.js?v=20261202" defer></script>
+<script src="/static/js/library-portal.js?v=20261231-pro" defer></script>

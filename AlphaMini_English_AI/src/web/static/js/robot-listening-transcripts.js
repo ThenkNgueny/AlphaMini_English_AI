@@ -1,4 +1,4 @@
-﻿/* Listening TXT library. Each click resolves an id from the catalog; no
+/* Listening TXT library. Each click resolves an id from the catalog; no
  * user-supplied file paths, page claims, or arbitrary TTS content cross APIs.
  * No MP3 is invented. Browser TTS uses the exact SHA-checked TXT. */
 (() => {
@@ -7,6 +7,42 @@ const root=document.querySelector('[data-robot-page="listening"]');
 if (!root) return;
 const $=id=>document.getElementById(id);
 const content=root.querySelector(".robot-content");
+// Source URLs were observed in the publisher's Global Success catalog for
+// each grade; these open the official player, not a copied MP3.
+const officialAudioIds=Object.freeze({1:1,2:75,3:90,4:32,5:192,6:14,7:22,8:36,9:207,10:53,11:64,12:218});
+function officialAudioLink(grade) {
+  const id=officialAudioIds[Number(grade)];
+  if(!id)return null;
+  const a=document.createElement("a");
+  a.href="https://hoclieu.vn/hop-phan-bo-tro/audio-bank/"+id;
+  a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent="Nghe trên Học Liệu (bản gốc)";
+  a.className="robot-muted";
+  return a;
+}
+const previewOfficial=document.createElement("div");
+previewOfficial.hidden=true;
+
+const previewAudio=document.createElement("audio");
+previewAudio.controls=true;previewAudio.preload="none";previewAudio.hidden=true;
+const previewDetails=document.createElement("p");previewDetails.className="robot-muted";
+previewDetails.hidden=true;
+const previewText=$("txtText");
+if(previewText){previewText.before(previewAudio,previewDetails,previewOfficial);}
+function setRecording(item){
+  previewAudio.pause();previewAudio.removeAttribute("src");previewAudio.load();
+  previewAudio.hidden=true;previewDetails.hidden=true;
+  previewOfficial.replaceChildren();previewOfficial.hidden=true;
+  if(item){
+    const link=officialAudioLink(item.grade);
+    if(link){previewOfficial.append(link,document.createTextNode(" · Chọn "+(kinds[item.section_kind]||item.section_kind)+(item.section_number==null?"":" "+item.section_number)+", Track "+item.track_number+" trên trang chính thức."));previewOfficial.hidden=false;}
+  }
+  if(item?.audio_available===true && typeof item.track_id==="string"){
+    previewAudio.src="/api/robot/listening/preview/"+encodeURIComponent(item.track_id);
+    previewAudio.hidden=false;previewDetails.hidden=false;
+    previewDetails.textContent="Bản thu của bài nghe.";
+  }
+}
 let selectedTrack=null,page=1,pages=0,total=0,loading=false;
 let speechSerial=0,ttsBusy=false;
 const kinds={unit:"Unit",review:"Review",starter:"Starter"};
@@ -24,7 +60,7 @@ async function req(path,body) {
   const response=await fetch("/api/robot"+path,options);
   let result;
   try {result=await response.json();}
-  catch {throw Error("API trả về dữ liệu không hợp lệ");}
+  catch {throw Error("Chưa mở được bài nghe");}
   if (!response.ok) throw Error(result.detail||result.error||"HTTP "+response.status);
   return result;
 }
@@ -35,18 +71,7 @@ function label(item) {
     " · Track "+item.track_number;
 }
 function pdfLabel(item) {
-  if(item.pdf_status==="PDF_TRACK_AND_SECTION_ANCHORED")
-    return "Đã đối chiếu nhãn và số Track trong Dataset PDF: tập "+item.volume+
-      ", trang "+item.pdf_page+", SourceBlock "+item.source_block_id+
-      ". Chưa kiểm tra lời thoại với âm thanh gốc.";
-  if(item.pdf_status==="PDF_ACTIVITY_TEXT_ALIGNED_TRACK_UNVERIFIED" ||
-     item.pdf_status==="PDF_TRACK_NUMBER_CONTEXT_ANCHORED")
-    return "Đã đối chiếu đoạn bài tập với SourceBlock thuộc tập "+item.volume+
-      ", PDF trang "+item.pdf_page+", "+item.source_block_id+
-      ". Số Track/chất lượng bản chép chưa được xác minh độc lập.";
-  if(item.section_correction?.review_heading_pdf_page)
-    return "Đã xác định mục Review trong tập "+item.section_correction.volume+", PDF trang "+item.section_correction.review_heading_pdf_page+". Chưa xác minh số Track hoặc lời thoại với bản ghi âm gốc.";
-  return "Chưa xác minh vị trí Track trong PDF. Chỉ có TXT từ commit nguồn; không gán trang/tập giả.";
+  return "Nguồn: "+label(item);
 }
 function fields() {
   const integer=id=>{
@@ -65,7 +90,7 @@ function pageInfo() {
 }
 async function renderListing() {
   if (content.hidden || loading) return;
-  loading=true;pageInfo();show("Đang tải danh mục bài nghe...");
+  loading=true;pageInfo();show("Đang tìm bài nghe…");
   try {
     const query=new URLSearchParams({page:String(page),page_size:"24"});
     for (const [key,value] of Object.entries(fields()))
@@ -76,54 +101,42 @@ async function renderListing() {
     holder.replaceChildren();
     for (const item of result.tracks) {
       const card=node("article",undefined,"rb-track");
-      const status=item.pdf_status==="PDF_TRACK_AND_SECTION_ANCHORED";
-      const aligned=item.pdf_page!==null && item.source_block_id!==null;
       const title=node("h3",label(item));
-      const details=node("p",item.filename,"robot-muted");
-      const proof=node("p",status
-        ?"Đã xác minh nhãn Track · tập "+item.volume+", trang "+item.pdf_page
-        :aligned
-          ?"Đã đối chiếu bài tập · tập "+item.volume+", trang "+item.pdf_page+
-            " (số Track chưa xác minh)"
-          :item.section_heading_pdf_page
-            ?"Đã xác định mục Review · tập "+item.volume+", trang "+item.section_heading_pdf_page+" (chưa xác minh số Track)"
-            :"Chưa định vị được Track trong PDF","robot-muted");
-      const btn=node("button","Xem TXT","secondary");
+      const details=node("p",item.audio_available?"Có bản thu và lời thoại":"Có lời thoại · chưa có bản thu","robot-muted");
+      const btn=node("button","Xem lời thoại","secondary");
       btn.type="button";
       btn.onclick=()=>loadTrack(item);
-      card.append(title,details,proof);
-      if(item.duplicate_content_refs?.length){
-        const labels=item.duplicate_content_refs.map(x=>(kinds[x.section_kind]||x.section_kind)+" "+(x.section_number??"")+" · Track "+x.track_number);
-        card.append(node("p","Trùng nội dung TXT với "+labels.join(", ")+"; giữ riêng mã Track theo nguồn.","robot-muted"));
-      }
-      card.append(btn);
+      const listen=node("button",item.audio_available?"▶ Nghe bài":"▶ Nghe máy đọc","secondary");
+      listen.type="button";
+      listen.onclick=()=>loadTrack(item,true);
+      const online=officialAudioLink(item.grade);
+      card.append(title,details,listen,btn);
+      if(online)card.append(online);
       holder.append(card);
     }
-    if (!result.tracks.length) holder.append(node("p","Không có bài nghe đúng bộ lọc. Nếu chọn tập, chỉ hiện bài đã xác định được tập sách.","rb-empty"));
-    show("Tìm thấy "+total+" bài nghe · "+result.pdf_track_anchor_count+
-        " nhãn Track đúng PDF · "+
-        (result.pdf_source_alignment_count-result.pdf_track_anchor_count)+
-        " có đoạn bài tập trùng PDF (chưa xác minh số Track) · "+
-        "Chọn bài để nghe bằng giọng tổng hợp.");
+    if (!result.tracks.length) holder.append(node("p","Chưa tìm thấy bài nghe. Em thử chọn lại lớp hoặc Unit nhé.","rb-empty"));
+    show("Tìm thấy "+total+" bài có lời thoại · "+String(result.audio_binary_count||0)+" bài có bản thu sẵn.");
     pageInfo();
   } catch (e) {
-    show("Lỗi danh mục TXT: "+e.message);
+    show("Chưa tải được bài nghe. Em thử lại nhé.");
   } finally {
     loading=false;
     pageInfo();
   }
 }
-async function loadTrack(row) {
+async function loadTrack(row,listenNow=false) {
   $("txtPreview").hidden=false;
   $("txtPreviewTitle").textContent=label(row);
-  $("txtSource").textContent="Đang kiểm tra SHA-256 của TXT...";
+  $("txtSource").textContent="Đang tải lời thoại…";
   $("txtText").textContent="";
   $("txtBrowserSpeak").disabled=true;
   selectedTrack=null;
+  setRecording(null);
   stopSpeech();
   try {
     const item=await req("/listening/transcripts/"+encodeURIComponent(row.track_id));
     selectedTrack=item;
+    setRecording(item);
     $("txtPreviewTitle").textContent=label(item);
     $("txtText").textContent=item.transcript;
     const proof=item.pdf_evidence||{};
@@ -131,13 +144,19 @@ async function loadTrack(row) {
     $("txtBrowserSpeak").disabled=false;
     syncRobotButton();
     $("txtPreview").scrollIntoView({block:"nearest",behavior:"smooth"});
+    if(listenNow){
+      if(item.audio_available){
+        try{await previewAudio.play();}catch(e){show("Bài nghe đã sẵn sàng. Nhấn nút phát để nghe.");}
+      }else{browserSpeak();}
+    }
   } catch (e) {
-    $("txtSource").textContent="Không đọc được TXT: "+e.message;
+    $("txtSource").textContent="Chưa mở được lời thoại. Em thử lại nhé.";
     syncRobotButton();
   }
 }
 function stopSpeech() {
   speechSerial++;
+  previewAudio.pause();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 function englishVoice(){
@@ -161,7 +180,7 @@ function splitSpeech(text) {
 function browserSpeak() {
   if(!selectedTrack || !("speechSynthesis" in window) ||
      typeof window.SpeechSynthesisUtterance!=="function") {
-    show("Trình duyệt chưa hỗ trợ đọc văn bản TTS.");
+    show("Máy tính chưa hỗ trợ đọc lời thoại.");
     return;
   }
   stopSpeech();
@@ -184,7 +203,7 @@ function browserSpeak() {
     };
     window.speechSynthesis.speak(phrase);
   }
-  show("Máy tính đang đọc bản TXT: "+label(selectedTrack)+" (TTS, không phải MP3 gốc).");
+  show("Máy tính đang đọc lời thoại: "+label(selectedTrack)+" (giọng đọc của máy).");
   next();
 }
 function robotIds() {
@@ -193,13 +212,14 @@ function robotIds() {
 }
 function syncRobotButton() {
   $("txtRobotSpeak").disabled=ttsBusy || !selectedTrack || !robotIds().length;
+  if($("txtRobotPlay"))$("txtRobotPlay").disabled=ttsBusy || selectedTrack?.audio_available!==true || robotIds().length!==1;
 }
 async function robotSpeak() {
   if (!selectedTrack) return;
   const ids=robotIds();
   if(!ids.length){show("Chưa chọn robot AlphaMini đã kết nối.");return;}
   ttsBusy=true;syncRobotButton();
-  show("Đang gửi bản TXT đã kiểm tra SHA-256 đến "+ids.length+" robot...");
+  show("Đang nhờ "+ids.length+" robot đọc lời thoại…");
   try {
     const statuses=[];
     for (const id of ids) {
@@ -208,11 +228,17 @@ async function robotSpeak() {
       statuses.push(result.tts_status||"no_ack");
     }
     show(statuses.every(s=>s==="sdk_ack_confirmed")
-        ?"SDK đã xác nhận hoàn tất từng đoạn TTS của "+label(selectedTrack)+"."
-        :"Lệnh đã gửi, nhưng không phải mọi robot đều xác nhận hoàn tất: "+statuses.join(", "));
-  } catch(e) {show("Robot chưa đọc được TXT: "+e.message);}
+        ?"Robot đã nhận lệnh đọc "+label(selectedTrack)+"."
+        :"Đã gửi lời đọc, nhưng chưa xác nhận robot đọc xong.");
+  } catch(e) {show("Robot chưa đọc được lời thoại. Em thử lại nhé.");}
   finally {ttsBusy=false;syncRobotButton();}
 }
+async function robotPlayMp3(){
+  const ids=robotIds();if(ids.length!==1||!selectedTrack?.audio_available){show("Chọn một robot đã kết nối và bài có bản thu.");return;}
+  try{const result=await req("/robots/"+encodeURIComponent(ids[0])+"/listening/play",{track_id:selectedTrack.track_id});show(result.status==="queued"?"Đã gửi bài nghe cho robot. Hãy chờ robot phát.":String(result.message||result.status));}catch(e){show("Chưa phát được bài nghe trên robot. Em thử lại nhé.");}
+}
+async function robotStopMp3(){const ids=robotIds();if(ids.length!==1){show("Chọn một robot để dừng.");return;}try{await req("/robots/"+encodeURIComponent(ids[0])+"/listening/stop",{});show("Đã gửi yêu cầu dừng bài nghe.");}catch(e){show(e.message);}}
+$("txtRobotPlay")?.addEventListener("click",robotPlayMp3);$("txtRobotStop")?.addEventListener("click",robotStopMp3);
 function filterChanged() {
   stopSpeech();
   selectedTrack=null;

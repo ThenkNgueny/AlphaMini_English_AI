@@ -12,21 +12,24 @@
       const response = await fetch("/api/fuseki/ping", {
         cache: "no-store", headers: { Accept: "application/json" }
       });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const data = await response.json();
+      const raw = await response.text();
+      let data = null;
+      try { data = raw ? JSON.parse(raw) : null; } catch (_) { data = null; }
+      if (!response.ok) throw new Error((data && typeof data.detail === "string") ? data.detail : "HTTP " + response.status);
+      if (!data || typeof data !== "object") throw new Error("Phản hồi không hợp lệ");
       if (data.ping) {
-        label.textContent = "Đã kết nối · " + (data.latency_ms ?? "—") + " ms";
+        label.textContent = "Kho sách đã kết nối";
         label.dataset.state = "ok";
-        label.title = "/AlphaminiEnglishAi · Chỉ đọc QA";
+        label.title = "Có thể tìm nội dung đang có trong kho sách";
       } else {
-        label.textContent = "Chưa kết nối Fuseki";
+        label.textContent = "Kho sách tạm chưa sẵn sàng";
         label.dataset.state = "err";
-        label.title = String(data.error || "Dịch vụ không phản hồi");
+        label.title = "Em vẫn có thể thử trò chuyện hoặc luyện nghe";
       }
     } catch (error) {
-      label.textContent = "Không thể truy cập Fuseki";
+      label.textContent = "Chưa kết nối được kho sách";
       label.dataset.state = "err";
-      label.title = String(error.message || error);
+      label.title = "Em có thể thử lại sau";
     } finally { busy = false; }
   }
   refresh();

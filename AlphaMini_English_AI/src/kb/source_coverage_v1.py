@@ -24,6 +24,65 @@ def _digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _fallback_catalogue_from_fuseki(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Build a minimal read-only catalogue from official_sources.json + Fuseki."""
+    meta: dict[str, dict[str, Any]] = {}
+    try:
+        from src.kb.fuseki_client import FusekiClient
+        from src.kb.publication_guard import PRODUCTION_DATASET
+        ont = "https" + "://alphamini.edu.vn/ontology#"
+        sparql = f"""PREFIX ex: <{ont}>
+SELECT ?sha ?total ?proc ?status WHERE {{
+  GRAPH <urn:alphamini:kb-v3:grade-catalogue> {{
+    ?d a ex:SourceDataset ;
+       ex:sourceSha256 ?sha .
+    OPTIONAL {{ ?d ex:pdfTotalPages ?total }}
+    OPTIONAL {{ ?d ex:processedPageCount ?proc }}
+    OPTIONAL {{ ?d ex:datasetStatus ?status }}
+  }}
+}}"""
+        fc = FusekiClient(dataset=PRODUCTION_DATASET, timeout=10.0, max_attempts=1)
+        res = fc.query(sparql)
+        for b in res.get("results", {}).get("bindings", []):
+            sha = str((b.get("sha") or {}).get("value") or "").lower()
+            if not sha:
+                continue
+            def _to_int(key: str) -> int | None:
+                raw = (b.get(key) or {}).get("value")
+                try:
+                    return int(raw) if raw is not None else None
+                except (TypeError, ValueError):
+                    return None
+            meta[sha] = {
+                "total": _to_int("total"),
+                "proc": _to_int("proc"),
+                "status": str((b.get("status") or {}).get("value") or ""),
+            }
+    except Exception:
+        pass
+
+    by_grade: dict[int, list[dict[str, Any]]] = {}
+    for item in manifest.get("sources", []):
+        g = int(item["grade"])
+        v = int(item["volume"])
+        sha = str(item["source_sha256"]).lower()
+        info = meta.get(sha, {})
+        total = info.get("total")
+        proc = info.get("proc")
+        by_grade.setdefault(g, []).append({
+            "volume": v,
+            "source_sha256": sha,
+            "dataset_id": item["dataset_id"],
+            "pdf_total_pages": total or 0,
+            "processed_pages": proc if proc is not None else 0,
+            "_fuseki_status": info.get("status") or "",
+        })
+    return {
+        "_fallback_fuseki": True,
+        "collections": [{"grade": g, "children": books} for g, books in sorted(by_grade.items())],
+    }
+
+
 def build_source_coverage(
     *, catalogue: dict[str, Any] | None = None,
     datasets_root: Path | None = None,
@@ -36,9 +95,12 @@ def build_source_coverage(
     """
     datasets_root = Path(datasets_root or ROOT / "data/datasets")
     official_path = Path(official_path or OFFICIAL)
-    if catalogue is None:
-        catalogue = build_collections(datasets_root=datasets_root)
     manifest = json.loads(official_path.read_text(encoding="utf-8"))
+    if catalogue is None:
+        try:
+            catalogue = build_collections(datasets_root=datasets_root)
+        except FileNotFoundError:
+            catalogue = _fallback_catalogue_from_fuseki(manifest)
     registered = {}
     for item in manifest["sources"]:
         key = (int(item["grade"]), int(item["volume"]))
@@ -73,6 +135,33 @@ def build_source_coverage(
                 raise ValueError(f"Source SHA or dataset ID mismatch {key}")
             path = datasets_root / item["dataset_id"] / "dataset.json"
             if not path.is_file():
+                if catalogue.get("_fallback_fuseki"):
+                    f_total = int(book.get("pdf_total_pages") or 0)
+                    f_proc = int(book.get("processed_pages") or 0)
+                    f_status = str(book.get("_fuseki_status") or "")
+                    status = (
+                        "SOURCE_DATASET_COMPLETE"
+                        if f_status == "COMPLETE" or (f_total > 0 and f_proc >= f_total)
+                        else "SOURCE_PAGES_PARTIAL" if f_proc > 0
+                        else "SOURCE_DATASET_MISSING"
+                    )
+                    slots.append({
+                        "grade": grade, "volume": volume, "status": status,
+                        "registered": True,
+                        "source_sha256": item["source_sha256"],
+                        "dataset_id": item["dataset_id"],
+                        "source_filename": item["source_filename"],
+                        "total_pages": f_total, "processed_pages": f_proc,
+                        "missing_pages": [], "total_blocks": 0,
+                        "ocr_review_flags": None,
+                        "dataset_sha256": None,
+                        "source_semantics": (
+                            "SOURCE_TEXT_EXTRACTED_NOT_TEACHER_APPROVED"
+                            if status == "SOURCE_DATASET_COMPLETE" else
+                            "SOURCE_INCOMPLETE_OR_INVALID"
+                        ),
+                    })
+                    continue
                 status, dataset = "SOURCE_DATASET_MISSING", {}
             else:
                 dataset = json.loads(path.read_text(encoding="utf-8"))

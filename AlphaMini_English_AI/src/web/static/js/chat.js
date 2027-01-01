@@ -4,12 +4,34 @@
  */
 (function () {
   "use strict";
+  async function safeJson(response) {
+    const raw = await response.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (_) { data = null; }
+    if (!response.ok && (!data || typeof data !== "object")) {
+      throw new Error("Máy chủ gặp lỗi tạm thời (HTTP " + response.status + "). Vui lòng thử lại.");
+    }
+    if (data === null) {
+      throw new Error("Phản hồi từ máy chủ không hợp lệ.");
+    }
+    return data;
+  }
+
   const form = document.getElementById("chatForm");
   const input = document.getElementById("chatInput");
   const send = document.getElementById("chatBtn");
   const thread = document.getElementById("chatHistory");
   const welcome = document.getElementById("chatWelcome");
   const newButton = document.getElementById("newSessionBtn");
+  const historyButton = document.getElementById("historySessionsBtn");
+  const historyDialog = document.getElementById("historySessionsDialog");
+  const historySearch = document.getElementById("historySessionSearch");
+  const historyList = document.getElementById("historySessionsList");
+  const historyStatus = document.getElementById("historySessionsStatus");
+  const historyClose = document.getElementById("closeHistorySessionsBtn");
+  const deleteSessionButton = document.getElementById("deleteSessionBtn");
+  const deleteAllSessionsButton = document.getElementById("deleteAllSessionsBtn");
+  let savedSessions = [];
   const confirmNewChatDialog = document.getElementById("confirmNewChatDialog");
   const cancelNewChatButton = document.getElementById("cancelNewChatBtn");
   const confirmNewChatButton = document.getElementById("confirmNewChatBtn");
@@ -141,21 +163,108 @@
     return STORAGE_KEY + "." + encodeURIComponent(currentDataset) + "." +
       encodeURIComponent(currentGraph || "all");
   }
-  function getSid(fresh = false) {
-    const key = storageKey();
-    if (!fresh) try {
-      let existing = localStorage.getItem(key);
-      if (!existing && !libraryScope && currentDataset === "AlphaminiEnglishAi" && !currentGraph)
-        existing = localStorage.getItem(STORAGE_KEY);
-      if (existing && /^[a-zA-Z0-9-]{12,70}$/.test(existing)) {
-        localStorage.setItem(key, existing);
-        return existing;
+  function storedSessionId() {
+    const key=storageKey();
+    try {
+      let existing=localStorage.getItem(key);
+      if(!existing&&!libraryScope&&currentDataset==="AlphaminiEnglishAi"&&!currentGraph)
+        existing=localStorage.getItem(STORAGE_KEY);
+      if(existing&&/^[a-zA-Z0-9-]{12,70}$/.test(existing))return existing;
+    } catch (_) {}
+    return "";
+  }
+  function storeSessionId(id) {
+    try {
+      localStorage.setItem(storageKey(),id);
+      if(!libraryScope&&currentDataset==="AlphaminiEnglishAi"&&!currentGraph)localStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
+  }
+  function getSid(fresh=false) {
+    const existing=fresh?"":storedSessionId();
+    if(existing){storeSessionId(existing);return existing;}
+    const id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"s-"+Date.now().toString(36)+Math.random().toString(36).slice(2);
+    storeSessionId(id);return id;
+  }
+  function scopePayload() {
+    return {dataset:currentDataset,graph:libraryScope?null:currentGraph||null,
+      library_source:libraryScope||null,grade_scope:libraryScope?null:gradeScope?Number(gradeScope):null,unit_scope:null};
+  }
+  async function fetchSavedSessions() {
+    const query=new URLSearchParams({dataset:currentDataset,limit:"100"});
+    if(libraryScope)query.set("library_source",libraryScope);
+    else if(currentGraph)query.set("graph",currentGraph);
+    const response=await fetch("/api/chat/sessions?"+query,{cache:"no-store"});
+    if(!response.ok)throw Error("Không thể tải danh sách phiên (HTTP "+response.status+").");
+    const result=await safeJson(response);
+    return Array.isArray(result.sessions)?result.sessions.filter(x=>/^[a-zA-Z0-9-]{12,70}$/.test(x.session_id)):[]; 
+  }
+  function applySavedScope(row) {
+    gradeScope=Number.isInteger(row.grade_scope)?String(row.grade_scope):"";
+    if(gradeSelect)gradeSelect.value=gradeScope;
+    const unit=Number.isInteger(row.unit_scope)&&gradeScope?row.unit_scope:null;
+    runtimeUnit=unit!==null?{sid:row.session_id,grade:Number(gradeScope),unit}:null;
+    try{
+      if(gradeScope)localStorage.setItem(GRADE_KEY,gradeScope);else localStorage.removeItem(GRADE_KEY);
+      if(unit!==null)localStorage.setItem(unitKey(row.session_id),JSON.stringify({grade:Number(gradeScope),unit}));
+      else localStorage.removeItem(unitKey(row.session_id));
+    }catch(_){}
+    showUnit(unit);
+    input.placeholder=libraryScope?"Tra cứu trích đoạn trong sách mở rộng…":gradeScope?"Hỏi kiến thức lớp "+gradeScope+(unit?", Unit "+unit:"")+"…":"Hỏi AlphaMini về bài học, từ vựng hoặc ngữ pháp…";
+  }
+  function openSavedSession(row) {
+    if(pending)return;
+    if(historyDialog?.open)historyDialog.close();
+    sessionEpoch+=1;chatStatus("","");
+    sessionId=row.session_id;storeSessionId(sessionId);applySavedScope(row);
+    thread.querySelectorAll(".msg").forEach(el=>el.remove());showWelcome();input.value="";resizeInput();
+    loadHistory();input.focus();
+  }
+  async function restoreSourceHistory() {
+    const existing=storedSessionId();
+    sessionId=getSid();
+    const sid=sessionId,epoch=sessionEpoch;
+    try{
+      const rows=await fetchSavedSessions();
+      if(!pending&&sessionEpoch===epoch&&sessionId===sid&&rows.length){
+        const selected=existing?rows.find(row=>row.session_id===existing):rows[0];
+        if(selected){sessionId=selected.session_id;storeSessionId(sessionId);applySavedScope(selected);}
       }
-    } catch (_) { /* private browsing or storage disabled */ }
-    const id = (window.crypto && crypto.randomUUID)
-      ? crypto.randomUUID() : "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2);
-    try { localStorage.setItem(key, id); } catch (_) {}
-    return id;
+    }catch(error){console.warn("Saved sessions:",error);}
+    if(!pending&&sessionEpoch===epoch)loadHistory();
+  }
+  function renderSavedSessions() {
+    if(!historyList)return;
+    const term=(historySearch?.value||"").trim().toLocaleLowerCase("vi");
+    historyList.replaceChildren();
+    const visible=savedSessions.filter(row=>String(row.title||"").toLocaleLowerCase("vi").includes(term));
+    if(historyStatus)historyStatus.textContent=visible.length?visible.length+" phiên đã lưu":"Không có phiên phù hợp.";
+    if(deleteAllSessionsButton)deleteAllSessionsButton.disabled=pending||savedSessions.length===0;
+    for(const row of visible){
+      const wrap=document.createElement("div");wrap.className="ai-session-row";
+      const item=document.createElement("button");item.type="button";item.className="ai-session-item";
+      item.setAttribute("aria-current",String(row.session_id===sessionId));
+      const title=document.createElement("strong");title.textContent=row.title||"Cuộc trò chuyện";item.append(title);
+      const detail=document.createElement("small");const date=new Date(row.updated_at);
+      const when=Number.isFinite(date.getTime())?date.toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"}):"";
+      detail.textContent=(row.grade_scope?"Lớp "+row.grade_scope+(row.unit_scope?", Unit "+row.unit_scope:""):"Tất cả lớp")+" · "+row.message_count+" tin nhắn"+(when?" · "+when:"");
+      item.append(detail);item.onclick=()=>openSavedSession(row);
+      const delBtn=document.createElement("button");delBtn.type="button";delBtn.className="ai-session-item-delete";
+      delBtn.title="Xóa phiên này";delBtn.setAttribute("aria-label","Xóa phiên: "+(row.title||"Cuộc trò chuyện"));
+      delBtn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+      delBtn.onclick=(ev)=>{ev.stopPropagation();deleteSavedSession(row);};
+      wrap.append(item,delBtn);
+      historyList.append(wrap);
+    }
+  }
+  async function showSavedSessions() {
+    if(pending||!historyDialog)return;
+    const epoch=sessionEpoch;
+    if(historySearch)historySearch.value="";
+    if(historyList)historyList.replaceChildren();
+    if(historyStatus)historyStatus.textContent="Đang tải các phiên đã lưu…";
+    if(!historyDialog.open)historyDialog.showModal();
+    try{const rows=await fetchSavedSessions();if(epoch!==sessionEpoch||!historyDialog.open)return;savedSessions=rows;renderSavedSessions();}
+    catch(error){if(historyDialog.open&&historyStatus)historyStatus.textContent=error.message;}
   }
   function now() { return new Date().toISOString(); }
   function hhmm(time) {
@@ -167,28 +276,68 @@
   function setSource(backend, isError, label) {
     if (!source) return;
     source.dataset.state = isError ? "error" : (backend ? "ok" : "unknown");
-    if (sourceLabel) sourceLabel.textContent = "Fuseki";
-    source.setAttribute("aria-label", isError ? "Fuseki: Mất kết nối. Mở bảng chọn kho" :
-      backend ? "Fuseki: Đã kết nối. Mở bảng chọn kho" : "Fuseki: Đang kiểm tra. Mở bảng chọn kho");
+    if (sourceLabel) sourceLabel.textContent = "Kho sách";
+    source.setAttribute("aria-label", isError ? "Kho sách chưa kết nối. Mở chọn bộ sách" :
+      backend ? "Kho sách đã kết nối. Mở chọn bộ sách" : "Đang kiểm tra kho sách. Mở chọn bộ sách");
   }
   function formatNumber(value) {
     return Number.isFinite(Number(value)) ? Number(value).toLocaleString("vi-VN") : "—";
   }
   function graphTitle(uri) {
-    if (uri.includes("kb-v3:grade-catalogue")) return "Danh mục lớp / tập (v3)";
-    if (uri.includes("kb-v3:source:")) return "Nguồn PDF · " + uri.slice(-13);
-    if (uri.length > 66) return uri.slice(0, 34) + "…" + uri.slice(-24);
+    if (!uri) return "Tất cả nội dung (Tự động)";
+    if (uri.includes("kb-v3:grade-catalogue")) return "Danh mục lớp / tập";
+    if (uri.includes("tonghop:global-success")) return "Tổng hợp · Global Success";
+    if (uri.includes("shacl:education")) return "Quy tắc kiểm tra dữ liệu";
+    const canonical = uri.match(/canonical:G(\d+)-Tap-(\d+)(.*)$/i);
+    if (canonical) {
+      const extra = canonical[3] ? " (Bản tài liệu)" : "";
+      return `Sách Lớp ${canonical[1]} · Tập ${canonical[2]}${extra}`;
+    }
+    const kbDs = uri.match(/kb:ds-[^:]+:(\d{4})(\d{2})(\d{2})T/i);
+    if (kbDs) return `Bản lưu KB · ${kbDs[3]}/${kbDs[2]}/${kbDs[1]}`;
+    const web = uri.match(/alphamini:web:([a-z0-9]+)/i);
+    if (web) return `Dữ liệu Web · ${web[1].slice(0, 6)}`;
+    if (uri.includes("kb-v3:source:")) return `Nguồn PDF · ${uri.slice(-6)}`;
+    if (uri.length > 48) return uri.slice(0, 22) + "…" + uri.slice(-14);
     return uri;
+  }
+  function graphGroup(uri) {
+    if (/canonical:G\d+/i.test(uri) || uri.includes("tonghop:global-success") || uri.includes("kb-v3:grade-catalogue")) return "Sách giáo khoa";
+    if (uri.includes("kb-v3:source:") || /alphamini:web:/i.test(uri)) return "Nguồn PDF & Web";
+    if (/kb:ds-/i.test(uri)) return "Bản lưu dữ liệu cũ";
+    return "Khác";
+  }
+  function isTechnicalGraph(uri) {
+    return /shacl:education/i.test(uri) || /kb:ds-/i.test(uri);
   }
   function fillGraphOptions() {
     if (!graphSelect) return;
     const item = datasetInfos.find(entry => entry.name === currentDataset);
     graphSelect.replaceChildren();
-    graphSelect.add(new Option("Tất cả graph · Tự động", ""));
-    for (const uri of (item && Array.isArray(item.graphs) ? item.graphs : [])) {
-      const option = new Option(graphTitle(uri), uri);
-      option.title = uri;
-      graphSelect.add(option);
+    graphSelect.add(new Option("Tất cả nội dung (Tự động)", ""));
+    const uris = (item && Array.isArray(item.graphs) ? item.graphs : [])
+      .filter(uri => !isTechnicalGraph(uri) || uri === currentGraph);
+    const groups = new Map([
+      ["Sách giáo khoa", []],
+      ["Nguồn PDF & Web", []],
+      ["Khác", []]
+    ]);
+    for (const uri of uris) {
+      const g = graphGroup(uri);
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(uri);
+    }
+    for (const [label, list] of groups.entries()) {
+      if (!list.length) continue;
+      list.sort((a, b) => graphTitle(a).localeCompare(graphTitle(b), "vi"));
+      const optgroup = document.createElement("optgroup");
+      optgroup.label = label;
+      for (const uri of list) {
+        const option = new Option(graphTitle(uri), uri);
+        option.title = uri;
+        optgroup.append(option);
+      }
+      graphSelect.append(optgroup);
     }
     if (!Array.from(graphSelect.options).some(option => option.value === currentGraph))
       currentGraph = "";
@@ -201,17 +350,16 @@
     })); } catch (_) {}
   }
   function beginSourceSession() {
-    // New source, new session. Do not delete the previous SQLite history.
+    // Restore the most recent session of this source rather than losing its pointer.
     chatStatus("", "");
     sessionEpoch += 1;
     sourceCheckEpoch += 1;
     persistSelection();
-    sessionId = getSid(true);
     thread.querySelectorAll(".msg").forEach(node => node.remove());
     showWelcome();
     input.value = "";
     resizeInput();
-    loadHistory();
+    restoreSourceHistory();
   }
   function switchSource(dataset, graph) {
     graph = graph || "";
@@ -232,15 +380,15 @@
       const response = await fetch("/api/chat/datasets" + (refresh ? "?refresh=true" : ""), {
         cache: "no-store"
       });
-      if (!response.ok) throw new Error("Không thể đọc danh sách Dataset.");
-      const info = await response.json();
+      if (!response.ok) throw new Error("Chưa mở được danh sách bộ sách.");
+      const info = await safeJson(response);
       datasetInfos = Array.isArray(info.datasets) ? info.datasets : [];
       datasetSelect.replaceChildren();
       for (const row of datasetInfos) {
-        const option = new Option("/" + row.name +
-          (row.triples == null ? " · Đang đếm triple…" : " · " + formatNumber(row.triples) + " triple"), row.name);
+        const name = row.name === "AlphaminiEnglishAi" ? "Global Success" : "Kho sách " + (datasetSelect.options.length+1);
+        const option = new Option(name + (row.connected === false ? " (chưa sẵn sàng)" : ""), row.name);
         option.disabled = row.connected === false;
-        option.title = "/" + row.name + (row.error ? " · " + row.error : "");
+        option.title = name;
         datasetSelect.add(option);
       }
       const available = datasetInfos.some(row =>
@@ -248,7 +396,7 @@
       const next = available ? currentDataset : (datasetInfos.find(row =>
         row.name === info.default_dataset && row.connected !== false) ||
         datasetInfos.find(row => row.connected !== false) || {}).name;
-      if (!next) throw new Error("Fuseki chưa có Dataset khả dụng.");
+      if (!next) throw new Error("Chưa có bộ sách sẵn sàng.");
       if (currentDataset !== next) {
         switchSource(next, "");
       } else {
@@ -283,7 +431,7 @@
     try {
       const response = await fetch("/api/chat/source?" + params.toString(), { cache: "no-store" });
       if (!response.ok) throw new Error("Kho được chọn chưa sẵn sàng (HTTP " + response.status + ").");
-      const info = await response.json();
+      const info = await safeJson(response);
       if (checkId !== sourceCheckEpoch || currentDataset !== dataset || currentGraph !== graph) return;
       setSource(info.backend, !info.ready);
       const mode = info.backend === "v3-read-only"
@@ -292,10 +440,10 @@
       const graphScope = graph ? " · 1 graph đã chọn" :
         " · " + formatNumber(info.graph_count) + " named graph";
       const details = "/" + dataset + graphScope +
-        (info.triples != null ? " · Tổng Dataset: " + formatNumber(info.triples) + " triple" : "") +
+        (info.triples != null ? " · Tổng: " + formatNumber(info.triples) + " mục dữ liệu" : "") +
         "\n" + mode + " · Chỉ đọc";
       if (sourceDetail) {
-        sourceDetail.textContent = details;
+        sourceDetail.textContent = details + (info.warning ? "\n" + info.warning : "");
         sourceDetail.dataset.state = info.ready ? "ok" : "error";
       }
       source.title = "Fuseki 127.0.0.1:3030" + details.replace(/\n/g, " · ");
@@ -327,14 +475,38 @@
       row.name === currentDataset && row.graph_count > 0);
     if (refreshButton) refreshButton.disabled = pending;
     if (newButton) newButton.disabled = pending;
+    if (historyButton) historyButton.disabled = pending;
+    if (deleteSessionButton) deleteSessionButton.disabled = pending;
+    if (deleteAllSessionsButton) deleteAllSessionsButton.disabled = pending || savedSessions.length === 0;
     updateSourceControls();
     form.setAttribute("aria-busy", String(pending));
   }
 
   function traceMarkup(meta) {
     if (!meta || typeof meta !== "object") return "";
+    // Shared listening player provides the actual TXT and MP3 provenance, not a PDF trace.
+    if (meta.audio_playback?.status === "ready" && meta.audio_playback.action === "play_audio") return "";
     const graphList = Array.isArray(meta.graphs) ? meta.graphs : [];
-    const facts = Array.isArray(meta.evidence) ? meta.evidence : [];
+    let facts = Array.isArray(meta.evidence) ? meta.evidence : [];
+    if (!facts.length && Array.isArray(meta.rows) && meta.rows.length) {
+      facts = meta.rows
+        .filter(row => row && typeof row === "object" && String(row.text || row.excerpt || "").trim())
+        .map(row => {
+          const text = String(row.text || row.excerpt || "");
+          const blockId = String(row.block || row.source_block_id ||
+            (Array.isArray(row.source_block_ids) ? row.source_block_ids[0] : "") || "");
+          return {
+            object: text,
+            raw: {
+              ...row,
+              excerpt: text,
+              block: blockId,
+              source_block_id: blockId,
+              pdf_page: row.pdf_page ?? row.page
+            }
+          };
+        });
+    }
     // Evidence can have typed rows with no subject/predicate/object. Avoid
     // an empty three-column table while preserving inspectable raw source text.
     const evidenceRows = facts.map(item => {
@@ -501,6 +673,7 @@
           ? "Chỉ RAG: đọc Dataset KB, không gọi Fuseki."
           : "Lượt này không có SPARQL được ghi nhận.") + '</p></div>');
     }
+    let pdfExcerptCount = 0;
     if (evidenceRows.length) {
       // A wide 50-row HTML table becomes a giant blank grid when exported
       // as text by some accessibility/Markdown clients. Source excerpts
@@ -516,9 +689,15 @@
         const unit = raw.unit_number;
         return {excerpt, block, page, grade, unit};
       }).filter(item => item.excerpt.trim() && item.block);
+      pdfExcerptCount = preview.length;
       const shown = preview.slice(0, 16);
-      sections.push('<div class="ai-trace-evidence"><h4>Trích đoạn PDF (' +
-        evidenceRows.length + ')</h4>' +
+      const txtRefs = facts.filter(item => item?.raw?.source_type === "git_transcript_txt_not_pdf_verified");
+      if (txtRefs.length) sections.push('<div class="ai-trace-evidence"><h4>Tham chiếu TXT (không phải PDF)</h4><ul>' +
+        txtRefs.map(item => '<li>' + safe(item.raw.relative_path || item.object) +
+          ' · Git ' + safe(String(item.raw.source_commit || "").slice(0,12)) + '</li>').join("") +
+        '</ul><p>Chưa có SourceBlock PDF đã xác minh.</p></div>');
+      if (preview.length || txtRefs.length !== facts.length) sections.push('<div class="ai-trace-evidence"><h4>Trích đoạn PDF (' +
+        pdfExcerptCount + ')</h4>' +
         (shown.length ? '<ol class="ai-evidence-list">' +
           shown.map(item => '<li><div class="ai-evidence-origin">' +
             (item.grade != null ? 'Lớp ' + safe(item.grade) + ' · ' : '') +
@@ -541,7 +720,7 @@
     const excerpts = sections.filter(part => part.includes('class="ai-trace-evidence"'));
     const technical = sections.filter(part => !part.includes('class="ai-trace-evidence"'));
     return '<details class="ai-trace"><summary>📚 Xem nguồn bài học' +
-      (evidenceRows.length ? ' · ' + evidenceRows.length + ' trích đoạn' : '') +
+      (pdfExcerptCount ? ' · ' + pdfExcerptCount + ' trích đoạn PDF' : '') +
       '</summary><div class="ai-trace-body">' +
       (excerpts.length ? excerpts.join("") : '<p>Chưa có đoạn trích riêng để hiển thị.</p>') +
       '<details class="ai-technical-details"><summary>Thông tin kỹ thuật dành cho giáo viên</summary>' +
@@ -640,7 +819,7 @@
         const r=await fetch("/api/factcard",{method:"POST",headers:{"Content-Type":"application/json"},
           body:JSON.stringify({session_id:sid,message_id:meta.message_id,cache_only:cacheOnly})});
         if(!r.ok)return;
-        const d=await r.json();
+        const d=await safeJson(r);
         if(!item.isConnected||d.status!=="ready"||!/^\/api\/factcard\/image\/[a-f0-9]{64}$/.test(d.image_url))return;
         // Do not insert any UI until the image itself has loaded.
         const slot=document.createElement("div");slot.className="ai-factcard";
@@ -727,7 +906,7 @@
     const presentation=!isUser&&!loading?answerPresentation(content,meta):null;
     if(presentation)item.classList.add("ai-answer-ready");
     const body = loading
-      ? '<span>AlphaMini đang xử lý câu hỏi</span><span class="ai-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
+      ? '<span class="ai-pending-text">AlphaMini đang suy nghĩ</span><span class="ai-typing" aria-hidden="true"><i></i><i></i><i></i></span>'
       : (isUser ? safe(content) : presentation.html);
     item.innerHTML =
       '<span class="msg-avatar" aria-hidden="true">' + (isUser ? 'B' : '<img src="/static/alphamini-robot-64.png" width="32" height="32" alt="">') + '</span>' +
@@ -775,6 +954,8 @@
           submitQuestion();
         });
       });
+      window.AlphaMiniPronunciation?.attach(item.querySelector(".msg-body"), content, meta);
+      window.AlphaMiniListening?.attach(item.querySelector('.msg-body'),meta?.audio_playback,animate);
       const copy = item.querySelector("[data-copy-answer]");
       if (copy) copy.addEventListener("click", () => copyText(content, copy));
       const queryButton = item.querySelector("[data-copy-query]");
@@ -811,7 +992,7 @@
     try {
       const response = await fetch("/api/chat/history?session_id=" + encodeURIComponent(sid), { cache: "no-store" });
       if (!response.ok) throw new Error("Không tải được lịch sử");
-      const result = await response.json();
+      const result = await safeJson(response);
       if (sessionEpoch !== epoch || sid !== sessionId || pending) return;
       thread.querySelectorAll(".msg").forEach(el => el.remove());
       const messages = Array.isArray(result.messages) ? result.messages : [];
@@ -829,6 +1010,156 @@
   }
 
   async function newSession() {
+    if(pending)return;
+    const previousSession=sessionId;
+    sessionBusy(true);
+    try{
+      const response=await fetch("/api/chat/session",{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(scopePayload())});
+      if(!response.ok)throw Error("HTTP "+response.status);
+      const result=await safeJson(response);
+      if(!/^[a-zA-Z0-9-]{12,70}$/.test(result.session_id)||result.session_id===previousSession)throw Error("Máy chủ không xác nhận phiên mới.");
+      sessionEpoch+=1;chatStatus("","");sessionId=result.session_id;storeSessionId(sessionId);
+      runtimeUnit=null;showUnit(null);
+      thread.querySelectorAll(".msg").forEach(item=>item.remove());showWelcome();input.value="";resizeInput();input.focus();
+    }catch(error){showAppAlert("Chưa thể tạo cuộc trò chuyện mới: " + error.message);}
+    finally{sessionBusy(false);}
+  }
+
+
+  const PENDING_PHRASES = [
+    "AlphaMini đang suy nghĩ",
+    "Đang lật sách tìm bài học",
+    "Đang soạn câu trả lời dễ hiểu",
+    "Sắp xong rồi, đợi xíu nhé"
+  ];
+  let _pendingPhraseIdx = 0;
+  setInterval(() => {
+    const nodes = document.querySelectorAll(".ai-chat-pending .ai-pending-text");
+    if (!nodes.length) { _pendingPhraseIdx = 0; return; }
+    _pendingPhraseIdx = (_pendingPhraseIdx + 1) % PENDING_PHRASES.length;
+    nodes.forEach(el => { el.textContent = PENDING_PHRASES[_pendingPhraseIdx]; });
+  }, 2600);
+  function showAppModal({ title = "Thông báo", message = "", confirmText = "Đã hiểu", cancelText = "Hủy", showCancel = false, tone = "info" } = {}) {
+    const dlg = document.getElementById("appNoticeDialog");
+    if (!dlg || typeof dlg.showModal !== "function") {
+      return Promise.resolve(showCancel ? window.confirm(message) : (window.alert(message), true));
+    }
+    const titleEl = document.getElementById("appNoticeTitle");
+    const msgEl = document.getElementById("appNoticeMessage");
+    const iconEl = document.getElementById("appNoticeIcon");
+    const okBtn = document.getElementById("appNoticeOkBtn");
+    const cancelBtn = document.getElementById("appNoticeCancelBtn");
+    if (titleEl) titleEl.textContent = title;
+    if (msgEl) msgEl.textContent = message;
+    if (okBtn) {
+      okBtn.textContent = confirmText;
+      okBtn.className = "am-modal-btn " + (tone === "danger" ? "is-danger" : "is-primary");
+    }
+    if (cancelBtn) {
+      cancelBtn.textContent = cancelText;
+      cancelBtn.hidden = !showCancel;
+    }
+    if (iconEl) {
+      iconEl.className = "am-modal-icon " + (tone === "danger" ? "is-danger" : tone === "warn" ? "is-warn" : "is-info");
+      iconEl.innerHTML = tone === "danger"
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
+        : tone === "warn"
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>'
+        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+    }
+    return new Promise(resolve => {
+      const done = value => {
+        okBtn?.removeEventListener("click", onOk);
+        cancelBtn?.removeEventListener("click", onCancel);
+        dlg.removeEventListener("cancel", onEscape);
+        dlg.removeEventListener("click", onBackdrop);
+        if (dlg.open) dlg.close();
+        resolve(value);
+      };
+      const onOk = () => done(true);
+      const onCancel = () => done(false);
+      const onEscape = ev => { ev.preventDefault(); done(false); };
+      const onBackdrop = ev => { if (ev.target === dlg) done(false); };
+      okBtn?.addEventListener("click", onOk);
+      cancelBtn?.addEventListener("click", onCancel);
+      dlg.addEventListener("cancel", onEscape);
+      dlg.addEventListener("click", onBackdrop);
+      dlg.showModal();
+      (showCancel ? cancelBtn : okBtn)?.focus();
+    });
+  }
+  function showAppAlert(message, title = "Có chút trục trặc", tone = "warn") {
+    return showAppModal({ title, message, confirmText: "Đã hiểu", showCancel: false, tone });
+  }
+  function showAppConfirm(message, title = "Xác nhận xóa", confirmText = "Xóa") {
+    return showAppModal({ title, message, confirmText, cancelText: "Hủy", showCancel: true, tone: "danger" });
+  }
+  function resetThreadToSession(newSid, previousSession) {
+    sessionEpoch += 1;
+    chatStatus("", "");
+    sessionId = newSid;
+    runtimeUnit = null;
+    showUnit(null);
+    try {
+      if (previousSession) localStorage.removeItem(unitKey(previousSession));
+      localStorage.setItem(storageKey(), sessionId);
+      if (!libraryScope && currentDataset === "AlphaminiEnglishAi" && !currentGraph)
+        localStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
+    thread.querySelectorAll(".msg").forEach(item => item.remove());
+    showWelcome();
+    input.value = "";
+    resizeInput();
+  }
+  async function deleteSavedSession(row) {
+    if (pending || !row || !row.session_id) return;
+    const label = String(row.title || "Cuộc trò chuyện").slice(0, 80);
+    if (!(await showAppConfirm('Xóa cuộc trò chuyện "' + label + '"? Bạn sẽ không thể khôi phục lại.', "Xóa cuộc trò chuyện?", "Xóa"))) return;
+    if (row.session_id === sessionId) {
+      if (historyDialog?.open) historyDialog.close();
+      await deleteCurrentSession();
+      return;
+    }
+    try {
+      const response = await fetch("/api/chat/sessions/" + encodeURIComponent(row.session_id), {
+        method: "DELETE",
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      savedSessions = savedSessions.filter(s => s.session_id !== row.session_id);
+      renderSavedSessions();
+    } catch (error) {
+      showAppAlert("Chưa thể xóa cuộc trò chuyện: " + error.message);
+    }
+  }
+  async function deleteAllSavedSessions() {
+    if (pending || !savedSessions.length) return;
+    const count = savedSessions.length;
+    if (!(await showAppConfirm("Xóa tất cả " + count + " cuộc trò chuyện đang lưu trong nguồn học này? Bạn sẽ không thể khôi phục lại.", "Xóa tất cả lịch sử?", "Xóa tất cả"))) return;
+    const ids = savedSessions.map(s => s.session_id).filter(Boolean);
+    const previousSession = sessionId;
+    if (deleteAllSessionsButton) deleteAllSessionsButton.disabled = true;
+    try {
+      const response = await fetch("/api/chat/sessions/delete-batch", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_ids: ids, active_session_id: previousSession })
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const result = await safeJson(response);
+      savedSessions = [];
+      renderSavedSessions();
+      if (result.active_deleted && result.new_session_id) {
+        resetThreadToSession(result.new_session_id, previousSession);
+      }
+      if (historyStatus) historyStatus.textContent = "Đã xóa " + (result.deleted_count ?? count) + " phiên.";
+    } catch (error) {
+      showAppAlert("Chưa thể xóa tất cả cuộc trò chuyện: " + error.message);
+      if (deleteAllSessionsButton) deleteAllSessionsButton.disabled = savedSessions.length === 0;
+    }
+  }
+  async function deleteCurrentSession() {
     if (pending) return;
     const previousSession = sessionId;
     sessionBusy(true);
@@ -840,7 +1171,7 @@
         body: JSON.stringify({ old_session_id: previousSession })
       });
       if (!response.ok) throw new Error("Không xóa được cuộc trò chuyện cũ (HTTP " + response.status + ").");
-      const result = await response.json();
+      const result = await safeJson(response);
       if (!result.reset || !/^[a-zA-Z0-9-]{12,70}$/.test(result.session_id) || result.session_id === previousSession)
         throw new Error("Máy chủ không xác nhận phiên trò chuyện mới.");
       sessionEpoch += 1; // invalidate any pending history/source DOM updates
@@ -862,7 +1193,7 @@
       input.focus();
     } catch (error) {
       // Preserve the old conversation and local session if deletion failed.
-      window.alert("Chưa thể tạo Chat mới: " + error.message);
+      showAppAlert("Chưa thể xóa cuộc trò chuyện: " + error.message);
     } finally {
       sessionBusy(false);
     }
@@ -896,7 +1227,7 @@
       const response = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          question, session_id: sid, dataset: currentDataset,
+          question, session_id: sid, session_surface:"web", dataset: currentDataset,
           grade_scope: gradeForTurn, unit_scope: unitForTurn, library_source: libraryForTurn || null,
           graph: libraryForTurn ? null : currentGraph || null, use_qwen3: qwenEnabledForTurn,
           analysis_mode: analysisForTurn,
@@ -905,7 +1236,7 @@
           ollama_enabled: !libraryForTurn && ollamaToggle?.checked === true
         }),
       });
-      const data = await response.json();
+      const data = await safeJson(response);
       await feedback.ready();
       if (epoch !== sessionEpoch) return;
       waiting.remove();
@@ -921,6 +1252,7 @@
       applyConversationalScope(data, sid);
       const meta = {
         message_id: data.message_id,
+        audio_playback: data.audio_playback,
         intent: data.intent, qa_backend: data.qa_backend, route: data.route,
         dataset: data.dataset, graph: data.graph, grade_scope: data.grade_scope, unit_scope: data.unit_scope,
         duration_ms: data.duration_ms,
@@ -971,7 +1303,7 @@
     try {
       const r = await fetch("/api/ontology/library", {cache:"no-store"});
       if (!r.ok) throw new Error("HTTP " + r.status);
-      const sources = await r.json();
+      const sources = await safeJson(r);
       const groups=new Map();
       for (const item of sources) {
         const name=item.domain_name||"Chưa phân loại";
@@ -1009,7 +1341,7 @@
     thread.querySelectorAll("[data-unit-choice]").forEach(button=>{button.disabled=true;});
     sessionBusy(false);
     input.placeholder=libraryScope ? "Tra cứu trích đoạn trong sách mở rộng…" :
-      gradeScope ? "Hỏi kiến thức lớp "+gradeScope+"…" : "Nhập câu hỏi về kho tri thức đang chọn…";
+      gradeScope ? "Hỏi kiến thức lớp "+gradeScope+"…" : "Hỏi AlphaMini về bài học, từ vựng hoặc ngữ pháp…";
   });
   if (librarySelect && libraryScope) {
     librarySelect.add(new Option("Nguồn đã chọn (đang tải)", libraryScope));
@@ -1031,7 +1363,7 @@
     thread.querySelectorAll("[data-unit-choice]").forEach(button => {
       button.disabled = true;
     });
-    input.placeholder = gradeScope ? "Hỏi kiến thức lớp " + gradeScope + "…" : "Nhập câu hỏi về kho tri thức đang chọn…";
+    input.placeholder = gradeScope ? "Hỏi kiến thức lớp " + gradeScope + "…" : "Hỏi AlphaMini về bài học, từ vựng hoặc ngữ pháp…";
   });
   if (libraryScope) input.placeholder = "Tra cứu trích đoạn trong sách mở rộng…";
   else if (gradeScope) input.placeholder = "Hỏi kiến thức lớp " + gradeScope + "…";
@@ -1042,29 +1374,23 @@
       event.preventDefault(); submitQuestion();
     }
   });
-  // The destructive endpoint is never called by the first click.
-  // Native dialog provides focus trap, Escape cancellation and backdrop.
-  if (newButton) newButton.addEventListener("click", () => {
-    if (pending) return;
-    if (confirmNewChatDialog && typeof confirmNewChatDialog.showModal === "function") {
-      confirmNewChatDialog.showModal();
-      cancelNewChatButton?.focus();
-    } else if (window.confirm("Xóa toàn bộ tin nhắn và ngữ cảnh của cuộc trò chuyện hiện tại? Không thể hoàn tác.")) {
-      newSession();
-    }
+  // Creation is non-destructive. Only the explicit Delete control can show
+  // the destructive confirmation and call the legacy reset endpoint.
+  newButton?.addEventListener("click",()=>newSession());
+  historyButton?.addEventListener("click",()=>showSavedSessions());
+  historySearch?.addEventListener("input",renderSavedSessions);
+  historyClose?.addEventListener("click",()=>historyDialog.close());
+  deleteAllSessionsButton?.addEventListener("click",()=>deleteAllSavedSessions());
+  deleteSessionButton?.addEventListener("click",()=>{
+    if(pending)return;
+    if(historyDialog?.open)historyDialog.close();
+    if(confirmNewChatDialog?.showModal){confirmNewChatDialog.showModal();cancelNewChatButton?.focus();}
+    else showAppConfirm("Xóa toàn bộ tin nhắn của cuộc trò chuyện hiện tại? Bạn sẽ không thể khôi phục lại.", "Xóa cuộc trò chuyện?", "Xóa").then(ok=>{if(ok)deleteCurrentSession();});
   });
-  if (cancelNewChatButton) cancelNewChatButton.addEventListener("click", () => {
-    confirmNewChatDialog.close();
-    newButton?.focus();
-  });
-  if (confirmNewChatButton) confirmNewChatButton.addEventListener("click", () => {
-    if (pending) return;
-    confirmNewChatDialog.close();
-    newSession();
-  });
-  if (confirmNewChatDialog) confirmNewChatDialog.addEventListener("click", event => {
-    if (event.target === confirmNewChatDialog) confirmNewChatDialog.close();
-  });
+  cancelNewChatButton?.addEventListener("click",()=>{confirmNewChatDialog.close();historyButton?.focus();});
+  confirmNewChatButton?.addEventListener("click",()=>{if(pending)return;confirmNewChatDialog.close();deleteCurrentSession();});
+  confirmNewChatDialog?.addEventListener("click",event=>{if(event.target===confirmNewChatDialog)confirmNewChatDialog.close();});
+  historyDialog?.addEventListener("click",event=>{if(event.target===historyDialog)historyDialog.close();});
   document.querySelectorAll(".ai-suggestion-list [data-prompt]").forEach(button => {
     button.addEventListener("click", () => {
       if (pending) return;
@@ -1120,22 +1446,22 @@
         cache: "no-store", headers: { "Accept": "application/json" }
       });
       if (!response.ok) throw new Error("Status HTTP " + response.status);
-      const state = await response.json();
+      const state = await safeJson(response);
         if (ollamaStatus && ollamaLabel) {
         const cloud = !!state.provider && state.provider !== "ollama";
         const running = cloud || state.ollama_running === true;
         const modelReady = state.model_connected === true;
         ollamaStatus.dataset.state = !running ? "offline" : modelReady ? "online" : "no-model";
-        ollamaLabel.textContent = cloud ? (state.provider + " API") : "Ollama";
+        ollamaLabel.textContent = !running ? "Trợ lý ngoại tuyến" : modelReady ? "Trợ lý sẵn sàng" : "Chưa có mô hình";
         ollamaStatus.title = cloud
           ? (modelReady ? "Cloud AI đã cấu hình · " : "Cloud AI thiếu khóa · ") + (state.model || "LLM")
           : !running ? "Không kết nối được Ollama local"
-          : modelReady ? "Ollama đã kết nối · " + (state.model || "LLM") : "Ollama thiếu model";
+          : modelReady ? (state.inference_node === "susu" ? "Susu LAN đã kết nối · " : "Ollama đã kết nối · ") + (state.model || "LLM") : "Ollama thiếu model";
       }
       if (understandingMode) {
         understandingMode.textContent = state.model_connected === true
-          ? "KB chuẩn · RAG mở rộng · " + (state.provider || "AI") + " hỗ trợ"
-          : "KB chuẩn · RAG mở rộng · AI tùy chọn";
+          ? "Sách giáo khoa · Đoạn liên quan · Giải thích thêm"
+          : "Sách giáo khoa · Đoạn liên quan";
         understandingMode.title = state.description || "";
       }
     } catch (error) {
@@ -1150,9 +1476,8 @@
     }
   }
   refreshUnderstandingStatus();
-  sessionId = getSid();
   resizeInput();
-  loadHistory();
+  restoreSourceHistory();
   loadDatasets();
   // A recovered Fuseki :3030 should clear a stale warning without reloading Chat.
   window.setInterval(() => { if (!document.hidden) {

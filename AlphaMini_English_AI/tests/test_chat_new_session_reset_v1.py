@@ -1,4 +1,4 @@
-"""New Chat must remove only the active chat's SQLite content and context."""
+"""Explicit delete may remove only the active session; New Chat preserves history."""
 from __future__ import annotations
 
 from fastapi.testclient import TestClient
@@ -54,7 +54,7 @@ def test_source_picker_does_not_claim_zero_triples_when_count_unknown():
     assert "sessionId = result.session_id" in js
 
 
-def test_chat_new_requires_confirmation_before_destructive_api_call():
+def test_explicit_delete_requires_confirmation_and_new_chat_is_non_destructive():
     from pathlib import Path
     from fastapi.testclient import TestClient
     from src.web.app import app
@@ -63,12 +63,17 @@ def test_chat_new_requires_confirmation_before_destructive_api_call():
         page = client.get("/chat")
         assert page.status_code == 200
         html = page.text
-    assert 'id="confirmNewChatDialog"' in html
-    assert 'id="cancelNewChatBtn"' in html
-    assert 'id="confirmNewChatBtn"' in html
-    assert 'Xóa và tạo Chat mới' in html
+    for element_id in ("confirmNewChatDialog","cancelNewChatBtn","confirmNewChatBtn","deleteSessionBtn","historySessionsBtn"):
+        assert f'id="{element_id}"' in html
+    assert "Xóa và tạo Chat mới" in html
+    assert 'newButton?.addEventListener("click",()=>newSession())' in js
+    assert 'deleteSessionButton?.addEventListener("click"' in js
     assert 'confirmNewChatDialog.showModal()' in js
-    assert 'cancelNewChatButton.addEventListener("click"' in js
-    assert 'confirmNewChatButton.addEventListener("click"' in js
-    assert 'newButton.addEventListener("click", newSession)' not in js
-    assert js.index('confirmNewChatDialog.showModal()') < js.index('confirmNewChatButton.addEventListener("click"')
+    assert 'confirmNewChatButton?.addEventListener("click"' in js
+    begin=js.index("async function newSession()")
+    delete=js.index("async function deleteCurrentSession()")
+    end=js.index("async function submitQuestion")
+    assert 'fetch("/api/chat/session"' in js[begin:delete]
+    assert "/api/chat/session/reset" not in js[begin:delete]
+    assert 'fetch("/api/chat/session/reset"' in js[delete:end]
+    assert js.index('confirmNewChatDialog.showModal()') < js.index('confirmNewChatButton?.addEventListener("click"')

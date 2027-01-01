@@ -17,6 +17,19 @@ from src.rag.embedding_config import active_embedder_name
 
 router = APIRouter()
 
+def _rag_assets() -> tuple[bool, bool]:
+    """Only the canonical, active data revision may back the indexed RAG."""
+    from src.data_source import datasets_root, rag_root_for
+    root = datasets_root()
+    return root.is_dir(), rag_root_for(root).is_dir()
+
+def _require_rag_assets() -> None:
+    datasets, index = _rag_assets()
+    if not datasets:
+        raise HTTPException(404, "Thiếu Dataset JSON chuẩn trên máy này; kho RDF Fuseki vẫn có thể được tra cứu ở chế độ phục hồi. Cần đồng bộ dữ liệu gốc từ máy đã xây dựng Dataset.")
+    if not index:
+        raise HTTPException(404, "Thiếu index RAG cho Dataset chuẩn. Cần đồng bộ index từ KB trước khi truy xuất.")
+
 
 @router.get("/api/rag/status")
 def rag_local_status() -> dict:
@@ -35,7 +48,12 @@ def rag_local_status() -> dict:
         "sentence_transformers": find_spec("sentence_transformers") is not None,
     }
     configured = bool(configuration.is_file() and weights and all(dependencies.values()))
+    datasets, index = _rag_assets()
     return {
+        "canonical_dataset_present": datasets,
+        "index_root_present": index,
+        "assets_ready": bool(datasets and index and configured),
+        "unavailable_reason": "canonical_dataset_missing" if not datasets else ("rag_index_missing" if not index else ("embedding_prerequisites_missing" if not configured else None)),
         "retrieval": "sqlite_fts5_bm25_plus_cosine_rrf_k50",
         "source_authority": "physical_kb_dataset",
         "active_embedder": active_embedder_name(),
@@ -58,6 +76,7 @@ class KBRagSearchIn(BaseModel):
 
 @router.post("/api/rag/search")
 def rag_search_from_kb(request: KBRagSearchIn) -> dict:
+    _require_rag_assets()
     try:
         configured = active_embedder_name()
         service = KBBackedRagService(embedder=configured_embedder(configured))
@@ -105,6 +124,7 @@ class KBRagQueryIn(BaseModel):
 @router.post("/api/rag/query")
 def kb_rag_query(body: KBRagQueryIn) -> dict:
     """Native KB-backed RAG. Legacy URL remains an undocumented alias."""
+    _require_rag_assets()
     from src.rag.pipeline_adapter import run_rag_from_kb
     try:
         service = KBBackedRagService(embedder=configured_embedder(

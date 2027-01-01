@@ -13,13 +13,14 @@ from __future__ import annotations
 import logging
 import sys
 import time
+import re
 import uuid
 from typing import Any
 
 # PYTHONPATH guard
 from . import _path  # noqa: F401
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request, Response, Query
 from pydantic import BaseModel, Field, StrictBool
 from typing import Literal
 
@@ -111,6 +112,7 @@ def api_chat_understanding_status() -> dict[str, Any]:
         "ollama_running": local_state.get("ollama_running", False),
         "model": local_state.get("model"),
         "provider": local_state.get("provider"),
+        "inference_node": local_state.get("inference_node"),
         "uses_ontology_compiler": configured,
         "read_only": True,
         "description": (
@@ -136,6 +138,7 @@ class ChatIn(BaseModel):
     question: str = Field(..., min_length=1)
     original_question: str | None = Field(default=None, min_length=1, max_length=4000)
     session_id: str | None = None
+    session_surface: Literal["web","robot"] | None = None
     # Optional explicit local Fuseki source; no arbitrary URL/endpoint.
     dataset: str | None = None
     graph: str | None = None
@@ -192,6 +195,7 @@ class ChatOut(BaseModel):
     rag_enabled: bool = False
     ollama_enabled: bool = False
     ollama_telemetry: dict[str, Any] = Field(default_factory=dict)
+    audio_playback: dict[str, Any] | None = None
 
 
 # --- helpers ---
@@ -1394,6 +1398,57 @@ def api_chat(body: ChatIn) -> ChatOut:
     if normalized != body.question:
         body = body.model_copy(update={"question": normalized,
             "original_question": body.original_question or body.question})
+    # Persist the caller's surface and scope separately from messages, even
+    # when the next turn is a clarification or the service is restarted.
+    if body.session_id and body.session_surface:
+        webdb.remember_chat_session(body.session_id, dataset=body.dataset,
+            graph=body.graph, library_source=body.library_source,
+            grade_scope=body.grade_scope,unit_scope=body.unit_scope,
+            surface=body.session_surface)
+    from .chat_listening_tools import try_listening_playback_chat
+    from src.audio_transcripts.listening_tools import is_play_request
+    if is_play_request(body.question):
+        playback = try_listening_playback_chat(_carry_learning_scope(body), ChatOut)
+        if playback is not None:
+            return playback
+    # Explicit recovery path only while the canonical dataset is absent.
+    from pathlib import Path as _Path
+    from src.data_source import datasets_root as _datasets_root
+    if body.library_source is None and not _datasets_root().is_dir() and not _Path("data/datasets").is_dir():
+        # Free dialogue uses the configured model, not textbook assets. A
+        # missing physical Dataset must not turn tutor-only chat into HTTP 503.
+        from . import chat_tutor_conversation_v1 as tutor
+        from . import chat_practice_state_v1 as drill
+        tutor_enabled = body.ollama_enabled if body.tutor_chat_enabled is None else body.tutor_chat_enabled
+        clear_dialogue = (tutor.intent(body.question, practice_active=False) is not None
+                          or tutor.open_dialogue_candidate(body.question, contextual=bool(body.session_id))
+                          or tutor.activity_request(body.question) is not None)
+        if ((body.tutor_only or (tutor_enabled and clear_dialogue))
+                and not drill.practice_request(body.question)):
+            turn = _try_tutor_chat(body)
+            if turn is not None:
+                return turn
+        if body.tutor_only:
+            return _save_scope_notice(body,
+                "Em hãy chọn lớp hoặc bài học để tra cứu kho tri thức. Nếu muốn trò chuyện, em có thể bắt đầu bằng một câu tiếng Anh.",
+                "learning_scope_prompt")
+        # Exact locally restored audio TXT is independent of the missing PDF
+        # Dataset. Resolve explicit listening references before RDF recovery.
+        import re as _audio_re
+        from src.question_answering.semantic_facets_v3 import fold as _audio_fold
+        if _audio_re.search(r"\b(?:track\s*\d+|cac track|transcript|txt|bai nghe|doan nghe)\b", _audio_fold(body.question)):
+            from .chat_audio_transcripts_v1 import try_audio_transcript_chat
+            audio_turn = try_audio_transcript_chat(_carry_learning_scope(body), ChatOut)
+            if audio_turn is not None:
+                return audio_turn
+        from .recovery_qa import run
+        sid = body.session_id or uuid.uuid4().hex
+        earlier = webdb.list_recent_chat_messages(sid, limit=12) if body.session_id else []
+        result = run(body, earlier)
+        response = ChatOut(session_id=sid, **result)
+        meta = response.model_dump(exclude={"session_id", "answer_text", "rows"})
+        response.message_id = webdb.append_chat_turn(sid, body.original_question or body.question, response.answer_text, meta)
+        return response
     body = _carry_learning_scope(body)
     # Validate the explicit class before library/audio/RAG/legacy fast paths.
     # Otherwise "lớp 13" is ignored by NER and becomes an all-grades sample.
@@ -2361,7 +2416,22 @@ def api_chat_source(dataset: str | None = None,
     except Exception as exc:
         raise HTTPException(503, detail="Không truy vấn được nguồn Fuseki đã chọn.") from exc
 
-    catalogue = build_collections()
+    try:
+        catalogue = build_collections()
+    except (FileNotFoundError, ValueError):
+        # The live RDF store is independent of the local canonical JSON.
+        return {
+            "backend": "rdf-read-only" if info.ready else "empty-read-only",
+            "dataset": info.name, "graph": selected_graph, "series": "RDF",
+            "available_grades": [], "source_graphs": len(info.v3_source_graphs),
+            "graph_count": len(info.graph_uris), "triples": cached_triple_count(info.name),
+            "connected": True, "read_only": True, "ready": bool(info.ready),
+            "canonical_data_ready": False, "rag_ready": False,
+            "warning": "Đã kết nối kho sách Global Success (chế độ đọc).",
+            "grade_extension_status": {}, "grade6_source_status": "NOT_INGESTED",
+            "grade6_uploaded_volumes": [], "grade6_ready_volumes": [],
+            "production_modified": False,
+        }
     source_count = 0
     grades = []
     books = []
@@ -2435,10 +2505,76 @@ def api_chat_reset_session(body: ResetChatSessionIn) -> dict[str, Any]:
     return {"session_id": sid, "reset": True, "previous_session_deleted": True}
 
 
+class DeleteChatSessionsBatchIn(BaseModel):
+    session_ids: list[str] = Field(min_length=1, max_length=200)
+    active_session_id: str | None = Field(default=None, min_length=12, max_length=70, pattern=r"^[A-Za-z0-9-]+$")
+
+
+@router.delete("/api/chat/sessions/{session_id}")
+def api_chat_delete_session(request: Request, session_id: str) -> dict[str, Any]:
+    """Delete one saved chat session (local access only)."""
+    _require_local_session_catalog(request)
+    if not re.fullmatch(r"[A-Za-z0-9-]{12,70}", session_id):
+        raise HTTPException(400, "Mã phiên không hợp lệ.")
+    deleted = webdb.delete_chat_session(session_id)
+    return {"deleted": bool(deleted), "session_id": session_id}
+
+
+@router.post("/api/chat/sessions/delete-batch")
+def api_chat_delete_sessions_batch(request: Request, body: DeleteChatSessionsBatchIn) -> dict[str, Any]:
+    """Delete multiple saved chat sessions for the current view (local access only)."""
+    _require_local_session_catalog(request)
+    clean_ids = [s for s in body.session_ids if re.fullmatch(r"[A-Za-z0-9-]{12,70}", s)]
+    if not clean_ids:
+        raise HTTPException(400, "Không có mã phiên hợp lệ.")
+    active_deleted = bool(body.active_session_id and body.active_session_id in clean_ids)
+    new_sid = uuid.uuid4().hex if active_deleted else None
+    deleted_count = webdb.delete_chat_sessions(clean_ids, new_session_id=new_sid)
+    return {"deleted_count": deleted_count, "active_deleted": active_deleted, "new_session_id": new_sid}
+
+
 # --- POST /api/chat/session (create new session) ---
 
+class ChatSessionScopeIn(BaseModel):
+    dataset: str = Field(default="AlphaminiEnglishAi",max_length=64,pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$")
+    graph: str | None = Field(default=None,max_length=1024)
+    library_source: str | None = Field(default=None,pattern=r"^[a-f0-9]{64}$")
+    grade_scope: int | None = Field(default=None,ge=1,le=12,strict=True)
+    unit_scope: int | None = Field(default=None,ge=1,le=30,strict=True)
+
+
+def _require_local_session_catalog(request: Request):
+    # Session ids were previously unguessable. Do not expose an enumerator to
+    # the LAN, a cross-origin browser page, or another remote host.
+    if (not request.client or request.client.host not in {"127.0.0.1","::1"}
+            or request.url.hostname not in {"127.0.0.1","localhost","::1"}):
+        raise HTTPException(403,"Lịch sử phiên chỉ khả dụng trên máy cục bộ.")
+    origin=request.headers.get("origin")
+    local_origin=f"{request.url.scheme}://{request.url.netloc}"
+    if (origin and origin!=local_origin) or request.headers.get("sec-fetch-site") in {"cross-site","same-site"}:
+        raise HTTPException(403,"Origin không hợp lệ.")
+
+
+@router.get("/api/chat/sessions")
+def api_chat_sessions(
+    request: Request,response: Response,
+    dataset: str=Query(default="AlphaminiEnglishAi",max_length=64,pattern=r"^[A-Za-z][A-Za-z0-9_.-]*$"),
+    graph: str | None=Query(default=None,max_length=1024),
+    library_source: str | None=Query(default=None,pattern=r"^[a-f0-9]{64}$"),
+    limit: int=Query(default=100,ge=1,le=200)
+):
+    _require_local_session_catalog(request)
+    response.headers["Cache-Control"]="no-store"
+    return {"sessions":webdb.list_saved_chat_sessions(dataset=dataset,graph=graph,
+            library_source=library_source,limit=limit,surface="web")}
+
+
 @router.post("/api/chat/session")
-def api_chat_new_session() -> dict[str, str]:
+def api_chat_new_session(body: ChatSessionScopeIn | None=None) -> dict[str, str]:
+    """Create a new durable chat without deleting the previous conversation."""
     sid = uuid.uuid4().hex
-    webdb.ensure_chat_session(sid)
+    if body is None:
+        webdb.ensure_chat_session(sid)  # existing API clients still work
+    else:
+        webdb.remember_chat_session(sid,**body.model_dump(),surface="web")
     return {"session_id": sid}

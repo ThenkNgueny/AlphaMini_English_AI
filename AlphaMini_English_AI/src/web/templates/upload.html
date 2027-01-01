@@ -43,7 +43,7 @@
       </div>
       <div class="upload-learning-option">
         <label class="upload-switch-row"><span class="upload-switch-copy"><strong>Học lại Ontology</strong><small>Tạo kho riêng bằng Qwen + E5 (tối đa 8 batch/lượt).</small></span><span class="upload-switch"><input type="checkbox" name="learn_ontology" id="learnOntology" value="true" aria-label="Buộc học lại Ontology"><span class="upload-switch-track"></span></span></label>
-        <p>Sách mới tự học Ontology và chờ duyệt. Sách đã đăng ký giữ quy trình hiện hành.</p>
+        <p>Sách mới tự phân tích cấu trúc bài học (Ontology) và chờ giáo viên duyệt. Sách đã đăng ký giữ nguyên quy trình.</p>
       </div>
       <div class="workbench-upload-submit"><span class="upload-safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Kiểm định trước khi đồng bộ</span><button type="submit" id="uploadBtn">Bắt đầu nhập dữ liệu ↗</button></div>
       <p class="workbench-form-feedback" id="uploadFeedback" role="status" aria-live="polite" hidden></p>
@@ -77,7 +77,7 @@
   </aside>
 </div>
 <dialog id="ontologyDetailDialog" class="upload-detail-dialog" aria-labelledby="ontologyCandidateTitle">
-  <div class="upload-dialog-head"><h2 id="ontologyCandidateTitle">Chi tiết Ontology</h2><button type="button" class="upload-small-btn" id="closeOntologyDetail" aria-label="Đóng chi tiết">×</button></div>
+  <div class="upload-dialog-head"><h2 id="ontologyCandidateTitle">Chi tiết Ontology</h2><button type="button" class="upload-small-btn am-icon-close-btn" id="closeOntologyDetail" aria-label="Đóng chi tiết"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <pre id="ontologyCandidateDetail" hidden></pre>
   <div id="ontologyReview" hidden style="margin:12px 0">
     <label for="ontologyReviewer">Người kiểm duyệt</label>
@@ -90,4 +90,4 @@
 
 </dialog>
 </div>
-<script src="/static/js/upload.js?v=upload-one-screen-20261201" defer></script>
+<script src="/static/js/upload.js?v=20261231-modal" defer></script>

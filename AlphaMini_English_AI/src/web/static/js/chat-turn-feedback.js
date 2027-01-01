@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const waiting = "Đã gửi câu hỏi · AlphaMini đang xử lý…";
-  const takingLonger = "Vẫn đang xử lý câu hỏi. Chưa cần gửi lại.";
+  const takingLonger = "AlphaMini vẫn đang lật sách tìm câu trả lời, bạn đợi xíu nhé!";
   const status = (element, message, state) => {
     if (!element) return;
     element.textContent = message;

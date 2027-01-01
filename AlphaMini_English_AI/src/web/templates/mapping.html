@@ -56,6 +56,44 @@
     <button type="button" data-search-term="Read and tick">Read and tick</button>
   </div>
 </section>
+<section class="card map-browse-card" id="contentBrowseSection" aria-labelledby="browseMapTitle">
+  <div class="workbench-section-title">
+    <h2 id="browseMapTitle">Khám phá nhanh theo lớp</h2>
+    <small>CHỌN ĐỂ XEM NGAY</small>
+  </div>
+  <div class="map-grade-grid" id="mapGradeGrid" aria-label="Chọn lớp nhanh">
+    <button type="button" class="map-grade-chip" data-pick-grade="1">Lớp 1</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="2">Lớp 2</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="3">Lớp 3</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="4">Lớp 4</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="5">Lớp 5</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="6">Lớp 6</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="7">Lớp 7</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="8">Lớp 8</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="9">Lớp 9</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="10">Lớp 10</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="11">Lớp 11</button>
+    <button type="button" class="map-grade-chip" data-pick-grade="12">Lớp 12</button>
+  </div>
+  <div class="map-browse-sub">
+    <span class="map-browse-label">Chủ đề &amp; từ vựng gợi ý:</span>
+    <div class="map-search-examples">
+      <button type="button" data-search-term="hello">hello</button>
+      <button type="button" data-search-term="family">family</button>
+      <button type="button" data-search-term="school">school</button>
+      <button type="button" data-search-term="hobby">hobby</button>
+      <button type="button" data-search-term="making models">making models</button>
+      <button type="button" data-search-term="future job">future job</button>
+    </div>
+  </div>
+  <div class="map-browse-sub" id="mapRecentWrap" hidden>
+    <div class="map-recent-head">
+      <span class="map-browse-label">Tìm gần đây:</span>
+      <button type="button" class="map-recent-clear" id="mapRecentClear">Xóa lịch sử tìm</button>
+    </div>
+    <div class="map-search-examples" id="mapRecentList"></div>
+  </div>
+</section>
 <section class="card map-search-results" id="contentResultsSection" hidden aria-labelledby="contentResultsTitle">
   <div class="workbench-section-title">
     <h2 id="contentResultsTitle">Nội dung tìm thấy</h2>
@@ -92,4 +130,4 @@
     </section>
   </div>
 </details>
-<script src="/static/js/mapping.js?v=mapping-catalogue-20261130" defer></script>
+<script src="/static/js/mapping.js?v=20261231-highlight" defer></script>

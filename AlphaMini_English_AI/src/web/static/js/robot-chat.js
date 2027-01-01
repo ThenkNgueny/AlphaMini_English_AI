@@ -2,6 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 let reviewRequestedFor="",textPending=false,progressState={},serverOffset=0,lastPollAt=0;
+let listeningAutoplayId="";
 let studyExpired=false,pollTimer=null;
 const turnFeedback = window.AlphaMiniChatTurn;
 const robotTurnStatus = (text, state) => turnFeedback.status($("amTurnStatus"), text, state);
@@ -43,8 +44,6 @@ function updateMessageReplayButtons(){
       listening?"Robot đang nghe. Nhấn Dừng nghe trước khi đọc lại.":
       busy?"AlphaMini đang xử lý. Hãy thử lại sau khi có câu trả lời.":
       offline?"Robot chưa kết nối. Hãy chọn hoặc kết nối lại thiết bị.":
-      button.dataset.vocabularyWord?"Phát âm: "+button.dataset.vocabularyWord:
-      button.dataset.trackNumber?"Nghe Track "+button.dataset.trackNumber:
       rid==="web"?"Nghe thử lời nói qua loa máy tính.":
       "Robot đọc lại lời nói đã xác minh của câu trả lời này.";
   }
@@ -59,12 +58,12 @@ async function prepareWhisper(){
  const target=rid;
  if(target!=="web"&&!selectedConnected){
   if(whisperReadyFor===target)whisperReadyFor="";
-  status.textContent="Whisper tự chuẩn bị khi robot kết nối.";return;
+  status.textContent="Có thể luyện nói sau khi kết nối robot.";return;
  }
- if(whisperReadyFor===target&&Date.now()-whisperReadyAt<60000){status.textContent="Whisper sẵn sàng.";return}
+ if(whisperReadyFor===target&&Date.now()-whisperReadyAt<60000){status.textContent="Sẵn sàng nghe em nói.";return}
  if(Date.now()<(whisperRetryAfter.get(target)||0))return;
  if(!whisperRequests.has(target)){
-  status.textContent="Đang tự chuẩn bị Whisper…";
+  status.textContent="Đang chuẩn bị nghe…";
   const request=(async()=>{
    for(let i=0;i<3;i++){
     try{const response=await robotFetch("/api/robot/asr/prepare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({robot_id:target})});if(!response.ok)throw Error("Whisper startup failed");return true}
@@ -75,8 +74,8 @@ async function prepareWhisper(){
  const ready=await whisperRequests.get(target);
  if(!ready)whisperRetryAfter.set(target,Date.now()+15000);else whisperRetryAfter.delete(target);
  if(rid===target&&(target==="web"||selectedConnected)){
-  if(ready){whisperReadyFor=target;whisperReadyAt=Date.now();status.textContent="Whisper sẵn sàng.";}
-  else{whisperReadyFor="";status.textContent="Whisper chưa sẵn sàng. Hệ thống sẽ tự thử lại.";}
+  if(ready){whisperReadyFor=target;whisperReadyAt=Date.now();status.textContent="Sẵn sàng nghe em nói.";}
+  else{whisperReadyFor="";status.textContent="Chưa thể nghe giọng nói. Em chờ một chút nhé.";}
  }
 }
 function setDevicePicker(open, focus=false){
@@ -106,7 +105,7 @@ function updateCompactDevice(){
  mic.hidden=rid==="web";
  mic.disabled=busy||studyExpired||!selectedConnected||!scopedReady();
  mic.classList.toggle("is-listening",listening);
- mic.title=listening?"Dừng nghe":!selectedConnected?"Robot chưa kết nối":!scopedReady()?"Chọn và khóa phạm vi bài học trước":"Luyện nói với Robot";
+ mic.title=listening?"Dừng nghe":!selectedConnected?"Robot chưa kết nối":!scopedReady()?"Chọn bài học trước":"Luyện nói với Robot";
  mic.setAttribute("aria-label",mic.title);
  if(mic.hidden||mic.disabled||listening)setVoicePicker(false);
 }
@@ -141,18 +140,18 @@ function typingBubble(){
  const bubble=make("div",undefined,"rb-typing");
  bubble.id="thinkingBubble";
  bubble.setAttribute("role","status");
- bubble.setAttribute("aria-label","AlphaMini đang xử lý câu hỏi");
+ bubble.setAttribute("aria-label","AlphaMini đang suy nghĩ");
  const dots=make("span",undefined,"rb-typing-dots");
  dots.setAttribute("aria-hidden","true");
  for(let i=0;i<3;i++)dots.append(make("span"));
- bubble.append(dots,make("span","AlphaMini đang xử lý câu hỏi…"));
+ bubble.append(dots,make("span","AlphaMini đang suy nghĩ…"));
  return bubble;
 }
 async function robots(){
  const value=await api("/api/robot/robots");
  const rows=Array.isArray(value)?value:value.robots||[];
  const select=$("robot");
- select.replaceChildren(new Option("Mô phỏng Alpha Mini · không cần robot","web"));
+ select.replaceChildren(new Option("Học trên máy tính · không cần robot","web"));
  for(const device of rows){
   const id=String(device.robot_id||device.id||"");
   if(!id)continue;
@@ -210,7 +209,7 @@ async function loadUnits(grade,selected=""){
   if(epoch!==unitOptionsVersion||$("grade").value!==String(grade))return;
   for(const row of res.units||[]){
    if(Number.isInteger(row.unit)&&row.unit>=1&&row.unit<=30){
-    input.add(new Option("Unit "+row.unit+" — "+String(row.title||"Bài học")+" · Tập "+row.volume,String(row.unit)));
+    input.add(new Option("Unit "+row.unit+" — "+String(row.title||"Bài học")+(row.volume!=null?" · Tập "+row.volume:""),String(row.unit)));
    }
   }
   input.value=[...input.options].some(item=>item.value===String(selected))?String(selected):"";
@@ -317,46 +316,7 @@ function robotOmitUnavailableSections(raw){
     }
     section=null;
   };
-  let compact=String(raw||"").replace(/\r\n?/gu,"\n");
-  // Compact generated exercise annotations in all saved Unit/Review
-  // messages, including questions that did not request answer keys.
-  const exerciseMarkup=/^(?:#{2,4}\s+(?:Bài\s+\d+\s*[–-]|(?:\d+\.\s*)?Bài tập(?:\s|$)|Ôn tập và thực hành)|\*\*Bài \d+ · PDF trang)/mu;
-  if(exerciseMarkup.test(compact)){
-    compact=compact.split(/(?=^### Bài \d+\s*[–-])/gmu).map(chunk=>{
-      if(!/^### Bài \d+\s*[–-]/u.test(chunk))return chunk;
-      const header=chunk.match(/^### Bài [^\n]+/u)?.[0];
-      if(!header)return chunk;
-      const scope=chunk.match(/^\*Unit \d+ · PDF trang ([\d,– -]+)\*$/mu);
-      const source=chunk.match(/^\*Nguồn: Global Success[^\n]*?trang PDF ([\d,– -]+)\.\*$/mu);
-      const location=scope?.[1]||source?.[1];
-      if(location&&!header.includes("PDF trang"))chunk=chunk.replace(header,header+" (PDF trang "+location.trim()+")");
-      if(location){
-        if(scope)chunk=chunk.replace(scope[0],"");
-        if(source)chunk=chunk.replace(source[0],"");
-      }
-      return chunk;
-    }).join("");
-    const redundant=/^\*(?:Hai cột là (?:danh sách|các lựa chọn) độc lập|Dấu ____ là vị trí trống nhận diện|Dấu · phân cách các ô chữ cùng hàng|Các ô trống là vị trí chưa có chữ OCR|Nếu bài có tranh hoặc biểu tượng|Không gán đáp án dựa vào vị trí|Câu chữ lấy từ SourceBlock|Nội dung từ sách \(OCR\)|Một số đoạn được hiệu chỉnh|Một số khoảng trắng được chuẩn hóa|Đề bài và các lựa chọn đã đối chiếu|Có thể luyện bằng văn bản; bố cục PDF|Bố cục\/nội dung được AI đối chiếu|Không phải đáp án chính thức của nhà xuất bản)[^\n]*\*\n?/gmu;
-    compact=compact.replace(redundant,"")
-      .replace(/^Lời giải biên soạn từ câu hỏi[^\n]*\n?/gmu,"")
-      .replace(/^\*\*Phạm vi bài tập:\*\*[^\n]*\n?/gmu,"")
-      .replace(/^\*\*Giới hạn:\*\* Toàn bộ mục được nhận diện theo sách[^\n]*\n?/gmu,"")
-      .replace(/^\*\*Dẫn chứng cuối phần:\*\* PDF trang [\d, –-]+\.\n?/gmu,"")
-      .replace(/^\*Căn cứ: trang PDF [\d, –-]+\.\*\n?/gmu,"")
-      .replace(/^\*Chưa nhận diện đủ lựa chọn của câu này từ OCR\.\*$/gmu,"Câu này chưa đủ lựa chọn.")
-      .replace(/^\*(?:Bố cục OCR chưa đủ để dựng bài tập này|Có đoạn OCR rời)[^\n]*\*$/gmu,"Chưa đủ nội dung đề bài.")
-      .replace(/^\*Cần bản ghi âm để xác định phương án đúng[^\n]*\*$/gmu,"Cần nghe bài để chọn đáp án.")
-      .replace(/^\*{1,2}Lưu ý:\*{0,2}\s*([^\n]+)$/gmu,(_,note)=>{
-        const clean=note.replace(/\*+$/u,"");const needed=[];
-        if(/Cần (?:audio|âm thanh|bản ghi âm)/iu.test(clean))needed.push("Cần nghe bài để trả lời.");
-        if(/(?:Cần|Có thể cần) hình/iu.test(clean))needed.push("Cần xem hình trong sách.");
-        if(/chưa nhận diện đủ nội dung|chỉ dẫn OCR có thể bị cắt|không khớp RDF/iu.test(clean))needed.push("Chưa đủ nội dung đề bài.");
-        if(/được đề bài dẫn chiếu/iu.test(clean))needed.push("Cần văn bản được đề bài dẫn chiếu.");
-        if(/định dạng gốc/iu.test(clean))needed.push("Cần xem phần đánh dấu trong sách.");
-        return needed.join(" ");
-      });
-  }
-  for(const row of compact.split("\n")){
+  for(const row of String(raw||"").replace(/\r\n?/gu,"\n").split("\n")){
     let line=row;
     // Administrative OCR/IPA caveats belong in evidence metadata, not in a
     // children's lesson. Preserve the actual source citation before them.
@@ -483,90 +443,7 @@ function robotWorkspaceMarkdown(raw){
   return out.join("\n").replace(/\n{3,}/gu,"\n\n").trim();
 }
 
-function vocabularyReplayButton(message,title){
-  const head=String(title||"").replace(/\s+\([^()]*\)\s*$/u,"").trim();
-  const word=(message.vocabulary_replay_words||[]).find(w=>w.toLowerCase()===head.toLowerCase());
-  const id=Number(message.id??message.message_id);
-  if(!word||!Number.isSafeInteger(id)||id<1)return null;
-  const button=make("button",undefined,"rb-msg-play rb-vocab-play");
-  button.type="button";
-  button.dataset.messageId=String(id);
-  button.dataset.vocabularyWord=word;
-  button.dataset.speechAvailable="true";
-  button.setAttribute("aria-label","Phát âm: "+word);
-  button.title="Phát âm: "+word;
-  button.textContent="🔊";
-  button.disabled=busy||listening||studyExpired||(rid!=="web"&&!selectedConnected);
-  button.addEventListener("click",()=>{
-    if(button.disabled||busy||listening||studyExpired)return;
-    const session=sid,device=rid;
-    operation(async()=>{
-      const request={robot_id:device,session_id:session,message_id:id,word};
-      const reply=await api("/api/robot/education/"+(device==="web"?"preview-word":"speak-word"),request);
-      if(reply.session_id!==sid||reply.word!==word||reply.spoken_text!==word||rid!==device)
-        throw Error("Lượt phát âm đã thay đổi.");
-      if(device==="web"){
-        if(reply.delivery!=="browser_simulation_only")throw Error("Không thể nghe thử.");
-        window.AlphaMiniRobotSimulator?.show(word,"en",reply.spoken_telemetry?.speech_segments,id,{word,session_id:session});
-        window.AlphaMiniRobotSimulator?.play();
-      }else{
-        statusText("chatError",reply.tts_status==="sdk_ack_confirmed"?
-          "Robot đã nhận yêu cầu phát âm: "+word:"Chưa xác nhận robot đã đọc từ này.",
-          reply.tts_status==="sdk_ack_confirmed"?"success":"warning");
-      }
-    });
-  });
-  return button;
-}
-function listeningReplayButton(message,track){
-  const id=Number(message.id??message.message_id);
-  if(!Number.isSafeInteger(id)||id<1||!track?.track_id)return null;
-  const button=make("button","🔊","rb-msg-play rb-inline-listen rb-track-play");
-  button.type="button";button.dataset.messageId=String(id);button.dataset.trackNumber=String(track.track_number);
-  button.dataset.speechAvailable="true";
-  button.setAttribute("aria-label","Nghe Track "+track.track_number);button.title="Nghe Track "+track.track_number;
-  button.disabled=busy||listening||studyExpired||(rid!=="web"&&!selectedConnected);
-  button.addEventListener("click",()=>{
-    if(button.disabled||busy||listening||studyExpired)return;
-    const session=sid,device=rid;
-    operation(async()=>{
-      const request={robot_id:device,session_id:session,message_id:id,track_id:track.track_id};
-      const reply=await api("/api/robot/education/"+(device==="web"?"preview-track":"speak-track"),request);
-      if(reply.session_id!==sid||reply.track_id!==track.track_id||rid!==device)throw Error("Lượt nghe đã thay đổi.");
-      if(device==="web"){
-        if(reply.delivery!=="browser_simulation_only"||!reply.spoken_text)throw Error("Không thể nghe thử.");
-        window.AlphaMiniRobotSimulator?.show(reply.spoken_text,"en",reply.spoken_telemetry?.speech_segments,id,{track_id:track.track_id,session_id:session});
-        window.AlphaMiniRobotSimulator?.play();
-      }else statusText("chatError",reply.tts_status==="sdk_ack_confirmed"?"Robot đã nhận bài nghe.":"Chưa xác nhận robot đã đọc xong.",reply.tts_status==="sdk_ack_confirmed"?"success":"warning");
-    });
-  });
-  return button;
-}
-function attachInlineListening(content,message){
-  const tracks=message.listening_replay_tracks||[];
-  const candidates=Array.from(content.querySelectorAll(".qa-markdown p,.qa-markdown h1,.qa-markdown h2,.qa-markdown h3,.qa-markdown h4,.qa-markdown li"));
-  const used=new Set();
-  for(const node of candidates){
-    const text=String(node.textContent||"").trim();
-    const direct=/^Bản TXT bài nghe[^\n]*\bTrack\s+(\d+)\b/iu.exec(text);
-    const link=/Bản nghe bằng văn bản:\s*Track(?: gợi ý)?\s+(\d+)\s*\(PDF(?: trang)?\s+(\d+)/iu.exec(text);
-    if(!direct&&!link)continue;
-    const track=tracks.find(t=>t.direct===Boolean(direct)&&Number(t.track_number)===Number((direct||link)[1])&&(direct||Number(t.page)===Number(link[2])));
-    if(!track||used.has(track.track_id))continue;
-    const button=listeningReplayButton(message,track);
-    if(button){node.append(" ",button);used.add(track.track_id);}
-  }
-  // Plain lexical bullets also receive a speaker where the exact term is
-  // source-bound, even when the card renderer does not recognize the layout.
-  for(const li of content.querySelectorAll(".qa-markdown li")){
-    if(li.querySelector(".rb-vocab-play"))continue;
-    const term=li.querySelector("strong");
-    if(!term)continue;
-    const button=vocabularyReplayButton(message,term.textContent);
-    if(button){button.classList.add("rb-inline-listen");term.after(" ",button);}
-  }
-}
-function robotAnswerContent(raw,message){
+function robotAnswerContent(raw){
   const renderer=(typeof window!=="undefined"&&window.AlphaMiniQAMarkdown)
     ? window.AlphaMiniQAMarkdown:null;
   if(renderer&&typeof renderer.render==="function"){
@@ -576,8 +453,7 @@ function robotAnswerContent(raw,message){
     block.insertAdjacentHTML("beforeend",renderer.render(robotWorkspaceMarkdown(raw)));
     // A single presentation layer for lists, vocabulary, evidence, grammar
     // and comparisons; the original KB response/history stays untouched.
-    window.AlphaMiniAnswerLayout?.enhance(block,title=>vocabularyReplayButton(message,title));
-    attachInlineListening(block,message);
+    window.AlphaMiniAnswerLayout?.enhance(block);
     return block;
   }
   return robotLegacyAnswerContent(raw);
@@ -781,7 +657,7 @@ function render(rows,pending,pendingReview=false){
   const animateKeys = robotHistoryInitialized ? new Set([...newKeys].filter(key => !animatedRobotMessageKeys.has(key))) : new Set();
   animatedRobotMessageKeys = newKeys;
   robotHistoryInitialized = true;
-   const signature=JSON.stringify([rows.map(m=>[m.id||m.message_id,m.role,m.content,m.speech_available,m.speech_status,m.scope_choice,m.vocabulary_replay_words,m.listening_replay_tracks]),pending,pendingReview,$("grade").value,$("unit").value,$("source").value]);
+   const signature=JSON.stringify([rows.map(m=>[m.id||m.message_id,m.role,m.content,m.speech_available,m.speech_status,m.scope_choice,m.audio_playback]),pending,pendingReview,$("grade").value,$("unit").value,$("source").value]);
   if(signature===lastSignature)return;
   lastSignature=signature;
   const root=$("messages");
@@ -810,17 +686,20 @@ function render(rows,pending,pendingReview=false){
     const messageKey = String(message.id ?? message.message_id ?? "") + ":" + message.role + ":" + String(message.content ?? "");
     const div=make("article",undefined,"msg"+(user?" user":"")+(animateKeys.has(messageKey)?" rb-enter":""));
     const label=make("strong",user?"Bạn":"AlphaMini");
-    const content=user?make("div",String(message.content||""),"rb-msg-text"):robotAnswerContent(message.content,message);
-    const messageHead=make("div",undefined,"rb-message-head");
-    if(user)div.append(label,content);
-    else{messageHead.append(label);div.append(messageHead,content);}
+    const content=user?make("div",String(message.content||""),"rb-msg-text"):robotAnswerContent(message.content);
+    div.append(label,content);
+    if(!user&&message.audio_playback){
+      const auto=rid==="web"&&String(message.id??message.message_id??"")===listeningAutoplayId;
+      window.AlphaMiniListening?.attach(content,message.audio_playback,auto);if(auto)listeningAutoplayId="";
+    }
+    if(!user)window.AlphaMiniPronunciation?.attach(content,message.content,message.meta||{});
      const speechLabel=({
        sdk_ack_confirmed:"Robot đã nhận yêu cầu đọc",
        delivery_unconfirmed:"Đã gửi lời đọc · chưa xác nhận phát",
        completion_unconfirmed:"Chưa xác nhận robot đọc xong",
        error:"Gặp lỗi khi gửi lời đọc",
      })[message.speech_status];
-     if(!user&&speechLabel)messageHead.append(make("small",speechLabel,"muted"));
+     if(!user&&speechLabel)div.append(make("small",speechLabel,"muted"));
     if (!user && message.scope_choice) {
       const info=message.scope_choice;
       const messageId=message.id??message.message_id;
@@ -835,11 +714,9 @@ function render(rows,pending,pendingReview=false){
         });
       }
     }
-    // A granular vocabulary/Track control replaces the all-answer replay.
-    // Ordinary conversational messages retain a small speaker at the top.
-    const hasInlinePlayback=!user&&!!content.querySelector(".rb-vocab-play,.rb-track-play");
-    if(!user&&!hasInlinePlayback&&message.speech_available===true&&String(message.content||"").trim()){
-      const button=make("button",undefined,"rb-msg-play rb-inline-listen rb-header-play");
+    if(!user&&message.speech_available===true&&String(message.content||"").trim()){
+      const actions=make("div",undefined,"rb-msg-actions");
+      const button=make("button",undefined,"rb-msg-play");
       button.type="button";button.setAttribute("aria-pressed","false");
       const rawId=message.id??message.message_id;
       const id=Number(rawId);
@@ -849,9 +726,11 @@ function render(rows,pending,pendingReview=false){
       const robotMode=rid!=="web";
       button.disabled=busy||listening||!hasId||(robotMode&&!selectedConnected);
       button.setAttribute("aria-label",robotMode?"Robot đọc lại câu trả lời này":"Mô phỏng chính xác lời robot dự kiến sẽ nói");
-      const symbol=make("span","🔊","rb-msg-play-icon");
+      const symbol=make("span","▶","rb-msg-play-icon");
       symbol.setAttribute("data-read-icon","");
-      button.append(symbol);
+      const caption=make("span",robotMode?"Robot đọc lại":"Nghe thử");
+      caption.setAttribute("data-read-label","");
+      button.append(symbol,caption);
       button.addEventListener("click",()=>{
         if(busy||listening||message.speech_available===false)return;
         if(rid==="web"){
@@ -869,12 +748,11 @@ function render(rows,pending,pendingReview=false){
         }
         if(!selectedConnected||!hasId)return;
         operation(async()=>{
-          button.setAttribute("aria-busy","true");
+          caption.textContent="Robot đang đọc…";
           const reply=await api("/api/robot/education/speak-message",{
             robot_id:rid,message_id:id
           });
           showSpeechPreview(reply.spoken_text,reply.tts_status,reply.spoken_telemetry);
-          button.removeAttribute("aria-busy");
           if(reply.tts_status==="sdk_ack_confirmed"){
             statusText("chatError","Robot đã nhận lời đọc. Bạn hãy nghe trực tiếp trên robot.","success");
           }else{
@@ -882,7 +760,8 @@ function render(rows,pending,pendingReview=false){
           }
         });
       });
-      messageHead.append(button);
+      actions.append(button);
+      div.append(actions);
     }
     root.append(div);
   }
@@ -936,7 +815,7 @@ function drawProgress(){
  else if(phase==="speaking")hint=mode==="wake"?"Chờ robot đọc hết, rồi nói tiếp khi robot mở lại micro.":"Chờ robot đọc hết rồi hỏi tiếp.";
  else if(phase==="wake_ack")hint="Chờ robot xác nhận, rồi nói câu hỏi.";
  else if(textPending)hint="Đã gửi câu hỏi. Chờ AlphaMini phản hồi.";
- else if(phase==="thinking")hint="Đang xử lý câu hỏi từ micro.";
+ else if(phase==="thinking")hint="AlphaMini đang suy nghĩ câu trả lời…";
  else if(a.last_error)hint="Chưa hoàn tất lượt nói. Bạn thử lại nhé.";
  $("progressDetail").textContent=hint;
 }
@@ -1033,7 +912,7 @@ function submitRobotQuestion(selectedAction = null, fromVoice = false) {
  if(selectedAction===null)input.value="";
  fitQuestion();
  return operation(async()=>{
-  $("state").textContent="Đang xử lý câu hỏi…";
+  $("state").textContent="AlphaMini đang suy nghĩ…";
   const feedback=turnFeedback.start($("amTurnStatus"));
   const root=$("messages"), pending=make("article",undefined,"msg user");
   root.querySelector(".rb-welcome")?.remove();
@@ -1058,6 +937,7 @@ function submitRobotQuestion(selectedAction = null, fromVoice = false) {
    textPending=false;
    typing.remove();
   }
+  if(rid==="web"&&result.audio_playback?.status==="ready")listeningAutoplayId=String(result.message_id??"");
   showSpeechPreview(result.spoken_text,result.tts_status,result.spoken_telemetry,result.message_id);
   if(rid==="web"&&result.spoken_text&&(fromVoice||$("simulatorAutoplay").checked))window.AlphaMiniRobotSimulator?.play();
   if(result.route==="learning_grade_conflict")robotTurnStatus("Chưa đổi lớp · Hãy chọn cách tiếp tục.","choice");
@@ -1065,7 +945,8 @@ function submitRobotQuestion(selectedAction = null, fromVoice = false) {
   else if(result.intent==="CLARIFICATION_NEEDED")robotTurnStatus("AlphaMini cần bạn làm rõ câu hỏi.","choice");
   else if(result.error)robotTurnStatus("Chưa có đáp án phù hợp. Xem giải thích trong chat.","choice");
   else robotTurnStatus("","");
-  if(result.tts_status==="delivery_unconfirmed")statusText("chatError","Đã gửi lời nói tới robot nhưng chưa xác minh loa đã phát. Bạn có thể xem nội dung trong chat.","warning");
+  if(result.audio_delivery){const st=result.audio_delivery.status;statusText("chatError",st==="queued"?"Đã xếp lệnh phát MP3 trên robot; chưa xác nhận loa phát.":"Robot chưa sẵn sàng phát MP3.",st==="queued"?"success":"warning");}
+  else if(result.tts_status==="delivery_unconfirmed")statusText("chatError","Đã gửi lời nói tới robot nhưng chưa xác minh loa đã phát. Bạn có thể xem nội dung trong chat.","warning");
   else if(result.tts_status==="error"||result.tts_status==="completion_unconfirmed")statusText("chatError","Đã có câu trả lời, nhưng chưa xác nhận robot đã đọc.","error");
   else if(result.tts_status==="sdk_ack_confirmed")statusText("chatError","Robot đã nhận yêu cầu đọc. Chưa xác nhận loa đã phát thành tiếng.","success");
   else if(result.tts_status==="display_only"&&$("speak").checked)statusText("chatError","AlphaMini đã trả lời bằng văn bản nhưng chưa có lời đọc được xác minh cho câu này. Bạn vẫn xem được nội dung trong chat.","choice");
@@ -1082,7 +963,7 @@ async function init(){
  try{await robots()}catch(e){
   // A PIN-protected hardware inventory must not block text-only Chat.
   rid="web";selectedConnected=false;
-  $("robot").replaceChildren(new Option("Mô phỏng Alpha Mini · không cần robot","web"));
+  $("robot").replaceChildren(new Option("Học trên máy tính · không cần robot","web"));
   $("robot").value="web";void prepareWhisper();updateButtons();
  }$("speak").checked=selectedConnected;try{await library()}catch(e){err(e)}
  await poll(true);if(!scopedReady())settingsCollapsed(false);

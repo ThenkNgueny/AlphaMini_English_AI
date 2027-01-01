@@ -249,7 +249,7 @@ class Session:
         else:
             core_scope={key:value for key,value in self.scope.items()
                         if key!="all_grades"}
-            result=request("/api/chat",dict(question=question,original_question=original_question,session_id=self.sid,tutor_only=tutor_only,**core_scope))
+            result=request("/api/chat",dict(question=question,original_question=original_question,session_id=self.sid,session_surface="robot",tutor_only=tutor_only,**core_scope))
             if not isinstance(result,dict) or result.get("session_id")!=self.sid or not isinstance(result.get("answer_text"),str) or not isinstance(result.get("evidence"),list):
                 raise EducationError("Phản hồi Chat API sai hợp đồng")
             clarification_only = (
@@ -264,6 +264,7 @@ class Session:
                     "learning_grade_conflict",
                     "source_bound_grammar_unverified",
                     "source_bound_unit_title",
+                    "listening_mcp_clarification",
                 }
                 and not result["evidence"] and not result.get("rows")
             )
@@ -310,8 +311,11 @@ class Session:
                 and result["answer_text"]==f"Em đang học Lớp {self.scope['grade_scope']}"+(f", Unit {self.scope['unit_scope']}" if self.scope["unit_scope"] is not None else "")+"."
                 and not result.get("error") and not result["evidence"] and not result.get("rows")
             )
+            from src.audio_transcripts.listening_tools import checked_descriptor
+            listening = checked_descriptor(result.get("audio_playback")) if result.get("route")=="listening_mcp_playback" else None
+            listening_in_scope = bool(listening and listening["grade"]==self.scope["grade_scope"] and listening["section_kind"]=="unit" and listening["section_number"]==selected_unit)
             if (selected_unit is not None and not result.get("error")
-                    and not (clarification_only or retained_scope or tutor_conversation or changed_scope or lexical_status_only or scope_status_only)
+                    and not (clarification_only or retained_scope or tutor_conversation or changed_scope or lexical_status_only or scope_status_only or listening_in_scope)
                     and not evidence_matches_unit(result,selected_unit,
                                                    grade=self.scope["grade_scope"])):
                 result=self._blocked_turn(question,core_saved=True)

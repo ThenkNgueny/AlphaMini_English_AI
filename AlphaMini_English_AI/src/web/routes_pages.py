@@ -20,7 +20,7 @@ def _page(page_template: str, *, nav_active: str, title: str, **ctx: object) -> 
     """Render ``base.html`` với content = render(page_template, **ctx)."""
     content = templates.render(page_template, **ctx)
     asset_v = "cloud-ai-manager-20261209"
-    nav_map = dict.fromkeys(("home","upload","chat","mapping","status","llm","library","robot","robot_chat","robot_control","robot_listening","robot_system","review_quiz","review_game"), "")
+    nav_map = dict.fromkeys(("home","upload","chat","mapping","status","llm","library","robot","robot_chat","robot_control","robot_listening","pronunciation","robot_system","review_quiz","review_game"), "")
     nav_map[nav_active] = "active"
     nav = {f"nav_{key}": value for key, value in nav_map.items()}
     learner = nav_active == "robot_chat"
@@ -51,7 +51,7 @@ def index() -> HTMLResponse:
     return _page(
         "index.html",
         nav_active="home",
-        title="Tổng quan",
+        title="Trang chủ",
         headline="AlphaMini English AI",
         subhead="Upload sách giáo khoa, hỏi đáp bằng tiếng Việt, tra cứu mapping.",
     )
@@ -59,12 +59,12 @@ def index() -> HTMLResponse:
 
 @router.get("/upload", response_class=HTMLResponse)
 def page_upload() -> HTMLResponse:
-    return _page("upload.html", nav_active="upload", title="Upload PDF")
+    return _page("upload.html", nav_active="upload", title="Thêm tài liệu")
 
 
 @router.get("/chat", response_class=HTMLResponse)
 def page_chat() -> HTMLResponse:
-    return _page("chat.html", nav_active="chat", title="Chat NLP")
+    return _page("chat.html", nav_active="chat", title="Hỏi bài")
 
 
 @router.get("/mapping", response_class=HTMLResponse)
@@ -105,12 +105,12 @@ def robot_system(): return _robot_page("robot_system")
 
 @router.get("/library", response_class=HTMLResponse)
 def page_library():
-    return _page("library.html", nav_active="library", title="Thư viện tri thức")
+    return _page("library.html", nav_active="library", title="Thư viện tài liệu")
 
 
 @router.get("/llm", response_class=HTMLResponse)
 def page_llm():
-    return _page("llm.html", nav_active="llm", title="Quản lý AI / LLM")
+    return _page("llm.html", nav_active="llm", title="Quản lý trợ lý")
 
 
 @router.get("/review", response_class=HTMLResponse)

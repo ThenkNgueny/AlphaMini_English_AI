@@ -111,12 +111,7 @@ def display_text(result,question=""):
         # IPA/glosses, grammar, examples/reading and source references.
         # Never turn a full lesson into a short overview in the chat UI.
         # Speech is projected independently from the SAME unchanged Core answer.
-        from src.question_answering.source_wordlist_pos_v1 import refresh_old_unknown
-        return refresh_old_unknown(answer,result.get("evidence")).strip() or "Chưa có câu trả lời phù hợp."
-    if result.get("intent") in {"GET_EXERCISE","GET_ACTIVITY","GET_REVIEW","GET_TEST"}:
-        # Keep semantic Markdown (speaker names, numbered questions and
-        # answer options) for source coursework instead of flattening it.
-        return answer.strip() or "Chưa có nội dung bài tập phù hợp."
+        return answer.strip() or "Chưa có câu trả lời phù hợp."
     topic=overview(result,question)
     if topic:
         unit,grade,title=topic
@@ -184,10 +179,11 @@ def history_projection(history):
             # A visible assistant answer is not necessarily suitable for speech.
             # Expose only this boolean, not raw Core evidence or technical metadata.
             m["speech_available"]=bool(spoken)
-            from .vocabulary_replay import replay_words
-            m["vocabulary_replay_words"]=replay_words(original,m["content"])
-            from .listening_replay import replay_tracks
-            m["listening_replay_tracks"]=replay_tracks(original,m["content"])
+            playback=meta.get("audio_playback")
+            if isinstance(playback,dict) and playback.get("status")=="ready" and playback.get("action")=="play_audio":
+                from src.audio_transcripts.listening_tools import ID_PATTERN
+                if re.fullmatch(ID_PATTERN,str(playback.get("track_id",""))):
+                    m["audio_playback"]={k:playback.get(k) for k in ("status","action","track_id","label","grade","section_kind","section_number","track")}
             speech_status = meta.get("robot_speech_status")
             if isinstance(speech_status, str) and speech_status in ROBOT_SPEECH_STATUSES:
                 m["speech_status"] = speech_status
@@ -210,6 +206,13 @@ def speech_projection(result: dict, question: str = "") -> tuple[str, str, dict]
     """
     from .vietnamese_reply import generate_vietnamese
     from .study_policy_v1 import learner_text, NO_ANSWER
+    if result.get("intent")=="GET_LISTENING_PLAYBACK" and result.get("route")=="listening_mcp_playback" and not result.get("error"):
+        from hashlib import sha256
+        from src.audio_transcripts.listening_tools import ID_PATTERN
+        desc=result.get("audio_playback")
+        if isinstance(desc,dict) and desc.get("status")=="ready" and desc.get("action")=="play_audio" and re.fullmatch(ID_PATTERN,str(desc.get("track_id",""))):
+            displayed=learner_text(result.get("answer_text"),fallback=NO_ANSWER)
+            return displayed,"",{"method":"verified_audio_playback_only","speech_policy":"verified_audio_playback","speech_available":False,"spoken_sha256":sha256(b"").hexdigest()}
     if (result.get("intent") == "GET_AUDIO_TRANSCRIPT"
             and not result.get("error") and result.get("evidence")):
         from hashlib import sha256

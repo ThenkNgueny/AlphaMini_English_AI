@@ -16,7 +16,7 @@ _SCOPE_NOTICE = "Mình chỉ được học và trả lời trong {scope}. Phầ
 
 
 def registered_units(grade: int) -> list[dict]:
-    """Read actual registered PDF unit profiles, not a fabricated Unit list."""
+    """Prefer registered PDF profiles; when absent, use pinned listening Unit identities only."""
     if type(grade) is not int or not 1 <= grade <= 12:
         raise ValueError("Khối lớp phải từ 1 đến 12")
     from src.rag.kb_adapter import KBDataReader
@@ -25,8 +25,8 @@ def registered_units(grade: int) -> list[dict]:
     for volume in (1, 2):
         try:
             book = reader.registered_source(grade, volume)
-        except ValueError:
-            continue  # Some grades have no registered volume 2.
+        except (ValueError, FileNotFoundError):
+            continue  # Missing Dataset or absent volume; no PDF evidence is inferred.
         root = reader.profiles_root / book.source_sha256
         for path in sorted(root.glob("unit-[0-9][0-9].json")):
             try:
@@ -43,7 +43,27 @@ def registered_units(grade: int) -> list[dict]:
                 })
             except (OSError, ValueError, TypeError, KeyError):
                 continue
-    return sorted(rows, key=lambda item: (item["unit"], item["volume"]))
+    if not rows:
+        # The local listening catalog independently authenticates Unit identity.
+        # It is NOT a PDF profile and must never supply invented page ranges,
+        # lesson titles, or RAG evidence.
+        from src.audio_transcripts.library import catalog, verified_transcript
+        from src.audio_transcripts.listening_tools import volume_for
+        seen = set()
+        for track in catalog():
+            number = track.get("section_number")
+            if (track.get("grade") != grade or track.get("section_kind") != "unit"
+                    or type(number) is not int or not 1 <= number <= 30 or number in seen):
+                continue
+            try:
+                verified_transcript(track)
+            except (OSError, ValueError, KeyError):
+                continue
+            seen.add(number)
+            rows.append({"grade": grade, "volume": volume_for(track), "unit": number,
+                         "title": "Kho nghe", "source": "verified_listening_catalog",
+                         "pdf_profile_available": False})
+    return sorted(rows, key=lambda item: (item["unit"], item["volume"] or 0))
 
 
 def scope_name(scope: dict) -> str:
@@ -68,7 +88,7 @@ def _unit_pdf_ranges(grade: int, unit: int) -> tuple[tuple[str, int, int, int], 
     for volume in (1, 2):
         try:
             book = reader.registered_source(grade,volume)
-        except ValueError:
+        except (ValueError, FileNotFoundError):
             continue
         path = reader.profiles_root / book.source_sha256 / f"unit-{unit:02d}.json"
         if not path.is_file():

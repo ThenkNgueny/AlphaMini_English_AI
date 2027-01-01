@@ -203,6 +203,8 @@ def local_model_status() -> dict[str, Any]:
     """Bounded model availability probe. Does not trigger costly generation."""
     try:
         name, endpoint, _, _, _ = _config()
+        from src.llm import susu_bridge
+        node = "susu" if name == susu_bridge.MODEL and susu_bridge._config() else "local"
         url = endpoint.rsplit("/", 1)[0] + "/tags"
         with urlopen(Request(url, method="GET"), timeout=2.0) as response:
             result = json.loads(response.read(40_000))
@@ -212,6 +214,7 @@ def local_model_status() -> dict[str, Any]:
         }
         return {
             "model": name,
+            "inference_node": node,
             "model_connected": name in names,
             "ollama_running": True,
             "provider": "ollama",

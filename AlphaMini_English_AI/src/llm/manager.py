@@ -14,6 +14,10 @@ class NoRedirect(HTTPRedirectHandler):
 OPENER = build_opener(ProxyHandler({}),NoRedirect())
 
 def endpoint():
+    from . import susu_bridge
+    bridge = susu_bridge.endpoint()
+    if bridge is not None:
+        return bridge
     p=urlsplit(os.getenv("ALPHAMINI_NL2SPARQL_BASE_URL","http://127.0.0.1:11434/v1").strip())
     if p.scheme!="http" or p.hostname not in {"127.0.0.1","localhost","::1"} or p.username or p.password or p.query or p.fragment or p.path not in {"","/","/v1"}:
         raise ValueError("Ollama must be local")
@@ -134,6 +138,8 @@ def status():
         models=installed();error=None
     except (OSError,ValueError,KeyError,TypeError):
         models=[];error="Ollama unavailable"
-    return {"provider":"ollama","endpoint":endpoint(),"settings":cfg,"models":models,
+    from . import susu_bridge
+    node = "susu" if cfg["default_model"] == susu_bridge.MODEL and susu_bridge._config() else "local"
+    return {"provider":"ollama","inference_node":node,"endpoint":endpoint(),"settings":cfg,"models":models,
             "connected":cfg["default_model"] in {r["name"] for r in models},"error":error,
             "cloud":remote}

@@ -1,0 +1,151 @@
+<section class="pronunciation-shell" aria-label="Luyện phát âm tương tác">
+  <div class="pronunciation-shell-bar">
+    <a class="pronunciation-back-link" href="/robot/chat" id="pronunciationBackLink" aria-label="Quay lại">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span>Quay lại</span>
+    </a>
+    <div class="pronunciation-shell-links">
+      <a class="pronunciation-chip-link" href="/chat">Chat tri thức</a>
+      <a class="pronunciation-chip-link" href="/robot/chat">Chat với Robot</a>
+      <a class="pronunciation-chip-link" href="/robot/listening">Luyện nghe</a>
+    </div>
+  </div>
+  <div class="pronunciation-shell-card">
+    <iframe
+      id="pronunciationPageFrame"
+      class="pronunciation-page-frame"
+      src="/pronunciation?embed=1"
+      title="Luyện phát âm tương tác"
+      allow="microphone"
+    ></iframe>
+  </div>
+</section>
+<style>
+.pronunciation-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 4px 0 18px;
+}
+.pronunciation-shell-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pronunciation-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8e1ef);
+  background: var(--surface, #ffffff);
+  color: var(--fg, #182842);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.pronunciation-back-link:hover {
+  background: var(--surface-soft, #f2f6fd);
+  border-color: var(--border-strong, #c6d3e6);
+}
+.pronunciation-shell-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pronunciation-chip-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8e1ef);
+  background: var(--surface, #ffffff);
+  color: var(--muted, #5d6f89);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.pronunciation-chip-link:hover {
+  color: var(--accent, #315ddc);
+  border-color: var(--accent, #315ddc);
+}
+.pronunciation-shell-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dde5f1);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(24, 46, 84, .06);
+}
+.pronunciation-page-frame {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 150px);
+  height: 760px;
+  border: 0;
+  background: transparent;
+}
+html[data-theme="dark"] .pronunciation-shell-card,
+html[data-theme="dark"] .pronunciation-back-link,
+html[data-theme="dark"] .pronunciation-chip-link {
+  background: #182334;
+  border-color: #2f4059;
+  color: #e8effc;
+}
+html[data-theme="dark"] .pronunciation-chip-link {
+  color: #a4b4cc;
+}
+@media (max-width: 720px) {
+  .pronunciation-page-frame {
+    height: 820px;
+    min-height: 70vh;
+  }
+}
+</style>
+<script>
+(function () {
+  var back = document.getElementById("pronunciationBackLink");
+  if (back) {
+    back.addEventListener("click", function (ev) {
+      if (window.history.length > 1 && document.referrer) {
+        try {
+          var ref = new URL(document.referrer);
+          if (ref.origin === location.origin && ref.pathname !== location.pathname) {
+            ev.preventDefault();
+            window.history.back();
+          }
+        } catch (_) {}
+      }
+    });
+  }
+  var frame = document.getElementById("pronunciationPageFrame");
+  function syncTheme() {
+    if (!frame) return;
+    var theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    var url = new URL("/pronunciation?embed=1", location.origin);
+    url.searchParams.set("theme", theme);
+    if (frame.contentWindow && frame.contentDocument && frame.contentDocument.documentElement) {
+      frame.contentDocument.documentElement.dataset.theme = theme;
+      frame.contentDocument.documentElement.style.colorScheme = theme;
+    } else if (!frame.dataset.loaded) {
+      frame.src = url.pathname + url.search;
+    }
+  }
+  if (frame) {
+    frame.addEventListener("load", function () {
+      frame.dataset.loaded = "1";
+      syncTheme();
+    });
+    var obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    syncTheme();
+  }
+}());
+</script>
