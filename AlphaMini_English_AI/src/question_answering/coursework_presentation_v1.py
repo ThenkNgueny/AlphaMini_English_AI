@@ -7,7 +7,8 @@ from __future__ import annotations
 import re
 from .semantic_facets_v3 import fold
 from .coursework_spacing_v1 import display_row
-from .coursework_reconstruction_v1 import render_suggestions
+from .coursework_learner_notes_v1 import pdf_location,compact_generated_lines,task_requirements
+from .coursework_student_format_v2 import dialog_turns,complete_instruction,geometry_matching
 
 FACETS={"vocabulary":"Từ vựng","grammar":"Ngữ pháp","pronunciation":"Phát âm",
         "reading":"Đọc hiểu","listening":"Nghe","speaking":"Nói","writing":"Viết",
@@ -34,6 +35,9 @@ def task_title(r):
     q=key(r.get("label",""))
     # Only broad task categories, never infer answers or exact subject.
     for pattern,label in [
+        (r"^\d*puttheverbsinbrackets","Chia động từ"),
+        (r"^\d*underlinethemistakes","Sửa lỗi"),
+        (r"^\d*(?:sort|order|reorder|arrange)","Sắp xếp"),
         (r"^\d*match","Nối"),(r"^\d*(?:choose|circle|select)","Chọn đáp án"),
         (r"^\d*(?:fill|complete)","Hoàn thành"),
         (r"^\d*listen","Luyện nghe"),(r"^\d*(?:read|lookandread)","Luyện đọc"),
@@ -95,7 +99,7 @@ def _support_lines(values):
                     orphan=True
             current=_marker_spacing(value)
     if current:out.append("- "+current)
-    if orphan:out.extend(["","*Có đoạn OCR rời; cần xem PDF để đọc đầy đủ.*"])
+    if orphan:out.append("Chưa đủ nội dung đề bài.")
     return out
 
 def body_lines(values,label,missing,blocks=None):
@@ -106,8 +110,19 @@ def body_lines(values,label,missing,blocks=None):
     only with sequential printed markers and no mixed cells/options.
     """
     lines=[compact(s) for s in values if compact(s)]
-    visible=lines[:25]
+    visible=lines[:180]
     if not visible:return []
+    dialogue=dialog_turns(visible,label)
+    if dialogue:return dialogue
+    # Explicit option markers across the same row remain independent.
+    expanded=[]
+    for line in visible:
+        parts=line.split(" | ")
+        if len(parts)>1 and all(OPTION.match(p) for p in parts):expanded.extend(parts)
+        else:expanded.append(line)
+    visible=expanded
+    if visible[0].startswith("Word bank:"):
+        return ["**Từ cho sẵn:** "+visible[0].split(":",1)[1].strip(),""]+body_lines(visible[1:],label,missing,blocks)
     # Split auxiliary headings before question grouping; do not turn hints
     # into numbered questions or attach them to the final item.
     cut=next((i for i,v in enumerate(visible) if SUPPORT_HEADING.fullmatch(v)),len(visible))
@@ -115,12 +130,11 @@ def body_lines(values,label,missing,blocks=None):
     table=_aligned_table(main,blocks) if not any(x in missing for x in ("source_readback_gap","layout_unverified")) else None
     if table:
         out,n=table
-        out+=["","*Các ô trống là vị trí chưa có chữ OCR; không phải đáp án.*"]
         if main[n:]:out+=[""]+body_lines(main[n:],label,missing,blocks)
         if extra:out+=_support_lines(extra)
-        return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>25 else [])
+        return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>180 else [])
     if extra:
-        return body_lines(main,label,missing,blocks)+_support_lines(extra)+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>25 else [])
+        return body_lines(main,label,missing,blocks)+_support_lines(extra)+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>180 else [])
     split=[s.split(" | ") for s in visible]
     if ("match" in key(label) and len(split)>=2 and
         all(len(x)==2 and MATCH_LEFT.match(x[0]) and MATCH_RIGHT.match(x[1]) for x in split)
@@ -129,12 +143,17 @@ def body_lines(values,label,missing,blocks=None):
         # Separate lists prevent the visual rows being mistaken for solutions.
         if len({NUMBER.match(x).group(1) for x in left if NUMBER.match(x)})==len(left) and len({x[0].lower() for x in right})==len(right):
             out=["**Cột A**",""]+["- "+s for s in left]+["","**Cột B**",""]+["- "+s for s in right]
-            out+=["","*Hai cột là các lựa chọn độc lập, không phải đáp án ghép.*"]
-            return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>25 else [])
+            return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>180 else [])
+    matched=geometry_matching(blocks,label)
+    if matched:return compact_generated_lines(matched)
     # Recognise explicitly numbered consecutive items. Keep the printed
     # numbering. Do not treat dialogue speaker A/B as options.
     marks=[(i,NUMBER.match(s)) for i,s in enumerate(visible) if NUMBER.match(s)]
-    safe=not any(" | " in s for s in visible) and not any(x in missing for x in ("layout_unverified","source_readback_gap"))
+    safe=not any(" | " in s for s in visible) and "source_readback_gap" not in missing
+    if safe and marks and marks[0][0]>0 and re.search(r"from\s*the\s*box|fromthebox",label,re.I):
+        n=marks[0][0];prefix=visible[:n]
+        if n<=12 and all(len(x)<=70 and not re.search(r"[.!?]$",x) for x in prefix):
+            return ["**Từ cho sẵn:** "+", ".join(prefix),""]+body_lines(visible[n:],label,missing,blocks)
     if safe and len(marks)>=2 and marks[0][0]==0 and all(int(b.group(1))==int(a.group(1))+1 for (_,a),(_,b) in zip(marks,marks[1:])):
         out=[]
         for j,(i,m) in enumerate(marks):
@@ -144,29 +163,48 @@ def body_lines(values,label,missing,blocks=None):
             if tail and all(OPTION.match(s) for s in tail):
                 out+=[""]+["- "+s for s in tail]
             elif tail:
-                # Preserve each continuation line; avoid guessed punctuation.
-                out.extend(tail)
-        return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>25 else [])
+                # For a clearly numbered, exclusive question, join a printed
+                # wrapped line if it continues the sentence. Do not merge
+                # independently labelled options or ambiguous columns.
+                for part in tail:
+                    if out[-1] and not re.search(r"[.!?]$",out[-1]) and re.match(r"^[a-z]",part) and not OPTION.match(part):
+                        out[-1]+=" "+part
+                    else:
+                        out.append(part)
+        return out+(["","*Còn nội dung trong trang PDF gốc.*"] if len(lines)>180 else [])
+    if not marks and not any(" | " in x for x in visible) and re.search(r"read\s*(?:the\s*)?(?:text|passage)|write\s*(?:a\s*)?paragraph",label,re.I):
+        return [" ".join(visible)]
     out=["- "+_marker_spacing(s).replace(" | "," · ") for s in visible]
-    if any(" | " in s for s in visible):out+=["","*Dấu · phân cách các ô chữ cùng hàng; chưa xác nhận quan hệ giữa các ô.*"]
-    if len(lines)>25:out+=["","*Còn nội dung trong trang PDF gốc.*"]
+    if len(lines)>180:out+=["","*Còn nội dung trong trang PDF gốc.*"]
     return out
 
-def exercise_block(r,index,scope,translation,missing_labels):
+def exercise_block(r,index,scope,translation,missing_labels,*,student_format=False):
     r=display_row(r)
-    lines=["",f"### Bài {index} – {task_title(r)}",f"*{scope}*",""]
+    label,values,recovered=complete_instruction(r,r.get("content_lines") or [])
+    if recovered:r=dict(r,label=label,missing=[m for m in r.get("missing",[]) if m!="ocr_instruction"])
+    from .student_activity_summary_v1 import activity_vi
+    translation=activity_vi(label) or translation
+    # The PDF location is visible immediately at the exercise heading.
+    # Use physical source blocks for any known continuation across pages.
+    lines=["",f"### Bài {index} – {task_title(r)} ({pdf_location(r)})"]
+    clean_scope=re.sub(r"\s*·\s*PDF trang\s*[\d,– -]+$","",scope).strip()
+    if clean_scope and not (student_format and re.fullmatch(r"Unit\s+\d+",clean_scope)):
+        lines.append(f"*{clean_scope}*")
+    lines.append("")
     if r.get("number") is not None:lines.append(f"**Số bài trong sách:** {r['number']}")
-    lines.append("**Yêu cầu:** "+r["label"])
-    if translation:lines.append("**Nghĩa:** "+translation+".")
-    values=r.get("content_lines") or []
-    if values:lines+=["","**Nội dung bài tập**",""]+body_lines(values,r["label"],r.get("missing",[]),r.get("content_blocks",[]))
-    lines+=["",source_line(r)]
-    if r.get("visual_transcription_reviewed"):lines.append("*Một số đoạn được hiệu chỉnh sau khi đối chiếu ảnh PDF gốc.*")
-    if r.get("machine_spacing_corroborated"):lines.append("*Một số khoảng trắng được chuẩn hóa bằng đối chiếu hai kết quả OCR; chưa kiểm định thủ công.*")
-    if r.get("missing"):
-        lines.append("**Lưu ý:** "+"; ".join(missing_labels.get(x,x) for x in dict.fromkeys(r["missing"]))+".")
-    else:lines.append("*Có thể luyện bằng văn bản; bố cục PDF chưa được kiểm định.*")
-    lines+=render_suggestions(r)
+    if translation:
+        lines.append("**Yêu cầu:** "+translation.rstrip(".")+".")
+        lines.append("**Đề tiếng Anh:** "+r["label"])
+    else:
+        lines.append("**Yêu cầu:** "+r["label"])
+        if translation:lines.append("**Nghĩa:** "+translation.rstrip(".")+".")
+    if values:
+        dialogue=dialog_turns(values,r["label"])
+        heading="**Hội thoại**" if dialogue else "**Câu hỏi / nội dung cần làm**" if student_format else "**Nội dung bài tập**"
+        lines+=["",heading,""]+(dialogue if dialogue else body_lines(values,r["label"],r.get("missing",[]),r.get("content_blocks",[])))
+    lines=compact_generated_lines(lines,has_audio=bool(r.get("audio_links")))
+    for status in task_requirements(r):
+        if status not in lines:lines.append(status)
     return lines
 
 def overview_blocks(rows,*,section_name,source_kind):
@@ -201,7 +239,6 @@ def overview_blocks(rows,*,section_name,source_kind):
             if snippets:
                 lines+=["","**Trích đoạn từ sách**",""]+["- "+s for s in snippets]
             if not snippets and not activities:lines.append("Chưa có nội dung ngoài tiêu đề được xác minh.")
-            lines+=render_suggestions(r)
             notes=r.get("presentation_notes") or []
             if notes:lines+=["","**Lưu ý:** "+"; ".join(dict.fromkeys(notes))+"."]
         if not shown:lines.append("Chưa có nội dung ngoài tiêu đề được xác minh.")

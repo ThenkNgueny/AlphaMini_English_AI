@@ -93,6 +93,19 @@ def parse_study_intent(question: str) -> StudyIntent | None:
     # boundaries; never respond with the whole Unit as if it were Lesson N.
     if slots.lessons or re.search(r"\blesson\s*\d+",normalized):
         return None
+    # Named textbook sections are narrower than "Unit ... học gì".
+    # Keep them on the curriculum route. Only an explicit section request
+    # takes priority, never a whole-Unit list mentioning Project or Skills.
+    from .curriculum_sections_v1 import parse_section
+    section=parse_section(raw)
+    if section and len(section["kinds"])==1:
+        kind=section["kinds"][0]
+        explicit_section=bool(re.search(r"\b(?:phan|muc|section|part)\s+(?:getting started|a closer look|skills?|language|communication|looking back|project|culture|clil)\b",normalized)
+            or re.search(r"\b(?:skills\s*[12]|a closer look\s*[12])\b",normalized)
+            or re.match(r"^(?:(?:noi dung|bai tap|giai thich|what is|explain|content of)\s+)?(?:getting started|a closer look|skills?|language|communication|looking back|project|culture|clil)\b",normalized))
+        whole_unit=bool(re.search(r"\b(?:toan bo|day du|tat ca|tron bo|entire|whole|full|all)\s+(?:unit|the unit|noi dung unit|cac phan|sections|all aspects)\b",normalized))
+        if explicit_section and not whole_unit and kind in {"getting_started","closer1","closer2","skills","skills1","skills2","language","communication","looking_back","project","culture","clil"}:
+            return None
     # "Lấy 10 câu ví dụ", "liệt kê 20 từ" and quiz tasks must continue
     # using their dedicated count-sensitive source retrieval routes.
     if not asks_unit_patterns and re.search(
@@ -111,7 +124,7 @@ def parse_study_intent(question: str) -> StudyIntent | None:
         r"hoc\s+(?:ve|nhung|duoc|gi|cai)|"
         r"tom\s+tat|tong\s+quan|noi\s+dung|chu\s+de|giai\s+thich|"
         r"trong\s+tam|kien\s+thuc|what\s+.*(?:teach|learn|about)|"
-        r"explain|summari[sz]e|overview)\b", normalized,
+        r"explain|summari[sz]e|overview|(?:full|entire|whole|all)\s+(?:the\s+)?(?:unit|content|sections)|(?:toan bo|tron bo|day du)\s+unit)\b", normalized,
     ):
         return None
     facets = ["grammar"] if asks_unit_patterns else []

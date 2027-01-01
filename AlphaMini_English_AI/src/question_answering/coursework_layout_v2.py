@@ -703,17 +703,32 @@ def extract_review_tasks(regions:list[dict], *, readback=None):
 
 
 def format_exercise(row,number:int):
-    heading=f"### Bài {number} – {_task_title(row['action'])}"
+    from .coursework_spacing_v1 import display_row
+    row=display_row(row)
+    from .coursework_student_format_v2 import dialog_turns
+    from .coursework_learner_notes_v1 import pdf_location,compact_generated_lines,task_requirements
+    from .coursework_presentation_v1 import task_title
+    heading=f"### Bài {number} – {task_title(row)} ({pdf_location(row)})"
     scope=f"*Lớp {row['grade']}, tập {row['volume']}"
     if row.get("unit") is not None:
         scope+=f" · Unit {row['unit']}"
     scope+=f" · {row['section'].replace('_',' ').title()}*"
     lines=[heading,scope,"",f"**Yêu cầu:** {row['task_vi']}",
            "", "**Nội dung bài tập**",""]
-    lines.extend(row["structured_lines"])
-    if row.get("missing_notes"):
-        notes=[str(n).strip().rstrip(".") for n in row["missing_notes"]]
-        lines+=["","*Lưu ý: "+"; ".join(notes)+".*"]
-    lines+=["",f"*Nguồn: Global Success lớp {row['grade']}, tập {row['volume']}, "
-                f"trang PDF {row['page']}. Các đáp án chưa được cung cấp.*"]
+    from .student_activity_summary_v1 import activity_vi
+    # Keep the source instruction visible, then the same Vietnamese form
+    # and visual layout that direct Unit exercise requests use.
+    lines[3]=f"**Yêu cầu:** {activity_vi(row['label']) or row['task_vi']}"
+    if row.get("label"):lines.insert(4,"**Đề tiếng Anh:** "+row["label"])
+    dialogue=dialog_turns(row.get("content_lines") or [],row.get("label",""))
+    if row.get("student_layout_reviewed") or dialogue:
+        from .coursework_presentation_v1 import body_lines
+        lines.extend(dialogue or body_lines(row.get("content_lines",[]),row["label"],row.get("missing",[]),row.get("content_blocks",[])))
+    elif row.get("audio_links"):
+        lines.extend(re.sub(r"Cần (?:bản ghi âm|âm thanh)(?: gốc)?", "Nghe bản TXT liên kết", x, flags=re.I) for x in row["structured_lines"])
+    else:
+        lines.extend(row["structured_lines"])
+    lines=compact_generated_lines(lines,has_audio=bool(row.get("audio_links")))
+    for status in task_requirements(row):
+        if status not in lines:lines.append(status)
     return "\n".join(lines)

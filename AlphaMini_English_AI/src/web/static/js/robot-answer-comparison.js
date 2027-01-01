@@ -71,7 +71,7 @@
     add(node, "span", "rb-answer-field-value", value);
   }
 
-  function enhance(container) {
+  function enhance(container, vocabularyButton) {
     if (!container || !container.querySelectorAll) return 0;
     const root = container.querySelector(".qa-markdown");
     if (!root) return 0;
@@ -94,10 +94,17 @@
         item.classList.add("rb-answer-detail-card");
         item.replaceChildren();
         const head = add(item, "div", "rb-answer-detail-head", "");
-        add(head, "strong", "rb-answer-detail-title", data.title);
+        const posMatch=(data.meaning||data.ipa) && /\s+\(((?:(?:cụm )?(?:danh từ|động từ)|tính từ|trạng từ|giới từ|đại từ|liên từ|từ hạn định|thán từ)(?:, (?:danh từ|động từ|tính từ|trạng từ))*|từ loại chưa đọc rõ từ nguồn)\)$/u.exec(data.title);
+        const title=posMatch?data.title.slice(0,posMatch.index):data.title;
+        add(head, "strong", "rb-answer-detail-title", title);
+        if (vocabularyButton && (data.meaning || data.ipa)) {
+          const button=vocabularyButton(title);
+          if(button)head.append(button);
+        }
         if (data.unit) add(head, "span", "rb-answer-detail-badge", data.unit);
-        row(item, "Nghĩa", data.meaning);
-        row(item, "IPA", data.ipa);
+        if(posMatch&&posMatch[1]!=="từ loại chưa đọc rõ từ nguồn")row(item,"Từ loại:",posMatch[1]);
+        row(item, "Nghĩa:", data.meaning);
+        row(item, "Phát âm:", data.ipa);
         data.extra.forEach(extra => {
           const index = extra.indexOf(":");
           row(item, extra.slice(0, index), extra.slice(index + 1).trim());

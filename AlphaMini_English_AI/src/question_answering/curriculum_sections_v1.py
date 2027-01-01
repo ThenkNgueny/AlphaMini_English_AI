@@ -84,6 +84,9 @@ def parse_section(question):
         m=next(m for k,m in found if k=="lesson")
         lesson=int(next(x for x in m.groups() if x))
     facets=[k for k,p in FACET_QUERY.items() if re.search(p,q)]
+    from .coursework_enrichment_v1 import wants_text_only
+    if wants_text_only(question):
+        facets=[f for f in facets if f not in {"listening","speaking"}]
     # Generic "lesson" already has a source route; only scoped educational
     # section requests are intercepted, not questions about translating words.
     if re.search(r"\b(?:nghia cua tu|tu nay nghia|dich tu|cach doc tu|phien am cua tu|what does .* mean)\b",q):return None
@@ -102,8 +105,13 @@ def parse_section(question):
 def heading(c):
     m=re.fullmatch(r"l\s*[eca]\s*s\s*s\s*[oa]\s*n\s*([123])",c.text,re.I)
     if m:return "lesson",int(m.group(1))
-    if not re.fullmatch(r"[A-Za-z0-9 &\s]+",c.text):return None
+    # The senior-secondary books print a slash in "Communication and
+    # Culture/CLIL". Normalize only this complete heading, not arbitrary
+    # punctuation in dialogue or ordinary uses of the word communication.
     key=re.sub(r"[^a-z0-9]","",c.text.casefold())
+    if key=="communicationandcultureclil" and re.fullmatch(r"[A-Za-z &/\s]+",c.text):
+        return "communication",None
+    if not re.fullmatch(r"[A-Za-z0-9 &\s]+",c.text):return None
     if key in HEADS:return HEADS[key],None
     return None
 
@@ -130,6 +138,12 @@ def build_sections(dataset,profiles,coursework):
     review_pages={}
     for s in coursework["sections"]:
         for n in range(s["start"],s["end"]+1):review_pages[n]=s
+    # A missing Skills 1 heading can still be identified by a real
+    # Reading/Speaking heading immediately before the printed Skills 2
+    # on the next physical page of the same lower-secondary Unit.
+    skills2_pages={(owners.get(pg["page_number"]),pg["page_number"])
+        for pg in dataset["pages"] if pg["page_number"] in owners
+        and any(heading(c)==("skills2",None) for c in cells(pg))}
     regions={};scopes={};major=None;facet=None;unit=None;number=None;anchor=None;facet_anchor=None;lesson_number=None;inferred=False
     def append(c,n,outer,outer_number,outer_anchor,facet_name,fa,unit_number):
         if not outer or not outer_anchor:return
@@ -199,7 +213,10 @@ def build_sections(dataset,profiles,coursework):
                     # In upper secondary books Skills is printed as four
                     # independent section headings rather than a banner.
                     if k in {"reading","listening","speaking","writing"} and major not in {"review","selfcheck","funtime","extensionactivities","skills","skills1","skills2"}:
-                        major="skills";number=None;anchor=c;facet=None;facet_anchor=None
+                        inferred_skills1=(6<=g<=9 and k in {"reading","speaking"}
+                                             and (unit,n+1) in skills2_pages)
+                        major="skills1" if inferred_skills1 else "skills"
+                        number=None;anchor=c;facet=None;facet_anchor=None;inferred=inferred_skills1
                     facet=k;facet_anchor=c
                 append(c,n,major,number,anchor,facet,facet_anchor,unit)
                 continue

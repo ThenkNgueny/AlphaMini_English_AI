@@ -32,7 +32,7 @@ def machine_spacing(row):
         old=b.get('text','');bid=b.get('block','');new=old
         item=data.get(bid,{})
         match=re.fullmatch(r'd'+sha[:24]+r'-p(\d+)-b\d+',bid)
-        if match and item.get('original')==old and item.get('page')==int(match.group(1)) and item.get('status')=='INDEPENDENT_OCR_AND_CORPUS_CORROBORATED_SPACING':
+        if match and item.get('original')==old and item.get('page')==int(match.group(1)) and item.get('status') in {'INDEPENDENT_OCR_AND_CORPUS_CORROBORATED_SPACING','INDEPENDENT_OCR_EXACT_WHITESPACE_ONLY'}:
             proposed=item.get('proposal','')
             fname=item.get('second_ocr_file','')
             if proposed and signature(old)==signature(proposed) and boundary(old)<boundary(proposed) and re.fullmatch(r'g\d{2}v\d-p\d{4}\.json',fname):

@@ -26,7 +26,7 @@ def test_import_count_and_metadata_only():
     assert {row["grade"] for row in entries}==set(range(1,13))
     assert all(row["audio_file"] is None for row in entries)
     assert all("text" not in row and "transcript" not in row for row in entries)
-    assert sum(row["section_kind"]=="review" for row in entries)==112
+    assert sum(row["section_kind"]=="review" for row in entries)==116
 
 
 @pytest.mark.parametrize("grade",[1,2,3,4,5,6,7,8,9,10,11,12])

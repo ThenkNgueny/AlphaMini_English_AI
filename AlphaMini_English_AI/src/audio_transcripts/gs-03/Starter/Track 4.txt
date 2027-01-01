@@ -1,0 +1,4 @@
+unit, starter, page 8, B, the alphabet, activity 1, listen, point and sing, the alphabet song
+A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z
+Now I know my ABCs
+Next time will you sing with me?

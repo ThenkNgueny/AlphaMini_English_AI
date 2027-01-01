@@ -25,6 +25,13 @@ def try_audio_transcript_chat(body, ChatOut):
     explicit_transcript = bool(re.search(
         r"\b(?:track\s*\d+|transcript|\btxt\b|tep txt|ban txt)\b", normalized
     ))
+    from src.question_answering.coursework_enrichment_v1 import wants_text_only
+    from src.question_answering.coursework_rag_v1 import coursework_request
+    # "No listening" is an exclusion, never an audio-catalog request.
+    from src.question_answering.source_unit_full_dossier_v1 import is_full_dossier
+    if (is_full_dossier(body.question) or
+            (wants_text_only(body.question) and coursework_request(body.question))) and not explicit_transcript:
+        return None
     if (section is not None and not explicit_transcript
             and any(k in section["kinds"] for k in
                     ("skills1", "skills2", "language", "communication",

@@ -11,6 +11,8 @@ from .source_exercise_v3 import _exercise_blocks_query
 from .service import QAResult
 from .semantic_facets_v3 import fold
 from .coursework_presentation_v1 import exercise_block, overview_blocks, key, SECTIONS
+from .coursework_enrichment_v1 import enrich_task, support_lines, wants_answers, wants_explanations, wants_text_only, text_candidate_row, text_structure_eligible
+from .coursework_content_enrichment_v1 import is_section_heading, is_learning_outcome
 
 def name(r):
     title=TITLES.get(r["kind"],r["kind"])
@@ -85,6 +87,8 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
         (not r["facet_block"] or exact(r["graph"],r["facet_block"],r["facet_heading"]))]
     if not regs:return response(["Tiêu đề OCR chưa khớp với RDF nguồn."],[],"curriculum_source_gap")
     q=fold(question)
+    show_answers=wants_answers(question)
+    text_only=wants_text_only(question)
     amount=re.search(r"\b(\d{1,2})\s+(?:bai\s+(?:tap|nghe|doc|viet|luyen|on tap|cung co)|hoat dong|(?:review\s+|revision\s+)?exercises?|tasks?|tu vung|tu moi)\b",q)
     part=max(1,e.list_part)
     explicit_item=re.search(r"\b(?:bai tap|exercise|cau)\s+(?:so\s+)?(\d{1,2})\b",q)
@@ -99,6 +103,9 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
         "extensionactivities"} for r in regs):
         from .coursework_layout_v2 import extract_review_tasks, format_exercise
         verified=extract_review_tasks(regs,readback=exact)
+        if text_only:
+            raw_map={(g,t["block"]):t for g in graphs for t in book_index(g)["items"]}
+            verified=[r for r in verified if text_structure_eligible(r,raw_map)]
         if explicit_item:
             verified=[r for r in verified if r.get("number")==int(explicit_item.group(1))]
         if verified:
@@ -127,24 +134,27 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
                 r["section_heading"]=reg["heading"]
                 r["curriculum_section"]=reg["kind"]
                 r["curriculum_facet"]=reg.get("facet")
-                lines.extend([format_exercise(r,i),""])
+                enriched=enrich_task(r,readback=exact,show_answers=show_answers,section=reg,allow_content=False)
+                r.update(enriched)
+                lines.extend([format_exercise(r,i),*support_lines(r,show_answers,explain=wants_explanations(question)),""])
             if len(verified)>start+size:
                 lines.append(f"Còn {len(verified)-start-size} bài; "
                              f"hỏi 'phần {part+1}' để xem tiếp.")
-            lines.append("*Câu chữ lấy từ SourceBlock của PDF gốc, "
-                         "chỗ trống và bảng được diễn giải theo hình học trang; "
-                         "không tự gán đáp án đúng.*")
             return response(lines,page,None)
     task_rows=[]
     for g in graphs:
         if not any(r["graph"]==g for r in regs):continue
         for t in book_index(g)["items"]:
+            if is_section_heading(t) or is_learning_outcome(t):continue
+            if text_only:
+                t=text_candidate_row(t)
+                if t is None:continue
             r=block_region.get((g,t["block"]))
             if not r:continue
             if (not r["heading_inferred"] and t["block"]==r["block"]) or t["block"]==r["facet_block"]:continue
             if explicit_item and t["number"]!=int(explicit_item.group(1)):continue
             task_rows.append((r,t))
-    if req["exercise"] and "looking_back" in req["kinds"] and not explicit_item:
+    if req["exercise"] and "looking_back" in req["kinds"] and not explicit_item and not text_only:
         covered={(r["graph"],r["block"],r["facet_block"]) for r,t in task_rows}
         from .coursework_index_v1 import VISUAL
         for r in regs:
@@ -203,16 +213,16 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
             if r["facet"]=="listening" and "audio" not in missing:missing.append("audio")
             excerpts=t["content_lines"] if len(filtered)==len(body) else [b["text"] for b in filtered]
             title=f"Lớp {r['grade']}, tập {r['volume']}"+(f" · Unit {r['unit']}" if r["unit"] is not None else "")+" · "+name(r)
-            if r["heading_inferred"]:title+=" (Lesson suy ra từ vị trí trang)"
+            if r["heading_inferred"]:
+                title+=(" (Lesson suy ra từ vị trí trang)" if r["kind"]=="lesson" else " (mục xác định từ tiêu đề kỹ năng và trang kế tiếp)")
             tr=TRANSLATIONS.get(fold(re.sub(r"^\d{1,2}[.)]?\s*","",t["label"])))
             display=dict(t,missing=list(dict.fromkeys(missing)),content_lines=excerpts,content_blocks=filtered)
-            lines.extend(exercise_block(display,i,title,tr,MISSING))
-            out.append(dict(t,lesson=r.get("lesson"),curriculum_section=r["kind"],curriculum_facet=r["facet"],
-                section_heading_block=r["block"],section_heading=r["heading"],facet_block=r["facet_block"],facet_heading=r["facet_heading"],status="partial" if missing else t["status"],
-                missing=list(dict.fromkeys(missing)),content_blocks=filtered,content_lines=excerpts))
+            display=enrich_task(display,readback=lambda gg,b,txt,p: block_region.get((gg,b)) is r and exact(gg,b,txt,p),show_answers=show_answers,section=r)
+            lines.extend(exercise_block(display,i,title,tr,MISSING));lines.extend(support_lines(display,show_answers,explain=wants_explanations(question)))
+            out.append(dict(display,lesson=r.get("lesson"),curriculum_section=r["kind"],curriculum_facet=r["facet"],
+                section_heading_block=r["block"],section_heading=r["heading"],facet_block=r["facet_block"],facet_heading=r["facet_heading"]))
         if len(task_rows)>first+size:lines.append(f"Còn {len(task_rows)-first-size} mục; thêm 'phần {part+1}' vào câu hỏi để xem tiếp.")
         if not out:lines.append("Có tiêu đề nguồn nhưng chưa nhận diện được đề bài đủ chứng cứ trong mục này.")
-        lines.append("*Nội dung từ sách (OCR); không bổ sung đáp án, hình ảnh hay audio chưa xác minh.*")
         return response(lines,out,None if out else "curriculum_exercise_gap")
     # Content mode: show an overview of the actual headings, followed by
     # exact source excerpts, not a generated lesson summary or answer key.
@@ -225,7 +235,8 @@ def answer_section(service,question,req,*,reader=None,selected_graph=None,study_
     for r in regs[first:first+size]:
         g=r["graph"]
         notes=[]
-        if r["heading_inferred"]:notes.append("Số Lesson suy ra từ vị trí trang; tiêu đề OCR chưa rõ")
+        if r["heading_inferred"]:
+            notes.append("Số Lesson suy ra từ vị trí trang; tiêu đề OCR chưa rõ" if r["kind"]=="lesson" else "Mục Skills 1 suy ra từ tiêu đề Reading/Speaking và Skills 2 trang kế tiếp; không khẳng định nhãn OCR bị thiếu")
         candidates=[b for b in r["blocks"] if (not e.pages or b["page"] in e.pages) and b["block"] not in {r["block"],r["facet_block"]} and len(b["text"])>=3 and not NOISE.fullmatch(b["text"])]
         if r["facet"] in {"grammar","pronunciation","vocabulary"}:
             # Preserve physical order while favoring typed evidence and heading
@@ -276,6 +287,9 @@ def answer_section_rag(question,req,reader,selected_graph=None,**study):
         else:
             anchors=[{"block":r["block"],"text":r["label"]}]+r.get("content_blocks",[])+r.get("activity_blocks",[])
         if r.get("facet_block"):anchors.append({"block":r["facet_block"],"text":r["facet_heading"]})
+        anchors.extend(r.get("exercise_reference_blocks",[]))
+        anchors.extend(r.get("exercise_continuation_blocks",[]))
+        anchors.extend(r.get("source_answer_key",{}).get("evidence",[]))
         for b in anchors:
             bid=b["block"];m=re.search(r"-p(\d+)-b\d+$",bid)
             key=(r["graph"],bid)

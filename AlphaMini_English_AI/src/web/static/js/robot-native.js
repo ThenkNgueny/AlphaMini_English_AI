@@ -100,7 +100,7 @@ function prepareLocalSdk(){
  })().finally(()=>{sdkPreparePending=null});return sdkPreparePending;
 }
 async function init(){const state=await api("/auth/session");auth.replaceChildren();content.hidden=!state.authenticated;if(state.required&&!state.authenticated){const f=node("form",undefined,"robot-row"),p=node("input");p.type="password";p.placeholder="PIN điều khiển";p.setAttribute("aria-label","PIN điều khiển");p.autocomplete="off";p.required=true;const b=node("button","Mở khóa");f.append(p,b);f.onsubmit=async e=>{e.preventDefault();try{await api("/auth/login",{pin:p.value});p.value="";await init()}catch(e){message(e.message,"error")}};auth.append(node("h2","Xác thực điều khiển"),f);return}
- if(state.required)auth.append(button("Đăng xuất",async()=>{await api("/auth/logout",{});await init()}));if(page==="system")await health();else if(page==="connect")await Promise.all([refresh(),prepareLocalSdk()]);else await refresh();if(page==="control")await queue();if(page==="listening")await tracks();updateControls()}
+ if(state.required)auth.append(button("Đăng xuất",async()=>{await api("/auth/logout",{});await init()}));if(page==="system")await health();else if(page==="connect")await Promise.all([refresh(),prepareLocalSdk()]);else await refresh();if(page==="control")await queue();if(page==="listening"&&$("trackGrade"))await tracks();updateControls()}
 form("connectForm",async()=>{message("Đang khởi động SDK Worker và kết nối robot...","busy");await api("/connect",{ip:$("robotIp").value.trim(),name:$("robotName").value.trim()});await refresh();return "Đã cập nhật kết nối."});
 let selectedBLE=null,wifiNetworks=[];
 function fillLanRow(row,r){
@@ -169,7 +169,7 @@ form("robotWifiForm",async()=>{
 bind("bleBack",()=>{selectedBLE=null;wifiNetworks=[];$("robotWifiPassword").value="";$("robotWifiForm").hidden=true;setBleStage(1);return "Chọn lại robot Bluetooth."});
  bind("bleStartOver",()=>{selectedBLE=null;wifiNetworks=[];$("robotWifiPassword").value="";$("robotWifiForm").hidden=true;$("bleDevices").replaceChildren();refreshConnectPager("bleDevices",true);setBleStage(1);return "Sẵn sàng thiết lập robot khác."});
  bind("bleGoLan",()=>{setConnectMode("lan",true);return "Kiểm tra danh sách robot trên LAN."});
- bind("refreshRobots",async()=>{if(page==="connect")await Promise.all([refresh(),prepareLocalSdk()]);else await refresh();if(page==="listening")await tracks()});bind("healthRefresh",health);
+ bind("refreshRobots",async()=>{if(page==="connect")await Promise.all([refresh(),prepareLocalSdk()]);else await refresh();if(page==="listening"&&$("trackGrade"))await tracks()});bind("healthRefresh",health);
 
 for(const [id,path,label] of [
  ["systemFuseki","/dependencies/fuseki/prepare","Fuseki"],

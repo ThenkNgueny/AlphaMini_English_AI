@@ -274,7 +274,7 @@ def answer_unit_by_title(service, question: str, request: UnitTitleRequest):
             if exact:
                 candidates = exact
             elif (has_separator and tail and
-                  not re.match(r"^(?:day|hoc|noi dung|what|which|how|tom tat|giai thich)\b", tail)):
+                  not re.match(r"^(?:day|hoc|noi dung|what|which|how|tom tat|giai thich|bai|chu de|muc tieu|tu vung|ngu phap|mau cau|phat am|bai tap|topic|vocabulary|grammar|pronunciation|objectives|full|all|overview|content)\b", tail)):
                 return _error_result(
                     service, question, entities,
                     "Số Unit và tên bài bạn nêu không khớp với tiêu đề "
@@ -401,6 +401,9 @@ LIMIT 1800"""
     # printed syllabus and evidence throughout the Unit. Never conflate a
     # pronunciation subheading with the subject of the whole course.
     study_request=parse_study_intent(question) if request.topic_question else None
+    from .source_unit_full_dossier_v1 import is_full_dossier,render_full_dossier
+    whole_dossier=bool(request.topic_question and is_full_dossier(question))
+    full_result=render_full_dossier(profile,all_rows,question) if whole_dossier else None
     # The beginning grades teach concrete words, phonics and oral language
     # through short songs/dialogues. A topic-only brief hides that learning.
     # Generic source-verified explanation, never a Unit/title-specific script.
@@ -409,7 +412,7 @@ LIMIT 1800"""
         render_unit_learning(
             profile,all_rows,question,use_model=semantic_requested,
         )
-        if request.topic_question and (
+        if request.topic_question and not whole_dossier and (
             int(profile["grade"])<=5 or (
                 study_request is None and request.unit_number is not None
             )
@@ -430,7 +433,7 @@ LIMIT 1800"""
             ),
         )
         if (request.topic_question and study_request is not None
-            and reviewed_brief is None) else None
+            and reviewed_brief is None and not whole_dossier) else None
     )
     # Report the actual local model call rather than conflating the UI
     # Ollama toggle with successful use of model-generated language.
@@ -438,7 +441,7 @@ LIMIT 1800"""
         service.qwen3_called=True
     if profile.get("_study_llm_used"):
         service.qwen3_used=True
-    brief=(primary_learning or reviewed_brief or comprehensive or (
+    brief=(full_result or primary_learning or reviewed_brief or comprehensive or (
         unit_topic_overview(profile,all_rows)
         if request.topic_question and not requests_detail(question) else None
     ))
@@ -453,7 +456,7 @@ LIMIT 1800"""
     # The same source-only layout policy applies to detailed single-Unit answers.
     # This only moves already-present parenthesized PDF refs to section footers;
     # it never invents pages or modifies the stored evidence graph.
-    if request.topic_question and (study_request is not None or requests_detail(question)):
+    if request.topic_question and not whole_dossier and (study_request is not None or requests_detail(question)):
         from .unit_answer_layout_v1 import detailed_unit_section_sources
         description = detailed_unit_section_sources(description)
     # Cite the exact verified original Unit heading, not only later excerpts.
@@ -499,7 +502,7 @@ LIMIT 1800"""
         service.context.lexical_filter_grade = None
         service.context.lexical_filter_volume = None
 
-    if request.topic_question and (study_request is not None or requests_detail(question)):
+    if request.topic_question and not full_result and (study_request is not None or requests_detail(question)):
         # The heading and all other rows have already passed the same-book
         # SourceBlock checks above. Cite only their actual recorded PDF pages.
         verified_pages = sorted({int(row["page"]) for row in evidence
