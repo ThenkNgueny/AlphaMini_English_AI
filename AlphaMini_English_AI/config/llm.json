@@ -1,5 +1,5 @@
 {
-  "default_model": "qwen3:4b-instruct",
-  "robot_model": "qwen3:4b-instruct",
+  "default_model": "qwen3:1.7b",
+  "robot_model": null,
   "speech_mode": "hybrid"
 }
