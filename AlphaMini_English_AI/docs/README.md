@@ -46,6 +46,7 @@ Tài liệu kỹ thuật và báo cáo thực nghiệm của `AlphaMini_English_
 | Tài liệu | Trạng thái GitHub | Nội dung chính |
 | :--- | :--- | :--- |
 | [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) | `Local — chờ push` | Sơ đồ cấu trúc khoa học phân tầng, dịch vụ/cổng kết nối và quy ước vệ sinh repo |
+| [`AUDIO_ASSETS_GUIDE.md`](AUDIO_ASSETS_GUIDE.md) | `Local — chờ push` | Hướng dẫn chuẩn lưu trữ, đóng gói & khôi phục 1,27 GB MP3 ngoài Git kèm manifest SHA-256 |
 | [`UI_AND_RELEASE_NOTES_2027-01-01.md`](UI_AND_RELEASE_NOTES_2027-01-01.md) | `Local — chờ push` | Nhật ký hoàn thiện `/pronunciation` (sidebar + quay lại), tinh gọn `/robot/listening` theo sách và dọn sạch repo |
 | [`listening-mcp.md`](listening-mcp.md) | `Local — chờ push` | Tài liệu tích hợp MCP cho thư viện & phát bài nghe Global Success |
 | [`pronunciation-calibration.md`](pronunciation-calibration.md) | `Local — chờ push` | Hiệu chỉnh điểm phát âm trên SpeechOcean762 (MAE / Pearson r, mô tả rõ là *engineering pilot*) |
