@@ -7,8 +7,11 @@ From the project root:
     .venv/Scripts/python.exe -m scripts.start_web --restart --reload
 
 Without --restart, reuse an existing server without binding twice.
-With --restart, stop ONLY a verified project-owned Web process, then run the
-new server in the calling terminal with real-time Uvicorn access/error logs.
+On Windows, non-interactive commands (including MCP) run the on-demand managed
+Web service, which survives the caller's timeout. With --restart, stop ONLY a
+verified project-owned Web process, then launch the managed service. For a
+manual terminal, --foreground preserves live Uvicorn logging. --managed
+explicitly selects the independent service.
 With --reload (for dev_web.ps1), watch src/ and scripts/ Python changes and
 restart ONLY Uvicorn's worker; never restart Fuseki, Ollama or the whole PC.
 Never stop an unrelated listener or create another Web on port 8001.
@@ -22,6 +25,7 @@ import os
 import re
 import socket
 import sys
+import tempfile
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -83,6 +87,42 @@ def _is_owned_web_entrypoint(process):
         args[:2] == ["-m", "scripts.start_web"]
         or args[:3] == ["-m", "uvicorn", "src.web.app:app"]
     )
+
+
+def _is_venv_shim_web_child(process):
+    """Verify Windows venv redirector child; its base Python owns the socket.
+
+    Require exact workspace, both actual interpreters, direct parent, identical
+    non-reload web entrypoint arguments and launch time. Never trust port alone.
+    """
+    if sys.platform != "win32":
+        return False
+    root = PROJECT_ROOT.resolve()
+    expected = (root / ".venv" / "Scripts" / "python.exe").resolve()
+    base = Path(sys._base_executable).resolve()
+    parent = process.parent()
+    if parent is None or process.ppid() != parent.pid:
+        return False
+    argv, pargv = process.cmdline(), parent.cmdline()
+    if not argv or not pargv:
+        return False
+    # The Windows venv redirector can retain the launcher job's exact
+    # system temporary cwd even though its Python child starts in the repo.
+    # Continue requiring the real repo venv, base binary, args, direct PPID,
+    # child cwd and close launch times; arbitrary parent directories fail.
+    parent_workdirs = {root, root / ".runtime" / "embedding" / "tmp", Path(tempfile.gettempdir()).resolve()}
+    if Path(process.cwd()).resolve() != root or Path(parent.cwd()).resolve() not in parent_workdirs:
+        return False
+    if Path(argv[0]).resolve() != base or Path(process.exe()).resolve() != base:
+        return False
+    if Path(pargv[0]).resolve() != expected or Path(parent.exe()).resolve() != expected:
+        return False
+    if argv[1:] != pargv[1:] or "--reload" in argv[1:] or not 0 <= process.create_time() - parent.create_time() <= 30:
+        return False
+    args = argv[1:]
+    if args[:1] == ["-B"]:
+        args = args[1:]
+    return args[:2] == ["-m", "scripts.start_web"] or args[:3] == ["-m", "uvicorn", "src.web.app:app"]
 
 
 def _is_reload_worker(process, *, parent_pid=None):
@@ -180,7 +220,7 @@ def _owned_server_process(port: int):
                 process = psutil.Process(listener.pid)
             except psutil.NoSuchProcess:
                 return _orphaned_reload_worker(psutil, listener.pid, port)
-            if _is_owned_web_entrypoint(process):
+            if _is_owned_web_entrypoint(process) or _is_venv_shim_web_child(process):
                 return process
             if _is_reload_worker(process):
                 parent = process.parent()
@@ -308,6 +348,76 @@ def start(*, port: int = DEFAULT_PORT, check: bool = False,
     return 0
 
 
+
+def start_managed(*, port: int = DEFAULT_PORT, restart: bool = False) -> int:
+    """Persistent on-demand Windows service. All stops retain ownership guards."""
+    if port != DEFAULT_PORT:
+        raise ValueError("Dịch vụ nền chỉ hỗ trợ cổng Web chính 8000")
+    from scripts.web_managed import ManagedWebTask
+    state = inspect_port(port)
+    if state == "OCCUPIED":
+        print("Cổng đang bị chiếm hoặc Web chưa xác minh được. Không dừng tiến trình khác.",file=sys.stderr)
+        return 2
+    if state == "ALPHAMINI_RUNNING" and not restart:
+        print(f"AlphaMini đã chạy: http://{HOST}:{port}. Không khởi động trùng.")
+        return 0
+    if state == "ALPHAMINI_RUNNING" and _owned_server_process(port) is None:
+        print("Không xác minh được Web hiện tại. Từ chối restart.",file=sys.stderr)
+        return 3
+    try:
+        task=ManagedWebTask(PROJECT_ROOT,port)
+        status=task.ensure()  # Verify registration before touching a live server.
+        if restart and status.get("exists") and status.get("state")=="Running":
+            task.stop()
+            for _ in range(30):
+                if inspect_port(port)=="FREE":break
+                time.sleep(.2)
+        state=inspect_port(port)
+        if state=="ALPHAMINI_RUNNING":
+            if not restart or not _stop_owned_server(port):return 3
+        elif state!="FREE":
+            print("Cổng chưa trống. Không dừng listener chưa xác minh.",file=sys.stderr)
+            return 3
+        if inspect_port(port)!="FREE":return 3
+        task.start()
+        deadline=time.monotonic()+45
+        while time.monotonic()<deadline:
+            if inspect_port(port)=="ALPHAMINI_RUNNING":
+                status=task.status()
+                if status.get("state")=="Running" and _owned_server_process(port) is not None:
+                    print(f"AlphaMini Web ONLINE: http://{HOST}:{port}; dịch vụ Windows độc lập {task.name}.",flush=True)
+                    return 0
+            time.sleep(.5)
+        print("Dịch vụ Web chưa sẵn sàng; xem .runtime/web-managed/web.log.",file=sys.stderr)
+        return 4
+    except (RuntimeError,OSError,ValueError) as exc:
+        print(f"Không khởi động được dịch vụ Web: {exc}",file=sys.stderr)
+        return 4
+
+
+def stop_managed(*,port: int=DEFAULT_PORT) -> int:
+    if port!=DEFAULT_PORT:raise ValueError("Chỉ dừng dịch vụ Web chính 8000")
+    from scripts.web_managed import ManagedWebTask
+    try:
+        task=ManagedWebTask(PROJECT_ROOT,port)
+        status=task.status()
+        if not status.get("exists"):return 0
+        state=inspect_port(port)
+        if state=="OCCUPIED" or (state=="ALPHAMINI_RUNNING" and _owned_server_process(port) is None):
+            print("Không xác minh được listener; từ chối dừng.",file=sys.stderr);return 3
+        task.stop()
+        print("Đã yêu cầu dừng đúng dịch vụ nền AlphaMini Web.",flush=True)
+        return 0
+    except (RuntimeError,OSError,ValueError) as exc:
+        print(f"Không dừng được dịch vụ nền: {exc}",file=sys.stderr);return 4
+
+
+def use_managed_default(*,platform,foreground,managed,reload,check,stdin_tty,stdout_tty,restart=False):
+    if managed and (foreground or reload or check):
+        raise ValueError("--managed không dùng cùng --foreground/--reload/--check")
+    return platform=="win32" and not foreground and not reload and not check and (
+        managed or restart or not stdout_tty)
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -320,13 +430,25 @@ def main() -> int:
     parser.add_argument(
         "--restart",
         action="store_true",
-        help="Restart the verified project server and show live access/error logs",
+        help="Restart verified Web in the Windows managed service by default",
     )
     parser.add_argument(
         "--reload", action="store_true",
         help="Auto restart Web worker on Python changes (dev only; port 8000)",
     )
+    parser.add_argument("--foreground",action="store_true",help="Giữ Web trong terminal (debug thủ công)")
+    parser.add_argument("--managed",action="store_true",help="Chạy dịch vụ Windows nền độc lập")
+    parser.add_argument("--stop-managed",action="store_true",help="Dừng đúng dịch vụ nền AlphaMini Web")
     args = parser.parse_args()
+    if args.stop_managed:
+        if args.restart or args.reload or args.check or args.foreground or args.managed:parser.error("--stop-managed dùng riêng")
+        return stop_managed(port=args.port)
+    try:
+        managed=use_managed_default(platform=sys.platform,foreground=args.foreground,managed=args.managed,
+            reload=args.reload,check=args.check,stdin_tty=sys.stdin.isatty(),stdout_tty=sys.stdout.isatty(),restart=args.restart)
+    except ValueError as exc:parser.error(str(exc))
+    if args.managed and sys.platform!="win32":parser.error("--managed chỉ hỗ trợ Windows")
+    if managed:return start_managed(port=args.port,restart=args.restart)
     return start(port=args.port, check=args.check,
                  restart=args.restart, reload=args.reload)
 

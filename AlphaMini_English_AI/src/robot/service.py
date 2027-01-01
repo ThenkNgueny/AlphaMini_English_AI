@@ -1602,6 +1602,8 @@ def _education_id(value: Any) -> str:
     return rid
 
 def _education_busy(rid: str) -> bool:
+    from .listening_media import is_active
+    if is_active(rid):return True
     with _assistant_sessions_lock:
         thread = _assistant_threads.get(rid)
         return bool(thread and thread.is_alive())
@@ -2626,6 +2628,18 @@ def _assistant_loop(
                 continue
             if stop_event.is_set():
                 break
+            from src.audio_transcripts.listening_tools import checked_descriptor
+            playback=checked_descriptor(result.get("audio_playback")) if result.get("route")=="listening_mcp_playback" else None
+            if playback:
+                from .listening_media import play_sync
+                _assistant_update(robot_id,phase="speaking",last_reply=reply,last_tts_status="pending",last_spoken_text="")
+                started=time.monotonic()
+                delivery=play_sync(robot_id,slot,playback["track_id"],worker_request_at,stop_event)
+                _assistant_update(robot_id,last_tts_status="delivery_unconfirmed" if delivery.get("fetched") else "completion_unconfirmed",last_tts_seconds=round(time.monotonic()-started,2),phase="waiting_wake")
+                with _assistant_sessions_lock:
+                    session=_assistant_session(robot_id);session["turn_count"]=int(session.get("turn_count") or 0)+1
+                if not delivery.get("fetched") or stop_event.is_set():break
+                continue
             # Robot TTS is more reliable when the whole answer is sent as one flat utterance.
             # Preserve display formatting in `reply`, but remove newlines/repeated whitespace for speech.
             tts_reply = re.sub(r"\s+", " ", str(tts_reply or "")).strip()
@@ -2806,6 +2820,17 @@ def _assistant_single_turn(robot_id: str, stop_event: threading.Event) -> None:
             result=e.ask(command)
         _assistant_update(robot_id,last_qa_seconds=round(time.monotonic()-qa_start,2))
         if stop_event.is_set():return
+        from src.audio_transcripts.listening_tools import checked_descriptor
+        playback=checked_descriptor(result.get("audio_playback")) if result.get("route")=="listening_mcp_playback" else None
+        if playback:
+            from .listening_media import play_sync
+            _assistant_update(robot_id,phase="speaking",last_reply=result["answer_text"],education_session_id=e.sid,education_message_id=result.get("message_id"),last_spoken_text="",last_tts_status="pending")
+            started=time.monotonic()
+            delivery=play_sync(robot_id,slot,playback["track_id"],worker_request_at,stop_event)
+            _assistant_update(robot_id,phase="idle",last_tts_status="delivery_unconfirmed" if delivery.get("fetched") else "completion_unconfirmed",last_tts_seconds=round(time.monotonic()-started,2))
+            with _assistant_sessions_lock:
+                session=_assistant_session(robot_id);session["turn_count"]=int(session.get("turn_count") or 0)+1
+            return
         if not result["spoken_text"]:
             _assistant_update(
                 robot_id, phase="idle", last_reply=result["answer_text"],

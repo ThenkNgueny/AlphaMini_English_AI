@@ -191,4 +191,11 @@ def turn_payload(value):
     result["intent"]=intent if intent in {"CLARIFICATION_NEEDED","LEARNING_SCOPE_SELECTED","LEARNING_SCOPE_RETAINED","LEARNING_SCOPE_STATUS"} else "STUDY_ANSWER"
     result["error"]=bool(value.get("error"))
     result["display_text"]=learner_text(value.get("display_text") or value.get("answer_text"),fallback=NO_ANSWER)
+    playback=value.get("audio_playback")
+    if isinstance(playback,dict) and playback.get("status")=="ready" and playback.get("action")=="play_audio":
+        from src.audio_transcripts.listening_tools import ID_PATTERN
+        if re.fullmatch(ID_PATTERN,str(playback.get("track_id",""))):
+            result["audio_playback"]=subset(playback,("status","action","track_id","label","grade","section_kind","section_number","track"))
+    if isinstance(value.get("audio_delivery"),dict):
+        result["audio_delivery"]=subset(value["audio_delivery"],("status","track_id","sent","fetched","active","acoustic_confirmed"))
     return result

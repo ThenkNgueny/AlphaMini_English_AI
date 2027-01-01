@@ -209,6 +209,64 @@ MIGRATIONS: list[tuple[int, str, str]] = [
             ON ingest_job(dataset_id) WHERE dataset_id IS NOT NULL;
         """,
     ),
+    (
+        8,
+        "durable_chat_session_scope",
+        """
+        CREATE TABLE IF NOT EXISTS chat_session_state (
+            session_id TEXT PRIMARY KEY REFERENCES chat_session(id) ON DELETE CASCADE,
+            dataset TEXT NOT NULL DEFAULT 'AlphaminiEnglishAi',
+            graph TEXT NOT NULL DEFAULT '',
+            library_source TEXT NOT NULL DEFAULT '',
+            grade_scope INTEGER,
+            unit_scope INTEGER,
+            surface TEXT NOT NULL DEFAULT 'legacy'
+                CHECK(surface IN ('web','robot','legacy','test'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_chat_state_scope
+            ON chat_session_state(dataset, graph, library_source, surface);
+        CREATE INDEX IF NOT EXISTS idx_chat_session_updated
+            ON chat_session(updated_at DESC, id);
+        CREATE INDEX IF NOT EXISTS idx_chat_message_session_id
+            ON chat_message(session_id, id);
+        -- Read existing conversations' recorded context. Do not delete or
+        -- rewrite any message. Old robot/test sessions remain separate.
+        WITH last_scope AS (
+            SELECT s.id, CASE WHEN json_valid(m.meta) THEN m.meta ELSE '{}' END AS meta
+            FROM chat_session s
+            LEFT JOIN chat_message m ON m.id=(
+                SELECT MAX(z.id) FROM chat_message z
+                WHERE z.session_id=s.id AND z.role='assistant'
+            )
+        )
+        INSERT OR IGNORE INTO chat_session_state(
+            session_id,dataset,graph,library_source,grade_scope,unit_scope,surface)
+        SELECT id,
+            CASE WHEN json_extract(meta,'$.dataset') LIKE 'library:%'
+                THEN 'AlphaminiEnglishAi'
+                ELSE COALESCE(NULLIF(json_extract(meta,'$.dataset'),''),'AlphaminiEnglishAi') END,
+            CASE WHEN json_extract(meta,'$.dataset') LIKE 'library:%' THEN ''
+                ELSE COALESCE(json_extract(meta,'$.graph'),'') END,
+            CASE WHEN json_extract(meta,'$.dataset') LIKE 'library:%'
+                THEN substr(json_extract(meta,'$.dataset'),9) ELSE '' END,
+            CASE WHEN json_type(meta,'$.grade_scope')='integer' AND
+                json_extract(meta,'$.grade_scope') BETWEEN 1 AND 12
+                THEN json_extract(meta,'$.grade_scope') ELSE NULL END,
+            CASE WHEN json_type(meta,'$.unit_scope')='integer' AND
+                json_extract(meta,'$.unit_scope') BETWEEN 1 AND 30
+                THEN json_extract(meta,'$.unit_scope') ELSE NULL END,
+            CASE WHEN id LIKE 'alp-recovery-regression-%' OR substr(id,1,5) IN ('test-','test_') THEN 'test'
+                WHEN EXISTS(SELECT 1 FROM chat_message z WHERE z.session_id=last_scope.id
+                    AND json_valid(z.meta) AND json_extract(z.meta,'$.robot_speech_status') IS NOT NULL)
+                THEN 'robot' ELSE 'legacy' END
+        FROM last_scope;
+        UPDATE chat_session SET title=(
+            SELECT substr(trim(replace(replace(z.content,char(13),' '),char(10),' ')),1,100)
+            FROM chat_message z WHERE z.session_id=chat_session.id AND z.role='user'
+            ORDER BY z.id LIMIT 1
+        ) WHERE title IS NULL OR title='';
+        """,
+    ),
 ]
 
 
@@ -804,6 +862,97 @@ def list_upload_graph_uris() -> list[str]:
 
 # --- chat session/message CRUD (minimal — Phase 11.6 fills out chat) ---
 
+def _chat_title(question: str) -> str:
+    return " ".join(str(question).split())[:100] or "Chat mới"
+
+
+def _session_scope(dataset=None, graph=None, library_source=None,
+                   grade_scope=None, unit_scope=None):
+    dataset = str(dataset or "AlphaminiEnglishAi")
+    if dataset.startswith("library:"):
+        library_source = dataset[8:]
+        dataset = "AlphaminiEnglishAi"
+    library_source = str(library_source or "")
+    graph = "" if library_source else str(graph or "")
+    grade = grade_scope if type(grade_scope) is int and 1 <= grade_scope <= 12 else None
+    unit = unit_scope if type(unit_scope) is int and 1 <= unit_scope <= 30 and grade else None
+    if library_source:
+        grade, unit = None, None
+    return dataset, graph, library_source, grade, unit
+
+
+def _upsert_chat_scope(con, session_id, *, dataset=None, graph=None,
+                       library_source=None, grade_scope=None, unit_scope=None,
+                       surface="legacy"):
+    if surface not in {"web", "robot", "legacy", "test"}:
+        raise ValueError("Unknown chat surface")
+    if session_id.startswith(("alp-recovery-regression-","test-","test_")):
+        surface = "test"
+    values = _session_scope(dataset, graph, library_source, grade_scope, unit_scope)
+    con.execute(
+        """INSERT INTO chat_session_state
+        (session_id,dataset,graph,library_source,grade_scope,unit_scope,surface)
+        VALUES (?,?,?,?,?,?,?)
+        ON CONFLICT(session_id) DO UPDATE SET dataset=excluded.dataset,
+          graph=excluded.graph,library_source=excluded.library_source,
+          grade_scope=excluded.grade_scope,unit_scope=excluded.unit_scope,
+          surface=CASE WHEN chat_session_state.surface='test' THEN 'test'
+            WHEN excluded.surface='legacy' THEN chat_session_state.surface
+            ELSE excluded.surface END""",
+        (session_id, *values, surface)
+    )
+
+
+def remember_chat_session(session_id: str, **scope) -> str:
+    """Durable local conversation identity; never deletes previous sessions."""
+    now = _now_iso()
+    with connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        con.execute(
+            "INSERT OR IGNORE INTO chat_session (id,created_at,updated_at) VALUES (?,?,?)",
+            (session_id, now, now))
+        _upsert_chat_scope(con, session_id, **scope)
+    return session_id
+
+
+def _scope_from_assistant_meta(con, session_id, meta):
+    if not isinstance(meta, dict) or not meta.get("dataset"):
+        return
+    _upsert_chat_scope(
+        con, session_id, dataset=meta.get("dataset"), graph=meta.get("graph"),
+        grade_scope=meta.get("grade_scope"), unit_scope=meta.get("unit_scope"),
+        surface="robot" if meta.get("robot_speech_status") is not None else "legacy")
+
+
+def list_saved_chat_sessions(*, dataset=None, graph=None, library_source=None,
+                             limit=100, surface="web"):
+    """List local, nonempty conversations in the exact requested source.
+    Legacy records are shown with Web because old clients predate the surface
+    marker; positively identified Robot/test records never appear here.
+    """
+    source_dataset, source_graph, library, _, _ = _session_scope(
+        dataset, graph, library_source)
+    limit = max(1, min(int(limit), 200))
+    with connect() as con:
+        rows = con.execute(
+            """SELECT s.id,s.title,s.created_at,s.updated_at,
+              st.dataset,st.graph,st.library_source,st.grade_scope,st.unit_scope,
+              st.surface,(SELECT count(*) FROM chat_message m WHERE m.session_id=s.id) AS message_count
+            FROM chat_session s JOIN chat_session_state st ON st.session_id=s.id
+            WHERE st.dataset=? AND st.graph=? AND st.library_source=?
+              AND (st.surface=? OR (?='web' AND st.surface='legacy'))
+              AND EXISTS(SELECT 1 FROM chat_message m WHERE m.session_id=s.id)
+            ORDER BY s.updated_at DESC,s.id DESC LIMIT ?""",
+            (source_dataset, source_graph, library, surface, surface, limit)
+        ).fetchall()
+    return [{"session_id":r["id"],"title":r["title"] or "Cuộc trò chuyện",
+             "created_at":r["created_at"],"updated_at":r["updated_at"],
+             "dataset":r["dataset"],"graph":r["graph"] or None,
+             "library_source":r["library_source"] or None,
+             "grade_scope":r["grade_scope"],"unit_scope":r["unit_scope"],
+             "surface":r["surface"],"message_count":r["message_count"]} for r in rows]
+
+
 def ensure_chat_session(session_id: str) -> str:
     """Create session if missing. Returns the id."""
     now = _now_iso()
@@ -837,6 +986,31 @@ def reset_chat_session(old_session_id: str, new_session_id: str) -> str:
     return new_session_id
 
 
+def delete_chat_session(session_id: str) -> bool:
+    """Delete a single chat session and cascade its messages/context."""
+    with connect() as con:
+        cur = con.execute("DELETE FROM chat_session WHERE id = ?", (session_id,))
+        return cur.rowcount > 0
+
+
+def delete_chat_sessions(session_ids: list[str], new_session_id: str | None = None) -> int:
+    """Atomically delete the specified chat sessions; optionally create a fresh active session."""
+    unique_ids = list(dict.fromkeys(s for s in session_ids if s))
+    now = _now_iso()
+    with connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        deleted = 0
+        for sid in unique_ids:
+            cur = con.execute("DELETE FROM chat_session WHERE id = ?", (sid,))
+            deleted += max(0, cur.rowcount)
+        if new_session_id:
+            con.execute(
+                "INSERT INTO chat_session (id, created_at, updated_at) VALUES (?, ?, ?)",
+                (new_session_id, now, now),
+            )
+    return deleted
+
+
 def append_chat_message(
     session_id: str, *, role: str, content: str, meta: dict[str, Any] | None = None
 ) -> int:
@@ -851,9 +1025,12 @@ def append_chat_message(
             (session_id, role, content,
              json.dumps(meta, ensure_ascii=False) if meta else None, now),
         )
-        con.execute(
-            "UPDATE chat_session SET updated_at = ? WHERE id = ?", (now, session_id)
-        )
+        if role == "user":
+            con.execute("UPDATE chat_session SET updated_at=?,title=COALESCE(NULLIF(title,''),?) WHERE id=?",
+                        (now,_chat_title(content),session_id))
+        else:
+            con.execute("UPDATE chat_session SET updated_at=? WHERE id=?", (now, session_id))
+            _scope_from_assistant_meta(con, session_id, meta)
         return int(cur.lastrowid)
 
 
@@ -861,6 +1038,7 @@ def append_chat_turn(session_id: str, question: str, answer: str, meta: dict[str
     """Record a completed clarification as a pair so a polling UI sees both or neither."""
     now = _now_iso()
     with connect() as con:
+        con.execute("BEGIN IMMEDIATE")
         con.execute(
             "INSERT OR IGNORE INTO chat_session (id, created_at, updated_at) VALUES (?, ?, ?)",
             (session_id, now, now),
@@ -868,7 +1046,9 @@ def append_chat_turn(session_id: str, question: str, answer: str, meta: dict[str
         insert = "INSERT INTO chat_message (session_id, role, content, meta, created_at) VALUES (?, ?, ?, ?, ?)"
         con.execute(insert, (session_id, "user", question, None, now))
         cur = con.execute(insert, (session_id, "assistant", answer, json.dumps(meta, ensure_ascii=False), now))
-        con.execute("UPDATE chat_session SET updated_at = ? WHERE id = ?", (now, session_id))
+        con.execute("UPDATE chat_session SET updated_at=?,title=COALESCE(NULLIF(title,''),?) WHERE id=?",
+                    (now,_chat_title(question),session_id))
+        _scope_from_assistant_meta(con, session_id, meta)
         return int(cur.lastrowid)
 
 
@@ -883,6 +1063,7 @@ def set_robot_speech_status(session_id: str, message_id: int, status: str) -> No
             """,
             (status, session_id, message_id),
         )
+        con.execute("UPDATE chat_session_state SET surface='robot' WHERE session_id=? AND surface='legacy'", (session_id,))
 
 
 def list_chat_messages(session_id: str, limit: int = 200) -> list[dict[str, Any]]:

@@ -4,65 +4,74 @@
       <span class="ai-chat-mark" aria-hidden="true"><img src="/static/alphamini-robot-64.png" width="36" height="36" alt=""></span>
       <div>
         <h1>AlphaMini <span>English AI</span></h1>
-        <p>Người bạn đồng hành học tiếng Anh · <span id="qaUnderstandingMode" class="ai-visually-hidden" role="status" aria-live="polite">Đang chuẩn bị</span></p>
+        <p>Người bạn đồng hành học tiếng Anh<span id="qaUnderstandingMode" class="ai-visually-hidden" role="status" aria-live="polite">Đang chuẩn bị</span></p>
       </div>
     </div>
     <div class="ai-chat-header-actions">
       <a class="ai-chat-new ai-chat-robot-link" href="/robot/chat" title="Học cùng Alpha Mini qua robot"><span aria-hidden="true">🤖</span> <span>Học với Robot</span></a>
+      <button type="button" class="ai-chat-new" id="historySessionsBtn" aria-label="Mở lịch sử cuộc trò chuyện" title="Mở lịch sử cuộc trò chuyện"><span aria-hidden="true">◴</span><span>Lịch sử</span></button>
       <button type="button" class="ai-chat-new" id="newSessionBtn" aria-label="Tạo cuộc trò chuyện mới" title="Tạo cuộc trò chuyện mới">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>Chat mới</span>
       </button>
       <details class="ai-chat-settings" id="qaAdvancedSettings">
-        <summary aria-label="Mở các cài đặt nâng cao" title="Chọn nguồn học và xem trạng thái"><span aria-hidden="true">⚙</span> <span>Cài đặt</span></summary>
+        <summary aria-label="Mở cài đặt học tập" title="Kiểm tra kết nối và chọn nguồn học"><span aria-hidden="true">⚙</span> <span>Cài đặt</span></summary>
         <div class="ai-chat-settings-panel">
-          <h3>Tùy chỉnh nguồn học</h3>
-          <p>Các thông số này dành cho người hướng dẫn.</p>
-      <span class="ai-ollama-status" id="qaOllamaStatus" data-state="checking"
-            role="status" aria-live="polite" title="Đang kiểm tra nhà cung cấp AI đã chọn">
-        <span class="ai-ollama-dot" aria-hidden="true">
-          <svg class="status-svg status-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-          <svg class="status-svg status-warning" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
-          <svg class="status-svg status-offline" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
-          <svg class="status-svg status-pending" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
-        </span>
-        <span id="qaOllamaLabel">AI</span>
-      </span>
-      <details class="ai-source-menu" id="qaSourceMenu">
-        <summary class="ai-chat-source" id="qaSourceStatus" data-state="unknown"
-                 aria-label="Kết nối Fuseki và chọn kho tri thức" title="Kiểm tra kết nối và chọn Dataset">
-          <span class="ai-live-dot" aria-hidden="true">
-          <svg class="status-svg status-ok" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-          <svg class="status-svg status-warning" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
-          <svg class="status-svg status-offline" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
-          <svg class="status-svg status-pending" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
-        </span>
-          <span id="qaSourceLabel">Fuseki</span>
-          <svg class="ai-source-chevron" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </summary>
-        <div class="ai-source-panel" role="group" aria-label="Cấu hình kết nối kho tri thức">
-          <div class="ai-source-panel-head">
-            <strong>Kho tri thức Fuseki</strong>
-            <button type="button" class="ai-source-refresh" id="qaRefreshDatasets"
-                    title="Đọc lại danh sách Dataset từ Fuseki" aria-label="Làm mới danh sách kho">↻</button>
+          <div class="ai-settings-head">
+            <h3>Chọn nội dung học</h3>
+            <p>Trạng thái kết nối và bộ sách đang sử dụng.</p>
           </div>
-          <p class="ai-source-host" id="qaFusekiHost">127.0.0.1:3030 · Chỉ đọc</p>
-          <label for="qaDatasetSelect">Dataset</label>
-          <select id="qaDatasetSelect" aria-label="Chọn Dataset Fuseki">
-            <option value="AlphaminiEnglishAi">AlphaminiEnglishAi</option>
-          </select>
-          <label for="qaGraphSelect">Named Graph</label>
-          <select id="qaGraphSelect" aria-label="Chọn Named Graph trong Dataset">
-            <option value="">Tất cả graph · Tự động</option>
-          </select>
-          <div class="ai-source-detail" id="qaConnectionDetail" role="status" aria-live="polite">
-            Đang kiểm tra kho tri thức…
+          <div class="ai-settings-status-row">
+            <span class="ai-ollama-status" id="qaOllamaStatus" data-state="checking"
+                  role="status" aria-live="polite" title="Trạng thái trợ lý AI">
+              <span class="ai-ollama-dot" aria-hidden="true">
+                <svg class="status-svg status-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                <svg class="status-svg status-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg class="status-svg status-offline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+                <svg class="status-svg status-pending" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span id="qaOllamaLabel">AI</span>
+            </span>
           </div>
-          <p class="ai-source-help">Đổi kho sẽ tách hội thoại theo nguồn. Không chỉnh sửa RDF trên Fuseki.</p>
-        </div>
-      </details>
+          <details class="ai-source-menu" id="qaSourceMenu">
+            <summary class="ai-chat-source" id="qaSourceStatus" data-state="unknown"
+                     aria-label="Chọn bộ sách và kho dữ liệu" title="Mở tùy chọn kho sách">
+              <span class="ai-live-dot" aria-hidden="true">
+                <svg class="status-svg status-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                <svg class="status-svg status-warning" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg class="status-svg status-offline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+                <svg class="status-svg status-pending" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span id="qaSourceLabel">Kho sách</span>
+              <svg class="ai-source-chevron" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </summary>
+            <div class="ai-source-panel" role="group" aria-label="Tùy chọn kho dữ liệu học tập">
+              <div class="ai-source-panel-head">
+                <strong>Chọn kho sách</strong>
+                <button type="button" class="ai-source-refresh" id="qaRefreshDatasets"
+                        title="Làm mới danh sách kho sách" aria-label="Làm mới danh sách kho">↻</button>
+              </div>
+              <label for="qaDatasetSelect">Bộ sách</label>
+              <select id="qaDatasetSelect" aria-label="Chọn bộ sách">
+                <option value="AlphaminiEnglishAi">Global Success</option>
+              </select>
+              <p class="ai-source-help">Đổi kho sẽ tạo hội thoại riêng cho nguồn mới.</p>
+              <details class="ai-source-tech">
+                <summary>Dành cho giáo viên</summary>
+              <label for="qaGraphSelect">Phần nội dung</label>
+              <select id="qaGraphSelect" aria-label="Chọn phần nội dung trong bộ dữ liệu">
+                <option value="">Tất cả phần · Tự động</option>
+              </select>
+
+                <p class="ai-source-host" id="qaFusekiHost">127.0.0.1:3030 · Chỉ đọc</p>
+                <div class="ai-source-detail" id="qaConnectionDetail" role="status" aria-live="polite">
+                  Đang kiểm tra sách giáo khoa…
+                </div>
+              </details>
+            </div>
+          </details>
         </div>
       </details>
     </div>
@@ -121,22 +130,23 @@
               <option value="">Tiếng Anh · Global Success</option>
             </select>
           </label>
-              <span>Chọn nguồn xử lý:</span>
-          <label class="ai-toggle-chip" title="KB: dữ liệu có cấu trúc từ Fuseki">
-            <input id="qaKbEnabled" type="checkbox" checked aria-label="Bật KB">
-            <span class="ai-toggle-track" aria-hidden="true"></span><span>KB</span>
+              <span>Cách trả lời:</span>
+          <label class="ai-toggle-chip" title="Tìm từ vựng và nội dung trực tiếp trong sách Global Success">
+            <input id="qaKbEnabled" type="checkbox" checked aria-label="Dùng sách giáo khoa">
+            <span class="ai-toggle-track" aria-hidden="true"></span><span>Sách giáo khoa</span>
           </label>
-          <label class="ai-toggle-chip" title="RAG: mở rộng ngữ cảnh từ Dataset KB">
-            <input id="qaRagEnabled" type="checkbox" checked aria-label="Bật RAG">
-            <span class="ai-toggle-track" aria-hidden="true"></span><span>RAG</span>
+          <label class="ai-toggle-chip" title="Tìm thêm các đoạn bài học liên quan để trả lời sát ý hơn">
+            <input id="qaRagEnabled" type="checkbox" checked aria-label="Tìm đoạn liên quan">
+            <span class="ai-toggle-track" aria-hidden="true"></span><span>Đoạn liên quan</span>
           </label>
-          <label class="ai-toggle-chip ai-toggle-chip--ollama" title="Ollama hỗ trợ hội thoại, diễn đạt và luyện tập; không thêm dữ kiện vào sách">
-            <input id="qaOllamaEnabled" type="checkbox" checked aria-label="Bật AI đã cấu hình hỗ trợ diễn đạt và tạo câu luyện tập">
-            <span class="ai-toggle-track" aria-hidden="true"></span><span>AI</span>
+          <label class="ai-toggle-chip ai-toggle-chip--ollama" title="Trợ lý AI giải thích dễ hiểu, dịch nghĩa và đặt câu ví dụ; không tự bịa nội dung sách">
+            <input id="qaOllamaEnabled" type="checkbox" checked aria-label="Bật giải thích thêm bằng AI">
+            <span class="ai-toggle-track" aria-hidden="true"></span><span>Giải thích thêm</span>
           </label>
             </div>
           </details>
         </div>
+        <button class="am-composer-practice" type="button" id="amPronunciationOpen" aria-label="Kiểm tra phát âm" title="Kiểm tra phát âm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-4 0h8"/></svg></button>
         <button id="chatBtn" type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
         </button>
@@ -145,6 +155,31 @@
     <p class="ai-composer-hint">Nhấn Enter để gửi câu hỏi · Shift + Enter để xuống dòng</p>
   </div>
 </section>
+<dialog id="historySessionsDialog" class="ai-session-dialog" aria-labelledby="historySessionsTitle">
+  <div class="ai-session-dialog-head">
+    <div><h2 id="historySessionsTitle">Lịch sử trò chuyện</h2><p>Các phiên đã lưu trong nguồn học đang chọn.</p></div>
+    <button type="button" id="closeHistorySessionsBtn" aria-label="Đóng lịch sử"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <input id="historySessionSearch" type="search" placeholder="Tìm cuộc trò chuyện…" aria-label="Tìm cuộc trò chuyện">
+  <div id="historySessionsStatus" role="status" aria-live="polite"></div>
+  <div id="historySessionsList" class="ai-session-list" aria-label="Danh sách phiên"></div>
+  <footer class="ai-session-footer"><small>Tạo Chat mới không xóa lịch sử.</small><div class="ai-session-actions"><button type="button" id="deleteSessionBtn" class="ai-session-delete">Xóa phiên đang mở</button><button type="button" id="deleteAllSessionsBtn" class="ai-session-delete is-danger">Xóa tất cả</button></div></footer>
+</dialog>
+<link rel="stylesheet" href="/static/css/chat-session-history.css?v=20261231-delete-all">
+
+<dialog id="appNoticeDialog" class="am-modal" aria-labelledby="appNoticeTitle" aria-describedby="appNoticeMessage">
+  <div class="am-modal-body">
+    <div id="appNoticeIcon" class="am-modal-icon is-info" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    </div>
+    <h2 id="appNoticeTitle">Thông báo</h2>
+    <p id="appNoticeMessage"></p>
+  </div>
+  <div class="am-modal-actions">
+    <button type="button" id="appNoticeCancelBtn" class="am-modal-btn is-secondary">Hủy</button>
+    <button type="button" id="appNoticeOkBtn" class="am-modal-btn is-primary">Đã hiểu</button>
+  </div>
+</dialog>
 <dialog id="confirmNewChatDialog" class="ai-chat-confirm" aria-labelledby="confirmNewChatTitle" aria-describedby="confirmNewChatDescription">
   <div class="ai-chat-confirm-body">
     <h2 id="confirmNewChatTitle">Xóa cuộc trò chuyện hiện tại?</h2>
@@ -156,7 +191,15 @@
   </div>
 </dialog>
 <link rel="stylesheet" href="/static/css/chat-turn-feedback.css?v=20261218">
-<script src="/static/js/chat-turn-feedback.js?v=20261218" defer></script>
+<script src="/static/js/chat-turn-feedback.js?v=20261231-friendly" defer></script>
 <script src="/static/js/qa-markdown.js?v=coursework-visual-20261201-2" defer></script>
-<script src="/static/js/chat.js?v=student-rework-20261209&plain=20261212&turn-feedback=20261218" defer></script>
+<link rel="stylesheet" href="/static/css/pronunciation-chat.css?v=20261231-ui-polish">
+<script src="/static/js/pronunciation-chat.js?v=20261231-friendly-labels" defer></script>
+<script src="/static/js/listening-playback.js?v=20270101-mcp-student-v4" defer></script>
+<script src="/static/js/chat.js?listening=20270101-mcp-student-v4&pronunciation=20261231-2&v=20261231-pending-text&plain=20261212&turn-feedback=20261218" defer></script>
 <script src="/static/js/chat-popover-dismiss.js?v=outside-click-20261212-1" defer></script>
+<dialog id="amPronunciationDialog" aria-labelledby="amPronunciationTitle">
+<div class="am-pron-head"><strong id="amPronunciationTitle">Kiểm tra phát âm</strong><button type="button" id="amPronunciationClose" aria-label="Đóng kiểm tra phát âm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<iframe id="amPronunciationFrame" title="Luyện phát âm từ, câu và đoạn" allow="microphone 'self'; autoplay 'self'" src="about:blank"></iframe>
+</dialog>
+

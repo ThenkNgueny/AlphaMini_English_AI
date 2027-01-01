@@ -10,7 +10,6 @@ import uuid
 
 from fastapi import HTTPException
 
-from src.audio_transcripts.library import parse_request,answer_request,evidence
 
 
 def try_audio_transcript_chat(body, ChatOut):
@@ -30,6 +29,15 @@ def try_audio_transcript_chat(body, ChatOut):
             and any(k in section["kinds"] for k in
                     ("skills1", "skills2", "language", "communication",
                      "closer1", "closer2", "getting_started", "project"))):
+        return None
+    try:
+        from src.audio_transcripts.library import parse_request,answer_request,evidence
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"src.audio_transcripts", "src.audio_transcripts.library"}:
+            raise
+        # Do not substitute PDF or LLM text for an unavailable audio source.
+        if explicit_transcript or re.search(r"\b(?:bai nghe|doan nghe|noi dung nghe|listening|audio)\b", normalized):
+            raise HTTPException(503, "Audio TXT source library unavailable; restore the verified transcript library.") from exc
         return None
     # Hard Unit scope and chosen graph are resolved by the caller's direct
     # choices, never from accidental LLM rewriting of the user's request.

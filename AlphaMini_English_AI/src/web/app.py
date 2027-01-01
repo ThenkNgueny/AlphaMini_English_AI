@@ -164,6 +164,8 @@ def create_app() -> FastAPI:
     # --- Chat NLP REST ---
     from .routes_chat import router as chat_router
     app.include_router(chat_router)
+    from .routes_pronunciation import router as pronunciation_router
+    app.include_router(pronunciation_router)
 
     # --- RAG retrieval from already-ingested physical KB JSON (no PDF ingest) ---
     from .routes_rag import router as rag_router

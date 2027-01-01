@@ -1,0 +1,96 @@
+{
+  "version": "accuracy-monotone-v1",
+  "features": [
+    "compatible",
+    "no_substitution",
+    "coverage",
+    "no_insertion",
+    "mapped",
+    "peak",
+    "mean_posterior",
+    "gop_support",
+    "no_competitor",
+    "no_strong_mismatch"
+  ],
+  "model": "OpenPronounce/wav2vec2-base-phones-en",
+  "revision": "2e12ec2f203c8bf6019647add921482fa593da21",
+  "dataset": "mispeech/speechocean762",
+  "source": "https://arxiv.org/abs/2104.01378",
+  "sampling": "stratified by corpus accuracy; 3 utterances/speaker max; official train/test speaker-disjoint",
+  "train_speakers": 32,
+  "test_speakers": 24,
+  "word": {
+    "intercept": 46.08442646300342,
+    "weights": [
+      0.0,
+      2.6139834258733368,
+      10.85409064918251,
+      3.3186038670922486,
+      0.0,
+      0.0,
+      0.0,
+      37.45057081811117,
+      0.0,
+      0.0
+    ],
+    "lambda": 1,
+    "train_n": 386,
+    "test": {
+      "n": 293,
+      "mae": 13.89,
+      "rmse": 22.63,
+      "pearson": 0.441
+    },
+    "strict_match_baseline": {
+      "n": 293,
+      "mae": 25.53,
+      "rmse": 40.59,
+      "pearson": 0.374
+    },
+    "mean_baseline": {
+      "n": 293,
+      "mae": 18.04,
+      "rmse": 25.05,
+      "pearson": 0.0
+    },
+    "validated": true,
+    "validation_rule": "pilot PCC >= .40, MAE <= 18, better MAE than training-mean baseline"
+  },
+  "sentence": {
+    "intercept": -45.7115045402262,
+    "weights": [
+      7.657027470686661,
+      5.373350408391547,
+      27.670518534907345,
+      22.094425930298794,
+      0.0,
+      8.906006450478747,
+      8.026514234685438,
+      12.503081391932973,
+      10.620549008816655,
+      38.27889626380113
+    ],
+    "lambda": 20,
+    "train_n": 65,
+    "test": {
+      "n": 48,
+      "mae": 14.95,
+      "rmse": 18.42,
+      "pearson": 0.659
+    },
+    "strict_match_baseline": {
+      "n": 48,
+      "mae": 15.85,
+      "rmse": 20.78,
+      "pearson": 0.595
+    },
+    "mean_baseline": {
+      "n": 48,
+      "mae": 20.35,
+      "rmse": 23.79,
+      "pearson": 0.0
+    },
+    "validated": true,
+    "validation_rule": "pilot PCC >= .40, MAE <= 18, better MAE than training-mean baseline"
+  }
+}

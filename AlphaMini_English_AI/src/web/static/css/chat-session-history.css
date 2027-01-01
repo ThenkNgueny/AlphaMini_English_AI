@@ -1,0 +1,43 @@
+
+.ai-session-dialog { width:min(94vw,520px); max-height:82dvh; box-sizing:border-box; padding:0; border:1px solid #dbe4ef; border-radius:16px; background:#fff; color:#172b42; box-shadow:0 18px 60px #0f172a40; }
+.ai-session-dialog::backdrop { background:#0f172a80; }
+.ai-session-dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 20px 10px; }
+.ai-session-dialog-head h2 { margin:0 0 6px; font-size:1.13rem; }
+.ai-session-dialog-head p { margin:0; font-size:.88rem; color:#64748b; }
+.ai-session-dialog-head button { background:#edf2f8; color:#263a5c; border:0; border-radius:8px; width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; flex-shrink:0; cursor:pointer; }
+.ai-session-dialog-head button:hover { background:#e2e8f0; }
+#historySessionSearch { box-sizing:border-box; margin:8px 20px; width:calc(100% - 40px); padding:10px 12px; border:1px solid #d5deea; border-radius:9px; background:transparent; color:inherit; }
+#historySessionsStatus { margin:4px 20px 6px; color:#64748b; font-size:.84rem; }
+.ai-session-list { padding:4px 20px 12px; max-height:44vh; overflow:auto; display:grid; gap:7px; }
+.ai-session-item { text-align:left; border:1px solid #dbe4ef; background:#f8fafc; color:#172b42; border-radius:10px; padding:11px 12px; display:flex; flex-direction:column; gap:5px; width:100%; }
+.ai-session-item strong { overflow-wrap:anywhere; font-size:.95rem; }
+.ai-session-item small { color:#64748b; font-size:.77rem; }
+.ai-session-item:hover,.ai-session-item[aria-current=true] { border-color:#789bd2; background:#e9f0fb; }
+.ai-session-footer { padding:14px 20px; border-top:1px solid #dbe4ef; display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.ai-session-footer small { color:#64748b; }
+.ai-session-delete { background:transparent; border:1px solid #e0a5a5; color:#a72d37; border-radius:8px; padding:8px 10px; }
+[data-theme="dark"] .ai-session-dialog { background:#172337; color:#e8f0ff; border-color:#344962; }
+[data-theme="dark"] .ai-session-item { background:#1e2d43; color:#e8f0ff; border-color:#344962; }
+[data-theme="dark"] .ai-session-item:hover,[data-theme="dark"] .ai-session-item[aria-current=true] { background:#293f5f; border-color:#7298d1; }
+[data-theme="dark"] .ai-session-item small,[data-theme="dark"] #historySessionsStatus,[data-theme="dark"] .ai-session-footer small,[data-theme="dark"] .ai-session-dialog-head p {color:#a9beda;}
+[data-theme="dark"] .ai-session-footer,[data-theme="dark"] #historySessionSearch {border-color:#344962;}
+[data-theme="dark"] .ai-session-dialog-head button {background:#293f5f;color:#fff;}
+[data-theme="dark"] .ai-session-delete {color:#ffb4b4;border-color:#7f4148;}
+.ai-session-row { display:flex; align-items:stretch; gap:6px; }
+.ai-session-row .ai-session-item { flex:1; min-width:0; cursor:pointer; }
+.ai-session-item-delete { flex-shrink:0; width:38px; border:1px solid #dbe4ef; background:#f8fafc; color:#8b4049; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer; transition:background .15s,border-color .15s,color .15s; }
+.ai-session-item-delete:hover { background:#fee2e2; border-color:#e5a3a3; color:#b91c1c; }
+.ai-session-item-delete:disabled { opacity:.5; cursor:not-allowed; }
+.ai-session-footer { flex-wrap:wrap; }
+.ai-session-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ai-session-delete { cursor:pointer; font-size:.84rem; font-weight:600; transition:background .15s,border-color .15s,color .15s; }
+.ai-session-delete:hover:not(:disabled) { background:#fef2f2; }
+.ai-session-delete.is-danger { background:#b91c1c; border-color:#b91c1c; color:#fff; }
+.ai-session-delete.is-danger:hover:not(:disabled) { background:#991b1b; border-color:#991b1b; }
+.ai-session-delete:disabled { opacity:.45; cursor:not-allowed; }
+[data-theme="dark"] .ai-session-dialog-head button:hover { background:#354e73; }
+[data-theme="dark"] .ai-session-item-delete { background:#1e2d43; border-color:#344962; color:#f3a3a8; }
+[data-theme="dark"] .ai-session-item-delete:hover { background:#4b232a; border-color:#9f4a53; color:#ffd1d4; }
+[data-theme="dark"] .ai-session-delete:hover:not(:disabled) { background:#3b2026; }
+[data-theme="dark"] .ai-session-delete.is-danger { background:#dc2626; border-color:#dc2626; color:#fff; }
+[data-theme="dark"] .ai-session-delete.is-danger:hover:not(:disabled) { background:#b91c1c; border-color:#b91c1c; }

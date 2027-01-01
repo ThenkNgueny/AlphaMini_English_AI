@@ -53,7 +53,7 @@
       ? ("Cloud AI: " + cloud.provider + " · " + cloud.model + " · " +
          (cloud.key_configured ? "API key đã cấu hình" : "thiếu API key"))
       : (data.connected
-         ? ("Ollama local: " + data.settings.default_model + " · đang hoạt động")
+         ? ((data.inference_node === "susu" ? "Susu (LAN): " : "Ollama local: ") + data.settings.default_model + " · đang hoạt động")
          : (data.error || "Ollama chưa sẵn sàng, có thể dùng Cloud API"));
     $("llmEndpoint").textContent = cloud.active
       ? (cloud.base_url || "Endpoint bảo mật của nhà cung cấp")
@@ -108,7 +108,7 @@
   });
   $("cloudRemove").addEventListener("click", async () => {
     if (busy) return;
-    if (!window.confirm("Xóa API key đã lưu trên máy này và tắt Cloud AI?")) return;
+    const ok = window.amConfirm ? await window.amConfirm("Xóa API key đã lưu trên máy này và tắt Cloud AI?", "Xóa API key?", "Xóa") : window.confirm("Xóa API key đã lưu trên máy này và tắt Cloud AI?"); if (!ok) return;
     setBusy(true);
     try {
       await api("cloud/remove", {});

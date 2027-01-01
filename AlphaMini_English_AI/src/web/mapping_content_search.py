@@ -5,6 +5,9 @@ No free-form SPARQL, regex, arbitrary graph URI, external host or RDF writes.
 """
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
@@ -12,7 +15,15 @@ from fastapi import HTTPException
 from src.ingestion.grade_collections import build_collections
 from src.kb.fuseki_client import FusekiClient
 from src.kb.publication_guard import PRODUCTION_DATASET
-from src.question_answering.grade_collection_scope import build_v3_graph_index
+from src.question_answering.grade_collection_scope import (
+    SOURCE_GRAPH_PREFIX_V3,
+    build_v3_graph_index,
+)
+from src.question_answering.graph_scope import BookIndex
+
+_OFFICIAL_SOURCES_PATH = Path("data/collections/official_sources.json")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_RES_NS = "https" + "://alphamini.edu.vn/resource/"
 
 KINDS = {
     "all": "Tất cả",
@@ -30,6 +41,51 @@ def _literal(value: str) -> str:
     """Quote user text only as a SPARQL string literal."""
     return ('"' + value.replace("\\", "\\\\").replace('"', '\\"')
             .replace("\r", " ").replace("\n", " ").replace("\t", " ") + '"')
+
+
+def _load_candidate_books(grade: int | None, volume: int | None) -> dict[str, BookIndex]:
+    candidates: dict[str, BookIndex] = {}
+    try:
+        index = build_v3_graph_index(build_collections())
+        for graph, books in index.dataset_books.items():
+            for book in books:
+                if (grade is None or book.grade == grade) and (volume is None or book.volume == volume):
+                    candidates[graph] = book
+                    break
+        return candidates
+    except FileNotFoundError:
+        pass
+
+    # Fallback when data/datasets is absent on disk: use the pinned
+    # official_sources.json inventory matching the live Fuseki source graphs.
+    if not _OFFICIAL_SOURCES_PATH.is_file():
+        return candidates
+    try:
+        payload = json.loads(_OFFICIAL_SOURCES_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return candidates
+    if payload.get("schema_version") != 1 or payload.get("series") != "GlobalSuccess":
+        return candidates
+    for item in payload.get("sources", []):
+        sha = str(item.get("source_sha256", "")).lower()
+        if not _SHA256_RE.match(sha):
+            continue
+        try:
+            item_grade = int(item["grade"])
+            item_volume = int(item["volume"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (grade is not None and item_grade != grade) or (volume is not None and item_volume != volume):
+            continue
+        graph = SOURCE_GRAPH_PREFIX_V3 + sha
+        candidates[graph] = BookIndex(
+            uri=f"{_RES_NS}GS-G{item_grade}-B{item_volume}",
+            slug=f"gs-g{item_grade}-b{item_volume}",
+            grade=item_grade,
+            volume=item_volume,
+            label_en=f"Global Success Grade {item_grade} Volume {item_volume}",
+        )
+    return candidates
 
 
 def search_source_content(
@@ -52,13 +108,7 @@ def search_source_content(
     if not 1 <= limit <= 60:
         raise HTTPException(status_code=422, detail="Số kết quả phải từ 1 đến 60.")
 
-    index = build_v3_graph_index(build_collections())
-    candidates: dict[str, Any] = {}
-    for graph, books in index.dataset_books.items():
-        for book in books:
-            if (grade is None or book.grade == grade) and (volume is None or book.volume == volume):
-                candidates[graph] = book
-                break
+    candidates = _load_candidate_books(grade, volume)
     if not candidates:
         return {"query": term, "count": 0, "results": [], "limit": limit, "read_only": True}
 

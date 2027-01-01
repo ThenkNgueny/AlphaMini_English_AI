@@ -10,7 +10,26 @@ from threading import BoundedSemaphore
 _GATE = BoundedSemaphore(2)
 TUTOR_HISTORY_PAIRS = 64
 TUTOR_CONTEXT_TIERS = (8192, 16384, 24576, 32768, 40960)
+def _susu_context() -> int | None:
+    """Use the actual configured remote allocation, not model-advertised maximum."""
+    try:
+        from src.llm import manager, susu_bridge
+        if manager.settings()["default_model"] != susu_bridge.MODEL:
+            return None
+        cfg = susu_bridge._config()
+        return int(cfg["context"]) if cfg else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+def _tutor_timeout(local_seconds: int, *, retry: bool = False) -> int:
+    if _susu_context() is None:
+        return local_seconds
+    return max(local_seconds, 18 if retry else 28)
+
 def tutor_max_context() -> int:
+    remote_context = _susu_context()
+    if remote_context is not None:
+        return remote_context
     # Qwen3 1.7B declares 40960 and the local Ollama runner was verified
     # to allocate it. Keep 8K for small turns to avoid CPU spill/reloads.
     try:
@@ -649,7 +668,7 @@ def reply_open(question: str, recent: list[dict], *, practice_active: bool, enab
                                 estimated_prompt_tokens=sum(_message_cost(m) for m in messages))
             called=True
             return manager.generate_local_json(model,messages,schema,
-                timeout=5 if short else (32 if context>8192 else 12), context=context, tokens=160)
+                timeout=_tutor_timeout(5 if short else (32 if context>8192 else 12), retry=short), context=context, tokens=160)
         def valid(row):
             text = _clean(row.get(lang_key), limit=300)
             if text == "__SOURCE__":
@@ -907,7 +926,7 @@ def reply_activity(kind: str, question: str, recent: list[dict], *, enabled: boo
             fixed_text=f"**Câu đúng:** {fixed}\n"+reason+" ".join(details) if language=="vi" else f"Correct: {fixed}\n"+reason+" ".join(details)
             if not _asks_followup_question(question):return result(fixed_text,"verified_grammar_rule",False,False,activity=kind)
             system="Ask exactly ONE short English question related to the supplied sentence, for a child. Do not answer or correct it. Return JSON reply_en."
-            data=manager.generate_local_json(model,[{"role":"system","content":system},{"role":"user","content":fixed}],_EN_DIALOGUE_SCHEMA,timeout=15,context=8192,tokens=80)
+            data=manager.generate_local_json(model,[{"role":"system","content":system},{"role":"user","content":fixed}],_EN_DIALOGUE_SCHEMA,timeout=_tutor_timeout(15),context=min(8192,tutor_max_context()),tokens=80)
             follow=_clean(data.get("reply_en"),limit=160)
             if not follow or not follow.endswith("?") or follow.count("?")!=1:follow="What did you do yesterday?"
             return result(fixed_text+"\n\n"+follow,"verified_grammar_rule_with_practice",True,True,activity=kind)
@@ -983,7 +1002,7 @@ def reply_activity(kind: str, question: str, recent: list[dict], *, enabled: boo
             msg=[{"role":"system","content":system+(" Your previous attempt was invalid. Answer ONLY the newest learner request directly. Ask a new concrete question, not one already asked." if retry else "")},*chosen,{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]
             called=True
             ctx=_context_for(msg)
-            data=manager.generate_local_json(model,msg,schema,timeout=8 if retry else 20,context=ctx,tokens=220)
+            data=manager.generate_local_json(model,msg,schema,timeout=_tutor_timeout(8 if retry else 20,retry=retry),context=ctx,tokens=220)
             answer=_clean(data.get(lang_key),limit=1200 if kind=="correction" else 700)
             if follow_question:
                 follow=_clean(data.get("follow_up_en"),limit=180)
@@ -1310,7 +1329,7 @@ def reply(kind: str, question: str, recent: list[dict], *, enabled: bool) -> tup
                  "history_available_messages":len(recent),
                  "estimated_prompt_tokens":sum(_message_cost(m) for m in messages)}
         data = manager.generate_local_json(model,messages,schema,
-            timeout=35 if context>8192 else 20,context=context,tokens=tokens)
+            timeout=_tutor_timeout(35 if context>8192 else 20),context=context,tokens=tokens)
         if english_dialogue:
             personal_recall=bool(re.search(r"\b(?:remember my|what (?:is|s) my|what do i like|what sport do i|what about my)\b",normalized) and not identity_subject)
             if personal_recall and not recall_facts(question,recent):
@@ -1325,7 +1344,7 @@ def reply(kind: str, question: str, recent: list[dict], *, enabled: bool) -> tup
                 retry_system=system+" Answer ONLY the latest question. Do not repeat the preceding response or ask an unrelated exercise question."
                 retry_messages=[{"role":"system","content":retry_system}, *([] if wellbeing or identity_subject else recent[-8:]),
                                 *([hint] if hint else []), {"role":"user","content":question}]
-                redo=manager.generate_local_json(model,retry_messages,schema,timeout=5,context=_context_for(retry_messages),tokens=tokens)
+                redo=manager.generate_local_json(model,retry_messages,schema,timeout=_tutor_timeout(5,retry=True),context=_context_for(retry_messages),tokens=tokens)
                 text=_polish_english_dialogue(_clean(redo.get("reply_en"),limit=240))
             if acceptable(text):
                 return text, {"status": "local_tutor", "used": True, "called": True, "language": "en", **metrics}
@@ -1353,7 +1372,7 @@ def reply(kind: str, question: str, recent: list[dict], *, enabled: bool) -> tup
                     retry_data = manager.generate_local_json(
                         model, [{"role": "system", "content": retry_system},
                                 {"role": "user", "content": prompt_question}],
-                        schema, timeout=5, context=context, tokens=tokens)
+                        schema, timeout=_tutor_timeout(5,retry=True), context=context, tokens=tokens)
                     en = _clean(retry_data.get("practice_en"), limit=160)
                     vi = _clean(retry_data.get("practice_vi"), limit=190)
                 if (not re.search(r"[\u00c0-\u1ef9\u0110\u0111]", vi)

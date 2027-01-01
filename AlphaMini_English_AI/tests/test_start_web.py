@@ -120,6 +120,7 @@ def test_restart_ownership_requires_exact_project_venv_workdir_and_command(monke
     process.pid = 12345
     process.cwd.return_value = str(start_web.PROJECT_ROOT)
     local_python = str(start_web.PROJECT_ROOT / ".venv" / "Scripts" / "python.exe")
+    process.exe.return_value = local_python
     process.cmdline.return_value = [local_python, "-m", "scripts.start_web"]
 
     connection = SimpleNamespace(
@@ -210,9 +211,11 @@ def test_reload_child_listener_maps_to_verified_project_parent(monkeypatch):
     child = Mock()
     child.pid = 432
     child.cwd.return_value = str(start_web.PROJECT_ROOT)
+    child.exe.return_value = local
+    child.ppid.return_value = 431
     child.cmdline.return_value = [
         local, "-c",
-        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=431)",
+        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=431, pipe_handle=123)",
         "--multiprocessing-fork",
     ]
     child.parent.return_value = parent
@@ -251,15 +254,18 @@ def test_restart_stops_only_exact_verified_reload_worker(monkeypatch):
     worker = Mock()
     worker.pid = 701
     worker.cwd.return_value = str(start_web.PROJECT_ROOT)
+    worker.exe.return_value = local
+    worker.ppid.return_value = 700
     worker.cmdline.return_value = [
         local, "-c",
-        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=700)",
+        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=700, pipe_handle=123)",
         "--multiprocessing-fork",
     ]
     worker.parent.return_value = parent
     worker.is_running.return_value = True
     unrelated = Mock()
     unrelated.cwd.return_value = str(start_web.PROJECT_ROOT)
+    unrelated.exe.return_value = local
     unrelated.cmdline.return_value = [local, "-m", "unrelated.module"]
     parent.children.return_value = [worker, unrelated]
     monkeypatch.setattr(start_web, "_owned_server_process", lambda port: parent)

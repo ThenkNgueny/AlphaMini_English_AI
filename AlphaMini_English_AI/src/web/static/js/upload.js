@@ -383,13 +383,13 @@
         const info=document.createElement("small");info.textContent=(item.domain_name||"Chưa phân loại")+" · "+item.blocks+" khối · "+item.processed_pages.length+"/"+item.total_pages+" trang";
         const btn=document.createElement("button");btn.type="button";btn.textContent="Ngừng sử dụng";
         btn.addEventListener("click",async()=>{
-          if (!window.confirm("Ngừng sử dụng sách này trong Chat? File phiên bản vẫn được giữ.")) return;
+          const ok = window.amConfirm ? await window.amConfirm("Ngừng sử dụng sách này trong Chat? File phiên bản vẫn được giữ.", "Ngừng dùng sách?", "Ngừng dùng") : window.confirm("Ngừng sử dụng sách này trong Chat? File phiên bản vẫn được giữ."); if (!ok) return;
           btn.disabled=true;
           try {
             const res=await fetch("/api/ontology/library/"+item.source_sha256+"/deactivate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({release_id:item.release_id})});
             if(!res.ok) throw new Error("HTTP "+res.status);
             await loadOntologyLibrary();
-          } catch(e){window.alert("Chưa thể ngừng sử dụng: "+e.message);btn.disabled=false;}
+          } catch(e){if(window.amAlert)window.amAlert("Chưa thể ngừng sử dụng: "+e.message,"Có chút trục trặc");else window.alert("Chưa thể ngừng sử dụng: "+e.message);btn.disabled=false;}
         });
         row.append(label,info,btn);node.append(row);
       }

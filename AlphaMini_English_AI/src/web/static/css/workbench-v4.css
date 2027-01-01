@@ -404,7 +404,7 @@ body.alpha-app:has(.ai-chat-shell){
   .ai-qwen-track,.ai-qwen-knob{transition:none}
 }
 
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation-duration:.001ms!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation-duration:.001ms!important}.ai-typing i,.ai-chat-thread .ai-typing i{animation-duration:1.4s!important;animation-iteration-count:infinite!important}}
 
 
 /* Hybrid NLP three-mode selector and compact per-session benchmark (2026-11-16). */

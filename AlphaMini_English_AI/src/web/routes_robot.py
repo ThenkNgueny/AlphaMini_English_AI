@@ -473,6 +473,16 @@ def chat(body:TextQuestion,request:Request):
         except Exception:
             if rid!="web":s._assistant_update(rid,phase="idle",last_error="Không hoàn thành QA.")
             raise
+        from src.audio_transcripts.listening_tools import checked_descriptor
+        playback=checked_descriptor(result.get("audio_playback")) if result.get("route")=="listening_mcp_playback" else None
+        if playback is not None:
+            result["tts_status"]="display_only";result["tts_error"]=None
+            if rid!="web":
+                from src.robot import listening_media
+                chosen=s._slot_for_robot(rid)
+                result["audio_delivery"]=listening_media.start(rid,chosen,playback["track_id"],s.worker_request_at) if chosen else {"status":"blocked","active":False,"track_id":playback["track_id"]}
+                s._assistant_update(rid,phase="idle",education_session_id=e.sid,education_message_id=result.get("message_id"),last_spoken_text="",last_qa_seconds=round(s.time.monotonic()-qa_start,2))
+            return study.turn_payload(result) if _study(request) else result
         _speech_proof(result["spoken_text"], result.get("spoken_telemetry") or {})
         has_speech=bool(result["spoken_text"])
         result["tts_status"]="not_requested" if has_speech else "display_only"
@@ -566,8 +576,17 @@ def _speech_proof(text: str, telemetry: dict) -> str:
         and telemetry.get("speech_policy")=="learner_notice"
         and telemetry.get("source") in {"core_scope_prompt","core_guard_notice"}
         and type(count) is int and count==0)
-    from src.audio_transcripts.library import COMMIT as AUDIO_TRANSCRIPT_COMMIT
+    # Optional transcript source code must not break other verified speech.
+    # Missing transcript provenance never authorizes a transcript playback.
+    AUDIO_TRANSCRIPT_COMMIT = None
+    if telemetry.get("method") == "source_verified_audio_transcript":
+        try:
+            from src.audio_transcripts.library import COMMIT as AUDIO_TRANSCRIPT_COMMIT
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"src.audio_transcripts", "src.audio_transcripts.library"}:
+                raise
     valid_transcript_audio = (
+        AUDIO_TRANSCRIPT_COMMIT is not None and
         bool(text) and telemetry.get("speech_available") is True
         and telemetry.get("method") == "source_verified_audio_transcript"
         and telemetry.get("speech_policy") == "verified_audio_transcript_only"
@@ -862,19 +881,41 @@ def speak_transcript(rid:str,body:TranscriptPlayback,request:Request):
 def preview(track_id:str,request:Request):
     require_auth(request)
     track=s.LISTENING_TRACKS.get(track_id)
-    if not track or not (s.LISTENING_DIR/track["filename"]).is_file():raise HTTPException(404,"Chưa có MP3")
-    return FileResponse(s.LISTENING_DIR/track["filename"],media_type="audio/mpeg")
+    if track and (s.LISTENING_DIR/track["filename"]).is_file():
+        return FileResponse(s.LISTENING_DIR/track["filename"],media_type="audio/mpeg")
+    from src.audio_transcripts.recording_catalog import open_recording
+    try:
+        path=open_recording(track_id)
+    except KeyError:
+        raise HTTPException(404,"Chưa có MP3")
+    except (OSError,ValueError,UnicodeError):
+        raise HTTPException(409,"MP3 chưa vượt qua kiểm tra nguồn/SHA-256")
+    return FileResponse(path,media_type="audio/mpeg")
 @router.post("/robots/{rid}/listening/play")
 def play(rid:str,body:Track,request:Request):
-    require_auth(request);guarded(s._education_id,rid)
-    track=s.LISTENING_TRACKS.get(body.track_id)
-    if not track or not (s.LISTENING_DIR/track["filename"]).is_file():raise HTTPException(404,"Chưa có MP3")
-    # The Base is intentionally loopback-only. LAN media transport is a separate,
-    # explicit hardware configuration, not a second web UI.
-    raise HTTPException(503,"Cần cấu hình đường truyền audio LAN tin cậy trước khi phát trên robot")
+    require_auth(request);rid=guarded(s._education_id,rid)
+    if rid=="web":raise HTTPException(409,"Hãy chọn robot đã kết nối")
+    if s._education_busy(rid):raise HTTPException(409,"Robot đang nghe hoặc đang phát bài")
+    from src.audio_transcripts.listening_tools import prepare_playback
+    from src.robot import listening_media
+    desc=prepare_playback(body.track_id)
+    if desc.get("status")!="ready":raise HTTPException(404 if desc.get("status") in ("not_found","no_mp3") else 409,desc.get("message","Chưa có MP3"))
+    slot=s._slot_for_robot(rid)
+    if not slot:raise HTTPException(409,"Robot chưa kết nối SDK")
+    result=listening_media.start(rid,slot,body.track_id,s.worker_request_at)
+    if result.get("status") in ("blocked","busy"):raise HTTPException(409,result.get("message","Robot chưa sẵn sàng"))
+    return result
+
+@router.get("/robots/{rid}/listening/status")
+def listening_status(rid:str,request:Request):
+    require_auth(request);rid=guarded(s._education_id,rid)
+    from src.robot import listening_media
+    return listening_media.status(rid)
 @router.post("/robots/{rid}/listening/stop")
 def stop_audio(rid:str,request:Request):
-    require_auth(request);guarded(s._education_id,rid)
+    require_auth(request);rid=guarded(s._education_id,rid)
+    from src.robot import listening_media
+    if listening_media.is_active(rid):return listening_media.cancel(rid)
     slot=s._slot_for_robot(rid)
     if not slot:raise HTTPException(409,"Robot chưa kết nối")
     return guarded(s.worker_request_at,slot["base_url"],"/api/audio/stop",method="POST",payload={},timeout=8)

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111e36">
-  <meta name="description" content="AlphaMini English AI — Không gian quản lý dữ liệu sách Global Success, Chat NLP và tra cứu nguồn tri thức.">
+  <meta name="description" content="AlphaMini English AI — Người bạn đồng hành học tiếng Anh Global Success.">
   <title>$title · AlphaMini English AI</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/static/alphamini-robot-64.png?v=robot-20261205-2">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=robot-20261205-2">
   <link rel="stylesheet" href="/static/css/app.css?v=$asset_v">
-  <link rel="stylesheet" href="/static/css/chat-v2.css?v=chat-motion-20261216-3">
+  <link rel="stylesheet" href="/static/css/chat-v2.css?v=chat-messenger-20261231">
   <link rel="stylesheet" href="/static/css/qa-markdown.css?v=coursework-visual-20261201-2">
-  <link rel="stylesheet" href="/static/css/workbench-v4.css?v=chat-typography-20261129">
-  <link rel="stylesheet" href="/static/css/themes.css?v=$asset_v&sidebar-theme=footer-20261230-2">
+  <link rel="stylesheet" href="/static/css/workbench-v4.css?v=chat-typing-wave-20261231">
+  <link rel="stylesheet" href="/static/css/themes.css?v=$asset_v&sidebar-theme=20261231-midnight-all">
   <link rel="stylesheet" href="/static/css/upload-compact.css?v=20261130-6">
   <link rel="stylesheet" href="/static/css/upload-readable.css?v=20261201-4">
   <link rel="stylesheet" href="/static/css/factcard.css?v=20261130-3">
@@ -32,9 +32,9 @@
 <link rel="stylesheet" href="/static/css/robot-native.css?v=robot-connect-search-20261230">
   <link rel="stylesheet" href="/static/css/robot-chat-simple.css?v=studio-simplified-20261208&sim=robot-speech-preview-20261209">
   <link rel="stylesheet" href="/static/css/sidebar-accordion.css?v=click-only-20261202">
-  <link rel="stylesheet" href="/static/css/student-experience.css?v=20261209-1">
+  <link rel="stylesheet" href="/static/css/student-experience.css?v=20261231-full-polish">
   <link rel="stylesheet" href="/static/css/robot-chat-focus.css?v=focus-room-20261209-2&motion=20261216-4&reading=calm&vocab=20261214-readable-grammar-2&families=4-groups&symbols=clean&lesson=workspace-markdown-v3&hide-empty=20261214-v4&scope=20261214-full-unit&dark-contrast=20261214-v1&fullscreen-hamburger=20261214-v1">
-  <link rel="stylesheet" href="/static/css/chat-plain-answer.css?v=plain-response-20261212-1">
+  <link rel="stylesheet" href="/static/css/chat-plain-answer.css?v=20261231-soft-bubble">
 </head>
 <body class="alpha-app $page_layout" data-page="$page_key">
 <div class="workbench-layout">
@@ -42,7 +42,7 @@
     <button type="button" class="workbench-drawer-close" id="navDrawerClose" aria-label="Đóng menu điều hướng" title="Đóng menu"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
     <a class="workbench-brand" href="$sidebar_home" aria-label="$sidebar_home_label">
       <span class="workbench-brand-symbol" aria-hidden="true"><img src="/static/alphamini-robot-64.png?v=robot-20261205-2" alt="" width="30" height="30" style="display:block;width:30px;height:30px;object-fit:cover;border-radius:8px"></span>
-      <span class="workbench-brand-copy"><strong>AlphaMini</strong><small>ENGLISH AI · WORKSPACE</small></span>
+      <span class="workbench-brand-copy"><strong>AlphaMini</strong><small>HỌC TIẾNG ANH</small></span>
     </a>
     {{ sidebar_navigation }}
     <div class="workbench-sidebar-bottom">
@@ -63,7 +63,7 @@
           </div>
           <span class="ai-visually-hidden" id="themeModeDescription" role="status" aria-live="polite">Theo trình duyệt</span>
         </div>
-        <span class="workbench-sidebar-mode"><span aria-hidden="true" class="workbench-mode-dot"></span> Không gian cục bộ</span>
+        <span class="workbench-sidebar-mode"><span aria-hidden="true" class="workbench-mode-dot"></span> Học cùng AlphaMini</span>
       </div>
       <span class="workbench-sidebar-footnote">AlphaMini English AI · v$app_version</span>
     </div>
@@ -74,7 +74,7 @@
       <div class="workbench-topbar-heading">
         <button type="button" class="workbench-mobile-toggle hamburger" id="navToggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="workspaceSidebar">☰</button>
         <div class="workbench-breadcrumb">
-          <small>ALPHAMINI / WORKSPACE</small>
+          <small>ALPHAMINI / HỌC TIẾNG ANH</small>
           <strong>$title</strong>
         </div>
       </div>
@@ -89,6 +89,72 @@
 </div>
 <script src="/static/js/theme.js?v=$asset_v" defer></script>
 <script src="/static/js/nav.js?v=click-only-20261202" defer></script>
-<script src="/static/js/fuseki-badge.js?v=$asset_v" defer></script>
+<script src="/static/js/fuseki-badge.js?v=student-20270101" defer></script>
+  <script>
+    (function () {
+      function openModal(opts) {
+        var o = opts || {};
+        if (typeof HTMLDialogElement !== "function") {
+          return Promise.resolve(o.showCancel ? window.confirm(o.message || "") : (window.alert(o.message || ""), true));
+        }
+        var dlg = document.getElementById("amGlobalDialog");
+        if (!dlg) {
+          dlg = document.createElement("dialog");
+          dlg.id = "amGlobalDialog";
+          dlg.className = "am-modal";
+          dlg.innerHTML =
+            '<div class="am-modal-body">' +
+            '<div class="am-modal-icon is-info" id="amGDIcon" aria-hidden="true"></div>' +
+            '<h2 id="amGDTitle"></h2><p id="amGDMsg"></p></div>' +
+            '<div class="am-modal-actions">' +
+            '<button type="button" id="amGDCancel" class="am-modal-btn is-secondary">Hủy</button>' +
+            '<button type="button" id="amGDOk" class="am-modal-btn is-primary">Đã hiểu</button></div>';
+          document.body.appendChild(dlg);
+        }
+        var icon = document.getElementById("amGDIcon");
+        var tone = o.tone || "info";
+        icon.className = "am-modal-icon " + (tone === "danger" ? "is-danger" : tone === "warn" ? "is-warn" : "is-info");
+        icon.innerHTML = tone === "danger"
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
+          : tone === "warn"
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>'
+          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+        document.getElementById("amGDTitle").textContent = o.title || "Thông báo";
+        document.getElementById("amGDMsg").textContent = o.message || "";
+        var ok = document.getElementById("amGDOk");
+        var cancel = document.getElementById("amGDCancel");
+        ok.textContent = o.confirmText || "Đã hiểu";
+        ok.className = "am-modal-btn " + (tone === "danger" ? "is-danger" : "is-primary");
+        cancel.textContent = o.cancelText || "Hủy";
+        cancel.hidden = !o.showCancel;
+        return new Promise(function (resolve) {
+          function done(v) {
+            ok.removeEventListener("click", onOk);
+            cancel.removeEventListener("click", onCancel);
+            dlg.removeEventListener("cancel", onEsc);
+            dlg.removeEventListener("click", onBg);
+            if (dlg.open) dlg.close();
+            resolve(v);
+          }
+          function onOk() { done(true); }
+          function onCancel() { done(false); }
+          function onEsc(e) { e.preventDefault(); done(false); }
+          function onBg(e) { if (e.target === dlg) done(false); }
+          ok.addEventListener("click", onOk);
+          cancel.addEventListener("click", onCancel);
+          dlg.addEventListener("cancel", onEsc);
+          dlg.addEventListener("click", onBg);
+          dlg.showModal();
+          (o.showCancel ? cancel : ok).focus();
+        });
+      }
+      window.amConfirm = function (message, title, confirmText) {
+        return openModal({ title: title || "Xác nhận", message: message, confirmText: confirmText || "Xác nhận", cancelText: "Hủy", showCancel: true, tone: "danger" });
+      };
+      window.amAlert = function (message, title) {
+        return openModal({ title: title || "Thông báo", message: message, confirmText: "Đã hiểu", showCancel: false, tone: "warn" });
+      };
+    }());
+  </script>
 </body>
 </html>
